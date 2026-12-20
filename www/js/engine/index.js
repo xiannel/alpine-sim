@@ -1,6 +1,6 @@
 export const ENGINE_INFO = Object.freeze({
   name: 'alpine-sim-engine',
-  version: '0.0.1',
+  version: '0.1.0',
   eraSpan: '2026+',
   headless: true,
 });
@@ -12,3 +12,10 @@ export function getEngineStatus() {
     runtime: typeof process !== 'undefined' && process.versions?.node ? 'node' : 'browser',
   };
 }
+
+export * from './physics/constants.js';
+export * from './physics/prng.js';
+export * from './physics/terrain.js';
+export * from './physics/courseGenerator.js';
+export * from './physics/forces.js';
+export * from './physics/runSim.js';

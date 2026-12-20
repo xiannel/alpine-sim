@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "schladming",
+  "name": "Schladming — Planai",
+  "country": "AUT",
+  "region": "Styria",
+  "baseAltitudeM": 745,
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.15,
+    "flatLightRisk": 0.20
+  },
+  "courses": [
+    {
+      "id": "planai_sl",
+      "name": "Planai — Night Slalom",
+      "disciplines": ["SL"],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "sectors": [
+        { "id": "sl1", "name": "Start Pitch", "startS": 0, "endS": 180, "character": "steep_rhythm" },
+        { "id": "sl2", "name": "Mid Transition", "startS": 180, "endS": 340, "character": "rolling_fallaway" },
+        { "id": "sl3", "name": "Planai Zielhang", "startS": 340, "endS": 590, "character": "steep_ice_finish" }
+      ],
+      "features": [
+        { "id": "planai_rollover", "name": "Zielhang Rollover", "type": "roller", "centerS": 325, "lengthM": 30, "heightM": 0.55 }
+      ],
+      "snowZones": [
+        { "startS": 0, "endS": 320, "surface": "hard_packed", "roughness": 0.14 },
+        { "startS": 320, "endS": 590, "surface": "injected_ice", "roughness": 0.22 }
+      ],
+      "waypoints": [
+        { "s": 0,   "elevationM": 960, "headingDeg": 340, "widthLeftM": 22, "widthRightM": 22, "camberDeg": 0 },
+        { "s": 95,  "elevationM": 926, "headingDeg": 345, "widthLeftM": 24, "widthRightM": 24, "camberDeg": 3 },
+        { "s": 210, "elevationM": 888, "headingDeg": 358, "widthLeftM": 26, "widthRightM": 25, "camberDeg": -4 },
+        { "s": 320, "elevationM": 855, "headingDeg": 8,   "widthLeftM": 24, "widthRightM": 24, "camberDeg": 5 },
+        { "s": 470, "elevationM": 786, "headingDeg": 355, "widthLeftM": 26, "widthRightM": 26, "camberDeg": -3 },
+        { "s": 590, "elevationM": 745, "headingDeg": 350, "widthLeftM": 28, "widthRightM": 28, "camberDeg": 0 }
+      ]
+    },
+    {
+      "id": "planai_gs",
+      "name": "Planai — Men's Giant Slalom",
+      "disciplines": ["GS"],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "sectors": [
+        { "id": "gs1", "name": "Upper Planai Pitch", "startS": 0, "endS": 380, "character": "steep_rhythm" },
+        { "id": "gs2", "name": "Mid Arena Sweeps", "startS": 380, "endS": 860, "character": "flowing_camber" },
+        { "id": "gs3", "name": "Zielhang Wall", "startS": 860, "endS": 1280, "character": "steep_ice_finish" }
+      ],
+      "features": [
+        { "id": "gs_mid_roller", "name": "Mid Piste Roller", "type": "roller", "centerS": 540, "lengthM": 38, "heightM": 0.65 },
+        { "id": "gs_zielhang_lip", "name": "Zielhang Rollover", "type": "roller", "centerS": 940, "lengthM": 34, "heightM": 0.60 }
+      ],
+      "snowZones": [
+        { "startS": 0, "endS": 840, "surface": "hard_packed", "roughness": 0.16 },
+        { "startS": 840, "endS": 1280, "surface": "injected_ice", "roughness": 0.24 }
+      ],
+      "waypoints": [
+        { "s": 0,    "elevationM": 1150, "headingDeg": 330, "widthLeftM": 22, "widthRightM": 22, "camberDeg": 2 },
+        { "s": 220,  "elevationM": 1076, "headingDeg": 342, "widthLeftM": 24, "widthRightM": 24, "camberDeg": -5 },
+        { "s": 460,  "elevationM": 1005, "headingDeg": 355, "widthLeftM": 26, "widthRightM": 24, "camberDeg": 6 },
+        { "s": 720,  "elevationM": 932,  "headingDeg": 12,  "widthLeftM": 25, "widthRightM": 26, "camberDeg": -6 },
+        { "s": 960,  "elevationM": 858,  "headingDeg": 4,   "widthLeftM": 25, "widthRightM": 25, "camberDeg": 4 },
+        { "s": 1140, "elevationM": 786,  "headingDeg": 354, "widthLeftM": 26, "widthRightM": 26, "camberDeg": -3 },
+        { "s": 1280, "elevationM": 745,  "headingDeg": 350, "widthLeftM": 28, "widthRightM": 28, "camberDeg": 0 }
+      ]
+    }
+  ]
+}

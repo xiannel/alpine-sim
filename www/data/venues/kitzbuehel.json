@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "kitzbuehel",
+  "name": "Kitzbühel — Hahnenkamm",
+  "country": "AUT",
+  "region": "Tyrol",
+  "baseAltitudeM": 805,
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.35,
+    "flatLightRisk": 0.45
+  },
+  "courses": [
+    {
+      "id": "streif_dh",
+      "name": "Streif — Men's Downhill",
+      "disciplines": ["DH"],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "sectors": [
+        { "id": "s1", "name": "Startschuss & Mausefalle", "startS": 0, "endS": 420, "character": "steep_jump" },
+        { "id": "s2", "name": "Karussell & Steilhang", "startS": 420, "endS": 1200, "character": "technical_ice" },
+        { "id": "s3", "name": "Brückenschuss & Gschöss", "startS": 1200, "endS": 1780, "character": "gliding_flat" },
+        { "id": "s4", "name": "Alte Schneise & Seidlalm", "startS": 1780, "endS": 2400, "character": "flowing_speed" },
+        { "id": "s5", "name": "Lärchenschuss & Hausbergkante", "startS": 2400, "endS": 2980, "character": "steep_jump" },
+        { "id": "s6", "name": "Traverse & Zielschuss", "startS": 2980, "endS": 3312, "character": "off_camber_sprint" }
+      ],
+      "features": [
+        { "id": "mausefalle_jump", "name": "Mausefalle", "type": "jump", "centerS": 148, "lengthM": 36, "heightM": 1.35 },
+        { "id": "seidlalm_jump", "name": "Seidlalmsprung", "type": "jump", "centerS": 2110, "lengthM": 42, "heightM": 0.95 },
+        { "id": "hausbergkante", "name": "Hausbergkante", "type": "jump", "centerS": 2810, "lengthM": 40, "heightM": 1.40 },
+        { "id": "zielsprung", "name": "Zielsprung", "type": "jump", "centerS": 3210, "lengthM": 38, "heightM": 1.10 }
+      ],
+      "snowZones": [
+        { "startS": 0, "endS": 1250, "surface": "injected_ice", "roughness": 0.28 },
+        { "startS": 1250, "endS": 2400, "surface": "hard_packed", "roughness": 0.18 },
+        { "startS": 2400, "endS": 3312, "surface": "injected_ice", "roughness": 0.32 }
+      ],
+      "waypoints": [
+        { "s": 0,    "elevationM": 1665, "headingDeg": 15,  "widthLeftM": 18, "widthRightM": 18, "camberDeg": 0 },
+        { "s": 120,  "elevationM": 1635, "headingDeg": 18,  "widthLeftM": 18, "widthRightM": 18, "camberDeg": 1 },
+        { "s": 220,  "elevationM": 1572, "headingDeg": 20,  "widthLeftM": 20, "widthRightM": 20, "camberDeg": 2 },
+        { "s": 340,  "elevationM": 1520, "headingDeg": 25,  "widthLeftM": 22, "widthRightM": 22, "camberDeg": -3 },
+        { "s": 580,  "elevationM": 1452, "headingDeg": 75,  "widthLeftM": 18, "widthRightM": 20, "camberDeg": -10 },
+        { "s": 820,  "elevationM": 1370, "headingDeg": 35,  "widthLeftM": 14, "widthRightM": 16, "camberDeg": 11 },
+        { "s": 1020, "elevationM": 1278, "headingDeg": 95,  "widthLeftM": 13, "widthRightM": 15, "camberDeg": 13 },
+        { "s": 1200, "elevationM": 1245, "headingDeg": 60,  "widthLeftM": 16, "widthRightM": 16, "camberDeg": 4 },
+        { "s": 1680, "elevationM": 1192, "headingDeg": 48,  "widthLeftM": 18, "widthRightM": 18, "camberDeg": 0 },
+        { "s": 1980, "elevationM": 1124, "headingDeg": 30,  "widthLeftM": 20, "widthRightM": 20, "camberDeg": -4 },
+        { "s": 2240, "elevationM": 1066, "headingDeg": 15,  "widthLeftM": 22, "widthRightM": 22, "camberDeg": 5 },
+        { "s": 2560, "elevationM": 982,  "headingDeg": 42,  "widthLeftM": 19, "widthRightM": 21, "camberDeg": -5 },
+        { "s": 2780, "elevationM": 922,  "headingDeg": 32,  "widthLeftM": 20, "widthRightM": 20, "camberDeg": 6 },
+        { "s": 2920, "elevationM": 866,  "headingDeg": 5,   "widthLeftM": 22, "widthRightM": 20, "camberDeg": 9 },
+        { "s": 3120, "elevationM": 828,  "headingDeg": 335, "widthLeftM": 20, "widthRightM": 24, "camberDeg": 14 },
+        { "s": 3312, "elevationM": 805,  "headingDeg": 350, "widthLeftM": 26, "widthRightM": 26, "camberDeg": 0 }
+      ]
+    },
+    {
+      "id": "streifalm_sg",
+      "name": "Streifalm — Men's Super-G",
+      "disciplines": ["SG"],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "sectors": [
+        { "id": "sg1", "name": "Streifalm Start Pitch", "startS": 0, "endS": 560, "character": "steep_technical" },
+        { "id": "sg2", "name": "Seidlalm Sweeps", "startS": 560, "endS": 1180, "character": "flowing_speed" },
+        { "id": "sg3", "name": "Lärchenschuss & Hausberg", "startS": 1180, "endS": 1760, "character": "steep_jump" },
+        { "id": "sg4", "name": "Traverse & Zielschuss", "startS": 1760, "endS": 2150, "character": "off_camber_sprint" }
+      ],
+      "features": [
+        { "id": "sg_seidlalm_roll", "name": "Seidlalm Roller", "type": "roller", "centerS": 920, "lengthM": 46, "heightM": 0.75 },
+        { "id": "sg_hausbergkante", "name": "Hausbergkante", "type": "jump", "centerS": 1650, "lengthM": 42, "heightM": 1.25 },
+        { "id": "sg_zielsprung", "name": "Zielsprung", "type": "jump", "centerS": 2040, "lengthM": 40, "heightM": 0.90 }
+      ],
+      "snowZones": [
+        { "startS": 0, "endS": 1100, "surface": "hard_packed", "roughness": 0.20 },
+        { "startS": 1100, "endS": 2150, "surface": "injected_ice", "roughness": 0.28 }
+      ],
+      "waypoints": [
+        { "s": 0,    "elevationM": 1345, "headingDeg": 40,  "widthLeftM": 20, "widthRightM": 20, "camberDeg": 2 },
+        { "s": 280,  "elevationM": 1268, "headingDeg": 55,  "widthLeftM": 20, "widthRightM": 22, "camberDeg": -6 },
+        { "s": 560,  "elevationM": 1192, "headingDeg": 25,  "widthLeftM": 22, "widthRightM": 22, "camberDeg": 5 },
+        { "s": 880,  "elevationM": 1118, "headingDeg": 15,  "widthLeftM": 24, "widthRightM": 24, "camberDeg": -4 },
+        { "s": 1180, "elevationM": 1038, "headingDeg": 38,  "widthLeftM": 21, "widthRightM": 22, "camberDeg": 4 },
+        { "s": 1540, "elevationM": 935,  "headingDeg": 30,  "widthLeftM": 20, "widthRightM": 20, "camberDeg": 6 },
+        { "s": 1750, "elevationM": 870,  "headingDeg": 5,   "widthLeftM": 22, "widthRightM": 20, "camberDeg": 9 },
+        { "s": 1950, "elevationM": 830,  "headingDeg": 335, "widthLeftM": 20, "widthRightM": 24, "camberDeg": 13 },
+        { "s": 2150, "elevationM": 805,  "headingDeg": 350, "widthLeftM": 26, "widthRightM": 26, "camberDeg": 0 }
+      ]
+    }
+  ]
+}

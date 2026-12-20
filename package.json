@@ -6,7 +6,8 @@
   "description": "FIS Alpine Skiing Career Simulation (2026+)",
   "scripts": {
     "dev": "node scripts/serve.js",
-    "test:engine": "node scripts/test-engine.js"
+    "test:engine": "node scripts/test-engine.js",
+    "test:physics": "node scripts/test-physics.js"
   },
   "dependencies": {
     "@capacitor/android": "^8.7.1",

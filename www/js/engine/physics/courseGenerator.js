@@ -1,0 +1,622 @@
+import { DISCIPLINE_RULES } from './constants.js';
+import { createRng } from './prng.js';
+
+function clamp(val, min, max) {
+  return val < min ? min : val > max ? max : val;
+}
+
+export const SETTER_PROFILES = Object.freeze({
+  classic: Object.freeze({
+    id: 'classic',
+    name: 'Classic Balanced',
+    spacingBias: 0.0,
+    offsetScale: 1.0,
+    tempoVariance: 0.14,
+    comboRate: 1.0,
+  }),
+  turny: Object.freeze({
+    id: 'turny',
+    name: 'Technical / Turny',
+    spacingBias: -0.45,
+    offsetScale: 1.20,
+    tempoVariance: 0.16,
+    comboRate: 1.25,
+  }),
+  fast: Object.freeze({
+    id: 'fast',
+    name: 'Fast / Gliding',
+    spacingBias: 0.50,
+    offsetScale: 0.78,
+    tempoVariance: 0.10,
+    comboRate: 0.70,
+  }),
+  rhythmic_trap: Object.freeze({
+    id: 'rhythmic_trap',
+    name: 'Rhythmic Trap',
+    spacingBias: -0.10,
+    offsetScale: 1.08,
+    tempoVariance: 0.28,
+    comboRate: 1.35,
+  }),
+});
+
+// Half-offsets from fall-line corridor center (gate-to-gate lateral swing ≈ 2 * baseOffsetM)
+const DISCIPLINE_CONFIG = Object.freeze({
+  DH: {
+    startBufferM: 52,
+    finishBufferM: 58,
+    safetyMarginM: 4.0,
+    spacingMinM: 48,
+    spacingMaxM: 92,
+    widthMinM: 8.5,
+    widthMaxM: 11.5,
+    baseOffsetM: 2.4,
+    minOffsetM: 1.0,
+    maxOffsetM: 4.2,
+    apexMarginM: 1.4,
+  },
+  SG: {
+    startBufferM: 36,
+    finishBufferM: 46,
+    safetyMarginM: 3.5,
+    spacingMinM: 28,
+    spacingMaxM: 52,
+    widthMinM: 6.2,
+    widthMaxM: 7.8,
+    baseOffsetM: 1.35,
+    minOffsetM: 0.55,
+    maxOffsetM: 2.50,
+    apexMarginM: 1.1,
+  },
+  GS: {
+    startBufferM: 22,
+    finishBufferM: 28,
+    safetyMarginM: 2.5,
+    spacingMinM: 20.5,
+    spacingMaxM: 30.5,
+    widthMinM: 4.5,
+    widthMaxM: 7.2,
+    baseOffsetM: 1.85,
+    minOffsetM: 0.90,
+    maxOffsetM: 2.85,
+    apexMarginM: 0.7,
+  },
+  SL: {
+    startBufferM: 11,
+    finishBufferM: 16,
+    safetyMarginM: 2.0,
+    spacingMinM: 6.8,
+    spacingMaxM: 12.6,
+    widthMinM: 4.2,
+    widthMaxM: 5.5,
+    baseOffsetM: 0.52,
+    minOffsetM: 0.22,
+    maxOffsetM: 1.05,
+    apexMarginM: 0.35,
+  },
+});
+
+function findJumpHazard(features, s, discipline) {
+  if (discipline !== 'DH' && discipline !== 'SG') return null;
+  const landingClearM = discipline === 'DH' ? 58 : 40;
+  for (let i = 0; i < features.length; i += 1) {
+    const f = features[i];
+    if (f.type !== 'jump') continue;
+    const dangerStart = f.centerS - 10;
+    const dangerEnd = f.centerS + landingClearM;
+    if (s >= dangerStart && s <= dangerEnd) {
+      return { feature: f, dangerStart, dangerEnd };
+    }
+  }
+  return null;
+}
+
+function getSafeInnerBounds(samplePt, turnDir, gateWidthM, baseMarginM) {
+  const camberDeg = samplePt.camberDeg;
+  const leftMargin = baseMarginM + (camberDeg < -6 ? Math.min(2.5, (-camberDeg - 6) * 0.25) : 0);
+  const rightMargin = baseMarginM + (camberDeg > 6 ? Math.min(2.5, (camberDeg - 6) * 0.25) : 0);
+
+  const pisteMinD = -samplePt.widthLeftM + leftMargin;
+  const pisteMaxD = samplePt.widthRightM - rightMargin;
+
+  let minInnerD;
+  let maxInnerD;
+  if (turnDir === -1) {
+    minInnerD = pisteMinD;
+    maxInnerD = pisteMaxD - gateWidthM;
+  } else {
+    minInnerD = pisteMinD + gateWidthM;
+    maxInnerD = pisteMaxD;
+  }
+
+  if (minInnerD > maxInnerD) {
+    const mid = 0.5 * (pisteMinD + pisteMaxD);
+    return { minInnerD: mid, maxInnerD: mid, pisteMinD, pisteMaxD };
+  }
+  return { minInnerD, maxInnerD, pisteMinD, pisteMaxD };
+}
+
+function makeOpenGate(terrain, { index, color, kind, s, turnDir, dInner, widthM, apexMarginM, prevGate }) {
+  const dOuter = turnDir === -1 ? dInner + widthM : dInner - widthM;
+  const innerPt = terrain.sample(s, dInner);
+  const outerPt = terrain.sample(s, dOuter);
+
+  const apexD = turnDir === -1
+    ? dInner + Math.min(apexMarginM, widthM * 0.35)
+    : dInner - Math.min(apexMarginM, widthM * 0.35);
+
+  const spacingFromPrevM = prevGate
+    ? Math.hypot(innerPt.x - prevGate.innerPole.x, innerPt.y - prevGate.innerPole.y, innerPt.z - prevGate.innerPole.z)
+    : s;
+  const offsetFromPrevM = prevGate ? Math.abs(dInner - prevGate.innerPole.d) : Math.abs(dInner);
+
+  return {
+    index,
+    color,
+    kind,
+    comboId: null,
+    orientation: 'open',
+    s,
+    turnDir,
+    widthM,
+    innerPole: { s, d: dInner, x: innerPt.x, y: innerPt.y, z: innerPt.z },
+    outerPole: { s, d: dOuter, x: outerPt.x, y: outerPt.y, z: outerPt.z },
+    passMinD: Math.min(dInner, dOuter),
+    passMaxD: Math.max(dInner, dOuter),
+    apexS: s,
+    apexD,
+    spacingFromPrevM,
+    offsetFromPrevM,
+    sectorId: innerPt.sector?.id ?? null,
+  };
+}
+
+function makeClosedGate(terrain, { index, color, kind, comboId, sCenter, dLine, widthM, crossDir, prevGate }) {
+  const halfW = widthM * 0.5;
+  const sUp = clamp(sCenter - halfW, 0, terrain.course.lengthM);
+  const sDown = clamp(sCenter + halfW, 0, terrain.course.lengthM);
+
+  const upPt = terrain.sample(sUp, dLine);
+  const downPt = terrain.sample(sDown, dLine);
+  const midPt = terrain.sample(sCenter, dLine);
+
+  const turnDir = crossDir === 1 ? -1 : 1;
+
+  const spacingFromPrevM = prevGate
+    ? Math.hypot(midPt.x - prevGate.innerPole.x, midPt.y - prevGate.innerPole.y, midPt.z - prevGate.innerPole.z)
+    : sCenter;
+
+  return {
+    index,
+    color,
+    kind,
+    comboId,
+    orientation: 'closed',
+    s: sCenter,
+    turnDir,
+    crossDir,
+    widthM,
+    innerPole: { s: sUp, d: dLine, x: upPt.x, y: upPt.y, z: upPt.z },
+    outerPole: { s: sDown, d: dLine, x: downPt.x, y: downPt.y, z: downPt.z },
+    passMinD: dLine - 2.5,
+    passMaxD: dLine + 2.5,
+    apexS: sCenter,
+    apexD: dLine + crossDir * 0.45,
+    spacingFromPrevM,
+    offsetFromPrevM: prevGate ? Math.abs(dLine - prevGate.innerPole.d) : Math.abs(dLine),
+    sectorId: midPt.sector?.id ?? null,
+  };
+}
+
+function getTargetGateBand(discipline, terrain) {
+  const drop = terrain.course.verticalDropM;
+  const usableLen =
+    terrain.course.lengthM -
+    DISCIPLINE_CONFIG[discipline].startBufferM -
+    DISCIPLINE_CONFIG[discipline].finishBufferM;
+
+  if (discipline === 'SL') {
+    const min = Math.max(24, Math.floor(drop * 0.30) - 3);
+    const max = Math.max(min + 4, Math.ceil(drop * 0.35) + 3);
+    return { min, max };
+  }
+  if (discipline === 'GS') {
+    const min = Math.max(18, Math.floor(drop * 0.11));
+    const max = Math.max(min + 4, Math.ceil(drop * 0.15));
+    return { min, max };
+  }
+  if (discipline === 'SG') {
+    const min = Math.max(18, Math.ceil(drop * 0.07));
+    const max = Math.max(min + 6, Math.floor(usableLen / 28));
+    return { min, max };
+  }
+  const min = Math.max(14, Math.floor(usableLen / 88));
+  const max = Math.max(min + 6, Math.ceil(usableLen / 50));
+  return { min, max };
+}
+
+function generateSlalomGates(terrain, rng, profile) {
+  const cfg = DISCIPLINE_CONFIG.SL;
+  const lengthM = terrain.course.lengthM;
+  const endS = lengthM - cfg.finishBufferM;
+  const usableLen = endS - cfg.startBufferM;
+
+  const band = getTargetGateBand('SL', terrain);
+  const targetRatio = clamp(0.5 - profile.spacingBias * 0.35, 0.15, 0.85);
+  const targetGates = Math.round(band.min + (band.max - band.min) * targetRatio);
+
+  const scaleFactor = clamp(usableLen / 550, 0.5, 1.2);
+  const maxHairpins = Math.max(1, Math.round(2 * scaleFactor * profile.comboRate));
+  const maxFlushes = Math.max(1, Math.round(1.5 * scaleFactor * profile.comboRate));
+  const maxDelays = Math.max(1, Math.round(2 * scaleFactor * profile.comboRate));
+
+  const gates = [];
+  let s = cfg.startBufferM;
+  let turnDir = rng.chance(0.5) ? -1 : 1;
+  let color = rng.chance(0.5) ? 'red' : 'blue';
+  let comboCounter = 0;
+  let hairpinsPlaced = 0;
+  let flushesPlaced = 0;
+  let delaysPlaced = 0;
+  let gatesSinceCombo = 5;
+
+  const flipColor = () => {
+    color = color === 'red' ? 'blue' : 'red';
+  };
+
+  while (s < endS - 5) {
+    const remainingDist = endS - s;
+    const remainingTarget = Math.max(1, targetGates - gates.length);
+    const idealStep = clamp(remainingDist / remainingTarget, 7.2, 12.2);
+
+    const pt = terrain.sample(s, 0);
+    const pitchFactor = clamp((pt.pitchDeg - 18) / 16, -0.25, 0.50);
+
+    const canCombo =
+      gates.length >= 6 &&
+      remainingDist > 55 &&
+      gatesSinceCombo >= 8 &&
+      Math.abs(pt.camberDeg) < 7 &&
+      pt.totalWidthM >= 16;
+
+    if (canCombo && rng.chance(0.16 * profile.comboRate)) {
+      const choices = [];
+      if (hairpinsPlaced < maxHairpins) choices.push('hairpin');
+      if (flushesPlaced < maxFlushes) choices.push('flush');
+      if (delaysPlaced < maxDelays) choices.push('delay');
+
+      const chosen = rng.pick(choices);
+
+      if (chosen === 'hairpin' || chosen === 'flush') {
+        const count = chosen === 'hairpin' ? 2 : 3;
+        const verticalSpan = 4.4;
+        const stepVertical = 5.4;
+        const neededLen = (count - 1) * stepVertical + verticalSpan;
+
+        if (remainingDist > neededLen + 20) {
+          comboCounter += 1;
+          const comboId = `${chosen}_${comboCounter}`;
+          const prevGate = gates[gates.length - 1];
+          const maxLineD = Math.min(pt.widthLeftM, pt.widthRightM) - cfg.safetyMarginM - 3.5;
+          const dLine = clamp(
+            prevGate ? prevGate.apexD * 0.25 + rng.range(-0.6, 0.6) : 0,
+            -maxLineD,
+            maxLineD
+          );
+
+          let crossDir = prevGate && prevGate.apexD > dLine ? -1 : 1;
+
+          for (let k = 0; k < count; k += 1) {
+            const gateS = s + k * stepVertical;
+            const g = makeClosedGate(terrain, {
+              index: gates.length + 1,
+              color,
+              kind: chosen,
+              comboId,
+              sCenter: gateS,
+              dLine,
+              widthM: verticalSpan,
+              crossDir,
+              prevGate: gates[gates.length - 1] || null,
+            });
+            gates.push(g);
+            flipColor();
+            crossDir = -crossDir;
+          }
+
+          if (chosen === 'hairpin') hairpinsPlaced += 1;
+          else flushesPlaced += 1;
+
+          const lastClosed = gates[gates.length - 1];
+          turnDir = lastClosed.crossDir === 1 ? -1 : 1;
+          s = lastClosed.s + clamp(rng.range(8.5, 10.6), 8.0, 11.2);
+          gatesSinceCombo = 0;
+          continue;
+        }
+      } else if (chosen === 'delay' && remainingDist > 34) {
+        const delaySpacing = clamp(rng.range(12.2, 14.8), 12.0, 15.2);
+        const delayS = s + delaySpacing - idealStep;
+        if (delayS < endS - 18) {
+          const delayPt = terrain.sample(delayS, 0);
+          const widthM = rng.range(cfg.widthMinM, cfg.widthMaxM);
+          const bounds = getSafeInnerBounds(delayPt, turnDir, widthM, cfg.safetyMarginM);
+          const rawOffset = clamp(rng.range(0.95, 1.55) * profile.offsetScale, 0.8, 1.9);
+          const targetInner = turnDir === -1 ? rawOffset : -rawOffset;
+          const dInner = clamp(targetInner, bounds.minInnerD, bounds.maxInnerD);
+
+          gates.push(
+            makeOpenGate(terrain, {
+              index: gates.length + 1,
+              color,
+              kind: 'delay',
+              s: delayS,
+              turnDir,
+              dInner,
+              widthM,
+              apexMarginM: cfg.apexMarginM,
+              prevGate: gates[gates.length - 1] || null,
+            })
+          );
+          flipColor();
+          turnDir = -turnDir;
+          delaysPlaced += 1;
+          gatesSinceCombo = 0;
+          s = delayS + clamp(rng.range(8.4, 10.6), 7.8, 11.2);
+          continue;
+        }
+      }
+    }
+
+    // Standard open Slalom gate: FIS lateral offset ~0.7-1.6m from fall line (1.4-3.2m pole-to-pole)
+    const widthM = rng.range(cfg.widthMinM, cfg.widthMaxM);
+    const bounds = getSafeInnerBounds(pt, turnDir, widthM, cfg.safetyMarginM);
+
+    const baseLateral = (cfg.baseOffsetM + pitchFactor * 0.35) * profile.offsetScale;
+    const jitter = rng.range(-0.22, 0.25) * (1 + profile.tempoVariance);
+    const desiredOffset = clamp(baseLateral + jitter, cfg.minOffsetM, cfg.maxOffsetM);
+
+    const edgeFactor = gates.length === 0 || remainingDist < 22 ? 0.55 : 1.0;
+    const targetInner = (turnDir === -1 ? desiredOffset : -desiredOffset) * edgeFactor;
+    const dInner = clamp(targetInner, bounds.minInnerD, bounds.maxInnerD);
+
+    gates.push(
+      makeOpenGate(terrain, {
+        index: gates.length + 1,
+        color,
+        kind: 'open',
+        s,
+        turnDir,
+        dInner,
+        widthM,
+        apexMarginM: cfg.apexMarginM,
+        prevGate: gates[gates.length - 1] || null,
+      })
+    );
+
+    flipColor();
+    turnDir = -turnDir;
+    gatesSinceCombo += 1;
+
+    const variance = rng.range(-profile.tempoVariance, profile.tempoVariance) * idealStep;
+    const stepS = clamp(idealStep + variance, cfg.spacingMinM, cfg.spacingMaxM);
+    s += stepS;
+  }
+
+  return {
+    gates,
+    combos: {
+      hairpins: hairpinsPlaced,
+      flushes: flushesPlaced,
+      delays: delaysPlaced,
+    },
+  };
+}
+
+function generateFlowCourseGates(discipline, terrain, rng, profile) {
+  const cfg = DISCIPLINE_CONFIG[discipline];
+  const lengthM = terrain.course.lengthM;
+  const endS = lengthM - cfg.finishBufferM;
+  const features = terrain.course.features || [];
+  const band = getTargetGateBand(discipline, terrain);
+
+  const targetRatio = clamp(0.5 - profile.spacingBias * 0.38, 0.12, 0.88);
+  const targetGates = Math.round(band.min + (band.max - band.min) * targetRatio);
+
+  const gates = [];
+  let s = cfg.startBufferM;
+  let turnDir = rng.chance(0.5) ? -1 : 1;
+  let color = rng.chance(0.5) ? 'red' : 'blue';
+
+  while (s <= endS) {
+    let kind = 'open';
+    const hazard = findJumpHazard(features, s, discipline);
+    if (hazard) {
+      if (
+        s < hazard.feature.centerS + 4 &&
+        hazard.dangerStart - 10 > (gates[gates.length - 1]?.s ?? 0) + cfg.spacingMinM * 0.85
+      ) {
+        s = hazard.dangerStart - 8;
+        kind = 'jump_control';
+      } else {
+        s = hazard.dangerEnd + 10;
+        kind = 'jump_control';
+        if (s > endS) break;
+      }
+    }
+
+    const pt = terrain.sample(s, 0);
+    const remainingDist = Math.max(1, endS - s);
+    const remainingTarget = Math.max(1, targetGates - gates.length);
+    const widthM = rng.range(cfg.widthMinM, cfg.widthMaxM);
+    const bounds = getSafeInnerBounds(pt, turnDir, widthM, cfg.safetyMarginM);
+
+    const pitchNorm = clamp((pt.pitchDeg - 12) / 16, -0.35, 0.65);
+
+    let offsetM = cfg.baseOffsetM * profile.offsetScale * (0.90 + 0.25 * pitchNorm);
+    if (pt.pitchDeg < 9 && (discipline === 'DH' || discipline === 'SG')) {
+      offsetM *= 0.45;
+    }
+    if (kind === 'jump_control' || gates.length === 0 || remainingDist < cfg.spacingMinM * 1.3) {
+      offsetM *= 0.35;
+    }
+
+    const jitterM = rng.range(-0.55, 0.55) * (1 + profile.tempoVariance);
+    const clampedOffsetM = clamp(offsetM + jitterM, cfg.minOffsetM, cfg.maxOffsetM);
+
+    // Subtle corridor shift following natural mountain bends
+    const curveShiftM = clamp(pt.curvatureH * 180, -2.0, 2.0);
+    const rawTarget = (-turnDir) * clampedOffsetM + curveShiftM;
+    const dInner = clamp(rawTarget, bounds.minInnerD, bounds.maxInnerD);
+
+    gates.push(
+      makeOpenGate(terrain, {
+        index: gates.length + 1,
+        color,
+        kind,
+        s,
+        turnDir,
+        dInner,
+        widthM,
+        apexMarginM: cfg.apexMarginM,
+        prevGate: gates[gates.length - 1] || null,
+      })
+    );
+
+    color = color === 'red' ? 'blue' : 'red';
+    turnDir = -turnDir;
+
+    const baseStep = clamp(
+      remainingDist / Math.max(1, remainingTarget - 0.5),
+      cfg.spacingMinM,
+      cfg.spacingMaxM
+    );
+    const flatBonus =
+      pt.pitchDeg < 9 && discipline === 'DH' ? 12 : pt.pitchDeg < 11 && discipline === 'SG' ? 6 : 0;
+    const steepTrim = pt.pitchDeg > 24 && discipline === 'GS' ? -1.5 : 0;
+    const variance = rng.range(-profile.tempoVariance, profile.tempoVariance) * baseStep;
+
+    const nextStep = clamp(
+      baseStep + flatBonus + steepTrim + variance,
+      cfg.spacingMinM,
+      cfg.spacingMaxM
+    );
+    s += nextStep;
+  }
+
+  return {
+    gates,
+    combos: { hairpins: 0, flushes: 0, delays: 0 },
+  };
+}
+
+export function validateCoursePlan(coursePlan, terrain) {
+  const violations = [];
+  const disc = coursePlan.discipline;
+  const gates = coursePlan.gates;
+  const band = getTargetGateBand(disc, terrain);
+  const rules = DISCIPLINE_RULES[disc];
+
+  if (gates.length < band.min || gates.length > band.max) {
+    violations.push(
+      `Gate count ${gates.length} outside ${disc} target band [${band.min}, ${band.max}]`
+    );
+  }
+
+  let minSpacingM = Infinity;
+  let maxSpacingM = 0;
+  let sumSpacingM = 0;
+  let spacingSamples = 0;
+
+  for (let i = 0; i < gates.length; i += 1) {
+    const g = gates[i];
+
+    const inInner = terrain.sample(g.innerPole.s, g.innerPole.d);
+    const inOuter = terrain.sample(g.outerPole.s, g.outerPole.d);
+    if (!inInner.inBounds) {
+      violations.push(`Gate #${g.index} inner pole out of piste bounds at s=${g.innerPole.s.toFixed(1)}m`);
+    }
+    if (!inOuter.inBounds) {
+      violations.push(`Gate #${g.index} outer pole out of piste bounds at s=${g.outerPole.s.toFixed(1)}m`);
+    }
+
+    if (g.widthM < rules.gateWidthM.min - 0.01 || g.widthM > rules.gateWidthM.max + 0.01) {
+      violations.push(`Gate #${g.index} width ${g.widthM.toFixed(2)}m outside FIS [${rules.gateWidthM.min}, ${rules.gateWidthM.max}]`);
+    }
+
+    const hazard = findJumpHazard(terrain.course.features || [], g.s, disc);
+    if (hazard) {
+      violations.push(`Gate #${g.index} at s=${g.s.toFixed(1)}m sits inside jump hazard "${hazard.feature.name}"`);
+    }
+
+    if (i > 0) {
+      const prev = gates[i - 1];
+      const sp = g.spacingFromPrevM;
+      if (sp < minSpacingM) minSpacingM = sp;
+      if (sp > maxSpacingM) maxSpacingM = sp;
+      sumSpacingM += sp;
+      spacingSamples += 1;
+
+      const isComboStep = g.comboId && prev.comboId === g.comboId;
+      const isDelay = g.kind === 'delay';
+      const isJumpBridge = g.kind === 'jump_control' || prev.kind === 'jump_control';
+
+      if (disc === 'SL') {
+        const minOk = isComboStep ? 3.8 : 5.8;
+        const maxOk = isDelay ? 18.5 : 15.0;
+        if (sp < minOk || sp > maxOk) {
+          violations.push(`SL Gate #${g.index} (${g.kind}) spacing ${sp.toFixed(2)}m outside [${minOk}, ${maxOk}]`);
+        }
+      } else if (!isJumpBridge) {
+        const minOk = rules.gateSpacingM.min * 0.85;
+        const maxOk = rules.gateSpacingM.max * 1.25;
+        if (sp < minOk || sp > maxOk) {
+          violations.push(`${disc} Gate #${g.index} spacing ${sp.toFixed(2)}m outside [${minOk.toFixed(1)}, ${maxOk.toFixed(1)}]`);
+        }
+      }
+    }
+  }
+
+  return {
+    gateCount: gates.length,
+    targetBand: band,
+    verticalDropM: terrain.course.verticalDropM,
+    minSpacingM: spacingSamples > 0 ? minSpacingM : 0,
+    maxSpacingM: spacingSamples > 0 ? maxSpacingM : 0,
+    avgSpacingM: spacingSamples > 0 ? sumSpacingM / spacingSamples : 0,
+    fisLegal: violations.length === 0,
+    violations,
+  };
+}
+
+export function generateCourse(terrain, options = {}) {
+  const discipline = options.discipline || terrain.course.disciplines[0];
+  if (!DISCIPLINE_RULES[discipline]) {
+    throw new Error(`Unsupported discipline "${discipline}". Must be one of DH, SG, GS, SL.`);
+  }
+
+  const profile = SETTER_PROFILES[options.setterProfile] || SETTER_PROFILES.classic;
+  const runNumber = options.runNumber || 1;
+  const seedKey = `${options.seed ?? 'default'}:${terrain.venue.id}:${terrain.course.id}:${discipline}:R${runNumber}:${profile.id}`;
+  const rng = createRng(seedKey);
+
+  const result =
+    discipline === 'SL'
+      ? generateSlalomGates(terrain, rng, profile)
+      : generateFlowCourseGates(discipline, terrain, rng, profile);
+
+  const coursePlan = {
+    seed: seedKey,
+    discipline,
+    setterProfile: profile.id,
+    runNumber,
+    venueId: terrain.venue.id,
+    courseId: terrain.course.id,
+    startS: 0,
+    finishS: terrain.course.lengthM,
+    gates: result.gates,
+    combos: result.combos,
+  };
+
+  coursePlan.stats = validateCoursePlan(coursePlan, terrain);
+  return coursePlan;
+}
