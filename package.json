@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "node scripts/serve.js",
     "test:engine": "node scripts/test-engine.js",
-    "test:physics": "node scripts/test-physics.js"
+    "test:physics": "node scripts/test-physics.js",
+    "test:models": "node scripts/test-models.js"
   },
   "dependencies": {
     "@capacitor/android": "^8.7.1",
