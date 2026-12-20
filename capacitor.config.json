@@ -1,0 +1,8 @@
+{
+  "appId": "com.alpinesim.app",
+  "appName": "Alpine-Sim",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}

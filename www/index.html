@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Alpine-Sim</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">FIS ALPINE CAREER SIM • 1990–2026</p>
+      <h1>Hello Alpine-Sim</h1>
+      <p class="subtitle">Step 0 Skeleton &amp; Runtime Verification</p>
+    </header>
+
+    <section class="card" aria-label="System checks">
+      <h2>System Diagnostics</h2>
+      <dl class="checks">
+        <div class="row">
+          <dt>Engine Module</dt>
+          <dd id="status-engine">Checking...</dd>
+        </div>
+        <div class="row">
+          <dt>Runtime</dt>
+          <dd id="status-runtime">Checking...</dd>
+        </div>
+        <div class="row">
+          <dt>Offline Saves (IndexedDB)</dt>
+          <dd id="status-idb">Checking...</dd>
+        </div>
+        <div class="row">
+          <dt>Viewport</dt>
+          <dd id="status-viewport">Checking...</dd>
+        </div>
+      </dl>
+      <button id="btn-recheck" type="button">Re-run Diagnostics</button>
+    </section>
+  </main>
+
+  <script type="module" src="./js/ui/app.js"></script>
+</body>
+</html>
