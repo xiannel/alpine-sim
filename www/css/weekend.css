@@ -1,0 +1,389 @@
+.hidden {
+  display: none !important;
+}
+
+.mode-bar {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 10px 10px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.mode-btn {
+  background: #101a2d;
+  border: 1px solid #1e2d4a;
+  color: #94a3b8;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.mode-btn.active {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.wk-jury-banner {
+  border-radius: 10px;
+  padding: 9px 10px;
+  border: 1px solid #1e2d4a;
+  background: #0b1426;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wk-jury-banner.jury-green {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(16, 185, 129, 0.10);
+}
+
+.wk-jury-banner.jury-delay {
+  border-color: rgba(251, 191, 36, 0.65);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.wk-jury-banner.jury-reserve {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(2, 132, 199, 0.14);
+}
+
+.wk-jury-banner.jury-cancel {
+  border-color: rgba(248, 113, 113, 0.75);
+  background: rgba(239, 68, 68, 0.16);
+}
+
+.wk-jury-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.wk-phase-pill {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.wk-jury-headline {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.wk-jury-meta {
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.wk-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #0a1222;
+  border: 1px solid #1e2d4a;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.wk-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  transition: width 120ms linear;
+}
+
+.wk-pace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.wk-pace-grid .span-2 {
+  grid-column: 1 / -1;
+}
+
+button.accent-green {
+  background: #059669;
+  border-color: #34d399;
+  color: #ffffff;
+}
+
+button.accent-amber {
+  background: #b45309;
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+
+button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.wk-player-callout {
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: rgba(14, 165, 233, 0.10);
+  border-radius: 10px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wk-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.wk-tab-btn {
+  padding: 7px 6px;
+  font-size: 11.5px;
+  background: #0b1426;
+  border: 1px solid #1e2d4a;
+  color: #94a3b8;
+}
+
+.wk-tab-btn.active {
+  background: #1d4ed8;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.wk-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.wk-filter-pills {
+  display: flex;
+  gap: 4px;
+}
+
+.wk-chip {
+  padding: 4px 8px;
+  font-size: 10.5px;
+  border-radius: 999px;
+  background: #0b1426;
+  border: 1px solid #26395c;
+  color: #94a3b8;
+}
+
+.wk-chip.active {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #fff;
+}
+
+.wk-table-wrap {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid #1e2d4a;
+  border-radius: 8px;
+  background: #091120;
+}
+
+.wk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.wk-table th {
+  position: sticky;
+  top: 0;
+  background: #0f1b33;
+  color: #94a3b8;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 6px 5px;
+  text-align: left;
+  border-bottom: 1px solid #1e2d4a;
+  z-index: 1;
+}
+
+.wk-table td {
+  padding: 6px 5px;
+  border-bottom: 1px solid rgba(30, 45, 74, 0.55);
+  vertical-align: middle;
+}
+
+.wk-table tr.is-player {
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.wk-table tr.is-player td {
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.wk-table tr.cut-line td {
+  border-bottom: 2px dashed rgba(251, 191, 36, 0.7);
+}
+
+.wk-mono {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  white-space: nowrap;
+}
+
+.wk-status-dnf {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.wk-status-dnq {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.wk-status-ok {
+  color: #34d399;
+  font-weight: 700;
+}
+
+.wk-replay-btn {
+  padding: 3px 6px;
+  font-size: 10px;
+  border-radius: 6px;
+  background: #172540;
+  border: 1px solid #38bdf8;
+  color: #e0f2fe;
+}
+
+.wk-replay-group {
+  display: flex;
+  gap: 3px;
+}
+
+.wk-kv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.wk-kv {
+  background: #0b1426;
+  border: 1px solid #1e2d4a;
+  border-radius: 8px;
+  padding: 7px 8px;
+}
+
+.wk-kv span {
+  display: block;
+  font-size: 10px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.wk-kv b {
+  font-size: 12.5px;
+  color: #f8fafc;
+}
+
+.wk-toggle-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.wk-toggle-inline input {
+  width: auto;
+  margin: 0;
+}
+
+.wk-ticker {
+  font-size: 11px;
+  color: #93c5fd;
+  background: #091325;
+  border: 1px solid #1e2d4a;
+  border-radius: 7px;
+  padding: 5px 8px;
+  min-height: 26px;
+}
+
+#weekendView .canvas-wrap {
+  background: #070f1e;
+  border: 1px solid #1e2d4a;
+}
+
+#wkCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #070f1e;
+}
+
+.wk-canvas-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  gap: 8px;
+  background: radial-gradient(circle at 50% 35%, #112240 0%, #070f1e 80%);
+  color: #cbd5e1;
+  font-size: 12.5px;
+  z-index: 4;
+}
+
+.wk-canvas-empty strong {
+  color: #f8fafc;
+  font-size: 14px;
+}
+
+.wk-step-callout {
+  background: rgba(5, 150, 105, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.65);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 12px;
+  color: #ecfdf5;
+}
+
+.wk-podium-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.wk-podium-slot {
+  background: #0b1426;
+  border: 1px solid #1e2d4a;
+  border-radius: 8px;
+  padding: 6px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.wk-podium-slot b {
+  display: block;
+  color: #f8fafc;
+  margin-top: 2px;
+  font-size: 11.5px;
+}

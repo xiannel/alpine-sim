@@ -25,3 +25,10 @@ export * from "./models/athlete.js";
 export * from "./models/equipment.js";
 export * from "./models/weather.js";
 export * from "./models/skierAdapter.js";
+
+// Step 3: Official FIS Race Weekend Engine, Jury & Macro Solver
+export * from "./race/fisPoints.js";
+export * from "./race/startList.js";
+export * from "./race/jury.js";
+export * from "./race/raceWeekend.js";
+export * from "./race/macroSolver.js";

@@ -5,8 +5,376 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <title>alpine-sim — Step 2 Race Sandbox</title>
   <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/weekend.css" />
 </head>
 <body>
+  
+  <nav class="mode-bar">
+    <button id="btnModeWeekend" class="mode-btn active">🏆 Race Weekend (Step 3)</button>
+    <button id="btnModeSandbox" class="mode-btn">⛷ 1v1 Sandbox (Step 2)</button>
+  </nav>
+
+  <main id="weekendView" class="app-shell">
+    <!-- Weekend Setup (Collapsible) -->
+    <details class="card" open>
+      <summary>Race Weekend Setup (2026+ FIS Rules)</summary>
+      <div style="margin-bottom:8px;">
+        <label for="wkEventSelect">Venue &amp; Discipline</label>
+        <select id="wkEventSelect"></select>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label for="wkTierSelect">FIS Tier</label>
+          <select id="wkTierSelect">
+            <option value="WC" selected>World Cup</option>
+            <option value="COC">Europa / COC</option>
+            <option value="FIS">FIS Open</option>
+            <option value="ENL">Entry League</option>
+          </select>
+        </div>
+        <div>
+          <label for="wkFieldSize">Field Size</label>
+          <select id="wkFieldSize">
+            <option value="30">30 Skiers</option>
+            <option value="45" selected>45 Skiers</option>
+            <option value="60">60 Skiers</option>
+          </select>
+        </div>
+        <div>
+          <label for="wkSeedInput">Seed</label>
+          <input id="wkSeedInput" type="text" value="fis-2026" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div>
+          <label for="wkPresetSelect">Your Athlete</label>
+          <select id="wkPresetSelect"></select>
+        </div>
+        <div>
+          <label for="wkWeatherSelect">Weather / Jury Roll</label>
+          <select id="wkWeatherSelect"></select>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:space-between; align-items:center;">
+        <label class="wk-toggle-inline"><input id="wkUnderdog" type="checkbox" /> Underdog Late Bib</label>
+        <label class="wk-toggle-inline"><input id="wkNoCancel" type="checkbox" /> No Jury Cancel</label>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <button id="wkBtnStart" class="primary">🏁 Start Race Weekend</button>
+        <button id="wkBtnMacro">⚡ Quick Macro Sim</button>
+      </div>
+    </details>
+
+    <!-- Live FIS Jury & Weather Bulletin -->
+    <section class="card" style="display:flex; flex-direction:column; gap:7px;">
+      <div id="wkJuryBanner" class="wk-jury-banner jury-green"></div>
+      <div class="wk-progress-track"><div id="wkProgressFill" class="wk-progress-fill"></div></div>
+      <div id="wkTicker" class="wk-ticker">Ready.</div>
+
+      <!-- DH Training Panel (shown only in DH_TRAINING phase) -->
+      <div id="wkDhPanel" class="wk-player-callout hidden">
+        <div class="subhead" style="margin:0; color:#38bdf8;">Mandatory DH Training Run</div>
+        <div class="grid-2" style="align-items:end;">
+          <div>
+            <label for="wkDhEffortSelect">Training Effort</label>
+            <select id="wkDhEffortSelect"></select>
+          </div>
+          <button id="wkBtnDhTrain" class="primary">🎿 Run DH Training</button>
+        </div>
+      </div>
+
+      <!-- Player Gate Setup (Wax & Tactics) -->
+      <details id="wkPlayerPrepCard" class="wk-player-callout">
+        <summary style="color:#f8fafc;">Your Gate Setup (Wax &amp; Tactics)</summary>
+        <div id="wkPlayerGateInfo" style="font-size:11.5px;"></div>
+        <div class="grid-2" style="align-items:end;">
+          <div>
+            <label for="wkWaxSelect">Fluoro-Free Wax</label>
+            <select id="wkWaxSelect"></select>
+          </div>
+          <button id="wkBtnTechSuggest">🔧 Tech Suggest</button>
+        </div>
+        <div id="wkTechNote" class="note-muted" style="font-size:11px;"></div>
+        <div class="grid-2">
+          <div>
+            <label for="wkRiskInput">Risk: <strong id="wkRiskVal">58%</strong></label>
+            <input id="wkRiskInput" type="range" min="15" max="98" value="58" />
+          </div>
+          <div>
+            <label for="wkLineSelect">Line Choice</label>
+            <select id="wkLineSelect">
+              <option value="round">Round (Safe)</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="tight">Tight (Attack)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="wkTuckInput">Tuck: <strong id="wkTuckVal">72%</strong></label>
+            <input id="wkTuckInput" type="range" min="15" max="98" value="72" />
+          </div>
+          <div>
+            <label for="wkJumpInput">Jump Absorb: <strong id="wkJumpVal">70%</strong></label>
+            <input id="wkJumpInput" type="range" min="15" max="98" value="70" />
+          </div>
+        </div>
+      </details>
+
+      <!-- Hoop Land-style Chunked Pacing Controls -->
+      <div class="wk-pace-grid">
+        <button id="wkBtnStep1">▶ +1 Bib</button>
+        <button id="wkBtnStep5">⏩ +5 Bibs</button>
+        <button id="wkBtnToPlayer" class="primary">⚡ To My Bib</button>
+        <button id="wkBtnSkiMine" class="accent-green" disabled>⛷ Ski My Run</button>
+        <button id="wkBtnToFinal5" class="accent-amber">🔥 To Final 5</button>
+        <button id="wkBtnFinishRun">🏁 Finish Run</button>
+        <button id="wkBtnNextPhase" class="primary span-2 hidden">Next Phase →</button>
+      </div>
+    </section>
+
+    <!-- Downward 2D Canvas Replay Viewport -->
+    <section class="card viewer-card">
+      <div class="section-head">
+        <span>2D On-Demand Replay</span>
+        <label class="wk-toggle-inline"><input id="wkGhostLeader" type="checkbox" checked /> vs Leader Ghost</label>
+      </div>
+      <div class="hud-strip">
+        <div class="hud-item"><span>Time</span><div id="wkHudTime" class="hud-val">0.00s</div></div>
+        <div class="hud-item"><span>Speed</span><div id="wkHudSpeed" class="hud-val">0.0 km/h</div></div>
+        <div class="hud-item"><span>G-Load</span><div id="wkHudGLoad" class="hud-val">1.00 G</div></div>
+        <div class="hud-item"><span>Stab</span><div id="wkHudStab" class="hud-val">100%</div></div>
+        <div class="hud-item"><span>Leader Δ</span><div id="wkHudDelta" class="hud-val">--</div></div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="wkCanvas"></canvas>
+        <div id="wkCanvasEmpty" class="wk-canvas-empty"><strong>2D Replay Ready</strong><span>Start a run to watch skiers carve down the course.</span></div>
+      </div>
+
+      <div class="playback-bar">
+        <input id="wkScrubSlider" type="range" min="0" max="1000" value="0" />
+        <div class="playback-row">
+          <div class="speed-group">
+            <button id="wkBtnPlayPause">▶ Play</button>
+            <button id="wkBtnReplay">↺ Replay</button>
+          </div>
+          <div class="speed-group">
+            <button class="speed-btn wk-spd-btn" data-speed="0.5">0.5x</button>
+            <button class="speed-btn wk-spd-btn active" data-speed="1">1x</button>
+            <button class="speed-btn wk-spd-btn" data-speed="2">2x</button>
+            <button class="speed-btn wk-spd-btn" data-speed="4">4x</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="wkRunReport" class="report-box"></div>
+    </section>
+
+    <!-- Race Center: Standings / Start List / Official FIS Sheet -->
+    <section class="card">
+      <div class="wk-tabs">
+        <button class="wk-tab-btn active" data-wktab="results">Leaderboard</button>
+        <button class="wk-tab-btn" data-wktab="startlist">Start List</button>
+        <button class="wk-tab-btn" data-wktab="official">FIS &amp; Money</button>
+      </div>
+      <div id="wkFilterBar" class="wk-filter-row">
+        <div class="wk-filter-pills">
+          <button class="wk-chip active" data-filter="all">All</button>
+          <button class="wk-chip" data-filter="top15">Top 15</button>
+          <button class="wk-chip" data-filter="out">DNF / DNQ</button>
+        </div>
+        <span class="note-muted" style="font-size:10.5px;">Tap ▶ on any row for 2D replay</span>
+      </div>
+      <div id="wkCenterBody"></div>
+    </section>
+  </main>
+
+  <div id="sandboxView" class="hidden">
+
+  
+  <nav class="mode-bar">
+    <button id="btnModeWeekend" class="mode-btn active">🏆 Race Weekend (Step 3)</button>
+    <button id="btnModeSandbox" class="mode-btn">⛷ 1v1 Sandbox (Step 2)</button>
+  </nav>
+
+  <main id="weekendView" class="app-shell">
+    <!-- Weekend Setup (Collapsible) -->
+    <details class="card" open>
+      <summary>Race Weekend Setup (2026+ FIS Rules)</summary>
+      <div style="margin-bottom:8px;">
+        <label for="wkEventSelect">Venue &amp; Discipline</label>
+        <select id="wkEventSelect"></select>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label for="wkTierSelect">FIS Tier</label>
+          <select id="wkTierSelect">
+            <option value="WC" selected>World Cup</option>
+            <option value="COC">Europa / COC</option>
+            <option value="FIS">FIS Open</option>
+            <option value="ENL">Entry League</option>
+          </select>
+        </div>
+        <div>
+          <label for="wkFieldSize">Field Size</label>
+          <select id="wkFieldSize">
+            <option value="30">30 Skiers</option>
+            <option value="45" selected>45 Skiers</option>
+            <option value="60">60 Skiers</option>
+          </select>
+        </div>
+        <div>
+          <label for="wkSeedInput">Seed</label>
+          <input id="wkSeedInput" type="text" value="fis-2026" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div>
+          <label for="wkPresetSelect">Your Athlete</label>
+          <select id="wkPresetSelect"></select>
+        </div>
+        <div>
+          <label for="wkWeatherSelect">Weather / Jury Roll</label>
+          <select id="wkWeatherSelect"></select>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:space-between; align-items:center;">
+        <label class="wk-toggle-inline"><input id="wkUnderdog" type="checkbox" /> Underdog Late Bib</label>
+        <label class="wk-toggle-inline"><input id="wkNoCancel" type="checkbox" /> No Jury Cancel</label>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <button id="wkBtnStart" class="primary">🏁 Start Race Weekend</button>
+        <button id="wkBtnMacro">⚡ Quick Macro Sim</button>
+      </div>
+    </details>
+
+    <!-- Live FIS Jury & Weather Bulletin -->
+    <section class="card" style="display:flex; flex-direction:column; gap:7px;">
+      <div id="wkJuryBanner" class="wk-jury-banner jury-green"></div>
+      <div class="wk-progress-track"><div id="wkProgressFill" class="wk-progress-fill"></div></div>
+      <div id="wkTicker" class="wk-ticker">Ready.</div>
+
+      <!-- DH Training Panel (shown only in DH_TRAINING phase) -->
+      <div id="wkDhPanel" class="wk-player-callout hidden">
+        <div class="subhead" style="margin:0; color:#38bdf8;">Mandatory DH Training Run</div>
+        <div class="grid-2" style="align-items:end;">
+          <div>
+            <label for="wkDhEffortSelect">Training Effort</label>
+            <select id="wkDhEffortSelect"></select>
+          </div>
+          <button id="wkBtnDhTrain" class="primary">🎿 Run DH Training</button>
+        </div>
+      </div>
+
+      <!-- Player Gate Setup (Wax & Tactics) -->
+      <details id="wkPlayerPrepCard" class="wk-player-callout">
+        <summary style="color:#f8fafc;">Your Gate Setup (Wax &amp; Tactics)</summary>
+        <div id="wkPlayerGateInfo" style="font-size:11.5px;"></div>
+        <div class="grid-2" style="align-items:end;">
+          <div>
+            <label for="wkWaxSelect">Fluoro-Free Wax</label>
+            <select id="wkWaxSelect"></select>
+          </div>
+          <button id="wkBtnTechSuggest">🔧 Tech Suggest</button>
+        </div>
+        <div id="wkTechNote" class="note-muted" style="font-size:11px;"></div>
+        <div class="grid-2">
+          <div>
+            <label for="wkRiskInput">Risk: <strong id="wkRiskVal">58%</strong></label>
+            <input id="wkRiskInput" type="range" min="15" max="98" value="58" />
+          </div>
+          <div>
+            <label for="wkLineSelect">Line Choice</label>
+            <select id="wkLineSelect">
+              <option value="round">Round (Safe)</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="tight">Tight (Attack)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="wkTuckInput">Tuck: <strong id="wkTuckVal">72%</strong></label>
+            <input id="wkTuckInput" type="range" min="15" max="98" value="72" />
+          </div>
+          <div>
+            <label for="wkJumpInput">Jump Absorb: <strong id="wkJumpVal">70%</strong></label>
+            <input id="wkJumpInput" type="range" min="15" max="98" value="70" />
+          </div>
+        </div>
+      </details>
+
+      <!-- Hoop Land-style Chunked Pacing Controls -->
+      <div class="wk-pace-grid">
+        <button id="wkBtnStep1">▶ +1 Bib</button>
+        <button id="wkBtnStep5">⏩ +5 Bibs</button>
+        <button id="wkBtnToPlayer" class="primary">⚡ To My Bib</button>
+        <button id="wkBtnSkiMine" class="accent-green" disabled>⛷ Ski My Run</button>
+        <button id="wkBtnToFinal5" class="accent-amber">🔥 To Final 5</button>
+        <button id="wkBtnFinishRun">🏁 Finish Run</button>
+        <button id="wkBtnNextPhase" class="primary span-2 hidden">Next Phase →</button>
+      </div>
+    </section>
+
+    <!-- Downward 2D Canvas Replay Viewport -->
+    <section class="card viewer-card">
+      <div class="section-head">
+        <span>2D On-Demand Replay</span>
+        <label class="wk-toggle-inline"><input id="wkGhostLeader" type="checkbox" checked /> vs Leader Ghost</label>
+      </div>
+      <div class="hud-strip">
+        <div class="hud-item"><span>Time</span><div id="wkHudTime" class="hud-val">0.00s</div></div>
+        <div class="hud-item"><span>Speed</span><div id="wkHudSpeed" class="hud-val">0.0 km/h</div></div>
+        <div class="hud-item"><span>G-Load</span><div id="wkHudGLoad" class="hud-val">1.00 G</div></div>
+        <div class="hud-item"><span>Stab</span><div id="wkHudStab" class="hud-val">100%</div></div>
+        <div class="hud-item"><span>Leader Δ</span><div id="wkHudDelta" class="hud-val">--</div></div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="wkCanvas"></canvas>
+      </div>
+
+      <div class="playback-bar">
+        <input id="wkScrubSlider" type="range" min="0" max="1000" value="0" />
+        <div class="playback-row">
+          <div class="speed-group">
+            <button id="wkBtnPlayPause">▶ Play</button>
+            <button id="wkBtnReplay">↺ Replay</button>
+          </div>
+          <div class="speed-group">
+            <button class="speed-btn wk-spd-btn" data-speed="0.5">0.5x</button>
+            <button class="speed-btn wk-spd-btn active" data-speed="1">1x</button>
+            <button class="speed-btn wk-spd-btn" data-speed="2">2x</button>
+            <button class="speed-btn wk-spd-btn" data-speed="4">4x</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="wkRunReport" class="report-box"></div>
+    </section>
+
+    <!-- Race Center: Standings / Start List / Official FIS Sheet -->
+    <section class="card">
+      <div class="wk-tabs">
+        <button class="wk-tab-btn active" data-wktab="results">Leaderboard</button>
+        <button class="wk-tab-btn" data-wktab="startlist">Start List</button>
+        <button class="wk-tab-btn" data-wktab="official">FIS &amp; Money</button>
+      </div>
+      <div id="wkFilterBar" class="wk-filter-row">
+        <div class="wk-filter-pills">
+          <button class="wk-chip active" data-filter="all">All</button>
+          <button class="wk-chip" data-filter="top15">Top 15</button>
+          <button class="wk-chip" data-filter="out">DNF / DNQ</button>
+        </div>
+        <span class="note-muted" style="font-size:10.5px;">Tap ▶ on any row for 2D replay</span>
+      </div>
+      <div id="wkCenterBody"></div>
+    </section>
+  </main>
+
+  <div id="sandboxView" class="hidden">
+
   <main class="app-shell">
     <header class="topbar">
       <div>
@@ -186,6 +554,12 @@
     </details>
   </main>
 
+  </div>
+
+  </div>
+
   <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/ui/weekendApp.js"></script>
+  <script type="module" src="./js/ui/weekendApp.js"></script>
 </body>
 </html>
