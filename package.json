@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "description": "FIS Alpine Skiing Career Simulation (1990-2026)",
+  "description": "FIS Alpine Skiing Career Simulation (2026+)",
   "scripts": {
     "dev": "node scripts/serve.js",
     "test:engine": "node scripts/test-engine.js"

@@ -1,7 +1,7 @@
 export const ENGINE_INFO = Object.freeze({
   name: 'alpine-sim-engine',
   version: '0.0.1',
-  eraSpan: '1990-2026',
+  eraSpan: '2026+',
   headless: true,
 });
 
