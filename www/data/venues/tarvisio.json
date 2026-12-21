@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "id": "tarvisio",
+  "name": "Tarvisio — Di Prampero",
+  "country": "ITA",
+  "region": "Friuli-Venezia Giulia",
+  "macroRegion": "ALPS",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 800,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.2,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "di_prampero_dh",
+      "name": "Di Prampero — EC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 608,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 608,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 608,
+          "endS": 1216,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1216,
+          "endS": 1824,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1824,
+          "endS": 2432,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2432,
+          "endS": 3040,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "di_prampero_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 761,
+          "lengthM": 29,
+          "heightM": 0.76
+        },
+        {
+          "id": "di_prampero_dh_feat_1",
+          "name": "Muro del Priesnig",
+          "type": "jump",
+          "centerS": 1338,
+          "lengthM": 38,
+          "heightM": 1.05
+        },
+        {
+          "id": "di_prampero_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1815,
+          "lengthM": 31,
+          "heightM": 0.49
+        },
+        {
+          "id": "di_prampero_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2274,
+          "lengthM": 40,
+          "heightM": 1.03
+        },
+        {
+          "id": "di_prampero_dh_feat_2",
+          "name": "Lussari Finish Jump",
+          "type": "jump",
+          "centerS": 2554,
+          "lengthM": 38,
+          "heightM": 0.95
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1094,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1094,
+          "endS": 2189,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2189,
+          "endS": 3040,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1560,
+          "headingDeg": 25,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 259,
+          "elevationM": 1479,
+          "headingDeg": 35,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 484,
+          "elevationM": 1418,
+          "headingDeg": 44,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 705,
+          "elevationM": 1359,
+          "headingDeg": 36,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -7
+        },
+        {
+          "s": 941,
+          "elevationM": 1303,
+          "headingDeg": 24,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 7
+        },
+        {
+          "s": 1144,
+          "elevationM": 1249,
+          "headingDeg": 358,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 1409,
+          "elevationM": 1177,
+          "headingDeg": 6,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 7
+        },
+        {
+          "s": 1608,
+          "elevationM": 1143,
+          "headingDeg": 343,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 6
+        },
+        {
+          "s": 1846,
+          "elevationM": 1108,
+          "headingDeg": 354,
+          "widthLeftM": 15,
+          "widthRightM": 15,
+          "camberDeg": 8
+        },
+        {
+          "s": 2117,
+          "elevationM": 1029,
+          "headingDeg": 5,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": 3
+        },
+        {
+          "s": 2324,
+          "elevationM": 977,
+          "headingDeg": 30,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 2551,
+          "elevationM": 921,
+          "headingDeg": 56,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 2781,
+          "elevationM": 856,
+          "headingDeg": 77,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 3040,
+          "elevationM": 800,
+          "headingDeg": 96,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "di_prampero_sg",
+      "name": "Di Prampero — EC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 360,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 500,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 500,
+          "endS": 1000,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1000,
+          "endS": 1500,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1500,
+          "endS": 2000,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "di_prampero_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 604,
+          "lengthM": 45,
+          "heightM": 1.17
+        },
+        {
+          "id": "di_prampero_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 958,
+          "lengthM": 35,
+          "heightM": 0.62
+        },
+        {
+          "id": "di_prampero_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1289,
+          "lengthM": 39,
+          "heightM": 1.21
+        },
+        {
+          "id": "di_prampero_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1548,
+          "lengthM": 42,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1028,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1028,
+          "endS": 2000,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1300,
+          "headingDeg": 30,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": 0
+        },
+        {
+          "s": 216,
+          "elevationM": 1236,
+          "headingDeg": 3,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 419,
+          "elevationM": 1171,
+          "headingDeg": 12,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 689,
+          "elevationM": 1099,
+          "headingDeg": 3,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 898,
+          "elevationM": 1056,
+          "headingDeg": 354,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -7
+        },
+        {
+          "s": 1126,
+          "elevationM": 1011,
+          "headingDeg": 328,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 1340,
+          "elevationM": 949,
+          "headingDeg": 339,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 1536,
+          "elevationM": 888,
+          "headingDeg": 350,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 1802,
+          "elevationM": 834,
+          "headingDeg": 320,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 2000,
+          "elevationM": 800,
+          "headingDeg": 312,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

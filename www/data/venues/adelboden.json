@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "adelboden",
+  "name": "Adelboden — Chuenisbärgli",
+  "country": "SUI",
+  "region": "Bernese Oberland",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1310,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.22,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "chuenisbaergli_gs",
+      "name": "Chuenisbärgli — Men's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 207,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 460,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 460,
+          "endS": 920,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 920,
+          "endS": 1380,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "chuenisbaergli_gs_feat_1",
+          "name": "Kanonenrohr",
+          "type": "roller",
+          "centerS": 580,
+          "lengthM": 34,
+          "heightM": 0.72
+        },
+        {
+          "id": "chuenisbaergli_gs_feat_2",
+          "name": "Zielhang Wall",
+          "type": "roller",
+          "centerS": 1076,
+          "lengthM": 34,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 769,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 769,
+          "endS": 1380,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1730,
+          "headingDeg": 40,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 211,
+          "elevationM": 1666,
+          "headingDeg": 45,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -9
+        },
+        {
+          "s": 415,
+          "elevationM": 1608,
+          "headingDeg": 61,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 8
+        },
+        {
+          "s": 568,
+          "elevationM": 1550,
+          "headingDeg": 72,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 800,
+          "elevationM": 1464,
+          "headingDeg": 60,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 981,
+          "elevationM": 1401,
+          "headingDeg": 76,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -8
+        },
+        {
+          "s": 1198,
+          "elevationM": 1353,
+          "headingDeg": 92,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 1380,
+          "elevationM": 1310,
+          "headingDeg": 84,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "chuenisbaergli_sl",
+      "name": "Chuenisbärgli — Men's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 197,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 197,
+          "endS": 393,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 393,
+          "endS": 590,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "chuenisbaergli_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 479,
+          "lengthM": 41,
+          "heightM": 0.74
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 331,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 331,
+          "endS": 590,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1515,
+          "headingDeg": 45,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 105,
+          "elevationM": 1485,
+          "headingDeg": 37,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 225,
+          "elevationM": 1438,
+          "headingDeg": 47,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 349,
+          "elevationM": 1391,
+          "headingDeg": 52,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 469,
+          "elevationM": 1344,
+          "headingDeg": 41,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 590,
+          "elevationM": 1310,
+          "headingDeg": 53,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

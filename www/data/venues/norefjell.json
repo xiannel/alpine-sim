@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "id": "norefjell",
+  "name": "Norefjell — Olympialøypa",
+  "country": "NOR",
+  "region": "Buskerud",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 320,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1952
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "norefjell_dh",
+      "name": "Olympialøypa — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 464,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 464,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 464,
+          "endS": 928,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 928,
+          "endS": 1392,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1392,
+          "endS": 1856,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 1856,
+          "endS": 2320,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "norefjell_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 689,
+          "lengthM": 41,
+          "heightM": 1.13
+        },
+        {
+          "id": "norefjell_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 939,
+          "lengthM": 40,
+          "heightM": 0.65
+        },
+        {
+          "id": "norefjell_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1200,
+          "lengthM": 37,
+          "heightM": 1.17
+        },
+        {
+          "id": "norefjell_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1586,
+          "lengthM": 29,
+          "heightM": 0.62
+        },
+        {
+          "id": "norefjell_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1869,
+          "lengthM": 36,
+          "heightM": 0.84
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 835,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 835,
+          "endS": 1670,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1670,
+          "endS": 2320,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 900,
+          "headingDeg": 125,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 157,
+          "elevationM": 854,
+          "headingDeg": 149,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 374,
+          "elevationM": 789,
+          "headingDeg": 131,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 8
+        },
+        {
+          "s": 554,
+          "elevationM": 736,
+          "headingDeg": 117,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 731,
+          "elevationM": 691,
+          "headingDeg": 142,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 7
+        },
+        {
+          "s": 895,
+          "elevationM": 647,
+          "headingDeg": 134,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 8
+        },
+        {
+          "s": 1051,
+          "elevationM": 610,
+          "headingDeg": 146,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1255,
+          "elevationM": 575,
+          "headingDeg": 139,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 1403,
+          "elevationM": 551,
+          "headingDeg": 153,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -8
+        },
+        {
+          "s": 1626,
+          "elevationM": 489,
+          "headingDeg": 131,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 5
+        },
+        {
+          "s": 1803,
+          "elevationM": 438,
+          "headingDeg": 109,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 0
+        },
+        {
+          "s": 1945,
+          "elevationM": 397,
+          "headingDeg": 121,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 2155,
+          "elevationM": 351,
+          "headingDeg": 113,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 2320,
+          "elevationM": 320,
+          "headingDeg": 120,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "norefjell_sg",
+      "name": "Olympialøypa — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 310,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 430,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 430,
+          "endS": 860,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 860,
+          "endS": 1290,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1290,
+          "endS": 1720,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "norefjell_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 504,
+          "lengthM": 41,
+          "heightM": 1.25
+        },
+        {
+          "id": "norefjell_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 748,
+          "lengthM": 30,
+          "heightM": 0.77
+        },
+        {
+          "id": "norefjell_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1176,
+          "lengthM": 34,
+          "heightM": 1.19
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1015,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1015,
+          "endS": 1720,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 750,
+          "headingDeg": 130,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 201,
+          "elevationM": 686,
+          "headingDeg": 146,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 405,
+          "elevationM": 627,
+          "headingDeg": 152,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 562,
+          "elevationM": 582,
+          "headingDeg": 127,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 743,
+          "elevationM": 546,
+          "headingDeg": 150,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 4
+        },
+        {
+          "s": 958,
+          "elevationM": 502,
+          "headingDeg": 162,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 1167,
+          "elevationM": 443,
+          "headingDeg": 175,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -1
+        },
+        {
+          "s": 1324,
+          "elevationM": 395,
+          "headingDeg": 166,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 1518,
+          "elevationM": 357,
+          "headingDeg": 170,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 1720,
+          "elevationM": 320,
+          "headingDeg": 165,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

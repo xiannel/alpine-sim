@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "les_saisies",
+  "name": "Les Saisies — Bisanne",
+  "country": "FRA",
+  "region": "Savoie",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1620,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "packed_powder",
+    "windRisk": 0.18,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "bisanne_gs",
+      "name": "Stade Franck Piccard — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "packed_powder",
+      "nightRace": false,
+      "reserveStartS": 109,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 242,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 242,
+          "endS": 483,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 483,
+          "endS": 725,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "bisanne_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 288,
+          "lengthM": 41,
+          "heightM": 0.68
+        },
+        {
+          "id": "bisanne_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 559,
+          "lengthM": 40,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 392,
+          "surface": "hard_packed",
+          "roughness": 0.12
+        },
+        {
+          "startS": 392,
+          "endS": 725,
+          "surface": "packed_powder",
+          "roughness": 0.17
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1840,
+          "headingDeg": 35,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 109,
+          "elevationM": 1802,
+          "headingDeg": 20,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 195,
+          "elevationM": 1774,
+          "headingDeg": 26,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 307,
+          "elevationM": 1741,
+          "headingDeg": 35,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 405,
+          "elevationM": 1713,
+          "headingDeg": 45,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 503,
+          "elevationM": 1685,
+          "headingDeg": 34,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 616,
+          "elevationM": 1648,
+          "headingDeg": 29,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 725,
+          "elevationM": 1620,
+          "headingDeg": 21,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "bisanne_sl",
+      "name": "Stade Franck Piccard — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "packed_powder",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 130,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 130,
+          "endS": 260,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 260,
+          "endS": 390,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "bisanne_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 190,
+          "lengthM": 35,
+          "heightM": 0.5
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 168,
+          "surface": "hard_packed",
+          "roughness": 0.12
+        },
+        {
+          "startS": 168,
+          "endS": 390,
+          "surface": "packed_powder",
+          "roughness": 0.17
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1755,
+          "headingDeg": 40,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 84,
+          "elevationM": 1725,
+          "headingDeg": 48,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 148,
+          "elevationM": 1699,
+          "headingDeg": 41,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 236,
+          "elevationM": 1674,
+          "headingDeg": 37,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 310,
+          "elevationM": 1647,
+          "headingDeg": 30,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 390,
+          "elevationM": 1620,
+          "headingDeg": 22,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

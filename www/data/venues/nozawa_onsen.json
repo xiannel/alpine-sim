@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "nozawa_onsen",
+  "name": "Nozawa Onsen — Kandahar",
+  "country": "JPN",
+  "region": "Nagano",
+  "macroRegion": "ASIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 760,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "packed_powder",
+    "windRisk": 0.2,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "nozawa_kandahar_gs",
+      "name": "Kandahar East — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "packed_powder",
+      "nightRace": false,
+      "reserveStartS": 149,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 330,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 330,
+          "endS": 660,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 660,
+          "endS": 990,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "nozawa_kandahar_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 447,
+          "lengthM": 34,
+          "heightM": 0.71
+        },
+        {
+          "id": "nozawa_kandahar_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 711,
+          "lengthM": 34,
+          "heightM": 0.69
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 577,
+          "surface": "hard_packed",
+          "roughness": 0.12
+        },
+        {
+          "startS": 577,
+          "endS": 990,
+          "surface": "packed_powder",
+          "roughness": 0.17
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1060,
+          "headingDeg": 295,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 154,
+          "elevationM": 1013,
+          "headingDeg": 284,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 266,
+          "elevationM": 981,
+          "headingDeg": 268,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 422,
+          "elevationM": 929,
+          "headingDeg": 252,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 550,
+          "elevationM": 887,
+          "headingDeg": 245,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 710,
+          "elevationM": 826,
+          "headingDeg": 253,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 856,
+          "elevationM": 794,
+          "headingDeg": 249,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 990,
+          "elevationM": 760,
+          "headingDeg": 240,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "nozawa_kandahar_sl",
+      "name": "Kandahar West — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "packed_powder",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 160,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 160,
+          "endS": 320,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 320,
+          "endS": 480,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "nozawa_kandahar_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 365,
+          "lengthM": 41,
+          "heightM": 0.66
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 240,
+          "surface": "hard_packed",
+          "roughness": 0.12
+        },
+        {
+          "startS": 240,
+          "endS": 480,
+          "surface": "packed_powder",
+          "roughness": 0.17
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 925,
+          "headingDeg": 300,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 97,
+          "elevationM": 884,
+          "headingDeg": 294,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 205,
+          "elevationM": 850,
+          "headingDeg": 299,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 299,
+          "elevationM": 825,
+          "headingDeg": 286,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 372,
+          "elevationM": 798,
+          "headingDeg": 297,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 480,
+          "elevationM": 760,
+          "headingDeg": 286,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

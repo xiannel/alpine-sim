@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "id": "narvik",
+  "name": "Narvik — Narvikfjellet",
+  "country": "NOR",
+  "region": "Nordland",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 166,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": true,
+  "wscYears": [
+    2029
+  ],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.38,
+    "flatLightRisk": 0.42
+  },
+  "courses": [
+    {
+      "id": "narvikfjellet_dh",
+      "name": "Narvikfjellet — Downhill (WSC 2029)",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 664,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 664,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 664,
+          "endS": 1328,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1328,
+          "endS": 1992,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1992,
+          "endS": 2656,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2656,
+          "endS": 3320,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "narvikfjellet_dh_feat_1",
+          "name": "Fjord View Jump",
+          "type": "jump",
+          "centerS": 1129,
+          "lengthM": 38,
+          "heightM": 1.18
+        },
+        {
+          "id": "narvikfjellet_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1806,
+          "lengthM": 38,
+          "heightM": 0.7
+        },
+        {
+          "id": "narvikfjellet_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2196,
+          "lengthM": 29,
+          "heightM": 0.57
+        },
+        {
+          "id": "narvikfjellet_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2442,
+          "lengthM": 36,
+          "heightM": 0.93
+        },
+        {
+          "id": "narvikfjellet_dh_feat_2",
+          "name": "Ofotfjord Finish Jump",
+          "type": "jump",
+          "centerS": 2722,
+          "lengthM": 38,
+          "heightM": 1.05
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1195,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1195,
+          "endS": 2390,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2390,
+          "endS": 3320,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1006,
+          "headingDeg": 295,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 244,
+          "elevationM": 930,
+          "headingDeg": 318,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 484,
+          "elevationM": 847,
+          "headingDeg": 313,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 797,
+          "elevationM": 741,
+          "headingDeg": 326,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 8
+        },
+        {
+          "s": 1030,
+          "elevationM": 675,
+          "headingDeg": 336,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 4
+        },
+        {
+          "s": 1257,
+          "elevationM": 615,
+          "headingDeg": 354,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1517,
+          "elevationM": 552,
+          "headingDeg": 341,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 1776,
+          "elevationM": 506,
+          "headingDeg": 358,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 2032,
+          "elevationM": 465,
+          "headingDeg": 332,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": -8
+        },
+        {
+          "s": 2279,
+          "elevationM": 428,
+          "headingDeg": 339,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 2580,
+          "elevationM": 341,
+          "headingDeg": 322,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 2808,
+          "elevationM": 273,
+          "headingDeg": 317,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 3079,
+          "elevationM": 219,
+          "headingDeg": 297,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 3320,
+          "elevationM": 166,
+          "headingDeg": 283,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "narvikfjellet_sg",
+      "name": "Narvikfjellet — Super-G (WSC 2029)",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 423,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 588,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 588,
+          "endS": 1175,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1175,
+          "endS": 1763,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1763,
+          "endS": 2350,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "narvikfjellet_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 556,
+          "lengthM": 40,
+          "heightM": 0.77
+        },
+        {
+          "id": "narvikfjellet_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 874,
+          "lengthM": 44,
+          "heightM": 1.02
+        },
+        {
+          "id": "narvikfjellet_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1259,
+          "lengthM": 39,
+          "heightM": 0.67
+        },
+        {
+          "id": "narvikfjellet_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1629,
+          "lengthM": 43,
+          "heightM": 1.16
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1409,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1409,
+          "endS": 2350,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 766,
+          "headingDeg": 300,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 240,
+          "elevationM": 690,
+          "headingDeg": 328,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 498,
+          "elevationM": 621,
+          "headingDeg": 324,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 787,
+          "elevationM": 540,
+          "headingDeg": 300,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 1030,
+          "elevationM": 492,
+          "headingDeg": 312,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 1283,
+          "elevationM": 438,
+          "headingDeg": 325,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 1588,
+          "elevationM": 350,
+          "headingDeg": 303,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 1823,
+          "elevationM": 275,
+          "headingDeg": 324,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 2082,
+          "elevationM": 222,
+          "headingDeg": 294,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 2350,
+          "elevationM": 166,
+          "headingDeg": 315,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "narvikfjellet_gs",
+      "name": "Narvikfjellet — Giant Slalom (WSC 2029)",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 194,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 430,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 430,
+          "endS": 860,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 860,
+          "endS": 1290,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "narvikfjellet_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 312,
+          "lengthM": 32,
+          "heightM": 0.65
+        },
+        {
+          "id": "narvikfjellet_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 738,
+          "lengthM": 41,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 585,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 585,
+          "endS": 1290,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 556,
+          "headingDeg": 300,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 202,
+          "elevationM": 499,
+          "headingDeg": 290,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 381,
+          "elevationM": 446,
+          "headingDeg": 295,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 2
+        },
+        {
+          "s": 529,
+          "elevationM": 390,
+          "headingDeg": 306,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -6
+        },
+        {
+          "s": 713,
+          "elevationM": 316,
+          "headingDeg": 311,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 924,
+          "elevationM": 247,
+          "headingDeg": 317,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 1127,
+          "elevationM": 205,
+          "headingDeg": 328,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 1290,
+          "elevationM": 166,
+          "headingDeg": 322,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "narvikfjellet_sl",
+      "name": "Narvikfjellet — Slalom (WSC 2029)",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 193,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 193,
+          "endS": 387,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 387,
+          "endS": 580,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "narvikfjellet_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 159,
+          "lengthM": 41,
+          "heightM": 0.49
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 316,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 316,
+          "endS": 580,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 366,
+          "headingDeg": 305,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 110,
+          "elevationM": 322,
+          "headingDeg": 298,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 222,
+          "elevationM": 290,
+          "headingDeg": 294,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 345,
+          "elevationM": 258,
+          "headingDeg": 304,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 475,
+          "elevationM": 205,
+          "headingDeg": 292,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 580,
+          "elevationM": 166,
+          "headingDeg": 281,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

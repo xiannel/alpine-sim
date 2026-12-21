@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "geilo",
+  "name": "Geilo — Vestlia",
+  "country": "NOR",
+  "region": "Buskerud",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 800,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -8,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "vestlia_gs",
+      "name": "Vestlia — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 164,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 363,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 363,
+          "endS": 727,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 727,
+          "endS": 1090,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "vestlia_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 471,
+          "lengthM": 40,
+          "heightM": 0.6
+        },
+        {
+          "id": "vestlia_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 835,
+          "lengthM": 33,
+          "heightM": 0.74
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 529,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 529,
+          "endS": 1090,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1130,
+          "headingDeg": 35,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 166,
+          "elevationM": 1070,
+          "headingDeg": 53,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 302,
+          "elevationM": 1026,
+          "headingDeg": 36,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 472,
+          "elevationM": 983,
+          "headingDeg": 48,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 603,
+          "elevationM": 957,
+          "headingDeg": 60,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 799,
+          "elevationM": 900,
+          "headingDeg": 52,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 918,
+          "elevationM": 857,
+          "headingDeg": 62,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 1090,
+          "elevationM": 800,
+          "headingDeg": 49,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "vestlia_sl",
+      "name": "Vestlia — EC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 178,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 178,
+          "endS": 357,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 357,
+          "endS": 535,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "vestlia_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 429,
+          "lengthM": 34,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 263,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 263,
+          "endS": 535,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 985,
+          "headingDeg": 40,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 101,
+          "elevationM": 942,
+          "headingDeg": 49,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 225,
+          "elevationM": 907,
+          "headingDeg": 41,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -4
+        },
+        {
+          "s": 331,
+          "elevationM": 878,
+          "headingDeg": 51,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 435,
+          "elevationM": 839,
+          "headingDeg": 47,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 535,
+          "elevationM": 800,
+          "headingDeg": 43,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

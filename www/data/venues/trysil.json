@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "id": "trysil",
+  "name": "Trysil — Høgegga",
+  "country": "NOR",
+  "region": "Innlandet",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 520,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -8,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "hoegegga_dh",
+      "name": "Høgegga — ENL Junior Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 336,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 560,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Mid Forest Corridor",
+          "startS": 560,
+          "endS": 1120,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "dh3",
+          "name": "Club Finish Slope",
+          "startS": 1120,
+          "endS": 1680,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "hoegegga_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 597,
+          "lengthM": 31,
+          "heightM": 0.72
+        },
+        {
+          "id": "hoegegga_dh_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 873,
+          "lengthM": 44,
+          "heightM": 0.91
+        },
+        {
+          "id": "hoegegga_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1120,
+          "lengthM": 34,
+          "heightM": 0.73
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 605,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 605,
+          "endS": 1210,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1210,
+          "endS": 1680,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 940,
+          "headingDeg": 170,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 124,
+          "elevationM": 908,
+          "headingDeg": 153,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 259,
+          "elevationM": 869,
+          "headingDeg": 131,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 393,
+          "elevationM": 833,
+          "headingDeg": 111,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 517,
+          "elevationM": 799,
+          "headingDeg": 99,
+          "widthLeftM": 16,
+          "widthRightM": 15,
+          "camberDeg": 1
+        },
+        {
+          "s": 660,
+          "elevationM": 766,
+          "headingDeg": 118,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 785,
+          "elevationM": 739,
+          "headingDeg": 127,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 910,
+          "elevationM": 708,
+          "headingDeg": 111,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 1047,
+          "elevationM": 675,
+          "headingDeg": 120,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 1157,
+          "elevationM": 649,
+          "headingDeg": 107,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 1283,
+          "elevationM": 619,
+          "headingDeg": 98,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 1412,
+          "elevationM": 586,
+          "headingDeg": 88,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 1534,
+          "elevationM": 554,
+          "headingDeg": 100,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -5
+        },
+        {
+          "s": 1680,
+          "elevationM": 520,
+          "headingDeg": 111,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "hoegegga_sg",
+      "name": "Høgegga — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 223,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 413,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 413,
+          "endS": 827,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 827,
+          "endS": 1240,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "hoegegga_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 318,
+          "lengthM": 41,
+          "heightM": 0.66
+        },
+        {
+          "id": "hoegegga_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 547,
+          "lengthM": 40,
+          "heightM": 0.98
+        },
+        {
+          "id": "hoegegga_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 847,
+          "lengthM": 31,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 606,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 606,
+          "endS": 1240,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 830,
+          "headingDeg": 175,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 142,
+          "elevationM": 788,
+          "headingDeg": 165,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 270,
+          "elevationM": 751,
+          "headingDeg": 171,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 410,
+          "elevationM": 712,
+          "headingDeg": 153,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 541,
+          "elevationM": 685,
+          "headingDeg": 144,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 673,
+          "elevationM": 653,
+          "headingDeg": 157,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 839,
+          "elevationM": 617,
+          "headingDeg": 167,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 973,
+          "elevationM": 585,
+          "headingDeg": 162,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 1091,
+          "elevationM": 554,
+          "headingDeg": 174,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 1240,
+          "elevationM": 520,
+          "headingDeg": 155,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "hoegegga_gs",
+      "name": "Svart 75 — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 114,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 253,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 253,
+          "endS": 507,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 507,
+          "endS": 760,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "hoegegga_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 254,
+          "lengthM": 31,
+          "heightM": 0.65
+        },
+        {
+          "id": "hoegegga_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 445,
+          "lengthM": 41,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 439,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 439,
+          "endS": 760,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 750,
+          "headingDeg": 175,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 117,
+          "elevationM": 713,
+          "headingDeg": 158,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 220,
+          "elevationM": 682,
+          "headingDeg": 151,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 328,
+          "elevationM": 647,
+          "headingDeg": 141,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 439,
+          "elevationM": 613,
+          "headingDeg": 136,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 546,
+          "elevationM": 584,
+          "headingDeg": 149,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 645,
+          "elevationM": 557,
+          "headingDeg": 143,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 760,
+          "elevationM": 520,
+          "headingDeg": 157,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

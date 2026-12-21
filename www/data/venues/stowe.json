@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "stowe",
+  "name": "Stowe — Mount Mansfield (Main Street)",
+  "country": "USA",
+  "region": "Vermont",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 500,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "main_street_gs",
+      "name": "Main Street — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 154,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 342,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 342,
+          "endS": 683,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 683,
+          "endS": 1025,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "main_street_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 470,
+          "lengthM": 37,
+          "heightM": 0.57
+        },
+        {
+          "id": "main_street_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 796,
+          "lengthM": 34,
+          "heightM": 0.74
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 576,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 576,
+          "endS": 1025,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 810,
+          "headingDeg": 85,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 143,
+          "elevationM": 771,
+          "headingDeg": 77,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 299,
+          "elevationM": 728,
+          "headingDeg": 90,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 452,
+          "elevationM": 670,
+          "headingDeg": 79,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 5
+        },
+        {
+          "s": 590,
+          "elevationM": 619,
+          "headingDeg": 93,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 741,
+          "elevationM": 564,
+          "headingDeg": 81,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 5
+        },
+        {
+          "s": 895,
+          "elevationM": 530,
+          "headingDeg": 71,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 1025,
+          "elevationM": 500,
+          "headingDeg": 67,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "main_street_sl",
+      "name": "Main Street — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 165,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 165,
+          "endS": 330,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 330,
+          "endS": 495,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "main_street_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 143,
+          "lengthM": 39,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 216,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 216,
+          "endS": 495,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 670,
+          "headingDeg": 90,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 105,
+          "elevationM": 629,
+          "headingDeg": 77,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 3
+        },
+        {
+          "s": 208,
+          "elevationM": 601,
+          "headingDeg": 64,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 302,
+          "elevationM": 577,
+          "headingDeg": 59,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 384,
+          "elevationM": 545,
+          "headingDeg": 69,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 495,
+          "elevationM": 500,
+          "headingDeg": 63,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "jasna",
+  "name": "Jasná — Chopok",
+  "country": "SVK",
+  "region": "Low Tatras",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1170,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "lukova_gs",
+      "name": "Luková — Women's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 198,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 440,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 440,
+          "endS": 880,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 880,
+          "endS": 1320,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "lukova_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 467,
+          "lengthM": 28,
+          "heightM": 0.73
+        },
+        {
+          "id": "lukova_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1072,
+          "lengthM": 39,
+          "heightM": 0.45
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 629,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 629,
+          "endS": 1320,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1570,
+          "headingDeg": 10,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 170,
+          "elevationM": 1518,
+          "headingDeg": 24,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 5
+        },
+        {
+          "s": 401,
+          "elevationM": 1454,
+          "headingDeg": 33,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 570,
+          "elevationM": 1394,
+          "headingDeg": 18,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 748,
+          "elevationM": 1330,
+          "headingDeg": 33,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 933,
+          "elevationM": 1257,
+          "headingDeg": 41,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 1147,
+          "elevationM": 1207,
+          "headingDeg": 36,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": -6
+        },
+        {
+          "s": 1320,
+          "elevationM": 1170,
+          "headingDeg": 29,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "priehyba_sl",
+      "name": "Priehyba — Women's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 193,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 193,
+          "endS": 387,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 387,
+          "endS": 580,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "priehyba_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 450,
+          "lengthM": 31,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 263,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 263,
+          "endS": 580,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1370,
+          "headingDeg": 15,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 131,
+          "elevationM": 1318,
+          "headingDeg": 7,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 232,
+          "elevationM": 1290,
+          "headingDeg": 17,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 364,
+          "elevationM": 1256,
+          "headingDeg": 3,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 466,
+          "elevationM": 1214,
+          "headingDeg": 13,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 580,
+          "elevationM": 1170,
+          "headingDeg": 1,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

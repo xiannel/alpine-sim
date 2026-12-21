@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "id": "beaver_creek",
+  "name": "Beaver Creek — Birds of Prey",
+  "country": "USA",
+  "region": "Colorado",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 2670,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": true,
+  "wscYears": [
+    1999,
+    2015
+  ],
+  "climate": {
+    "typicalAirTempC": -9,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "birds_of_prey_dh",
+      "name": "Birds of Prey — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 636,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 636,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 636,
+          "endS": 1272,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1272,
+          "endS": 1908,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1908,
+          "endS": 2544,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2544,
+          "endS": 3180,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "birds_of_prey_dh_feat_1",
+          "name": "Peregrine Jump",
+          "type": "jump",
+          "centerS": 763,
+          "lengthM": 38,
+          "heightM": 1.15
+        },
+        {
+          "id": "birds_of_prey_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1523,
+          "lengthM": 41,
+          "heightM": 0.5
+        },
+        {
+          "id": "birds_of_prey_dh_feat_2",
+          "name": "Golden Eagle Jump",
+          "type": "jump",
+          "centerS": 1781,
+          "lengthM": 38,
+          "heightM": 1.35
+        },
+        {
+          "id": "birds_of_prey_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2132,
+          "lengthM": 32,
+          "heightM": 0.74
+        },
+        {
+          "id": "birds_of_prey_dh_feat_3",
+          "name": "Harrier Jump",
+          "type": "jump",
+          "centerS": 2544,
+          "lengthM": 38,
+          "heightM": 1.1
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1145,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1145,
+          "endS": 2290,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2290,
+          "endS": 3180,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3483,
+          "headingDeg": 340,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 236,
+          "elevationM": 3418,
+          "headingDeg": 351,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 4
+        },
+        {
+          "s": 468,
+          "elevationM": 3345,
+          "headingDeg": 2,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": 6
+        },
+        {
+          "s": 702,
+          "elevationM": 3268,
+          "headingDeg": 15,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 953,
+          "elevationM": 3206,
+          "headingDeg": 37,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 1221,
+          "elevationM": 3133,
+          "headingDeg": 10,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 1475,
+          "elevationM": 3058,
+          "headingDeg": 355,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 1692,
+          "elevationM": 3021,
+          "headingDeg": 9,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -8
+        },
+        {
+          "s": 1983,
+          "elevationM": 2977,
+          "headingDeg": 31,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 2198,
+          "elevationM": 2909,
+          "headingDeg": 16,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 2468,
+          "elevationM": 2835,
+          "headingDeg": 36,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 2674,
+          "elevationM": 2776,
+          "headingDeg": 24,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": 8
+        },
+        {
+          "s": 2953,
+          "elevationM": 2720,
+          "headingDeg": 46,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 3180,
+          "elevationM": 2670,
+          "headingDeg": 32,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "birds_of_prey_sg",
+      "name": "Birds of Prey — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 403,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 560,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 560,
+          "endS": 1120,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1120,
+          "endS": 1680,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1680,
+          "endS": 2240,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "birds_of_prey_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 495,
+          "lengthM": 32,
+          "heightM": 0.55
+        },
+        {
+          "id": "birds_of_prey_sg_feat_1",
+          "name": "Golden Eagle Jump",
+          "type": "jump",
+          "centerS": 1165,
+          "lengthM": 38,
+          "heightM": 1.2
+        },
+        {
+          "id": "birds_of_prey_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1607,
+          "lengthM": 41,
+          "heightM": 1.23
+        },
+        {
+          "id": "birds_of_prey_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1809,
+          "lengthM": 33,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1261,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1261,
+          "endS": 2240,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3300,
+          "headingDeg": 345,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 236,
+          "elevationM": 3228,
+          "headingDeg": 337,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 479,
+          "elevationM": 3159,
+          "headingDeg": 314,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 745,
+          "elevationM": 3085,
+          "headingDeg": 321,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 1012,
+          "elevationM": 3026,
+          "headingDeg": 313,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -9
+        },
+        {
+          "s": 1219,
+          "elevationM": 2981,
+          "headingDeg": 323,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1464,
+          "elevationM": 2904,
+          "headingDeg": 296,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 1722,
+          "elevationM": 2835,
+          "headingDeg": 287,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 2015,
+          "elevationM": 2779,
+          "headingDeg": 269,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 2240,
+          "elevationM": 2730,
+          "headingDeg": 295,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "birds_of_prey_gs",
+      "name": "Birds of Prey — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 194,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 432,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 432,
+          "endS": 863,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 863,
+          "endS": 1295,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "birds_of_prey_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 462,
+          "lengthM": 38,
+          "heightM": 0.74
+        },
+        {
+          "id": "birds_of_prey_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 874,
+          "lengthM": 38,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 757,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 757,
+          "endS": 1295,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3125,
+          "headingDeg": 350,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 182,
+          "elevationM": 3072,
+          "headingDeg": 357,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 373,
+          "elevationM": 3027,
+          "headingDeg": 341,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 572,
+          "elevationM": 2960,
+          "headingDeg": 352,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 718,
+          "elevationM": 2904,
+          "headingDeg": 336,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 927,
+          "elevationM": 2834,
+          "headingDeg": 352,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 1086,
+          "elevationM": 2774,
+          "headingDeg": 0,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 1295,
+          "elevationM": 2730,
+          "headingDeg": 14,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "id": "pila",
+  "name": "Pila — Aosta Valley",
+  "country": "ITA",
+  "region": "Aosta Valley",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1800,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.22,
+    "flatLightRisk": 0.2
+  },
+  "courses": [
+    {
+      "id": "bellevue_dh",
+      "name": "Bellevue — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 432,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 432,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 432,
+          "endS": 864,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 864,
+          "endS": 1296,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1296,
+          "endS": 1728,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 1728,
+          "endS": 2160,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "bellevue_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 651,
+          "lengthM": 43,
+          "heightM": 1.13
+        },
+        {
+          "id": "bellevue_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 897,
+          "lengthM": 30,
+          "heightM": 0.67
+        },
+        {
+          "id": "bellevue_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1199,
+          "lengthM": 43,
+          "heightM": 0.97
+        },
+        {
+          "id": "bellevue_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1661,
+          "lengthM": 40,
+          "heightM": 0.93
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 778,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 778,
+          "endS": 1555,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1555,
+          "endS": 2160,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2340,
+          "headingDeg": 350,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 184,
+          "elevationM": 2288,
+          "headingDeg": 336,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 349,
+          "elevationM": 2237,
+          "headingDeg": 348,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 518,
+          "elevationM": 2187,
+          "headingDeg": 344,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -5
+        },
+        {
+          "s": 646,
+          "elevationM": 2155,
+          "headingDeg": 349,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 831,
+          "elevationM": 2106,
+          "headingDeg": 333,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 8
+        },
+        {
+          "s": 996,
+          "elevationM": 2062,
+          "headingDeg": 316,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -8
+        },
+        {
+          "s": 1153,
+          "elevationM": 2041,
+          "headingDeg": 303,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 1312,
+          "elevationM": 2014,
+          "headingDeg": 327,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 5
+        },
+        {
+          "s": 1508,
+          "elevationM": 1956,
+          "headingDeg": 350,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 4
+        },
+        {
+          "s": 1658,
+          "elevationM": 1912,
+          "headingDeg": 338,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 1
+        },
+        {
+          "s": 1832,
+          "elevationM": 1863,
+          "headingDeg": 312,
+          "widthLeftM": 15,
+          "widthRightM": 15,
+          "camberDeg": 7
+        },
+        {
+          "s": 2012,
+          "elevationM": 1832,
+          "headingDeg": 316,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 7
+        },
+        {
+          "s": 2160,
+          "elevationM": 1800,
+          "headingDeg": 310,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "bellevue_sg",
+      "name": "Renato Rosa — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 302,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 420,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 420,
+          "endS": 840,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 840,
+          "endS": 1260,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1260,
+          "endS": 1680,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "bellevue_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 397,
+          "lengthM": 38,
+          "heightM": 0.51
+        },
+        {
+          "id": "bellevue_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 670,
+          "lengthM": 40,
+          "heightM": 0.88
+        },
+        {
+          "id": "bellevue_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 903,
+          "lengthM": 38,
+          "heightM": 0.75
+        },
+        {
+          "id": "bellevue_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1183,
+          "lengthM": 38,
+          "heightM": 1.15
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 930,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 930,
+          "endS": 1680,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2220,
+          "headingDeg": 355,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 186,
+          "elevationM": 2169,
+          "headingDeg": 334,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 7
+        },
+        {
+          "s": 365,
+          "elevationM": 2121,
+          "headingDeg": 354,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 575,
+          "elevationM": 2056,
+          "headingDeg": 340,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -9
+        },
+        {
+          "s": 739,
+          "elevationM": 2019,
+          "headingDeg": 9,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -1
+        },
+        {
+          "s": 946,
+          "elevationM": 1972,
+          "headingDeg": 35,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 1124,
+          "elevationM": 1918,
+          "headingDeg": 15,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 9
+        },
+        {
+          "s": 1284,
+          "elevationM": 1872,
+          "headingDeg": 354,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 1480,
+          "elevationM": 1837,
+          "headingDeg": 3,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 8
+        },
+        {
+          "s": 1680,
+          "elevationM": 1800,
+          "headingDeg": 31,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

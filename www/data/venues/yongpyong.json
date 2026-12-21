@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "yongpyong",
+  "name": "Yongpyong — Rainbow",
+  "country": "KOR",
+  "region": "Gangwon",
+  "macroRegion": "ASIA",
+  "tier": "COC",
+  "circuit": "FEC",
+  "baseAltitudeM": 940,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    2018
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "rainbow_gs",
+      "name": "Rainbow 1 — FEC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 179,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 397,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 397,
+          "endS": 793,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 793,
+          "endS": 1190,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "rainbow_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 426,
+          "lengthM": 37,
+          "heightM": 0.54
+        },
+        {
+          "id": "rainbow_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 662,
+          "lengthM": 40,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 578,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 578,
+          "endS": 1190,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1300,
+          "headingDeg": 30,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 180,
+          "elevationM": 1254,
+          "headingDeg": 35,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 363,
+          "elevationM": 1209,
+          "headingDeg": 44,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -5
+        },
+        {
+          "s": 507,
+          "elevationM": 1156,
+          "headingDeg": 30,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 682,
+          "elevationM": 1087,
+          "headingDeg": 45,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 864,
+          "elevationM": 1014,
+          "headingDeg": 29,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 1033,
+          "elevationM": 974,
+          "headingDeg": 34,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 1190,
+          "elevationM": 940,
+          "headingDeg": 42,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "rainbow_sl",
+      "name": "Rainbow 2 — FEC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 188,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 188,
+          "endS": 377,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 377,
+          "endS": 565,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "rainbow_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 268,
+          "lengthM": 42,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 319,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 319,
+          "endS": 565,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1135,
+          "headingDeg": 35,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 110,
+          "elevationM": 1088,
+          "headingDeg": 43,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 231,
+          "elevationM": 1049,
+          "headingDeg": 31,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 327,
+          "elevationM": 1026,
+          "headingDeg": 38,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 454,
+          "elevationM": 983,
+          "headingDeg": 47,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 565,
+          "elevationM": 940,
+          "headingDeg": 55,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

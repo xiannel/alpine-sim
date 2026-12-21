@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "campo_felice",
+  "name": "Campo Felice — Brecciara",
+  "country": "ITA",
+  "region": "Abruzzo",
+  "macroRegion": "SOUTHERN_EUROPE",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1540,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -1,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "brecciara_gs",
+      "name": "Pista delle Aquile — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 107,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 237,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 237,
+          "endS": 473,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 473,
+          "endS": 710,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "brecciara_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 157,
+          "lengthM": 38,
+          "heightM": 0.74
+        },
+        {
+          "id": "brecciara_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 513,
+          "lengthM": 42,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 402,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 402,
+          "endS": 710,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1755,
+          "headingDeg": 10,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 114,
+          "elevationM": 1712,
+          "headingDeg": 356,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 194,
+          "elevationM": 1686,
+          "headingDeg": 351,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -5
+        },
+        {
+          "s": 304,
+          "elevationM": 1656,
+          "headingDeg": 337,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 398,
+          "elevationM": 1631,
+          "headingDeg": 331,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 518,
+          "elevationM": 1595,
+          "headingDeg": 326,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 598,
+          "elevationM": 1572,
+          "headingDeg": 317,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 710,
+          "elevationM": 1540,
+          "headingDeg": 332,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "brecciara_sl",
+      "name": "Brecciara — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 125,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 125,
+          "endS": 250,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 250,
+          "endS": 375,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "brecciara_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 211,
+          "lengthM": 33,
+          "heightM": 0.7
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 160,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 160,
+          "endS": 375,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1670,
+          "headingDeg": 15,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 67,
+          "elevationM": 1646,
+          "headingDeg": 11,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 156,
+          "elevationM": 1613,
+          "headingDeg": 24,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 219,
+          "elevationM": 1594,
+          "headingDeg": 18,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 296,
+          "elevationM": 1567,
+          "headingDeg": 28,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 375,
+          "elevationM": 1540,
+          "headingDeg": 19,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

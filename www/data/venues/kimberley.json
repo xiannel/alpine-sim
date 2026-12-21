@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "id": "kimberley",
+  "name": "Kimberley Alpine Resort — Dreadnaught",
+  "country": "CAN",
+  "region": "British Columbia",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "COC",
+  "circuit": "NAC",
+  "baseAltitudeM": 1270,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.22,
+    "flatLightRisk": 0.26
+  },
+  "courses": [
+    {
+      "id": "dreadnaught_dh",
+      "name": "Dreadnaught — Nor-Am Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 528,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 660,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 660,
+          "endS": 1320,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1320,
+          "endS": 1980,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 1980,
+          "endS": 2640,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "dreadnaught_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 585,
+          "lengthM": 37,
+          "heightM": 0.7
+        },
+        {
+          "id": "dreadnaught_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 791,
+          "lengthM": 35,
+          "heightM": 0.89
+        },
+        {
+          "id": "dreadnaught_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1165,
+          "lengthM": 33,
+          "heightM": 0.56
+        },
+        {
+          "id": "dreadnaught_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1470,
+          "lengthM": 35,
+          "heightM": 1.25
+        },
+        {
+          "id": "dreadnaught_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2093,
+          "lengthM": 36,
+          "heightM": 0.9
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 950,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 950,
+          "endS": 1901,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1901,
+          "endS": 2640,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1930,
+          "headingDeg": 110,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 194,
+          "elevationM": 1874,
+          "headingDeg": 104,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 382,
+          "elevationM": 1823,
+          "headingDeg": 118,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 599,
+          "elevationM": 1756,
+          "headingDeg": 114,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 817,
+          "elevationM": 1714,
+          "headingDeg": 128,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 6
+        },
+        {
+          "s": 1020,
+          "elevationM": 1671,
+          "headingDeg": 137,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 1210,
+          "elevationM": 1631,
+          "headingDeg": 121,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 1415,
+          "elevationM": 1587,
+          "headingDeg": 104,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 1630,
+          "elevationM": 1543,
+          "headingDeg": 110,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 1835,
+          "elevationM": 1477,
+          "headingDeg": 98,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 2021,
+          "elevationM": 1421,
+          "headingDeg": 116,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 2215,
+          "elevationM": 1370,
+          "headingDeg": 101,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 2453,
+          "elevationM": 1318,
+          "headingDeg": 118,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 2640,
+          "elevationM": 1270,
+          "headingDeg": 128,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "dreadnaught_sg",
+      "name": "Dreadnaught — Nor-Am Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 338,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 470,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 470,
+          "endS": 940,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 940,
+          "endS": 1410,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1410,
+          "endS": 1880,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "dreadnaught_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 710,
+          "lengthM": 36,
+          "heightM": 0.92
+        },
+        {
+          "id": "dreadnaught_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1042,
+          "lengthM": 38,
+          "heightM": 0.64
+        },
+        {
+          "id": "dreadnaught_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1300,
+          "lengthM": 34,
+          "heightM": 1.04
+        },
+        {
+          "id": "dreadnaught_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1501,
+          "lengthM": 34,
+          "heightM": 0.71
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 963,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 963,
+          "endS": 1880,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1740,
+          "headingDeg": 115,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 226,
+          "elevationM": 1676,
+          "headingDeg": 90,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 440,
+          "elevationM": 1611,
+          "headingDeg": 80,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 613,
+          "elevationM": 1564,
+          "headingDeg": 95,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 7
+        },
+        {
+          "s": 824,
+          "elevationM": 1509,
+          "headingDeg": 115,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 8
+        },
+        {
+          "s": 1060,
+          "elevationM": 1460,
+          "headingDeg": 92,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 1227,
+          "elevationM": 1410,
+          "headingDeg": 118,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 1459,
+          "elevationM": 1344,
+          "headingDeg": 133,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -7
+        },
+        {
+          "s": 1673,
+          "elevationM": 1306,
+          "headingDeg": 138,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 8
+        },
+        {
+          "s": 1880,
+          "elevationM": 1270,
+          "headingDeg": 109,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

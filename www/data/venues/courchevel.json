@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "id": "courchevel",
+  "name": "Courchevel — L'Éclipse (Le Praz)",
+  "country": "FRA",
+  "region": "Savoie",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1290,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    2030
+  ],
+  "isWscHost": true,
+  "wscYears": [
+    2023
+  ],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.25,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "eclipse_dh",
+      "name": "L'Éclipse — Downhill (2030 OWG)",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 736,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 736,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 736,
+          "endS": 1472,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1472,
+          "endS": 2208,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 2208,
+          "endS": 2944,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2944,
+          "endS": 3680,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "eclipse_dh_feat_1",
+          "name": "Saut du Zenith",
+          "type": "jump",
+          "centerS": 810,
+          "lengthM": 38,
+          "heightM": 1.28
+        },
+        {
+          "id": "eclipse_dh_feat_2",
+          "name": "Mur des Braves",
+          "type": "roller",
+          "centerS": 1987,
+          "lengthM": 34,
+          "heightM": 0.8
+        },
+        {
+          "id": "eclipse_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2254,
+          "lengthM": 42,
+          "heightM": 0.63
+        },
+        {
+          "id": "eclipse_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2733,
+          "lengthM": 45,
+          "heightM": 1.22
+        },
+        {
+          "id": "eclipse_dh_feat_3",
+          "name": "Saut des Jockeys",
+          "type": "jump",
+          "centerS": 3018,
+          "lengthM": 38,
+          "heightM": 1.2
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1325,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1325,
+          "endS": 2650,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2650,
+          "endS": 3680,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2235,
+          "headingDeg": 335,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 272,
+          "elevationM": 2153,
+          "headingDeg": 348,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 540,
+          "elevationM": 2065,
+          "headingDeg": 5,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -9
+        },
+        {
+          "s": 887,
+          "elevationM": 1950,
+          "headingDeg": 28,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 1168,
+          "elevationM": 1879,
+          "headingDeg": 44,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": 5
+        },
+        {
+          "s": 1386,
+          "elevationM": 1825,
+          "headingDeg": 37,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 13
+        },
+        {
+          "s": 1675,
+          "elevationM": 1747,
+          "headingDeg": 58,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": 10
+        },
+        {
+          "s": 1997,
+          "elevationM": 1698,
+          "headingDeg": 84,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": 2
+        },
+        {
+          "s": 2235,
+          "elevationM": 1655,
+          "headingDeg": 62,
+          "widthLeftM": 15,
+          "widthRightM": 17,
+          "camberDeg": -9
+        },
+        {
+          "s": 2584,
+          "elevationM": 1560,
+          "headingDeg": 80,
+          "widthLeftM": 17,
+          "widthRightM": 15,
+          "camberDeg": 7
+        },
+        {
+          "s": 2863,
+          "elevationM": 1477,
+          "headingDeg": 107,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -8
+        },
+        {
+          "s": 3090,
+          "elevationM": 1409,
+          "headingDeg": 82,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 3400,
+          "elevationM": 1352,
+          "headingDeg": 93,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -13
+        },
+        {
+          "s": 3680,
+          "elevationM": 1290,
+          "headingDeg": 83,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "eclipse_sg",
+      "name": "L'Éclipse — Super-G (2030 OWG)",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 430,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 598,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 598,
+          "endS": 1195,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1195,
+          "endS": 1793,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1793,
+          "endS": 2390,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "eclipse_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 734,
+          "lengthM": 40,
+          "heightM": 0.64
+        },
+        {
+          "id": "eclipse_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1189,
+          "lengthM": 30,
+          "heightM": 0.7
+        },
+        {
+          "id": "eclipse_sg_feat_1",
+          "name": "Saut des Jockeys",
+          "type": "jump",
+          "centerS": 1721,
+          "lengthM": 38,
+          "heightM": 1.12
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1238,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1238,
+          "endS": 2390,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1900,
+          "headingDeg": 340,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 239,
+          "elevationM": 1827,
+          "headingDeg": 320,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 497,
+          "elevationM": 1746,
+          "headingDeg": 350,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 802,
+          "elevationM": 1652,
+          "headingDeg": 344,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -3
+        },
+        {
+          "s": 1041,
+          "elevationM": 1600,
+          "headingDeg": 330,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 1332,
+          "elevationM": 1540,
+          "headingDeg": 314,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 1603,
+          "elevationM": 1464,
+          "headingDeg": 291,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 1895,
+          "elevationM": 1385,
+          "headingDeg": 309,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 7
+        },
+        {
+          "s": 2137,
+          "elevationM": 1340,
+          "headingDeg": 290,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 2390,
+          "elevationM": 1290,
+          "headingDeg": 278,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

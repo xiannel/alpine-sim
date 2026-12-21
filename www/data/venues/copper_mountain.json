@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "id": "copper_mountain",
+  "name": "Copper Mountain — Speed Center",
+  "country": "USA",
+  "region": "Colorado",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 2980,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -8,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "copper_speed_dh",
+      "name": "Copper Speed Center — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 668,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 835,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 835,
+          "endS": 1670,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1670,
+          "endS": 2505,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 2505,
+          "endS": 3340,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "copper_speed_dh_feat_1",
+          "name": "Upper Bowl Jump",
+          "type": "jump",
+          "centerS": 935,
+          "lengthM": 38,
+          "heightM": 0.95
+        },
+        {
+          "id": "copper_speed_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1357,
+          "lengthM": 29,
+          "heightM": 0.65
+        },
+        {
+          "id": "copper_speed_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1766,
+          "lengthM": 28,
+          "heightM": 0.5
+        },
+        {
+          "id": "copper_speed_dh_feat_2",
+          "name": "Andy’s Encore Jump",
+          "type": "jump",
+          "centerS": 2405,
+          "lengthM": 38,
+          "heightM": 1.05
+        },
+        {
+          "id": "copper_speed_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2692,
+          "lengthM": 38,
+          "heightM": 1.2
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1202,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1202,
+          "endS": 2405,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2405,
+          "endS": 3340,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3820,
+          "headingDeg": 25,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 227,
+          "elevationM": 3757,
+          "headingDeg": 31,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 489,
+          "elevationM": 3682,
+          "headingDeg": 15,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 791,
+          "elevationM": 3589,
+          "headingDeg": 23,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 1035,
+          "elevationM": 3536,
+          "headingDeg": 14,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 1320,
+          "elevationM": 3482,
+          "headingDeg": 9,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 1550,
+          "elevationM": 3436,
+          "headingDeg": 358,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 1781,
+          "elevationM": 3384,
+          "headingDeg": 344,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 2044,
+          "elevationM": 3330,
+          "headingDeg": 351,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 2342,
+          "elevationM": 3250,
+          "headingDeg": 357,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 2579,
+          "elevationM": 3182,
+          "headingDeg": 15,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 2851,
+          "elevationM": 3101,
+          "headingDeg": 0,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 3055,
+          "elevationM": 3053,
+          "headingDeg": 347,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 3340,
+          "elevationM": 2980,
+          "headingDeg": 342,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "copper_speed_sg",
+      "name": "Copper Speed Center — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 405,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 563,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Long Gliding Flats",
+          "startS": 563,
+          "endS": 1125,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "sg3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1125,
+          "endS": 1688,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "sg4",
+          "name": "Finish Schuss",
+          "startS": 1688,
+          "endS": 2250,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "copper_speed_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 727,
+          "lengthM": 43,
+          "heightM": 1.19
+        },
+        {
+          "id": "copper_speed_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1096,
+          "lengthM": 33,
+          "heightM": 0.73
+        },
+        {
+          "id": "copper_speed_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1577,
+          "lengthM": 41,
+          "heightM": 1.04
+        },
+        {
+          "id": "copper_speed_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1802,
+          "lengthM": 38,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1278,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1278,
+          "endS": 2250,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3550,
+          "headingDeg": 30,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 215,
+          "elevationM": 3492,
+          "headingDeg": 25,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 500,
+          "elevationM": 3395,
+          "headingDeg": 39,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 759,
+          "elevationM": 3345,
+          "headingDeg": 27,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 994,
+          "elevationM": 3297,
+          "headingDeg": 35,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1222,
+          "elevationM": 3252,
+          "headingDeg": 23,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 1526,
+          "elevationM": 3169,
+          "headingDeg": 11,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 1723,
+          "elevationM": 3118,
+          "headingDeg": 18,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 2005,
+          "elevationM": 3037,
+          "headingDeg": 29,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 2250,
+          "elevationM": 2980,
+          "headingDeg": 14,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "rosis_run_gs",
+      "name": "Rosi's Run — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 189,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 420,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 420,
+          "endS": 840,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 840,
+          "endS": 1260,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "rosis_run_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 333,
+          "lengthM": 36,
+          "heightM": 0.72
+        },
+        {
+          "id": "rosis_run_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 536,
+          "lengthM": 29,
+          "heightM": 0.65
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 634,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 634,
+          "endS": 1260,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3360,
+          "headingDeg": 20,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 183,
+          "elevationM": 3298,
+          "headingDeg": 15,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 338,
+          "elevationM": 3248,
+          "headingDeg": 8,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 527,
+          "elevationM": 3194,
+          "headingDeg": 19,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": -4
+        },
+        {
+          "s": 739,
+          "elevationM": 3147,
+          "headingDeg": 27,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 907,
+          "elevationM": 3100,
+          "headingDeg": 38,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1102,
+          "elevationM": 3032,
+          "headingDeg": 28,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 1260,
+          "elevationM": 2980,
+          "headingDeg": 43,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

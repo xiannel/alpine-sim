@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "levi",
+  "name": "Levi — Levi Black",
+  "country": "FIN",
+  "region": "Lapland",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 248,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -9,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.22,
+    "flatLightRisk": 0.48
+  },
+  "courses": [
+    {
+      "id": "levi_black_sl",
+      "name": "Levi Black — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 185,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 185,
+          "endS": 370,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 370,
+          "endS": 555,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "levi_black_sl_feat_1",
+          "name": "Black Pitch Lip",
+          "type": "roller",
+          "centerS": 233,
+          "lengthM": 34,
+          "heightM": 0.62
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 259,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 259,
+          "endS": 555,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 438,
+          "headingDeg": 210,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 97,
+          "elevationM": 407,
+          "headingDeg": 205,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 212,
+          "elevationM": 366,
+          "headingDeg": 194,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 345,
+          "elevationM": 313,
+          "headingDeg": 203,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 457,
+          "elevationM": 271,
+          "headingDeg": 215,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 555,
+          "elevationM": 248,
+          "headingDeg": 222,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

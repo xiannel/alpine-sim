@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "id": "st_anton",
+  "name": "St. Anton am Arlberg — Karl Schranz",
+  "country": "AUT",
+  "region": "Tyrol",
+  "macroRegion": "ALPS",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 1320,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": true,
+  "wscYears": [
+    2001
+  ],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "karl_schranz_dh",
+      "name": "Karl Schranz — EC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 624,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 624,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 624,
+          "endS": 1248,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1248,
+          "endS": 1872,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1872,
+          "endS": 2496,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2496,
+          "endS": 3120,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "karl_schranz_dh_feat_1",
+          "name": "Eisfall Jump",
+          "type": "jump",
+          "centerS": 874,
+          "lengthM": 38,
+          "heightM": 1.15
+        },
+        {
+          "id": "karl_schranz_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1781,
+          "lengthM": 38,
+          "heightM": 0.58
+        },
+        {
+          "id": "karl_schranz_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 2029,
+          "lengthM": 38,
+          "heightM": 0.62
+        },
+        {
+          "id": "karl_schranz_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2268,
+          "lengthM": 43,
+          "heightM": 0.96
+        },
+        {
+          "id": "karl_schranz_dh_feat_2",
+          "name": "Fang Finish Jump",
+          "type": "jump",
+          "centerS": 2558,
+          "lengthM": 38,
+          "heightM": 1
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1123,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1123,
+          "endS": 2246,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2246,
+          "endS": 3120,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2100,
+          "headingDeg": 145,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 267,
+          "elevationM": 2028,
+          "headingDeg": 118,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 456,
+          "elevationM": 1970,
+          "headingDeg": 95,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 747,
+          "elevationM": 1872,
+          "headingDeg": 79,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 931,
+          "elevationM": 1820,
+          "headingDeg": 63,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 1213,
+          "elevationM": 1753,
+          "headingDeg": 74,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 1436,
+          "elevationM": 1689,
+          "headingDeg": 49,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 1691,
+          "elevationM": 1645,
+          "headingDeg": 74,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 1943,
+          "elevationM": 1603,
+          "headingDeg": 67,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 2182,
+          "elevationM": 1537,
+          "headingDeg": 57,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 2426,
+          "elevationM": 1475,
+          "headingDeg": 69,
+          "widthLeftM": 16,
+          "widthRightM": 15,
+          "camberDeg": -1
+        },
+        {
+          "s": 2645,
+          "elevationM": 1412,
+          "headingDeg": 50,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 2865,
+          "elevationM": 1372,
+          "headingDeg": 35,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 3120,
+          "elevationM": 1320,
+          "headingDeg": 13,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "karl_schranz_sg",
+      "name": "Karl Schranz — EC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 367,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 510,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 510,
+          "endS": 1020,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1020,
+          "endS": 1530,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1530,
+          "endS": 2040,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "karl_schranz_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 588,
+          "lengthM": 39,
+          "heightM": 0.84
+        },
+        {
+          "id": "karl_schranz_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 927,
+          "lengthM": 29,
+          "heightM": 0.47
+        },
+        {
+          "id": "karl_schranz_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1183,
+          "lengthM": 40,
+          "heightM": 0.73
+        },
+        {
+          "id": "karl_schranz_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1377,
+          "lengthM": 44,
+          "heightM": 0.84
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1187,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1187,
+          "endS": 2040,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1830,
+          "headingDeg": 150,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 242,
+          "elevationM": 1766,
+          "headingDeg": 159,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 444,
+          "elevationM": 1702,
+          "headingDeg": 137,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -6
+        },
+        {
+          "s": 673,
+          "elevationM": 1631,
+          "headingDeg": 119,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 7
+        },
+        {
+          "s": 875,
+          "elevationM": 1591,
+          "headingDeg": 138,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 6
+        },
+        {
+          "s": 1146,
+          "elevationM": 1537,
+          "headingDeg": 127,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 1351,
+          "elevationM": 1475,
+          "headingDeg": 139,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -9
+        },
+        {
+          "s": 1600,
+          "elevationM": 1400,
+          "headingDeg": 144,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 1825,
+          "elevationM": 1362,
+          "headingDeg": 172,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 2040,
+          "elevationM": 1320,
+          "headingDeg": 147,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

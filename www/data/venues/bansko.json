@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 1,
+  "id": "bansko",
+  "name": "Bansko — Banderitsa (Marc Girardelli)",
+  "country": "BUL",
+  "region": "Pirin",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1620,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "tomba_dh",
+      "name": "Marc Girardelli — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 464,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 464,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 464,
+          "endS": 928,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 928,
+          "endS": 1392,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1392,
+          "endS": 1856,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 1856,
+          "endS": 2320,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "tomba_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 628,
+          "lengthM": 44,
+          "heightM": 1.21
+        },
+        {
+          "id": "tomba_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1119,
+          "lengthM": 37,
+          "heightM": 0.89
+        },
+        {
+          "id": "tomba_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1466,
+          "lengthM": 41,
+          "heightM": 0.53
+        },
+        {
+          "id": "tomba_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1682,
+          "lengthM": 44,
+          "heightM": 1.24
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 835,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 835,
+          "endS": 1670,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1670,
+          "endS": 2320,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2200,
+          "headingDeg": 10,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 170,
+          "elevationM": 2152,
+          "headingDeg": 14,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -1
+        },
+        {
+          "s": 366,
+          "elevationM": 2100,
+          "headingDeg": 354,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 549,
+          "elevationM": 2047,
+          "headingDeg": 11,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 8
+        },
+        {
+          "s": 701,
+          "elevationM": 2004,
+          "headingDeg": 22,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 869,
+          "elevationM": 1958,
+          "headingDeg": 1,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -9
+        },
+        {
+          "s": 1069,
+          "elevationM": 1904,
+          "headingDeg": 28,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 1266,
+          "elevationM": 1870,
+          "headingDeg": 43,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 1415,
+          "elevationM": 1849,
+          "headingDeg": 63,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 1622,
+          "elevationM": 1796,
+          "headingDeg": 49,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 1780,
+          "elevationM": 1757,
+          "headingDeg": 66,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 1938,
+          "elevationM": 1715,
+          "headingDeg": 81,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 2141,
+          "elevationM": 1658,
+          "headingDeg": 63,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 2320,
+          "elevationM": 1620,
+          "headingDeg": 58,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "tomba_sg",
+      "name": "Banderitsa — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 317,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 440,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 440,
+          "endS": 880,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 880,
+          "endS": 1320,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1320,
+          "endS": 1760,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "tomba_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 419,
+          "lengthM": 32,
+          "heightM": 0.5
+        },
+        {
+          "id": "tomba_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 690,
+          "lengthM": 34,
+          "heightM": 0.98
+        },
+        {
+          "id": "tomba_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1004,
+          "lengthM": 38,
+          "heightM": 0.53
+        },
+        {
+          "id": "tomba_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1334,
+          "lengthM": 44,
+          "heightM": 0.98
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 979,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 979,
+          "endS": 1760,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2060,
+          "headingDeg": 15,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 188,
+          "elevationM": 2003,
+          "headingDeg": 7,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 394,
+          "elevationM": 1942,
+          "headingDeg": 32,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 562,
+          "elevationM": 1890,
+          "headingDeg": 15,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 766,
+          "elevationM": 1847,
+          "headingDeg": 23,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 974,
+          "elevationM": 1804,
+          "headingDeg": 353,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 1181,
+          "elevationM": 1745,
+          "headingDeg": 340,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 1396,
+          "elevationM": 1688,
+          "headingDeg": 318,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 1591,
+          "elevationM": 1649,
+          "headingDeg": 304,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 1760,
+          "elevationM": 1620,
+          "headingDeg": 274,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "tomba_gs",
+      "name": "Alberto Tomba — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 169,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 375,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 375,
+          "endS": 750,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 750,
+          "endS": 1125,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "tomba_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 289,
+          "lengthM": 31,
+          "heightM": 0.75
+        },
+        {
+          "id": "tomba_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 491,
+          "lengthM": 38,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 590,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 590,
+          "endS": 1125,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1960,
+          "headingDeg": 15,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 157,
+          "elevationM": 1917,
+          "headingDeg": 26,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 337,
+          "elevationM": 1866,
+          "headingDeg": 37,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 495,
+          "elevationM": 1809,
+          "headingDeg": 43,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 625,
+          "elevationM": 1762,
+          "headingDeg": 33,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 823,
+          "elevationM": 1690,
+          "headingDeg": 25,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 963,
+          "elevationM": 1657,
+          "headingDeg": 16,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 1125,
+          "elevationM": 1620,
+          "headingDeg": 28,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "gurgl",
+  "name": "Gurgl — Kirchenkar",
+  "country": "AUT",
+  "region": "Tyrol",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 2265,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.32,
+    "flatLightRisk": 0.35
+  },
+  "courses": [
+    {
+      "id": "kirchenkar_sl",
+      "name": "Kirchenkar — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 202,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 202,
+          "endS": 403,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 403,
+          "endS": 605,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "kirchenkar_sl_feat_1",
+          "name": "Kirchenkar Rollover",
+          "type": "roller",
+          "centerS": 303,
+          "lengthM": 34,
+          "heightM": 0.6
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 355,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 355,
+          "endS": 605,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2475,
+          "headingDeg": 285,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 117,
+          "elevationM": 2442,
+          "headingDeg": 274,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 244,
+          "elevationM": 2391,
+          "headingDeg": 285,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 365,
+          "elevationM": 2341,
+          "headingDeg": 279,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 479,
+          "elevationM": 2299,
+          "headingDeg": 269,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 605,
+          "elevationM": 2265,
+          "headingDeg": 282,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

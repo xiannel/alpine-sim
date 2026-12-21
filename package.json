@@ -9,7 +9,9 @@
     "test:engine": "node scripts/test-engine.js",
     "test:physics": "node scripts/test-physics.js",
     "test:models": "node scripts/test-models.js",
-    "test:race": "node scripts/test-race.js"
+    "test:race": "node scripts/test-race.js",
+    "build:venues": "node scripts/build-venues.js",
+    "test:venues": "node scripts/test-venues.js"
   },
   "dependencies": {
     "@capacitor/android": "^8.7.1",

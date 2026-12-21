@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "savognin",
+  "name": "Savognin — Tigignas",
+  "country": "SUI",
+  "region": "Graubünden",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1600,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.2,
+    "flatLightRisk": 0.2
+  },
+  "courses": [
+    {
+      "id": "tigignas_gs",
+      "name": "Somtgant — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 119,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 263,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 263,
+          "endS": 527,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 527,
+          "endS": 790,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "tigignas_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 238,
+          "lengthM": 29,
+          "heightM": 0.54
+        },
+        {
+          "id": "tigignas_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 547,
+          "lengthM": 38,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 446,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 446,
+          "endS": 790,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1840,
+          "headingDeg": 75,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 101,
+          "elevationM": 1809,
+          "headingDeg": 70,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 241,
+          "elevationM": 1764,
+          "headingDeg": 76,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 341,
+          "elevationM": 1735,
+          "headingDeg": 80,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 444,
+          "elevationM": 1703,
+          "headingDeg": 86,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 551,
+          "elevationM": 1670,
+          "headingDeg": 102,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 664,
+          "elevationM": 1635,
+          "headingDeg": 107,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 790,
+          "elevationM": 1600,
+          "headingDeg": 95,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "tigignas_sl",
+      "name": "Tigignas — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 135,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 135,
+          "endS": 270,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 270,
+          "endS": 405,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "tigignas_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 220,
+          "lengthM": 38,
+          "heightM": 0.69
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 177,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 177,
+          "endS": 405,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1740,
+          "headingDeg": 80,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 75,
+          "elevationM": 1714,
+          "headingDeg": 88,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 153,
+          "elevationM": 1685,
+          "headingDeg": 76,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 250,
+          "elevationM": 1650,
+          "headingDeg": 88,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 326,
+          "elevationM": 1623,
+          "headingDeg": 82,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 405,
+          "elevationM": 1600,
+          "headingDeg": 86,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

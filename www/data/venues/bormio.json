@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "id": "bormio",
+  "name": "Bormio — Stelvio",
+  "country": "ITA",
+  "region": "Lombardy",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1245,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    2026
+  ],
+  "isWscHost": true,
+  "wscYears": [
+    1985,
+    2005
+  ],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.25,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "stelvio_dh",
+      "name": "Stelvio — Men's Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 764,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 764,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 764,
+          "endS": 1528,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1528,
+          "endS": 2292,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 2292,
+          "endS": 3056,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 3056,
+          "endS": 3820,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "stelvio_dh_feat_1",
+          "name": "Salto della Rocca",
+          "type": "jump",
+          "centerS": 688,
+          "lengthM": 38,
+          "heightM": 1.25
+        },
+        {
+          "id": "stelvio_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1677,
+          "lengthM": 32,
+          "heightM": 0.46
+        },
+        {
+          "id": "stelvio_dh_feat_2",
+          "name": "Carcentina Traverse",
+          "type": "roller",
+          "centerS": 2063,
+          "lengthM": 34,
+          "heightM": 0.85
+        },
+        {
+          "id": "stelvio_dh_feat_3",
+          "name": "San Pietro Jump",
+          "type": "jump",
+          "centerS": 2980,
+          "lengthM": 38,
+          "heightM": 1.38
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1375,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1375,
+          "endS": 2750,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2750,
+          "endS": 3820,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2255,
+          "headingDeg": 350,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 306,
+          "elevationM": 2163,
+          "headingDeg": 13,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 13
+        },
+        {
+          "s": 594,
+          "elevationM": 2081,
+          "headingDeg": 350,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 13
+        },
+        {
+          "s": 879,
+          "elevationM": 2001,
+          "headingDeg": 324,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 1204,
+          "elevationM": 1906,
+          "headingDeg": 351,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -12
+        },
+        {
+          "s": 1487,
+          "elevationM": 1829,
+          "headingDeg": 17,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 1803,
+          "elevationM": 1736,
+          "headingDeg": 7,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 11
+        },
+        {
+          "s": 2060,
+          "elevationM": 1690,
+          "headingDeg": 354,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 11
+        },
+        {
+          "s": 2345,
+          "elevationM": 1640,
+          "headingDeg": 359,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 6
+        },
+        {
+          "s": 2637,
+          "elevationM": 1561,
+          "headingDeg": 355,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 2943,
+          "elevationM": 1465,
+          "headingDeg": 335,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 3205,
+          "elevationM": 1393,
+          "headingDeg": 354,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 3492,
+          "elevationM": 1312,
+          "headingDeg": 18,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 3820,
+          "elevationM": 1245,
+          "headingDeg": 351,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "stelvio_sg",
+      "name": "Stelvio — Men's Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 436,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 605,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 605,
+          "endS": 1210,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1210,
+          "endS": 1815,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1815,
+          "endS": 2420,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "stelvio_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 536,
+          "lengthM": 30,
+          "heightM": 0.63
+        },
+        {
+          "id": "stelvio_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 957,
+          "lengthM": 34,
+          "heightM": 0.59
+        },
+        {
+          "id": "stelvio_sg_feat_1",
+          "name": "San Pietro Jump",
+          "type": "jump",
+          "centerS": 1597,
+          "lengthM": 38,
+          "heightM": 1.22
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1274,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1274,
+          "endS": 2420,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1865,
+          "headingDeg": 352,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 274,
+          "elevationM": 1780,
+          "headingDeg": 8,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 1
+        },
+        {
+          "s": 549,
+          "elevationM": 1697,
+          "headingDeg": 340,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -1
+        },
+        {
+          "s": 773,
+          "elevationM": 1626,
+          "headingDeg": 344,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 6
+        },
+        {
+          "s": 1078,
+          "elevationM": 1557,
+          "headingDeg": 318,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 1346,
+          "elevationM": 1498,
+          "headingDeg": 311,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 1613,
+          "elevationM": 1416,
+          "headingDeg": 292,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 8
+        },
+        {
+          "s": 1875,
+          "elevationM": 1337,
+          "headingDeg": 273,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -5
+        },
+        {
+          "s": 2148,
+          "elevationM": 1290,
+          "headingDeg": 246,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 2420,
+          "elevationM": 1245,
+          "headingDeg": 224,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "waterville_valley",
+  "name": "Waterville Valley — Mount Tecumseh",
+  "country": "USA",
+  "region": "New Hampshire",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 600,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "bobbys_run_sg",
+      "name": "Bobby's Run — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 230,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 427,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 427,
+          "endS": 853,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 853,
+          "endS": 1280,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "bobbys_run_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 382,
+          "lengthM": 39,
+          "heightM": 0.48
+        },
+        {
+          "id": "bobbys_run_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 655,
+          "lengthM": 41,
+          "heightM": 0.93
+        },
+        {
+          "id": "bobbys_run_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 978,
+          "lengthM": 40,
+          "heightM": 0.6
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 544,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 544,
+          "endS": 1280,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 920,
+          "headingDeg": 115,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 134,
+          "elevationM": 883,
+          "headingDeg": 107,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 279,
+          "elevationM": 843,
+          "headingDeg": 86,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 441,
+          "elevationM": 800,
+          "headingDeg": 103,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 584,
+          "elevationM": 770,
+          "headingDeg": 84,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 707,
+          "elevationM": 739,
+          "headingDeg": 102,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 866,
+          "elevationM": 699,
+          "headingDeg": 118,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 977,
+          "elevationM": 671,
+          "headingDeg": 102,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1145,
+          "elevationM": 632,
+          "headingDeg": 96,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 1280,
+          "elevationM": 600,
+          "headingDeg": 114,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "bobbys_run_gs",
+      "name": "Bobby's Run — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 119,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 263,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 263,
+          "endS": 527,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 527,
+          "endS": 790,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "bobbys_run_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 268,
+          "lengthM": 33,
+          "heightM": 0.67
+        },
+        {
+          "id": "bobbys_run_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 546,
+          "lengthM": 37,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 427,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 427,
+          "endS": 790,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 840,
+          "headingDeg": 120,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 101,
+          "elevationM": 811,
+          "headingDeg": 137,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 231,
+          "elevationM": 769,
+          "headingDeg": 123,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 354,
+          "elevationM": 732,
+          "headingDeg": 136,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 463,
+          "elevationM": 703,
+          "headingDeg": 151,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 555,
+          "elevationM": 674,
+          "headingDeg": 161,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 687,
+          "elevationM": 631,
+          "headingDeg": 145,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 790,
+          "elevationM": 600,
+          "headingDeg": 154,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "world_cup_sl",
+      "name": "Lower Exhibition — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 135,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 135,
+          "endS": 270,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 270,
+          "endS": 405,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "world_cup_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 263,
+          "lengthM": 35,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 194,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 194,
+          "endS": 405,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 740,
+          "headingDeg": 120,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 70,
+          "elevationM": 712,
+          "headingDeg": 113,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 155,
+          "elevationM": 683,
+          "headingDeg": 118,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 248,
+          "elevationM": 654,
+          "headingDeg": 123,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 327,
+          "elevationM": 628,
+          "headingDeg": 110,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 405,
+          "elevationM": 600,
+          "headingDeg": 105,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

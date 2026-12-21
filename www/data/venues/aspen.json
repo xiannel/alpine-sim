@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "id": "aspen",
+  "name": "Aspen Mountain — Ruthie's Run",
+  "country": "USA",
+  "region": "Colorado",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "COC",
+  "circuit": "NAC",
+  "baseAltitudeM": 2430,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": true,
+  "wscYears": [
+    1950
+  ],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.18
+  },
+  "courses": [
+    {
+      "id": "ruthies_dh",
+      "name": "Ruthie's Run — Nor-Am Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 608,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 608,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 608,
+          "endS": 1216,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1216,
+          "endS": 1824,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1824,
+          "endS": 2432,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2432,
+          "endS": 3040,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "ruthies_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 829,
+          "lengthM": 34,
+          "heightM": 0.64
+        },
+        {
+          "id": "ruthies_dh_feat_1",
+          "name": "Aztec Pitch Jump",
+          "type": "jump",
+          "centerS": 1034,
+          "lengthM": 38,
+          "heightM": 1.15
+        },
+        {
+          "id": "ruthies_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1308,
+          "lengthM": 36,
+          "heightM": 0.5
+        },
+        {
+          "id": "ruthies_dh_feat_2",
+          "name": "Spring Pitch Jump",
+          "type": "jump",
+          "centerS": 2371,
+          "lengthM": 38,
+          "heightM": 1.02
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1094,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1094,
+          "endS": 2189,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2189,
+          "endS": 3040,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3190,
+          "headingDeg": 350,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 260,
+          "elevationM": 3110,
+          "headingDeg": 10,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 1
+        },
+        {
+          "s": 437,
+          "elevationM": 3052,
+          "headingDeg": 3,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 680,
+          "elevationM": 2988,
+          "headingDeg": 344,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 965,
+          "elevationM": 2917,
+          "headingDeg": 335,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 1186,
+          "elevationM": 2864,
+          "headingDeg": 355,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 1424,
+          "elevationM": 2795,
+          "headingDeg": 344,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 1652,
+          "elevationM": 2759,
+          "headingDeg": 329,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 7
+        },
+        {
+          "s": 1872,
+          "elevationM": 2721,
+          "headingDeg": 340,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 7
+        },
+        {
+          "s": 2119,
+          "elevationM": 2661,
+          "headingDeg": 323,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 2311,
+          "elevationM": 2607,
+          "headingDeg": 336,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 2569,
+          "elevationM": 2535,
+          "headingDeg": 321,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 2775,
+          "elevationM": 2483,
+          "headingDeg": 310,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 3040,
+          "elevationM": 2430,
+          "headingDeg": 318,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "strawpile_sl",
+      "name": "Strawpile — Nor-Am Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 188,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 188,
+          "endS": 377,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 377,
+          "endS": 565,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "strawpile_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 196,
+          "lengthM": 42,
+          "heightM": 0.61
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 333,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 333,
+          "endS": 565,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2625,
+          "headingDeg": 355,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 98,
+          "elevationM": 2597,
+          "headingDeg": 349,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 217,
+          "elevationM": 2552,
+          "headingDeg": 344,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 349,
+          "elevationM": 2495,
+          "headingDeg": 332,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 458,
+          "elevationM": 2454,
+          "headingDeg": 338,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 565,
+          "elevationM": 2430,
+          "headingDeg": 331,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

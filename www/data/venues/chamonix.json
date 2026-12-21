@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "id": "chamonix",
+  "name": "Chamonix — Les Houches",
+  "country": "FRA",
+  "region": "Haute-Savoie",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1001,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1924
+  ],
+  "isWscHost": true,
+  "wscYears": [
+    1937,
+    1962
+  ],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "verte_houches_dh",
+      "name": "La Verte des Houches — Men's Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 668,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 668,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 668,
+          "endS": 1336,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1336,
+          "endS": 2004,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 2004,
+          "endS": 2672,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2672,
+          "endS": 3340,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "verte_houches_dh_feat_1",
+          "name": "Cassure Jump",
+          "type": "jump",
+          "centerS": 1202,
+          "lengthM": 38,
+          "heightM": 1.18
+        },
+        {
+          "id": "verte_houches_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 2204,
+          "lengthM": 39,
+          "heightM": 0.53
+        },
+        {
+          "id": "verte_houches_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2419,
+          "lengthM": 36,
+          "heightM": 0.55
+        },
+        {
+          "id": "verte_houches_dh_feat_2",
+          "name": "Goulet Finish Jump",
+          "type": "jump",
+          "centerS": 2672,
+          "lengthM": 38,
+          "heightM": 1.08
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1202,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1202,
+          "endS": 2405,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2405,
+          "endS": 3340,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1871,
+          "headingDeg": 45,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 267,
+          "elevationM": 1791,
+          "headingDeg": 36,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 9
+        },
+        {
+          "s": 500,
+          "elevationM": 1719,
+          "headingDeg": 40,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 751,
+          "elevationM": 1640,
+          "headingDeg": 45,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 1010,
+          "elevationM": 1570,
+          "headingDeg": 21,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 1305,
+          "elevationM": 1481,
+          "headingDeg": 30,
+          "widthLeftM": 15,
+          "widthRightM": 17,
+          "camberDeg": 2
+        },
+        {
+          "s": 1530,
+          "elevationM": 1411,
+          "headingDeg": 19,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 1778,
+          "elevationM": 1364,
+          "headingDeg": 10,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 7
+        },
+        {
+          "s": 2032,
+          "elevationM": 1321,
+          "headingDeg": 33,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 2290,
+          "elevationM": 1279,
+          "headingDeg": 13,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 2594,
+          "elevationM": 1180,
+          "headingDeg": 30,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 2835,
+          "elevationM": 1112,
+          "headingDeg": 51,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 3119,
+          "elevationM": 1055,
+          "headingDeg": 26,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 3340,
+          "elevationM": 1001,
+          "headingDeg": 53,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "verte_houches_sl",
+      "name": "La Verte des Houches — Men's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 195,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 195,
+          "endS": 390,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 390,
+          "endS": 585,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "verte_houches_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 150,
+          "lengthM": 38,
+          "heightM": 0.73
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 300,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 300,
+          "endS": 585,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1205,
+          "headingDeg": 40,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 124,
+          "elevationM": 1155,
+          "headingDeg": 52,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 232,
+          "elevationM": 1118,
+          "headingDeg": 40,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 336,
+          "elevationM": 1095,
+          "headingDeg": 53,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 462,
+          "elevationM": 1044,
+          "headingDeg": 43,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 585,
+          "elevationM": 1001,
+          "headingDeg": 54,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

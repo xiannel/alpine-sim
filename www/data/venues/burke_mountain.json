@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "id": "burke_mountain",
+  "name": "Burke Mountain — Dipper Doodle",
+  "country": "USA",
+  "region": "Vermont",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "COC",
+  "circuit": "NAC",
+  "baseAltitudeM": 460,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "burke_sg",
+      "name": "Dipper Doodle — Nor-Am Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 302,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 420,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 420,
+          "endS": 840,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 840,
+          "endS": 1260,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1260,
+          "endS": 1680,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "burke_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 396,
+          "lengthM": 35,
+          "heightM": 0.61
+        },
+        {
+          "id": "burke_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 593,
+          "lengthM": 41,
+          "heightM": 1.13
+        },
+        {
+          "id": "burke_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1077,
+          "lengthM": 35,
+          "heightM": 1.03
+        },
+        {
+          "id": "burke_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1298,
+          "lengthM": 36,
+          "heightM": 0.45
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 935,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 935,
+          "endS": 1680,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 880,
+          "headingDeg": 325,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 182,
+          "elevationM": 828,
+          "headingDeg": 331,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 381,
+          "elevationM": 769,
+          "headingDeg": 306,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 6
+        },
+        {
+          "s": 580,
+          "elevationM": 715,
+          "headingDeg": 326,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 738,
+          "elevationM": 680,
+          "headingDeg": 331,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -9
+        },
+        {
+          "s": 941,
+          "elevationM": 630,
+          "headingDeg": 322,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -7
+        },
+        {
+          "s": 1142,
+          "elevationM": 570,
+          "headingDeg": 351,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 1290,
+          "elevationM": 530,
+          "headingDeg": 16,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": -7
+        },
+        {
+          "s": 1515,
+          "elevationM": 492,
+          "headingDeg": 44,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -9
+        },
+        {
+          "s": 1680,
+          "elevationM": 460,
+          "headingDeg": 19,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "burke_gs",
+      "name": "Warren's Way — Nor-Am Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 173,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 385,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 385,
+          "endS": 770,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 770,
+          "endS": 1155,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "burke_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 466,
+          "lengthM": 41,
+          "heightM": 0.77
+        },
+        {
+          "id": "burke_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 725,
+          "lengthM": 29,
+          "heightM": 0.67
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 665,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 665,
+          "endS": 1155,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 810,
+          "headingDeg": 330,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 172,
+          "elevationM": 765,
+          "headingDeg": 335,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 351,
+          "elevationM": 717,
+          "headingDeg": 343,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 504,
+          "elevationM": 664,
+          "headingDeg": 359,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -5
+        },
+        {
+          "s": 646,
+          "elevationM": 606,
+          "headingDeg": 345,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -6
+        },
+        {
+          "s": 821,
+          "elevationM": 538,
+          "headingDeg": 339,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 1006,
+          "elevationM": 499,
+          "headingDeg": 323,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 1155,
+          "elevationM": 460,
+          "headingDeg": 336,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "burke_sl",
+      "name": "Dipper Arena — Nor-Am Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 183,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 183,
+          "endS": 367,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 367,
+          "endS": 550,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "burke_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 202,
+          "lengthM": 30,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 320,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 320,
+          "endS": 550,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 650,
+          "headingDeg": 335,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 106,
+          "elevationM": 616,
+          "headingDeg": 340,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 229,
+          "elevationM": 566,
+          "headingDeg": 336,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 334,
+          "elevationM": 524,
+          "headingDeg": 344,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 427,
+          "elevationM": 491,
+          "headingDeg": 331,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 550,
+          "elevationM": 460,
+          "headingDeg": 325,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

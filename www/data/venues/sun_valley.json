@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "id": "sun_valley",
+  "name": "Sun Valley — Bald Mountain",
+  "country": "USA",
+  "region": "Idaho",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1785,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.16
+  },
+  "courses": [
+    {
+      "id": "challenger_dh",
+      "name": "Challenger — Downhill (WC Finals)",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 700,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 700,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 700,
+          "endS": 1400,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1400,
+          "endS": 2100,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 2100,
+          "endS": 2800,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2800,
+          "endS": 3500,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "challenger_dh_feat_1",
+          "name": "Warm Springs Jump",
+          "type": "jump",
+          "centerS": 1120,
+          "lengthM": 38,
+          "heightM": 1.12
+        },
+        {
+          "id": "challenger_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1604,
+          "lengthM": 34,
+          "heightM": 0.68
+        },
+        {
+          "id": "challenger_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2588,
+          "lengthM": 40,
+          "heightM": 0.56
+        },
+        {
+          "id": "challenger_dh_feat_2",
+          "name": "Challenger Finish Jump",
+          "type": "jump",
+          "centerS": 2800,
+          "lengthM": 38,
+          "heightM": 1.05
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1260,
+          "surface": "granular_salted",
+          "roughness": 0.22
+        },
+        {
+          "startS": 1260,
+          "endS": 2520,
+          "surface": "hard_packed",
+          "roughness": 0.18
+        },
+        {
+          "startS": 2520,
+          "endS": 3500,
+          "surface": "granular_salted",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2670,
+          "headingDeg": 70,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 268,
+          "elevationM": 2591,
+          "headingDeg": 80,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 549,
+          "elevationM": 2499,
+          "headingDeg": 90,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 773,
+          "elevationM": 2430,
+          "headingDeg": 109,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 2
+        },
+        {
+          "s": 1056,
+          "elevationM": 2362,
+          "headingDeg": 115,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": -3
+        },
+        {
+          "s": 1353,
+          "elevationM": 2281,
+          "headingDeg": 134,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 1585,
+          "elevationM": 2213,
+          "headingDeg": 108,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -4
+        },
+        {
+          "s": 1865,
+          "elevationM": 2162,
+          "headingDeg": 89,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 2172,
+          "elevationM": 2117,
+          "headingDeg": 114,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 2402,
+          "elevationM": 2045,
+          "headingDeg": 91,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 2691,
+          "elevationM": 1972,
+          "headingDeg": 82,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 2981,
+          "elevationM": 1896,
+          "headingDeg": 109,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 3254,
+          "elevationM": 1837,
+          "headingDeg": 97,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 3500,
+          "elevationM": 1785,
+          "headingDeg": 72,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "challenger_sg",
+      "name": "Challenger — Super-G (WC Finals)",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 434,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 603,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 603,
+          "endS": 1205,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1205,
+          "endS": 1808,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1808,
+          "endS": 2410,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "challenger_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 762,
+          "lengthM": 35,
+          "heightM": 1.18
+        },
+        {
+          "id": "challenger_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1101,
+          "lengthM": 29,
+          "heightM": 0.49
+        },
+        {
+          "id": "challenger_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1297,
+          "lengthM": 35,
+          "heightM": 0.63
+        },
+        {
+          "id": "challenger_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1811,
+          "lengthM": 43,
+          "heightM": 1.18
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1405,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 1405,
+          "endS": 2410,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2395,
+          "headingDeg": 75,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 245,
+          "elevationM": 2328,
+          "headingDeg": 45,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 9
+        },
+        {
+          "s": 504,
+          "elevationM": 2252,
+          "headingDeg": 18,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 835,
+          "elevationM": 2155,
+          "headingDeg": 42,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 1076,
+          "elevationM": 2105,
+          "headingDeg": 62,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": 7
+        },
+        {
+          "s": 1327,
+          "elevationM": 2047,
+          "headingDeg": 90,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 8
+        },
+        {
+          "s": 1627,
+          "elevationM": 1959,
+          "headingDeg": 83,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 1884,
+          "elevationM": 1884,
+          "headingDeg": 89,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 2120,
+          "elevationM": 1839,
+          "headingDeg": 71,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 2410,
+          "elevationM": 1785,
+          "headingDeg": 97,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "greyhawk_gs",
+      "name": "Greyhawk — Giant Slalom (WC Finals)",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 197,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 437,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 437,
+          "endS": 873,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 873,
+          "endS": 1310,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "greyhawk_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 349,
+          "lengthM": 36,
+          "heightM": 0.74
+        },
+        {
+          "id": "greyhawk_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 991,
+          "lengthM": 32,
+          "heightM": 0.71
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 563,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 563,
+          "endS": 1310,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2185,
+          "headingDeg": 80,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 205,
+          "elevationM": 2132,
+          "headingDeg": 65,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 383,
+          "elevationM": 2086,
+          "headingDeg": 78,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 566,
+          "elevationM": 2012,
+          "headingDeg": 83,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 2
+        },
+        {
+          "s": 737,
+          "elevationM": 1948,
+          "headingDeg": 94,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 938,
+          "elevationM": 1865,
+          "headingDeg": 88,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 1107,
+          "elevationM": 1827,
+          "headingDeg": 93,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 2
+        },
+        {
+          "s": 1310,
+          "elevationM": 1785,
+          "headingDeg": 79,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "greyhawk_sl",
+      "name": "Greyhawk — Slalom (WC Finals)",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 193,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 193,
+          "endS": 387,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 387,
+          "endS": 580,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "greyhawk_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 256,
+          "lengthM": 35,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 335,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 335,
+          "endS": 580,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1985,
+          "headingDeg": 80,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 107,
+          "elevationM": 1942,
+          "headingDeg": 93,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 240,
+          "elevationM": 1902,
+          "headingDeg": 105,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 334,
+          "elevationM": 1880,
+          "headingDeg": 100,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 473,
+          "elevationM": 1826,
+          "headingDeg": 96,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 580,
+          "elevationM": 1785,
+          "headingDeg": 105,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

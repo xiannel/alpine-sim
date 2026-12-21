@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "cardrona",
+  "name": "Cardrona Alpine Resort — Wanaka",
+  "country": "NZL",
+  "region": "Otago",
+  "macroRegion": "OCEANIA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1640,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.26
+  },
+  "courses": [
+    {
+      "id": "cardrona_gs",
+      "name": "McDougall’s — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 111,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 247,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 247,
+          "endS": 493,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 493,
+          "endS": 740,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "cardrona_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 335,
+          "lengthM": 36,
+          "heightM": 0.68
+        },
+        {
+          "id": "cardrona_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 576,
+          "lengthM": 29,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 370,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 370,
+          "endS": 740,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1865,
+          "headingDeg": 95,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 115,
+          "elevationM": 1822,
+          "headingDeg": 100,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 210,
+          "elevationM": 1792,
+          "headingDeg": 96,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 314,
+          "elevationM": 1762,
+          "headingDeg": 80,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 429,
+          "elevationM": 1731,
+          "headingDeg": 67,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 514,
+          "elevationM": 1706,
+          "headingDeg": 73,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 649,
+          "elevationM": 1669,
+          "headingDeg": 83,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 740,
+          "elevationM": 1640,
+          "headingDeg": 76,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "cardrona_sl",
+      "name": "Race Course — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 130,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 130,
+          "endS": 260,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 260,
+          "endS": 390,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "cardrona_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 188,
+          "lengthM": 35,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 204,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 204,
+          "endS": 390,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1775,
+          "headingDeg": 100,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 68,
+          "elevationM": 1749,
+          "headingDeg": 110,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 149,
+          "elevationM": 1720,
+          "headingDeg": 104,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 226,
+          "elevationM": 1697,
+          "headingDeg": 95,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 302,
+          "elevationM": 1672,
+          "headingDeg": 107,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 390,
+          "elevationM": 1640,
+          "headingDeg": 96,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

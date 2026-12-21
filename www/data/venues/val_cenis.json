@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "id": "val_cenis",
+  "name": "Val Cenis — Lanslevillard",
+  "country": "FRA",
+  "region": "Savoie",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1480,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "val_cenis_dh",
+      "name": "Michèle Jacot — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 448,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 448,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 448,
+          "endS": 896,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 896,
+          "endS": 1344,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1344,
+          "endS": 1792,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 1792,
+          "endS": 2240,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "val_cenis_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 685,
+          "lengthM": 43,
+          "heightM": 0.88
+        },
+        {
+          "id": "val_cenis_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 898,
+          "lengthM": 30,
+          "heightM": 0.5
+        },
+        {
+          "id": "val_cenis_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1232,
+          "lengthM": 36,
+          "heightM": 1.26
+        },
+        {
+          "id": "val_cenis_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1429,
+          "lengthM": 39,
+          "heightM": 0.56
+        },
+        {
+          "id": "val_cenis_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1717,
+          "lengthM": 44,
+          "heightM": 0.89
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 806,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 806,
+          "endS": 1613,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1613,
+          "endS": 2240,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2040,
+          "headingDeg": 340,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 189,
+          "elevationM": 1979,
+          "headingDeg": 358,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 8
+        },
+        {
+          "s": 330,
+          "elevationM": 1934,
+          "headingDeg": 352,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 3
+        },
+        {
+          "s": 523,
+          "elevationM": 1873,
+          "headingDeg": 329,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 666,
+          "elevationM": 1837,
+          "headingDeg": 303,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 846,
+          "elevationM": 1785,
+          "headingDeg": 328,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": 2
+        },
+        {
+          "s": 1057,
+          "elevationM": 1737,
+          "headingDeg": 335,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 1187,
+          "elevationM": 1718,
+          "headingDeg": 317,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 1373,
+          "elevationM": 1691,
+          "headingDeg": 309,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 1568,
+          "elevationM": 1643,
+          "headingDeg": 327,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": 8
+        },
+        {
+          "s": 1710,
+          "elevationM": 1605,
+          "headingDeg": 314,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 1878,
+          "elevationM": 1562,
+          "headingDeg": 329,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 2046,
+          "elevationM": 1516,
+          "headingDeg": 324,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -9
+        },
+        {
+          "s": 2240,
+          "elevationM": 1480,
+          "headingDeg": 301,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "val_cenis_sg",
+      "name": "Michèle Jacot — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 310,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 430,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 430,
+          "endS": 860,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 860,
+          "endS": 1290,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1290,
+          "endS": 1720,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "val_cenis_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 641,
+          "lengthM": 35,
+          "heightM": 1.15
+        },
+        {
+          "id": "val_cenis_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 935,
+          "lengthM": 36,
+          "heightM": 0.58
+        },
+        {
+          "id": "val_cenis_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1133,
+          "lengthM": 43,
+          "heightM": 1.28
+        },
+        {
+          "id": "val_cenis_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1367,
+          "lengthM": 30,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 842,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 842,
+          "endS": 1720,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1910,
+          "headingDeg": 345,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 173,
+          "elevationM": 1856,
+          "headingDeg": 6,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 392,
+          "elevationM": 1795,
+          "headingDeg": 358,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 562,
+          "elevationM": 1744,
+          "headingDeg": 328,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 7
+        },
+        {
+          "s": 740,
+          "elevationM": 1701,
+          "headingDeg": 301,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 934,
+          "elevationM": 1660,
+          "headingDeg": 310,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 1156,
+          "elevationM": 1599,
+          "headingDeg": 335,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 1319,
+          "elevationM": 1555,
+          "headingDeg": 0,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": -9
+        },
+        {
+          "s": 1520,
+          "elevationM": 1517,
+          "headingDeg": 27,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 7
+        },
+        {
+          "s": 1720,
+          "elevationM": 1480,
+          "headingDeg": 18,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "val_cenis_gs",
+      "name": "Stade Lanslevillard — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 158,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 352,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 352,
+          "endS": 703,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 703,
+          "endS": 1055,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "val_cenis_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 427,
+          "lengthM": 38,
+          "heightM": 0.54
+        },
+        {
+          "id": "val_cenis_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 682,
+          "lengthM": 40,
+          "heightM": 0.52
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 488,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 488,
+          "endS": 1055,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1800,
+          "headingDeg": 345,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 130,
+          "elevationM": 1756,
+          "headingDeg": 330,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 284,
+          "elevationM": 1701,
+          "headingDeg": 316,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 433,
+          "elevationM": 1663,
+          "headingDeg": 324,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 586,
+          "elevationM": 1631,
+          "headingDeg": 308,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 760,
+          "elevationM": 1578,
+          "headingDeg": 314,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 916,
+          "elevationM": 1525,
+          "headingDeg": 305,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 1055,
+          "elevationM": 1480,
+          "headingDeg": 316,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

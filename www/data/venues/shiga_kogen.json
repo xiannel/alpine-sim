@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "id": "shiga_kogen",
+  "name": "Shiga Kogen — Higashidateyama",
+  "country": "JPN",
+  "region": "Nagano",
+  "macroRegion": "ASIA",
+  "tier": "COC",
+  "circuit": "FEC",
+  "baseAltitudeM": 1550,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1998
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "packed_powder",
+    "windRisk": 0.22,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "higashidate_sg",
+      "name": "Higashidateyama — FEC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "packed_powder",
+      "nightRace": false,
+      "reserveStartS": 310,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 430,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 430,
+          "endS": 860,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 860,
+          "endS": 1290,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1290,
+          "endS": 1720,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "higashidate_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 632,
+          "lengthM": 37,
+          "heightM": 0.93
+        },
+        {
+          "id": "higashidate_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 968,
+          "lengthM": 35,
+          "heightM": 0.54
+        },
+        {
+          "id": "higashidate_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1170,
+          "lengthM": 44,
+          "heightM": 0.83
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 830,
+          "surface": "hard_packed",
+          "roughness": 0.12
+        },
+        {
+          "startS": 830,
+          "endS": 1720,
+          "surface": "packed_powder",
+          "roughness": 0.17
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1980,
+          "headingDeg": 245,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 168,
+          "elevationM": 1929,
+          "headingDeg": 267,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 360,
+          "elevationM": 1870,
+          "headingDeg": 261,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 560,
+          "elevationM": 1815,
+          "headingDeg": 243,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 776,
+          "elevationM": 1773,
+          "headingDeg": 264,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 3
+        },
+        {
+          "s": 932,
+          "elevationM": 1735,
+          "headingDeg": 286,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": -8
+        },
+        {
+          "s": 1121,
+          "elevationM": 1684,
+          "headingDeg": 267,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 1319,
+          "elevationM": 1627,
+          "headingDeg": 275,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -2
+        },
+        {
+          "s": 1526,
+          "elevationM": 1589,
+          "headingDeg": 253,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 1720,
+          "elevationM": 1550,
+          "headingDeg": 268,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "higashidate_gs",
+      "name": "Olympic Course — FEC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "packed_powder",
+      "nightRace": false,
+      "reserveStartS": 181,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 402,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 402,
+          "endS": 803,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 803,
+          "endS": 1205,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "higashidate_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 548,
+          "lengthM": 32,
+          "heightM": 0.64
+        },
+        {
+          "id": "higashidate_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 774,
+          "lengthM": 39,
+          "heightM": 0.65
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 645,
+          "surface": "hard_packed",
+          "roughness": 0.12
+        },
+        {
+          "startS": 645,
+          "endS": 1205,
+          "surface": "packed_powder",
+          "roughness": 0.17
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1915,
+          "headingDeg": 250,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 154,
+          "elevationM": 1874,
+          "headingDeg": 244,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 341,
+          "elevationM": 1821,
+          "headingDeg": 254,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 497,
+          "elevationM": 1768,
+          "headingDeg": 246,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 2
+        },
+        {
+          "s": 703,
+          "elevationM": 1690,
+          "headingDeg": 239,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 6
+        },
+        {
+          "s": 884,
+          "elevationM": 1628,
+          "headingDeg": 234,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 1019,
+          "elevationM": 1598,
+          "headingDeg": 250,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 1205,
+          "elevationM": 1550,
+          "headingDeg": 241,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "yakebitai_sl",
+      "name": "Yakebitaiyama — FEC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "packed_powder",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 183,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 183,
+          "endS": 367,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 367,
+          "endS": 550,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "yakebitai_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 165,
+          "lengthM": 32,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 324,
+          "surface": "hard_packed",
+          "roughness": 0.12
+        },
+        {
+          "startS": 324,
+          "endS": 550,
+          "surface": "packed_powder",
+          "roughness": 0.17
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1740,
+          "headingDeg": 255,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 113,
+          "elevationM": 1690,
+          "headingDeg": 248,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 205,
+          "elevationM": 1663,
+          "headingDeg": 258,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 344,
+          "elevationM": 1625,
+          "headingDeg": 271,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 451,
+          "elevationM": 1584,
+          "headingDeg": 265,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 550,
+          "elevationM": 1550,
+          "headingDeg": 270,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

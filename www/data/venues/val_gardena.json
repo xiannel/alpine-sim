@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "id": "val_gardena",
+  "name": "Val Gardena / Gröden — Saslong",
+  "country": "ITA",
+  "region": "South Tyrol",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1410,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": true,
+  "wscYears": [
+    1970,
+    2031
+  ],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "saslong_dh",
+      "name": "Saslong — Men's Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 689,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 862,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 862,
+          "endS": 1723,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1723,
+          "endS": 2585,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 2585,
+          "endS": 3446,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "saslong_dh_feat_1",
+          "name": "Sochers Jump",
+          "type": "jump",
+          "centerS": 862,
+          "lengthM": 38,
+          "heightM": 1.05
+        },
+        {
+          "id": "saslong_dh_feat_2",
+          "name": "Camel Humps (Kamelbuckel)",
+          "type": "jump",
+          "centerS": 1792,
+          "lengthM": 38,
+          "heightM": 1.38
+        },
+        {
+          "id": "saslong_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2129,
+          "lengthM": 35,
+          "heightM": 0.72
+        },
+        {
+          "id": "saslong_dh_feat_3",
+          "name": "Ciaslat Waves",
+          "type": "roller",
+          "centerS": 2619,
+          "lengthM": 34,
+          "heightM": 0.82
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1241,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1241,
+          "endS": 2481,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2481,
+          "endS": 3446,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2249,
+          "headingDeg": 295,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 301,
+          "elevationM": 2166,
+          "headingDeg": 306,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 509,
+          "elevationM": 2105,
+          "headingDeg": 294,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 770,
+          "elevationM": 2030,
+          "headingDeg": 299,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 1029,
+          "elevationM": 1974,
+          "headingDeg": 317,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1351,
+          "elevationM": 1913,
+          "headingDeg": 325,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 6
+        },
+        {
+          "s": 1572,
+          "elevationM": 1869,
+          "headingDeg": 313,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 1877,
+          "elevationM": 1803,
+          "headingDeg": 305,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 2145,
+          "elevationM": 1728,
+          "headingDeg": 289,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 2411,
+          "elevationM": 1660,
+          "headingDeg": 305,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 2660,
+          "elevationM": 1598,
+          "headingDeg": 293,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 2903,
+          "elevationM": 1534,
+          "headingDeg": 302,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 3178,
+          "elevationM": 1474,
+          "headingDeg": 312,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 3446,
+          "elevationM": 1410,
+          "headingDeg": 323,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "saslong_sg",
+      "name": "Saslong — Men's Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 421,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 585,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Long Gliding Flats",
+          "startS": 585,
+          "endS": 1170,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "sg3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1170,
+          "endS": 1755,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "sg4",
+          "name": "Finish Schuss",
+          "startS": 1755,
+          "endS": 2340,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "saslong_sg_feat_1",
+          "name": "Camel Humps",
+          "type": "jump",
+          "centerS": 889,
+          "lengthM": 38,
+          "heightM": 1.15
+        },
+        {
+          "id": "saslong_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1130,
+          "lengthM": 32,
+          "heightM": 0.49
+        },
+        {
+          "id": "saslong_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1385,
+          "lengthM": 35,
+          "heightM": 0.53
+        },
+        {
+          "id": "saslong_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1789,
+          "lengthM": 39,
+          "heightM": 0.93
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1402,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1402,
+          "endS": 2340,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2000,
+          "headingDeg": 290,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 229,
+          "elevationM": 1935,
+          "headingDeg": 278,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 520,
+          "elevationM": 1857,
+          "headingDeg": 291,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 778,
+          "elevationM": 1801,
+          "headingDeg": 305,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 1068,
+          "elevationM": 1743,
+          "headingDeg": 289,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 1325,
+          "elevationM": 1696,
+          "headingDeg": 294,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 1555,
+          "elevationM": 1627,
+          "headingDeg": 285,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 1808,
+          "elevationM": 1549,
+          "headingDeg": 296,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -5
+        },
+        {
+          "s": 2056,
+          "elevationM": 1473,
+          "headingDeg": 310,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 2340,
+          "elevationM": 1410,
+          "headingDeg": 295,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "ciampinoi_gs",
+      "name": "Ciampinoi — Giant Slalom (WSC 2031)",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 197,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 437,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 437,
+          "endS": 873,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 873,
+          "endS": 1310,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ciampinoi_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 673,
+          "lengthM": 29,
+          "heightM": 0.66
+        },
+        {
+          "id": "ciampinoi_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 956,
+          "lengthM": 41,
+          "heightM": 0.6
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 688,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 688,
+          "endS": 1310,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1810,
+          "headingDeg": 305,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 192,
+          "elevationM": 1746,
+          "headingDeg": 317,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 368,
+          "elevationM": 1682,
+          "headingDeg": 312,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 574,
+          "elevationM": 1630,
+          "headingDeg": 326,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 727,
+          "elevationM": 1591,
+          "headingDeg": 314,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 952,
+          "elevationM": 1521,
+          "headingDeg": 300,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 1108,
+          "elevationM": 1467,
+          "headingDeg": 305,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -5
+        },
+        {
+          "s": 1310,
+          "elevationM": 1410,
+          "headingDeg": 293,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

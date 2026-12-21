@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "zinal",
+  "name": "Zinal — Sorebois",
+  "country": "SUI",
+  "region": "Valais",
+  "macroRegion": "ALPS",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 2120,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "sorebois_gs",
+      "name": "Sorebois — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 183,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 407,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 407,
+          "endS": 813,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 813,
+          "endS": 1220,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sorebois_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 460,
+          "lengthM": 33,
+          "heightM": 0.6
+        },
+        {
+          "id": "sorebois_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 709,
+          "lengthM": 30,
+          "heightM": 0.7
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 645,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 645,
+          "endS": 1220,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2490,
+          "headingDeg": 35,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 181,
+          "elevationM": 2437,
+          "headingDeg": 28,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 353,
+          "elevationM": 2389,
+          "headingDeg": 44,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 6
+        },
+        {
+          "s": 525,
+          "elevationM": 2327,
+          "headingDeg": 34,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 6
+        },
+        {
+          "s": 713,
+          "elevationM": 2255,
+          "headingDeg": 38,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 875,
+          "elevationM": 2192,
+          "headingDeg": 26,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 1064,
+          "elevationM": 2154,
+          "headingDeg": 38,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 1220,
+          "elevationM": 2120,
+          "headingDeg": 28,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "sorebois_sl",
+      "name": "Sorebois — EC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 183,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 183,
+          "endS": 367,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 367,
+          "endS": 550,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sorebois_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 401,
+          "lengthM": 39,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 279,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 279,
+          "endS": 550,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2310,
+          "headingDeg": 40,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 118,
+          "elevationM": 2260,
+          "headingDeg": 47,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 232,
+          "elevationM": 2230,
+          "headingDeg": 37,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 324,
+          "elevationM": 2208,
+          "headingDeg": 27,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 438,
+          "elevationM": 2162,
+          "headingDeg": 39,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 550,
+          "elevationM": 2120,
+          "headingDeg": 45,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

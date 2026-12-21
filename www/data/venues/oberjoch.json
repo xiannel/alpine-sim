@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "oberjoch",
+  "name": "Oberjoch — ATA Trainingszentrum",
+  "country": "GER",
+  "region": "Bavaria",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1140,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.22,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "ata_gs",
+      "name": "ATA Standard — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 144,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 320,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 320,
+          "endS": 640,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 640,
+          "endS": 960,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ata_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 374,
+          "lengthM": 32,
+          "heightM": 0.72
+        },
+        {
+          "id": "ata_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 743,
+          "lengthM": 35,
+          "heightM": 0.73
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 506,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 506,
+          "endS": 960,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1430,
+          "headingDeg": 300,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 130,
+          "elevationM": 1384,
+          "headingDeg": 287,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 257,
+          "elevationM": 1344,
+          "headingDeg": 292,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 423,
+          "elevationM": 1301,
+          "headingDeg": 299,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 539,
+          "elevationM": 1274,
+          "headingDeg": 294,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 677,
+          "elevationM": 1232,
+          "headingDeg": 311,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 810,
+          "elevationM": 1187,
+          "headingDeg": 315,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 960,
+          "elevationM": 1140,
+          "headingDeg": 331,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "ata_sl",
+      "name": "ATA Standard — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 160,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 160,
+          "endS": 320,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 320,
+          "endS": 480,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ata_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 327,
+          "lengthM": 39,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 259,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 259,
+          "endS": 480,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1305,
+          "headingDeg": 305,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 106,
+          "elevationM": 1269,
+          "headingDeg": 296,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 195,
+          "elevationM": 1234,
+          "headingDeg": 289,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 279,
+          "elevationM": 1203,
+          "headingDeg": 300,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 381,
+          "elevationM": 1166,
+          "headingDeg": 309,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 480,
+          "elevationM": 1140,
+          "headingDeg": 305,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

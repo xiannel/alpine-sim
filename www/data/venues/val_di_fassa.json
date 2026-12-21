@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "id": "val_di_fassa",
+  "name": "Val di Fassa — Passo San Pellegrino",
+  "country": "ITA",
+  "region": "Trentino",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1700,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.25
+  },
+  "courses": [
+    {
+      "id": "la_volata_dh",
+      "name": "La VolatA — Women's Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 630,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 630,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 630,
+          "endS": 1260,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1260,
+          "endS": 1890,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1890,
+          "endS": 2520,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2520,
+          "endS": 3150,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "la_volata_dh_feat_1",
+          "name": "Col Margherita Wall",
+          "type": "jump",
+          "centerS": 819,
+          "lengthM": 38,
+          "heightM": 1.05
+        },
+        {
+          "id": "la_volata_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1066,
+          "lengthM": 37,
+          "heightM": 0.68
+        },
+        {
+          "id": "la_volata_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1363,
+          "lengthM": 30,
+          "heightM": 0.65
+        },
+        {
+          "id": "la_volata_dh_feat_2",
+          "name": "Muro Manzoni",
+          "type": "jump",
+          "centerS": 2142,
+          "lengthM": 38,
+          "heightM": 1.12
+        },
+        {
+          "id": "la_volata_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2488,
+          "lengthM": 37,
+          "heightM": 1.22
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1134,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1134,
+          "endS": 2268,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2268,
+          "endS": 3150,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2510,
+          "headingDeg": 35,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 249,
+          "elevationM": 2431,
+          "headingDeg": 55,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 509,
+          "elevationM": 2359,
+          "headingDeg": 41,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 712,
+          "elevationM": 2293,
+          "headingDeg": 25,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -6
+        },
+        {
+          "s": 949,
+          "elevationM": 2222,
+          "headingDeg": 12,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 1239,
+          "elevationM": 2139,
+          "headingDeg": 38,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 8
+        },
+        {
+          "s": 1451,
+          "elevationM": 2087,
+          "headingDeg": 63,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 1688,
+          "elevationM": 2044,
+          "headingDeg": 58,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 1960,
+          "elevationM": 2001,
+          "headingDeg": 33,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 2160,
+          "elevationM": 1951,
+          "headingDeg": 43,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -8
+        },
+        {
+          "s": 2439,
+          "elevationM": 1869,
+          "headingDeg": 28,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 2652,
+          "elevationM": 1804,
+          "headingDeg": 20,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 2939,
+          "elevationM": 1742,
+          "headingDeg": 12,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 6
+        },
+        {
+          "s": 3150,
+          "elevationM": 1700,
+          "headingDeg": 347,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "la_volata_sg",
+      "name": "La VolatA — Women's Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 428,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 595,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 595,
+          "endS": 1190,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1190,
+          "endS": 1785,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1785,
+          "endS": 2380,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "la_volata_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 539,
+          "lengthM": 32,
+          "heightM": 0.65
+        },
+        {
+          "id": "la_volata_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 771,
+          "lengthM": 45,
+          "heightM": 0.84
+        },
+        {
+          "id": "la_volata_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1685,
+          "lengthM": 44,
+          "heightM": 1.05
+        },
+        {
+          "id": "la_volata_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1912,
+          "lengthM": 33,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1062,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1062,
+          "endS": 2380,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2320,
+          "headingDeg": 40,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 239,
+          "elevationM": 2243,
+          "headingDeg": 15,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 552,
+          "elevationM": 2151,
+          "headingDeg": 357,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 5
+        },
+        {
+          "s": 827,
+          "elevationM": 2064,
+          "headingDeg": 347,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 1079,
+          "elevationM": 2003,
+          "headingDeg": 17,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1334,
+          "elevationM": 1946,
+          "headingDeg": 7,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -9
+        },
+        {
+          "s": 1568,
+          "elevationM": 1883,
+          "headingDeg": 357,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 9
+        },
+        {
+          "s": 1845,
+          "elevationM": 1803,
+          "headingDeg": 24,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 2139,
+          "elevationM": 1744,
+          "headingDeg": 5,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 2380,
+          "elevationM": 1700,
+          "headingDeg": 16,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "id": "mont_sainte_anne",
+  "name": "Mont-Sainte-Anne — La Crête",
+  "country": "CAN",
+  "region": "Quebec",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 185,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -9,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.26
+  },
+  "courses": [
+    {
+      "id": "la_crete_dh",
+      "name": "La Crête — ENL Junior Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 360,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 600,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Mid Forest Corridor",
+          "startS": 600,
+          "endS": 1200,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "dh3",
+          "name": "Club Finish Slope",
+          "startS": 1200,
+          "endS": 1800,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "la_crete_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 438,
+          "lengthM": 38,
+          "heightM": 0.69
+        },
+        {
+          "id": "la_crete_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 655,
+          "lengthM": 34,
+          "heightM": 0.75
+        },
+        {
+          "id": "la_crete_dh_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1112,
+          "lengthM": 35,
+          "heightM": 1.22
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 648,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 648,
+          "endS": 1296,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1296,
+          "endS": 1800,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 635,
+          "headingDeg": 185,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 138,
+          "elevationM": 601,
+          "headingDeg": 178,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -6
+        },
+        {
+          "s": 285,
+          "elevationM": 560,
+          "headingDeg": 183,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 405,
+          "elevationM": 528,
+          "headingDeg": 207,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 544,
+          "elevationM": 492,
+          "headingDeg": 199,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 692,
+          "elevationM": 454,
+          "headingDeg": 220,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 3
+        },
+        {
+          "s": 825,
+          "elevationM": 425,
+          "headingDeg": 214,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 986,
+          "elevationM": 390,
+          "headingDeg": 227,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 1120,
+          "elevationM": 357,
+          "headingDeg": 240,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 1247,
+          "elevationM": 326,
+          "headingDeg": 223,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -4
+        },
+        {
+          "s": 1377,
+          "elevationM": 293,
+          "headingDeg": 232,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 1520,
+          "elevationM": 254,
+          "headingDeg": 237,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 1658,
+          "elevationM": 218,
+          "headingDeg": 260,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": 7
+        },
+        {
+          "s": 1800,
+          "elevationM": 185,
+          "headingDeg": 239,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "la_crete_sg",
+      "name": "La Crête — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 238,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 440,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 440,
+          "endS": 880,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 880,
+          "endS": 1320,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "la_crete_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 307,
+          "lengthM": 33,
+          "heightM": 0.57
+        },
+        {
+          "id": "la_crete_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 544,
+          "lengthM": 41,
+          "heightM": 1.19
+        },
+        {
+          "id": "la_crete_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 913,
+          "lengthM": 29,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 639,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 639,
+          "endS": 1320,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 515,
+          "headingDeg": 190,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 138,
+          "elevationM": 476,
+          "headingDeg": 204,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 298,
+          "elevationM": 429,
+          "headingDeg": 184,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -1
+        },
+        {
+          "s": 430,
+          "elevationM": 396,
+          "headingDeg": 196,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 592,
+          "elevationM": 360,
+          "headingDeg": 205,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 6
+        },
+        {
+          "s": 723,
+          "elevationM": 331,
+          "headingDeg": 201,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 878,
+          "elevationM": 292,
+          "headingDeg": 220,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 1043,
+          "elevationM": 247,
+          "headingDeg": 238,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 1177,
+          "elevationM": 216,
+          "headingDeg": 219,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 4
+        },
+        {
+          "s": 1320,
+          "elevationM": 185,
+          "headingDeg": 238,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

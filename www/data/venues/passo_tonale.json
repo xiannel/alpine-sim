@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "passo_tonale",
+  "name": "Passo Tonale — Pista Paradiso",
+  "country": "ITA",
+  "region": "Lombardy",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1885,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.26
+  },
+  "courses": [
+    {
+      "id": "tonale_gs",
+      "name": "Alpe Alta — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 149,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 330,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 330,
+          "endS": 660,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 660,
+          "endS": 990,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "tonale_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 548,
+          "lengthM": 31,
+          "heightM": 0.53
+        },
+        {
+          "id": "tonale_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 760,
+          "lengthM": 31,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 451,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 451,
+          "endS": 990,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2185,
+          "headingDeg": 170,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 149,
+          "elevationM": 2133,
+          "headingDeg": 153,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 298,
+          "elevationM": 2084,
+          "headingDeg": 168,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 423,
+          "elevationM": 2051,
+          "headingDeg": 159,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 548,
+          "elevationM": 2021,
+          "headingDeg": 154,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 716,
+          "elevationM": 1969,
+          "headingDeg": 137,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 832,
+          "elevationM": 1929,
+          "headingDeg": 153,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 990,
+          "elevationM": 1885,
+          "headingDeg": 144,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "tonale_sl",
+      "name": "Alpe Alta — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 165,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 165,
+          "endS": 330,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 330,
+          "endS": 495,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "tonale_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 296,
+          "lengthM": 34,
+          "heightM": 0.49
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 256,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 256,
+          "endS": 495,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2055,
+          "headingDeg": 175,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 103,
+          "elevationM": 2012,
+          "headingDeg": 186,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 204,
+          "elevationM": 1978,
+          "headingDeg": 180,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 298,
+          "elevationM": 1957,
+          "headingDeg": 187,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 408,
+          "elevationM": 1916,
+          "headingDeg": 174,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 495,
+          "elevationM": 1885,
+          "headingDeg": 164,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

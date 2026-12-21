@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "sugadaira",
+  "name": "Sugadaira Kogen — Pine Beak",
+  "country": "JPN",
+  "region": "Nagano",
+  "macroRegion": "ASIA",
+  "tier": "COC",
+  "circuit": "FEC",
+  "baseAltitudeM": 1270,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.26
+  },
+  "courses": [
+    {
+      "id": "pine_beak_gs",
+      "name": "Omatsu — FEC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 159,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 353,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 353,
+          "endS": 707,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 707,
+          "endS": 1060,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pine_beak_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 236,
+          "lengthM": 42,
+          "heightM": 0.55
+        },
+        {
+          "id": "pine_beak_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 549,
+          "lengthM": 37,
+          "heightM": 0.66
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 605,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 605,
+          "endS": 1060,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1590,
+          "headingDeg": 280,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 139,
+          "elevationM": 1545,
+          "headingDeg": 274,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 304,
+          "elevationM": 1496,
+          "headingDeg": 286,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 4
+        },
+        {
+          "s": 435,
+          "elevationM": 1460,
+          "headingDeg": 298,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 622,
+          "elevationM": 1417,
+          "headingDeg": 281,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 768,
+          "elevationM": 1368,
+          "headingDeg": 286,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 927,
+          "elevationM": 1307,
+          "headingDeg": 272,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -4
+        },
+        {
+          "s": 1060,
+          "elevationM": 1270,
+          "headingDeg": 289,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "pine_beak_sl",
+      "name": "Omatsu — FEC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 173,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 173,
+          "endS": 347,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 347,
+          "endS": 520,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pine_beak_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 249,
+          "lengthM": 30,
+          "heightM": 0.77
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 310,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 310,
+          "endS": 520,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1450,
+          "headingDeg": 285,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 117,
+          "elevationM": 1399,
+          "headingDeg": 275,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 202,
+          "elevationM": 1374,
+          "headingDeg": 271,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 308,
+          "elevationM": 1348,
+          "headingDeg": 285,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 424,
+          "elevationM": 1302,
+          "headingDeg": 297,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 520,
+          "elevationM": 1270,
+          "headingDeg": 307,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

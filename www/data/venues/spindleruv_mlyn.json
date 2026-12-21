@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "spindleruv_mlyn",
+  "name": "Špindlerův Mlýn — Svatý Petr",
+  "country": "CZE",
+  "region": "Krkonoše",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 760,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "svaty_petr_gs",
+      "name": "Svatý Petr Black — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 152,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 337,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 337,
+          "endS": 673,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 673,
+          "endS": 1010,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "svaty_petr_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 327,
+          "lengthM": 32,
+          "heightM": 0.67
+        },
+        {
+          "id": "svaty_petr_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 767,
+          "lengthM": 33,
+          "heightM": 0.69
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 596,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 596,
+          "endS": 1010,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1065,
+          "headingDeg": 335,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 161,
+          "elevationM": 1020,
+          "headingDeg": 326,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 306,
+          "elevationM": 982,
+          "headingDeg": 342,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 444,
+          "elevationM": 932,
+          "headingDeg": 330,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 565,
+          "elevationM": 884,
+          "headingDeg": 317,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 720,
+          "elevationM": 826,
+          "headingDeg": 304,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 859,
+          "elevationM": 795,
+          "headingDeg": 315,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 1010,
+          "elevationM": 760,
+          "headingDeg": 308,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "svaty_petr_sl",
+      "name": "Svatý Petr Black — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 165,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 165,
+          "endS": 330,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 330,
+          "endS": 495,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "svaty_petr_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 356,
+          "lengthM": 41,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 213,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 213,
+          "endS": 495,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 930,
+          "headingDeg": 340,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 91,
+          "elevationM": 905,
+          "headingDeg": 345,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 193,
+          "elevationM": 866,
+          "headingDeg": 337,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 284,
+          "elevationM": 828,
+          "headingDeg": 345,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 394,
+          "elevationM": 782,
+          "headingDeg": 340,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 495,
+          "elevationM": 760,
+          "headingDeg": 349,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "id": "pyha",
+  "name": "Pyhätunturi — Polar Slope",
+  "country": "FIN",
+  "region": "Lapland",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 190,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -10,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.44
+  },
+  "courses": [
+    {
+      "id": "pyha_sg",
+      "name": "Polar Ridge — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 274,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 380,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Long Gliding Flats",
+          "startS": 380,
+          "endS": 760,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "sg3",
+          "name": "Rolling Speed Sweep",
+          "startS": 760,
+          "endS": 1140,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "sg4",
+          "name": "Finish Schuss",
+          "startS": 1140,
+          "endS": 1520,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "pyha_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 468,
+          "lengthM": 41,
+          "heightM": 1.12
+        },
+        {
+          "id": "pyha_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 824,
+          "lengthM": 34,
+          "heightM": 0.54
+        },
+        {
+          "id": "pyha_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1037,
+          "lengthM": 41,
+          "heightM": 1.04
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 867,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 867,
+          "endS": 1520,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 570,
+          "headingDeg": 15,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 180,
+          "elevationM": 522,
+          "headingDeg": 7,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 325,
+          "elevationM": 477,
+          "headingDeg": 351,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 490,
+          "elevationM": 444,
+          "headingDeg": 5,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 680,
+          "elevationM": 408,
+          "headingDeg": 350,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 840,
+          "elevationM": 373,
+          "headingDeg": 346,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 1006,
+          "elevationM": 324,
+          "headingDeg": 353,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 1197,
+          "elevationM": 270,
+          "headingDeg": 347,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 1346,
+          "elevationM": 229,
+          "headingDeg": 338,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 1520,
+          "elevationM": 190,
+          "headingDeg": 351,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "pyha_gs",
+      "name": "Piste Palander — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 139,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 308,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 308,
+          "endS": 617,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 617,
+          "endS": 925,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pyha_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 244,
+          "lengthM": 35,
+          "heightM": 0.66
+        },
+        {
+          "id": "pyha_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 507,
+          "lengthM": 28,
+          "heightM": 0.74
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 504,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 504,
+          "endS": 925,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 470,
+          "headingDeg": 20,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 130,
+          "elevationM": 439,
+          "headingDeg": 33,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 251,
+          "elevationM": 405,
+          "headingDeg": 24,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 412,
+          "elevationM": 343,
+          "headingDeg": 20,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 546,
+          "elevationM": 295,
+          "headingDeg": 30,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -6
+        },
+        {
+          "s": 674,
+          "elevationM": 248,
+          "headingDeg": 37,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 794,
+          "elevationM": 219,
+          "headingDeg": 27,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 925,
+          "elevationM": 190,
+          "headingDeg": 33,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "pyha_sl",
+      "name": "Piste Palander — FIS Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 155,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 155,
+          "endS": 310,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 310,
+          "endS": 465,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pyha_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 177,
+          "lengthM": 40,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 269,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 269,
+          "endS": 465,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 350,
+          "headingDeg": 20,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 84,
+          "elevationM": 319,
+          "headingDeg": 11,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 195,
+          "elevationM": 288,
+          "headingDeg": 22,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -1
+        },
+        {
+          "s": 269,
+          "elevationM": 267,
+          "headingDeg": 12,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 366,
+          "elevationM": 226,
+          "headingDeg": 21,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 465,
+          "elevationM": 190,
+          "headingDeg": 28,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

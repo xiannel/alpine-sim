@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "id": "sudelfeld",
+  "name": "Sudelfeld — Bayrischzell",
+  "country": "GER",
+  "region": "Bavaria",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1100,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "waldkopf_sg",
+      "name": "Waldkopf — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 281,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 390,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 390,
+          "endS": 780,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 780,
+          "endS": 1170,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1170,
+          "endS": 1560,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "waldkopf_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 506,
+          "lengthM": 42,
+          "heightM": 1.01
+        },
+        {
+          "id": "waldkopf_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 816,
+          "lengthM": 29,
+          "heightM": 0.48
+        },
+        {
+          "id": "waldkopf_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1008,
+          "lengthM": 44,
+          "heightM": 0.93
+        },
+        {
+          "id": "waldkopf_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1270,
+          "lengthM": 37,
+          "heightM": 0.62
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 722,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 722,
+          "endS": 1560,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1490,
+          "headingDeg": 45,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 170,
+          "elevationM": 1443,
+          "headingDeg": 57,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 360,
+          "elevationM": 1388,
+          "headingDeg": 82,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 524,
+          "elevationM": 1345,
+          "headingDeg": 61,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 713,
+          "elevationM": 1303,
+          "headingDeg": 37,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 9
+        },
+        {
+          "s": 855,
+          "elevationM": 1273,
+          "headingDeg": 15,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1054,
+          "elevationM": 1217,
+          "headingDeg": 41,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1214,
+          "elevationM": 1167,
+          "headingDeg": 19,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 1391,
+          "elevationM": 1135,
+          "headingDeg": 41,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 8
+        },
+        {
+          "s": 1560,
+          "elevationM": 1100,
+          "headingDeg": 47,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "waldkopf_gs",
+      "name": "Waldkopf — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 141,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 313,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 313,
+          "endS": 627,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 627,
+          "endS": 940,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "waldkopf_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 352,
+          "lengthM": 35,
+          "heightM": 0.65
+        },
+        {
+          "id": "waldkopf_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 601,
+          "lengthM": 30,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 403,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 403,
+          "endS": 940,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1385,
+          "headingDeg": 50,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 143,
+          "elevationM": 1333,
+          "headingDeg": 38,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 272,
+          "elevationM": 1295,
+          "headingDeg": 31,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 396,
+          "elevationM": 1261,
+          "headingDeg": 26,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": -2
+        },
+        {
+          "s": 529,
+          "elevationM": 1232,
+          "headingDeg": 41,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 661,
+          "elevationM": 1196,
+          "headingDeg": 30,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 813,
+          "elevationM": 1143,
+          "headingDeg": 42,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 940,
+          "elevationM": 1100,
+          "headingDeg": 54,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

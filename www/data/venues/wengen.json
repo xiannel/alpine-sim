@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "id": "wengen",
+  "name": "Wengen — Lauberhorn",
+  "country": "SUI",
+  "region": "Bernese Oberland",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1287,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "lauberhorn_dh",
+      "name": "Lauberhorn — Men's Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 890,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 890,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 890,
+          "endS": 1780,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1780,
+          "endS": 2670,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 2670,
+          "endS": 3560,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 3560,
+          "endS": 4450,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "lauberhorn_dh_feat_1",
+          "name": "Russisprung",
+          "type": "jump",
+          "centerS": 623,
+          "lengthM": 38,
+          "heightM": 1.25
+        },
+        {
+          "id": "lauberhorn_dh_feat_2",
+          "name": "Hundschopf",
+          "type": "jump",
+          "centerS": 1335,
+          "lengthM": 38,
+          "heightM": 1.42
+        },
+        {
+          "id": "lauberhorn_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1876,
+          "lengthM": 33,
+          "heightM": 0.73
+        },
+        {
+          "id": "lauberhorn_dh_feat_3",
+          "name": "Kernen-S",
+          "type": "roller",
+          "centerS": 2136,
+          "lengthM": 34,
+          "heightM": 0.72
+        },
+        {
+          "id": "lauberhorn_dh_feat_4",
+          "name": "Silberhornsprung",
+          "type": "jump",
+          "centerS": 3293,
+          "lengthM": 38,
+          "heightM": 1.18
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1602,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1602,
+          "endS": 3204,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 3204,
+          "endS": 4450,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2315,
+          "headingDeg": 255,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 280,
+          "elevationM": 2243,
+          "headingDeg": 232,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 4
+        },
+        {
+          "s": 623,
+          "elevationM": 2151,
+          "headingDeg": 208,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 870,
+          "elevationM": 2087,
+          "headingDeg": 191,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 1198,
+          "elevationM": 2001,
+          "headingDeg": 198,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -6
+        },
+        {
+          "s": 1489,
+          "elevationM": 1919,
+          "headingDeg": 220,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1820,
+          "elevationM": 1829,
+          "headingDeg": 226,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -4
+        },
+        {
+          "s": 2073,
+          "elevationM": 1772,
+          "headingDeg": 206,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 2382,
+          "elevationM": 1727,
+          "headingDeg": 190,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 2671,
+          "elevationM": 1684,
+          "headingDeg": 202,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 4
+        },
+        {
+          "s": 3008,
+          "elevationM": 1631,
+          "headingDeg": 183,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 3255,
+          "elevationM": 1567,
+          "headingDeg": 202,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 3593,
+          "elevationM": 1484,
+          "headingDeg": 177,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 3855,
+          "elevationM": 1409,
+          "headingDeg": 165,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 4176,
+          "elevationM": 1345,
+          "headingDeg": 154,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 4450,
+          "elevationM": 1287,
+          "headingDeg": 171,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "lauberhorn_sg",
+      "name": "Lauberhorn — Men's Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 446,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 620,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Long Gliding Flats",
+          "startS": 620,
+          "endS": 1240,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "sg3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1240,
+          "endS": 1860,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "sg4",
+          "name": "Finish Schuss",
+          "startS": 1860,
+          "endS": 2480,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "lauberhorn_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 817,
+          "lengthM": 28,
+          "heightM": 0.72
+        },
+        {
+          "id": "lauberhorn_sg_feat_1",
+          "name": "Silberhornsprung",
+          "type": "jump",
+          "centerS": 1438,
+          "lengthM": 38,
+          "heightM": 1.1
+        },
+        {
+          "id": "lauberhorn_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1665,
+          "lengthM": 41,
+          "heightM": 0.67
+        },
+        {
+          "id": "lauberhorn_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1904,
+          "lengthM": 42,
+          "heightM": 0.87
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1480,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1480,
+          "endS": 2480,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1907,
+          "headingDeg": 260,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 272,
+          "elevationM": 1821,
+          "headingDeg": 255,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 543,
+          "elevationM": 1748,
+          "headingDeg": 260,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 824,
+          "elevationM": 1693,
+          "headingDeg": 274,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -5
+        },
+        {
+          "s": 1102,
+          "elevationM": 1636,
+          "headingDeg": 282,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 1400,
+          "elevationM": 1579,
+          "headingDeg": 277,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 1689,
+          "elevationM": 1495,
+          "headingDeg": 281,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 1924,
+          "elevationM": 1426,
+          "headingDeg": 288,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 2176,
+          "elevationM": 1349,
+          "headingDeg": 279,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 2480,
+          "elevationM": 1287,
+          "headingDeg": 268,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "maennlichen_sl",
+      "name": "Jungfrau / Männlichen — Men's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 192,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 192,
+          "endS": 383,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 383,
+          "endS": 575,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "maennlichen_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 352,
+          "lengthM": 31,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 312,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 312,
+          "endS": 575,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1485,
+          "headingDeg": 250,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 114,
+          "elevationM": 1443,
+          "headingDeg": 257,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 230,
+          "elevationM": 1406,
+          "headingDeg": 243,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 333,
+          "elevationM": 1381,
+          "headingDeg": 230,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 465,
+          "elevationM": 1329,
+          "headingDeg": 222,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 575,
+          "elevationM": 1287,
+          "headingDeg": 215,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

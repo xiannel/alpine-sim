@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "id": "rogla",
+  "name": "Rogla — Jurgovo",
+  "country": "SLO",
+  "region": "Styria",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1270,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.22,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "jurgovo_gs",
+      "name": "Jurgovo 1 — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 104,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 232,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 232,
+          "endS": 463,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 463,
+          "endS": 695,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "jurgovo_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 304,
+          "lengthM": 40,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 335,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 335,
+          "endS": 695,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1480,
+          "headingDeg": 130,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 97,
+          "elevationM": 1449,
+          "headingDeg": 118,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 187,
+          "elevationM": 1416,
+          "headingDeg": 125,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 298,
+          "elevationM": 1380,
+          "headingDeg": 116,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 392,
+          "elevationM": 1355,
+          "headingDeg": 130,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 504,
+          "elevationM": 1326,
+          "headingDeg": 114,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 588,
+          "elevationM": 1300,
+          "headingDeg": 130,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 695,
+          "elevationM": 1270,
+          "headingDeg": 118,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "jurgovo_sl",
+      "name": "Jurgovo 2 — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 125,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 125,
+          "endS": 250,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 250,
+          "endS": 375,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "jurgovo_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 145,
+          "lengthM": 33,
+          "heightM": 0.45
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 221,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 221,
+          "endS": 375,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1400,
+          "headingDeg": 135,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 81,
+          "elevationM": 1372,
+          "headingDeg": 140,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 145,
+          "elevationM": 1351,
+          "headingDeg": 148,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 235,
+          "elevationM": 1320,
+          "headingDeg": 136,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 294,
+          "elevationM": 1299,
+          "headingDeg": 145,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 375,
+          "elevationM": 1270,
+          "headingDeg": 138,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

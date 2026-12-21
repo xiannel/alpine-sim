@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "gosau",
+  "name": "Gosau — Hornspitz",
+  "country": "AUT",
+  "region": "Upper Austria",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 780,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.2,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "hornspitz_gs",
+      "name": "Hornspitz — Women's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 179,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 397,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 397,
+          "endS": 793,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 793,
+          "endS": 1190,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "hornspitz_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 397,
+          "lengthM": 29,
+          "heightM": 0.62
+        },
+        {
+          "id": "hornspitz_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 727,
+          "lengthM": 34,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 653,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 653,
+          "endS": 1190,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1140,
+          "headingDeg": 315,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 176,
+          "elevationM": 1082,
+          "headingDeg": 330,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 361,
+          "elevationM": 1024,
+          "headingDeg": 324,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 502,
+          "elevationM": 989,
+          "headingDeg": 333,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 664,
+          "elevationM": 952,
+          "headingDeg": 338,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 870,
+          "elevationM": 892,
+          "headingDeg": 326,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 1012,
+          "elevationM": 838,
+          "headingDeg": 336,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": -4
+        },
+        {
+          "s": 1190,
+          "elevationM": 780,
+          "headingDeg": 326,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "hornspitz_sl",
+      "name": "Hornspitz — Women's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 187,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 187,
+          "endS": 373,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 373,
+          "endS": 560,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "hornspitz_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 323,
+          "lengthM": 35,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 304,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 304,
+          "endS": 560,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 975,
+          "headingDeg": 310,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 115,
+          "elevationM": 932,
+          "headingDeg": 299,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 215,
+          "elevationM": 898,
+          "headingDeg": 307,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 343,
+          "elevationM": 864,
+          "headingDeg": 311,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 438,
+          "elevationM": 829,
+          "headingDeg": 323,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 560,
+          "elevationM": 780,
+          "headingDeg": 331,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

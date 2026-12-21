@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "cerro_castor",
+  "name": "Cerro Castor — Ushuaia",
+  "country": "ARG",
+  "region": "Tierra del Fuego",
+  "macroRegion": "SOUTH_AMERICA",
+  "tier": "COC",
+  "circuit": "SAC",
+  "baseAltitudeM": 200,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.38,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "halcon_gs",
+      "name": "Halcón Peregrino — SAC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 173,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 385,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 385,
+          "endS": 770,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 770,
+          "endS": 1155,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "halcon_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 280,
+          "lengthM": 36,
+          "heightM": 0.74
+        },
+        {
+          "id": "halcon_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 606,
+          "lengthM": 33,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 584,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 584,
+          "endS": 1155,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 550,
+          "headingDeg": 170,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 162,
+          "elevationM": 492,
+          "headingDeg": 188,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 350,
+          "elevationM": 435,
+          "headingDeg": 203,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 508,
+          "elevationM": 396,
+          "headingDeg": 216,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 2
+        },
+        {
+          "s": 662,
+          "elevationM": 358,
+          "headingDeg": 227,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 846,
+          "elevationM": 299,
+          "headingDeg": 213,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 982,
+          "elevationM": 251,
+          "headingDeg": 218,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 1155,
+          "elevationM": 200,
+          "headingDeg": 210,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "condor_sl",
+      "name": "Cóndor — SAC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 183,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 183,
+          "endS": 367,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 367,
+          "endS": 550,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "condor_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 311,
+          "lengthM": 38,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 316,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 316,
+          "endS": 550,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 390,
+          "headingDeg": 175,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 115,
+          "elevationM": 355,
+          "headingDeg": 181,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 233,
+          "elevationM": 306,
+          "headingDeg": 172,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 343,
+          "elevationM": 260,
+          "headingDeg": 162,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 435,
+          "elevationM": 226,
+          "headingDeg": 150,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 550,
+          "elevationM": 200,
+          "headingDeg": 159,
+          "widthLeftM": 27,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

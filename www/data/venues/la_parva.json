@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "id": "la_parva",
+  "name": "La Parva — Barros Negros",
+  "country": "CHI",
+  "region": "Santiago Metropolitan",
+  "macroRegion": "SOUTH_AMERICA",
+  "tier": "COC",
+  "circuit": "SAC",
+  "baseAltitudeM": 2770,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.16
+  },
+  "courses": [
+    {
+      "id": "barros_negros_dh",
+      "name": "Barros Negros — SAC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 568,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 710,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 710,
+          "endS": 1420,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1420,
+          "endS": 2130,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 2130,
+          "endS": 2840,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "barros_negros_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 761,
+          "lengthM": 36,
+          "heightM": 1.15
+        },
+        {
+          "id": "barros_negros_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1056,
+          "lengthM": 33,
+          "heightM": 0.57
+        },
+        {
+          "id": "barros_negros_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1503,
+          "lengthM": 44,
+          "heightM": 0.81
+        },
+        {
+          "id": "barros_negros_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1802,
+          "lengthM": 42,
+          "heightM": 0.49
+        },
+        {
+          "id": "barros_negros_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2057,
+          "lengthM": 37,
+          "heightM": 1.12
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1022,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1022,
+          "endS": 2045,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2045,
+          "endS": 2840,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3480,
+          "headingDeg": 245,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 246,
+          "elevationM": 3415,
+          "headingDeg": 228,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 434,
+          "elevationM": 3359,
+          "headingDeg": 238,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 650,
+          "elevationM": 3293,
+          "headingDeg": 223,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 904,
+          "elevationM": 3243,
+          "headingDeg": 241,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 1120,
+          "elevationM": 3199,
+          "headingDeg": 234,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 1291,
+          "elevationM": 3165,
+          "headingDeg": 250,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 1510,
+          "elevationM": 3120,
+          "headingDeg": 232,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 1755,
+          "elevationM": 3065,
+          "headingDeg": 215,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 1993,
+          "elevationM": 2998,
+          "headingDeg": 232,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 2203,
+          "elevationM": 2936,
+          "headingDeg": 242,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 2381,
+          "elevationM": 2885,
+          "headingDeg": 254,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 2622,
+          "elevationM": 2824,
+          "headingDeg": 258,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 2840,
+          "elevationM": 2770,
+          "headingDeg": 268,
+          "widthLeftM": 27,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "barros_negros_sg",
+      "name": "Barros Negros — SAC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 346,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 480,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 480,
+          "endS": 960,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 960,
+          "endS": 1440,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1440,
+          "endS": 1920,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "barros_negros_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 435,
+          "lengthM": 41,
+          "heightM": 0.76
+        },
+        {
+          "id": "barros_negros_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 739,
+          "lengthM": 39,
+          "heightM": 1.02
+        },
+        {
+          "id": "barros_negros_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1134,
+          "lengthM": 31,
+          "heightM": 0.59
+        },
+        {
+          "id": "barros_negros_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1324,
+          "lengthM": 44,
+          "heightM": 1.01
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 983,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 983,
+          "endS": 1920,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3250,
+          "headingDeg": 250,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 240,
+          "elevationM": 3183,
+          "headingDeg": 236,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 425,
+          "elevationM": 3132,
+          "headingDeg": 259,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -5
+        },
+        {
+          "s": 620,
+          "elevationM": 3071,
+          "headingDeg": 263,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 833,
+          "elevationM": 3018,
+          "headingDeg": 236,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -9
+        },
+        {
+          "s": 1054,
+          "elevationM": 2970,
+          "headingDeg": 245,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 1270,
+          "elevationM": 2904,
+          "headingDeg": 240,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 1517,
+          "elevationM": 2839,
+          "headingDeg": 268,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 1719,
+          "elevationM": 2804,
+          "headingDeg": 252,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 1920,
+          "elevationM": 2770,
+          "headingDeg": 228,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

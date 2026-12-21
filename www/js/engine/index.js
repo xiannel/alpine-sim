@@ -32,3 +32,6 @@ export * from "./race/startList.js";
 export * from "./race/jury.js";
 export * from "./race/raceWeekend.js";
 export * from "./race/macroSolver.js";
+
+// Step 4A: Global 2026-27 Unified Tier-1 Venue & Course Library
+export * from "./data/venueRegistry.js";

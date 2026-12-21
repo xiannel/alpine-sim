@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "tremblant",
+  "name": "Mont-Tremblant — Flying Mile",
+  "country": "CAN",
+  "region": "Quebec",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 270,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "flying_mile_gs",
+      "name": "Flying Mile — Women's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 176,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 390,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 390,
+          "endS": 780,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 780,
+          "endS": 1170,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "flying_mile_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 412,
+          "lengthM": 36,
+          "heightM": 0.7
+        },
+        {
+          "id": "flying_mile_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 775,
+          "lengthM": 29,
+          "heightM": 0.7
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 503,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 503,
+          "endS": 1170,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 620,
+          "headingDeg": 195,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 165,
+          "elevationM": 570,
+          "headingDeg": 183,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 338,
+          "elevationM": 513,
+          "headingDeg": 199,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 503,
+          "elevationM": 470,
+          "headingDeg": 215,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 686,
+          "elevationM": 435,
+          "headingDeg": 208,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 824,
+          "elevationM": 391,
+          "headingDeg": 197,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 986,
+          "elevationM": 331,
+          "headingDeg": 211,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 1170,
+          "elevationM": 270,
+          "headingDeg": 226,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "flying_mile_sl",
+      "name": "Flying Mile — Women's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 183,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 183,
+          "endS": 367,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 367,
+          "endS": 550,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "flying_mile_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 357,
+          "lengthM": 29,
+          "heightM": 0.74
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 263,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 263,
+          "endS": 550,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 460,
+          "headingDeg": 190,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 108,
+          "elevationM": 419,
+          "headingDeg": 180,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 212,
+          "elevationM": 382,
+          "headingDeg": 174,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 332,
+          "elevationM": 351,
+          "headingDeg": 166,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 425,
+          "elevationM": 318,
+          "headingDeg": 174,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 550,
+          "elevationM": 270,
+          "headingDeg": 166,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

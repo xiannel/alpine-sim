@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "id": "brigels",
+  "name": "Brigels — Waltensburg",
+  "country": "SUI",
+  "region": "Graubünden",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1320,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.22,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "brigels_dh",
+      "name": "Alp Dado — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 416,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 520,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 520,
+          "endS": 1040,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1040,
+          "endS": 1560,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 1560,
+          "endS": 2080,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "brigels_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 560,
+          "lengthM": 34,
+          "heightM": 1.08
+        },
+        {
+          "id": "brigels_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 780,
+          "lengthM": 35,
+          "heightM": 0.55
+        },
+        {
+          "id": "brigels_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1048,
+          "lengthM": 41,
+          "heightM": 0.99
+        },
+        {
+          "id": "brigels_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1310,
+          "lengthM": 28,
+          "heightM": 0.63
+        },
+        {
+          "id": "brigels_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1657,
+          "lengthM": 44,
+          "heightM": 1.21
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 749,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 749,
+          "endS": 1498,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1498,
+          "endS": 2080,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1840,
+          "headingDeg": 155,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 168,
+          "elevationM": 1795,
+          "headingDeg": 160,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 319,
+          "elevationM": 1746,
+          "headingDeg": 154,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 463,
+          "elevationM": 1702,
+          "headingDeg": 144,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 634,
+          "elevationM": 1668,
+          "headingDeg": 159,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 3
+        },
+        {
+          "s": 810,
+          "elevationM": 1632,
+          "headingDeg": 146,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 959,
+          "elevationM": 1603,
+          "headingDeg": 127,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 5
+        },
+        {
+          "s": 1105,
+          "elevationM": 1570,
+          "headingDeg": 110,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 1275,
+          "elevationM": 1533,
+          "headingDeg": 105,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 1443,
+          "elevationM": 1479,
+          "headingDeg": 87,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -1
+        },
+        {
+          "s": 1605,
+          "elevationM": 1434,
+          "headingDeg": 100,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 1743,
+          "elevationM": 1395,
+          "headingDeg": 86,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 1922,
+          "elevationM": 1356,
+          "headingDeg": 103,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 2080,
+          "elevationM": 1320,
+          "headingDeg": 85,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "brigels_sg",
+      "name": "Alp Dado — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 295,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 410,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 410,
+          "endS": 820,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 820,
+          "endS": 1230,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1230,
+          "endS": 1640,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "brigels_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 370,
+          "lengthM": 29,
+          "heightM": 0.47
+        },
+        {
+          "id": "brigels_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 577,
+          "lengthM": 39,
+          "heightM": 1.22
+        },
+        {
+          "id": "brigels_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 901,
+          "lengthM": 28,
+          "heightM": 0.76
+        },
+        {
+          "id": "brigels_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1135,
+          "lengthM": 38,
+          "heightM": 0.83
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 952,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 952,
+          "endS": 1640,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1730,
+          "headingDeg": 160,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 190,
+          "elevationM": 1678,
+          "headingDeg": 168,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 369,
+          "elevationM": 1630,
+          "headingDeg": 160,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 7
+        },
+        {
+          "s": 532,
+          "elevationM": 1581,
+          "headingDeg": 187,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 731,
+          "elevationM": 1539,
+          "headingDeg": 180,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 917,
+          "elevationM": 1504,
+          "headingDeg": 185,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 1089,
+          "elevationM": 1458,
+          "headingDeg": 156,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1251,
+          "elevationM": 1411,
+          "headingDeg": 184,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -1
+        },
+        {
+          "s": 1435,
+          "elevationM": 1359,
+          "headingDeg": 176,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 1640,
+          "elevationM": 1320,
+          "headingDeg": 184,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

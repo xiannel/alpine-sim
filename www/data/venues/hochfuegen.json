@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "hochfuegen",
+  "name": "Hochfügen — Zillertal",
+  "country": "AUT",
+  "region": "Tyrol",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1500,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "pfaffenbuehel_gs",
+      "name": "Pfaffenbühel — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 154,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 342,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 342,
+          "endS": 683,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 683,
+          "endS": 1025,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pfaffenbuehel_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 446,
+          "lengthM": 35,
+          "heightM": 0.52
+        },
+        {
+          "id": "pfaffenbuehel_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 650,
+          "lengthM": 32,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 484,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 484,
+          "endS": 1025,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1810,
+          "headingDeg": 315,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 146,
+          "elevationM": 1768,
+          "headingDeg": 308,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 281,
+          "elevationM": 1727,
+          "headingDeg": 301,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 428,
+          "elevationM": 1677,
+          "headingDeg": 311,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 601,
+          "elevationM": 1616,
+          "headingDeg": 301,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 717,
+          "elevationM": 1570,
+          "headingDeg": 317,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 888,
+          "elevationM": 1530,
+          "headingDeg": 331,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 1025,
+          "elevationM": 1500,
+          "headingDeg": 340,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "pfaffenbuehel_sl",
+      "name": "Pfaffenbühel — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 165,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 165,
+          "endS": 330,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 330,
+          "endS": 495,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pfaffenbuehel_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 197,
+          "lengthM": 42,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 236,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 236,
+          "endS": 495,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1670,
+          "headingDeg": 320,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 102,
+          "elevationM": 1625,
+          "headingDeg": 324,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 198,
+          "elevationM": 1592,
+          "headingDeg": 312,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 310,
+          "elevationM": 1565,
+          "headingDeg": 320,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 403,
+          "elevationM": 1531,
+          "headingDeg": 314,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 495,
+          "elevationM": 1500,
+          "headingDeg": 302,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

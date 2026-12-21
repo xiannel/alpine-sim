@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "id": "pass_thurn",
+  "name": "Pass Thurn — Resterhöhe",
+  "country": "AUT",
+  "region": "Salzburg",
+  "macroRegion": "ALPS",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 1250,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "resterhoehe_dh",
+      "name": "Resterhöhe — EC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 512,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 640,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 640,
+          "endS": 1280,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1280,
+          "endS": 1920,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 1920,
+          "endS": 2560,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "resterhoehe_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 719,
+          "lengthM": 41,
+          "heightM": 0.96
+        },
+        {
+          "id": "resterhoehe_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1221,
+          "lengthM": 35,
+          "heightM": 1.12
+        },
+        {
+          "id": "resterhoehe_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1609,
+          "lengthM": 41,
+          "heightM": 0.56
+        },
+        {
+          "id": "resterhoehe_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1810,
+          "lengthM": 36,
+          "heightM": 0.65
+        },
+        {
+          "id": "resterhoehe_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2016,
+          "lengthM": 35,
+          "heightM": 1.2
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 922,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 922,
+          "endS": 1843,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1843,
+          "endS": 2560,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1890,
+          "headingDeg": 115,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 197,
+          "elevationM": 1831,
+          "headingDeg": 126,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 402,
+          "elevationM": 1775,
+          "headingDeg": 136,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 586,
+          "elevationM": 1724,
+          "headingDeg": 149,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 791,
+          "elevationM": 1683,
+          "headingDeg": 158,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 964,
+          "elevationM": 1644,
+          "headingDeg": 170,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 1185,
+          "elevationM": 1596,
+          "headingDeg": 157,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 1381,
+          "elevationM": 1555,
+          "headingDeg": 168,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 1582,
+          "elevationM": 1517,
+          "headingDeg": 160,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 1763,
+          "elevationM": 1469,
+          "headingDeg": 145,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 1990,
+          "elevationM": 1399,
+          "headingDeg": 150,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 2140,
+          "elevationM": 1351,
+          "headingDeg": 139,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 2349,
+          "elevationM": 1297,
+          "headingDeg": 149,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 2560,
+          "elevationM": 1250,
+          "headingDeg": 163,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "resterhoehe_sg",
+      "name": "Resterhöhe — EC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 338,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 470,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 470,
+          "endS": 940,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 940,
+          "endS": 1410,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1410,
+          "endS": 1880,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "resterhoehe_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 578,
+          "lengthM": 34,
+          "heightM": 1.2
+        },
+        {
+          "id": "resterhoehe_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 889,
+          "lengthM": 37,
+          "heightM": 0.49
+        },
+        {
+          "id": "resterhoehe_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1203,
+          "lengthM": 36,
+          "heightM": 0.66
+        },
+        {
+          "id": "resterhoehe_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1406,
+          "lengthM": 35,
+          "heightM": 0.81
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 803,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 803,
+          "endS": 1880,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1720,
+          "headingDeg": 120,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 193,
+          "elevationM": 1661,
+          "headingDeg": 100,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": -4
+        },
+        {
+          "s": 420,
+          "elevationM": 1599,
+          "headingDeg": 114,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 8
+        },
+        {
+          "s": 647,
+          "elevationM": 1538,
+          "headingDeg": 132,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 843,
+          "elevationM": 1494,
+          "headingDeg": 111,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 1045,
+          "elevationM": 1445,
+          "headingDeg": 98,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 9
+        },
+        {
+          "s": 1260,
+          "elevationM": 1385,
+          "headingDeg": 117,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -1
+        },
+        {
+          "s": 1468,
+          "elevationM": 1326,
+          "headingDeg": 93,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 7
+        },
+        {
+          "s": 1643,
+          "elevationM": 1294,
+          "headingDeg": 88,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -9
+        },
+        {
+          "s": 1880,
+          "elevationM": 1250,
+          "headingDeg": 107,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

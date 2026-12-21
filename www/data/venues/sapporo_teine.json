@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "sapporo_teine",
+  "name": "Sapporo Teine — Olympia",
+  "country": "JPN",
+  "region": "Hokkaido",
+  "macroRegion": "ASIA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 580,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1972
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "packed_powder",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "teine_gs",
+      "name": "Women’s Olympic GS — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "packed_powder",
+      "nightRace": false,
+      "reserveStartS": 116,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 258,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 258,
+          "endS": 517,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 517,
+          "endS": 775,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "teine_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 241,
+          "lengthM": 35,
+          "heightM": 0.58
+        },
+        {
+          "id": "teine_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 528,
+          "lengthM": 39,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 419,
+          "surface": "hard_packed",
+          "roughness": 0.12
+        },
+        {
+          "startS": 419,
+          "endS": 775,
+          "surface": "packed_powder",
+          "roughness": 0.17
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 815,
+          "headingDeg": 55,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 122,
+          "elevationM": 781,
+          "headingDeg": 44,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -1
+        },
+        {
+          "s": 230,
+          "elevationM": 744,
+          "headingDeg": 27,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 341,
+          "elevationM": 709,
+          "headingDeg": 32,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 434,
+          "elevationM": 680,
+          "headingDeg": 15,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 542,
+          "elevationM": 651,
+          "headingDeg": 31,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 673,
+          "elevationM": 612,
+          "headingDeg": 17,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 775,
+          "elevationM": 580,
+          "headingDeg": 23,
+          "widthLeftM": 27,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "teine_sl",
+      "name": "Olympia Slalom — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "packed_powder",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 135,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 135,
+          "endS": 270,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 270,
+          "endS": 405,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "teine_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 235,
+          "lengthM": 39,
+          "heightM": 0.67
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 228,
+          "surface": "hard_packed",
+          "roughness": 0.12
+        },
+        {
+          "startS": 228,
+          "endS": 405,
+          "surface": "packed_powder",
+          "roughness": 0.17
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 720,
+          "headingDeg": 60,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 70,
+          "elevationM": 696,
+          "headingDeg": 53,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 157,
+          "elevationM": 661,
+          "headingDeg": 64,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 233,
+          "elevationM": 638,
+          "headingDeg": 56,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 315,
+          "elevationM": 612,
+          "headingDeg": 48,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 405,
+          "elevationM": 580,
+          "headingDeg": 59,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "semmering_stuhleck",
+  "name": "Stuhleck — Spital am Semmering",
+  "country": "AUT",
+  "region": "Styria",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 940,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "stuhleck_gs",
+      "name": "Stuhleck Standard — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 114,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 253,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 253,
+          "endS": 507,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 507,
+          "endS": 760,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "stuhleck_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 181,
+          "lengthM": 31,
+          "heightM": 0.61
+        },
+        {
+          "id": "stuhleck_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 596,
+          "lengthM": 36,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 367,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 367,
+          "endS": 760,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1170,
+          "headingDeg": 320,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 118,
+          "elevationM": 1134,
+          "headingDeg": 335,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 209,
+          "elevationM": 1103,
+          "headingDeg": 321,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 329,
+          "elevationM": 1066,
+          "headingDeg": 335,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 430,
+          "elevationM": 1034,
+          "headingDeg": 327,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 539,
+          "elevationM": 1005,
+          "headingDeg": 343,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 657,
+          "elevationM": 970,
+          "headingDeg": 327,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 760,
+          "elevationM": 940,
+          "headingDeg": 322,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "stuhleck_sl",
+      "name": "Stuhleck Floodlight — ENL Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 135,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 135,
+          "endS": 270,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 270,
+          "endS": 405,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "stuhleck_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 151,
+          "lengthM": 38,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 173,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 173,
+          "endS": 405,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1080,
+          "headingDeg": 325,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 87,
+          "elevationM": 1049,
+          "headingDeg": 334,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 173,
+          "elevationM": 1025,
+          "headingDeg": 323,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 234,
+          "elevationM": 1011,
+          "headingDeg": 329,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 314,
+          "elevationM": 980,
+          "headingDeg": 321,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 405,
+          "elevationM": 940,
+          "headingDeg": 316,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

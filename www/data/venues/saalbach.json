@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "id": "saalbach",
+  "name": "Saalbach-Hinterglemm — Zwölferkogel",
+  "country": "AUT",
+  "region": "Salzburg",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1072,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": true,
+  "wscYears": [
+    1991,
+    2025
+  ],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "zwoelferkogel_dh",
+      "name": "Schneekristall / Zwölferkogel — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 716,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 716,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 716,
+          "endS": 1432,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1432,
+          "endS": 2148,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 2148,
+          "endS": 2864,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2864,
+          "endS": 3580,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "zwoelferkogel_dh_feat_1",
+          "name": "Schneekristall Jump",
+          "type": "jump",
+          "centerS": 1074,
+          "lengthM": 38,
+          "heightM": 1.15
+        },
+        {
+          "id": "zwoelferkogel_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1874,
+          "lengthM": 35,
+          "heightM": 0.47
+        },
+        {
+          "id": "zwoelferkogel_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2458,
+          "lengthM": 39,
+          "heightM": 0.68
+        },
+        {
+          "id": "zwoelferkogel_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2685,
+          "lengthM": 42,
+          "heightM": 0.9
+        },
+        {
+          "id": "zwoelferkogel_dh_feat_2",
+          "name": "Ulli Maier Zielsprung",
+          "type": "jump",
+          "centerS": 3007,
+          "lengthM": 38,
+          "heightM": 1.05
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1289,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1289,
+          "endS": 2578,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2578,
+          "endS": 3580,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1984,
+          "headingDeg": 350,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 312,
+          "elevationM": 1890,
+          "headingDeg": 341,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 563,
+          "elevationM": 1822,
+          "headingDeg": 6,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 6
+        },
+        {
+          "s": 863,
+          "elevationM": 1726,
+          "headingDeg": 30,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 1118,
+          "elevationM": 1658,
+          "headingDeg": 38,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 1373,
+          "elevationM": 1583,
+          "headingDeg": 23,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 0
+        },
+        {
+          "s": 1664,
+          "elevationM": 1507,
+          "headingDeg": 39,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -8
+        },
+        {
+          "s": 1924,
+          "elevationM": 1463,
+          "headingDeg": 25,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 2219,
+          "elevationM": 1419,
+          "headingDeg": 45,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 7
+        },
+        {
+          "s": 2444,
+          "elevationM": 1353,
+          "headingDeg": 27,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -7
+        },
+        {
+          "s": 2779,
+          "elevationM": 1260,
+          "headingDeg": 51,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 3044,
+          "elevationM": 1186,
+          "headingDeg": 72,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 3324,
+          "elevationM": 1125,
+          "headingDeg": 90,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 3580,
+          "elevationM": 1072,
+          "headingDeg": 68,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "zwoelferkogel_sg",
+      "name": "Zwölferkogel — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 428,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 595,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 595,
+          "endS": 1190,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1190,
+          "endS": 1785,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1785,
+          "endS": 2380,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "zwoelferkogel_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 644,
+          "lengthM": 28,
+          "heightM": 0.71
+        },
+        {
+          "id": "zwoelferkogel_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 888,
+          "lengthM": 46,
+          "heightM": 1.22
+        },
+        {
+          "id": "zwoelferkogel_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1173,
+          "lengthM": 37,
+          "heightM": 0.51
+        },
+        {
+          "id": "zwoelferkogel_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1675,
+          "lengthM": 45,
+          "heightM": 0.84
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1098,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1098,
+          "endS": 2380,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1680,
+          "headingDeg": 355,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 262,
+          "elevationM": 1602,
+          "headingDeg": 334,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 543,
+          "elevationM": 1515,
+          "headingDeg": 357,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 815,
+          "elevationM": 1434,
+          "headingDeg": 4,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 1078,
+          "elevationM": 1381,
+          "headingDeg": 356,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -8
+        },
+        {
+          "s": 1319,
+          "elevationM": 1323,
+          "headingDeg": 8,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 1574,
+          "elevationM": 1244,
+          "headingDeg": 18,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 3
+        },
+        {
+          "s": 1845,
+          "elevationM": 1165,
+          "headingDeg": 30,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 2149,
+          "elevationM": 1114,
+          "headingDeg": 15,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 2380,
+          "elevationM": 1072,
+          "headingDeg": 345,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "schneekristall_gs",
+      "name": "Schneekristall — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 201,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 447,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 447,
+          "endS": 893,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 893,
+          "endS": 1340,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "schneekristall_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 616,
+          "lengthM": 41,
+          "heightM": 0.61
+        },
+        {
+          "id": "schneekristall_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 900,
+          "lengthM": 37,
+          "heightM": 0.74
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 758,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 758,
+          "endS": 1340,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1482,
+          "headingDeg": 355,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 173,
+          "elevationM": 1431,
+          "headingDeg": 3,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 407,
+          "elevationM": 1366,
+          "headingDeg": 16,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 594,
+          "elevationM": 1297,
+          "headingDeg": 24,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 754,
+          "elevationM": 1238,
+          "headingDeg": 11,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 968,
+          "elevationM": 1160,
+          "headingDeg": 7,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 1137,
+          "elevationM": 1118,
+          "headingDeg": 15,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 1340,
+          "elevationM": 1072,
+          "headingDeg": 24,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "ueli_maier_sl",
+      "name": "Zwölferkogel Arena — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 198,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 198,
+          "endS": 397,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 397,
+          "endS": 595,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ueli_maier_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 480,
+          "lengthM": 33,
+          "heightM": 0.71
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 303,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 303,
+          "endS": 595,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1280,
+          "headingDeg": 0,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 130,
+          "elevationM": 1222,
+          "headingDeg": 4,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 251,
+          "elevationM": 1187,
+          "headingDeg": 12,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 342,
+          "elevationM": 1166,
+          "headingDeg": 2,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 482,
+          "elevationM": 1111,
+          "headingDeg": 8,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 595,
+          "elevationM": 1072,
+          "headingDeg": 0,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

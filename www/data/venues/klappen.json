@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "klappen",
+  "name": "Kläppen — Sälen",
+  "country": "SWE",
+  "region": "Dalarna",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 345,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.22,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "klappen_gs",
+      "name": "Lostigen — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 139,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 308,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 308,
+          "endS": 617,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 617,
+          "endS": 925,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "klappen_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 325,
+          "lengthM": 28,
+          "heightM": 0.53
+        },
+        {
+          "id": "klappen_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 640,
+          "lengthM": 40,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 460,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 460,
+          "endS": 925,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 625,
+          "headingDeg": 240,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 143,
+          "elevationM": 573,
+          "headingDeg": 231,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 279,
+          "elevationM": 532,
+          "headingDeg": 236,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 389,
+          "elevationM": 504,
+          "headingDeg": 226,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": -3
+        },
+        {
+          "s": 527,
+          "elevationM": 475,
+          "headingDeg": 210,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 679,
+          "elevationM": 425,
+          "headingDeg": 217,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 808,
+          "elevationM": 381,
+          "headingDeg": 233,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 925,
+          "elevationM": 345,
+          "headingDeg": 224,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "klappen_sl",
+      "name": "Lostigen — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 155,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 155,
+          "endS": 310,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 310,
+          "endS": 465,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "klappen_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 115,
+          "lengthM": 40,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 223,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 223,
+          "endS": 465,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 505,
+          "headingDeg": 245,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 92,
+          "elevationM": 470,
+          "headingDeg": 232,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 175,
+          "elevationM": 440,
+          "headingDeg": 236,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 273,
+          "elevationM": 419,
+          "headingDeg": 225,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 374,
+          "elevationM": 380,
+          "headingDeg": 230,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 465,
+          "elevationM": 345,
+          "headingDeg": 220,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "zell_am_see",
+  "name": "Zell am See — Schmittenhöhe",
+  "country": "AUT",
+  "region": "Salzburg",
+  "macroRegion": "ALPS",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 760,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.2,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "ebenberg_sl",
+      "name": "Ebenberg — EC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 183,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 183,
+          "endS": 367,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 367,
+          "endS": 550,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ebenberg_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 339,
+          "lengthM": 42,
+          "heightM": 0.73
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 269,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 269,
+          "endS": 550,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 950,
+          "headingDeg": 85,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 111,
+          "elevationM": 905,
+          "headingDeg": 77,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 211,
+          "elevationM": 874,
+          "headingDeg": 84,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 344,
+          "elevationM": 837,
+          "headingDeg": 94,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 438,
+          "elevationM": 799,
+          "headingDeg": 101,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": -2
+        },
+        {
+          "s": 550,
+          "elevationM": 760,
+          "headingDeg": 114,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "trass_gs",
+      "name": "Trass — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 168,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 373,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 373,
+          "endS": 747,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 747,
+          "endS": 1120,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "trass_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 306,
+          "lengthM": 40,
+          "heightM": 0.61
+        },
+        {
+          "id": "trass_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 917,
+          "lengthM": 30,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 555,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 555,
+          "endS": 1120,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1100,
+          "headingDeg": 90,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 144,
+          "elevationM": 1063,
+          "headingDeg": 95,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 328,
+          "elevationM": 1010,
+          "headingDeg": 111,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 475,
+          "elevationM": 951,
+          "headingDeg": 107,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 633,
+          "elevationM": 892,
+          "headingDeg": 92,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 809,
+          "elevationM": 829,
+          "headingDeg": 97,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 953,
+          "elevationM": 799,
+          "headingDeg": 90,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 1120,
+          "elevationM": 760,
+          "headingDeg": 105,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

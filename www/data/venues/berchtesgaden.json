@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "berchtesgaden",
+  "name": "Berchtesgaden — Götschen",
+  "country": "GER",
+  "region": "Bavaria",
+  "macroRegion": "ALPS",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 880,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.18,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "goetschen_sl",
+      "name": "Götschen — EC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 180,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 180,
+          "endS": 360,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 360,
+          "endS": 540,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "goetschen_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 266,
+          "lengthM": 37,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 314,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 314,
+          "endS": 540,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1065,
+          "headingDeg": 10,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 123,
+          "elevationM": 1032,
+          "headingDeg": 5,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 207,
+          "elevationM": 995,
+          "headingDeg": 15,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 323,
+          "elevationM": 953,
+          "headingDeg": 11,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 439,
+          "elevationM": 904,
+          "headingDeg": 358,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 540,
+          "elevationM": 880,
+          "headingDeg": 11,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "goetschen_gs",
+      "name": "Götschen — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 159,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 353,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 353,
+          "endS": 707,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 707,
+          "endS": 1060,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "goetschen_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 412,
+          "lengthM": 40,
+          "heightM": 0.69
+        },
+        {
+          "id": "goetschen_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 627,
+          "lengthM": 37,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 452,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 452,
+          "endS": 1060,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1200,
+          "headingDeg": 15,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 146,
+          "elevationM": 1150,
+          "headingDeg": 10,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 296,
+          "elevationM": 1104,
+          "headingDeg": 17,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 5
+        },
+        {
+          "s": 466,
+          "elevationM": 1061,
+          "headingDeg": 9,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 619,
+          "elevationM": 1029,
+          "headingDeg": 357,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -5
+        },
+        {
+          "s": 774,
+          "elevationM": 982,
+          "headingDeg": 7,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 906,
+          "elevationM": 930,
+          "headingDeg": 359,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 1060,
+          "elevationM": 880,
+          "headingDeg": 341,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

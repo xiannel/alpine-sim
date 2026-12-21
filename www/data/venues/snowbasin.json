@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "id": "snowbasin",
+  "name": "Snowbasin — Grizzly & Wildflower",
+  "country": "USA",
+  "region": "Utah",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1948,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    2002,
+    2034
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.2
+  },
+  "courses": [
+    {
+      "id": "grizzly_dh",
+      "name": "Grizzly — Downhill (2034 OWG)",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 696,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 696,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 696,
+          "endS": 1392,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1392,
+          "endS": 2088,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 2088,
+          "endS": 2784,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2784,
+          "endS": 3480,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "grizzly_dh_feat_1",
+          "name": "Allen Peak Start Drop",
+          "type": "jump",
+          "centerS": 557,
+          "lengthM": 38,
+          "heightM": 1.22
+        },
+        {
+          "id": "grizzly_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1428,
+          "lengthM": 32,
+          "heightM": 0.65
+        },
+        {
+          "id": "grizzly_dh_feat_2",
+          "name": "Buffalo Jump",
+          "type": "jump",
+          "centerS": 1810,
+          "lengthM": 38,
+          "heightM": 1.25
+        },
+        {
+          "id": "grizzly_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2337,
+          "lengthM": 39,
+          "heightM": 0.64
+        },
+        {
+          "id": "grizzly_dh_feat_3",
+          "name": "Grizzly Finish Jump",
+          "type": "jump",
+          "centerS": 2923,
+          "lengthM": 38,
+          "heightM": 1.1
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1253,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1253,
+          "endS": 2506,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2506,
+          "endS": 3480,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2831,
+          "headingDeg": 60,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 271,
+          "elevationM": 2748,
+          "headingDeg": 88,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 507,
+          "elevationM": 2674,
+          "headingDeg": 102,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 808,
+          "elevationM": 2567,
+          "headingDeg": 129,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": -2
+        },
+        {
+          "s": 1103,
+          "elevationM": 2485,
+          "headingDeg": 152,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 1356,
+          "elevationM": 2408,
+          "headingDeg": 133,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 1624,
+          "elevationM": 2339,
+          "headingDeg": 140,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": -6
+        },
+        {
+          "s": 1902,
+          "elevationM": 2296,
+          "headingDeg": 161,
+          "widthLeftM": 15,
+          "widthRightM": 17,
+          "camberDeg": 7
+        },
+        {
+          "s": 2132,
+          "elevationM": 2255,
+          "headingDeg": 148,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 6
+        },
+        {
+          "s": 2375,
+          "elevationM": 2217,
+          "headingDeg": 128,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 2655,
+          "elevationM": 2138,
+          "headingDeg": 143,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 2932,
+          "elevationM": 2064,
+          "headingDeg": 133,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 3240,
+          "elevationM": 1994,
+          "headingDeg": 125,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -3
+        },
+        {
+          "s": 3480,
+          "elevationM": 1948,
+          "headingDeg": 105,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "wildflower_sg",
+      "name": "Wildflower — Super-G (2034 OWG)",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 430,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 598,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 598,
+          "endS": 1195,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1195,
+          "endS": 1793,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1793,
+          "endS": 2390,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "wildflower_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 942,
+          "lengthM": 41,
+          "heightM": 0.9
+        },
+        {
+          "id": "wildflower_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1360,
+          "lengthM": 29,
+          "heightM": 0.57
+        },
+        {
+          "id": "wildflower_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1666,
+          "lengthM": 45,
+          "heightM": 0.99
+        },
+        {
+          "id": "wildflower_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1862,
+          "lengthM": 35,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1034,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1034,
+          "endS": 2390,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2558,
+          "headingDeg": 65,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 294,
+          "elevationM": 2477,
+          "headingDeg": 46,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 517,
+          "elevationM": 2414,
+          "headingDeg": 59,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 776,
+          "elevationM": 2339,
+          "headingDeg": 43,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -7
+        },
+        {
+          "s": 1079,
+          "elevationM": 2268,
+          "headingDeg": 56,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 1325,
+          "elevationM": 2213,
+          "headingDeg": 31,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 1609,
+          "elevationM": 2124,
+          "headingDeg": 46,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 1893,
+          "elevationM": 2038,
+          "headingDeg": 74,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 2154,
+          "elevationM": 1987,
+          "headingDeg": 60,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 2390,
+          "elevationM": 1948,
+          "headingDeg": 65,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "strawberry_gs",
+      "name": "Strawberry Bowl — Giant Slalom (2034 OWG)",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 198,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 440,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 440,
+          "endS": 880,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 880,
+          "endS": 1320,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "strawberry_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 730,
+          "lengthM": 29,
+          "heightM": 0.69
+        },
+        {
+          "id": "strawberry_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1035,
+          "lengthM": 32,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 644,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 644,
+          "endS": 1320,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2348,
+          "headingDeg": 70,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 182,
+          "elevationM": 2299,
+          "headingDeg": 76,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 354,
+          "elevationM": 2247,
+          "headingDeg": 81,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 573,
+          "elevationM": 2171,
+          "headingDeg": 71,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 753,
+          "elevationM": 2107,
+          "headingDeg": 87,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 938,
+          "elevationM": 2040,
+          "headingDeg": 96,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1152,
+          "elevationM": 1987,
+          "headingDeg": 82,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 1320,
+          "elevationM": 1948,
+          "headingDeg": 92,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "becker_sl",
+      "name": "Becker Hill — Slalom (2034 OWG)",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 193,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 193,
+          "endS": 387,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 387,
+          "endS": 580,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "becker_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 376,
+          "lengthM": 29,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 299,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 299,
+          "endS": 580,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2148,
+          "headingDeg": 70,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 129,
+          "elevationM": 2096,
+          "headingDeg": 64,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 229,
+          "elevationM": 2065,
+          "headingDeg": 73,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 343,
+          "elevationM": 2034,
+          "headingDeg": 67,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 475,
+          "elevationM": 1983,
+          "headingDeg": 71,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 580,
+          "elevationM": 1948,
+          "headingDeg": 60,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

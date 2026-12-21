@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "alpe_cimbra",
+  "name": "Alpe Cimbra — Folgaria (Martinella Nord)",
+  "country": "ITA",
+  "region": "Trentino",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1360,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.18,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "martinella_gs",
+      "name": "Martinella Nord — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 146,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 325,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 325,
+          "endS": 650,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 650,
+          "endS": 975,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "martinella_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 408,
+          "lengthM": 40,
+          "heightM": 0.68
+        },
+        {
+          "id": "martinella_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 787,
+          "lengthM": 35,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 569,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 569,
+          "endS": 975,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1655,
+          "headingDeg": 15,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 149,
+          "elevationM": 1617,
+          "headingDeg": 28,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 290,
+          "elevationM": 1578,
+          "headingDeg": 11,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 425,
+          "elevationM": 1523,
+          "headingDeg": 19,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 546,
+          "elevationM": 1480,
+          "headingDeg": 26,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 697,
+          "elevationM": 1425,
+          "headingDeg": 21,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 852,
+          "elevationM": 1388,
+          "headingDeg": 8,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 975,
+          "elevationM": 1360,
+          "headingDeg": 19,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "martinella_sl",
+      "name": "Agonistica — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 160,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 160,
+          "endS": 320,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 320,
+          "endS": 480,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "martinella_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 371,
+          "lengthM": 37,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 228,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 228,
+          "endS": 480,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1525,
+          "headingDeg": 20,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 108,
+          "elevationM": 1492,
+          "headingDeg": 14,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 186,
+          "elevationM": 1459,
+          "headingDeg": 24,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 276,
+          "elevationM": 1420,
+          "headingDeg": 20,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 384,
+          "elevationM": 1381,
+          "headingDeg": 26,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 480,
+          "elevationM": 1360,
+          "headingDeg": 33,
+          "widthLeftM": 29,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

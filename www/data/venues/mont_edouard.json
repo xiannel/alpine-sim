@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "mont_edouard",
+  "name": "Mont-Édouard — L’Anse-Saint-Jean",
+  "country": "CAN",
+  "region": "Quebec",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "COC",
+  "circuit": "NAC",
+  "baseAltitudeM": 220,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -9,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "mont_edouard_gs",
+      "name": "La Saguenay — Nor-Am Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 169,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 375,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 375,
+          "endS": 750,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 750,
+          "endS": 1125,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "mont_edouard_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 300,
+          "lengthM": 38,
+          "heightM": 0.5
+        },
+        {
+          "id": "mont_edouard_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 836,
+          "lengthM": 41,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 650,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 650,
+          "endS": 1125,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 560,
+          "headingDeg": 15,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 174,
+          "elevationM": 506,
+          "headingDeg": 1,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 338,
+          "elevationM": 464,
+          "headingDeg": 17,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 492,
+          "elevationM": 408,
+          "headingDeg": 2,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 6
+        },
+        {
+          "s": 646,
+          "elevationM": 346,
+          "headingDeg": 18,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 815,
+          "elevationM": 287,
+          "headingDeg": 10,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 953,
+          "elevationM": 258,
+          "headingDeg": 18,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 1125,
+          "elevationM": 220,
+          "headingDeg": 7,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "mont_edouard_sl",
+      "name": "La Saguenay — Nor-Am Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 178,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 178,
+          "endS": 357,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 357,
+          "endS": 535,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "mont_edouard_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 365,
+          "lengthM": 33,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 237,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 237,
+          "endS": 535,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 405,
+          "headingDeg": 20,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 111,
+          "elevationM": 357,
+          "headingDeg": 34,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 207,
+          "elevationM": 325,
+          "headingDeg": 45,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 318,
+          "elevationM": 300,
+          "headingDeg": 51,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 437,
+          "elevationM": 257,
+          "headingDeg": 42,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 535,
+          "elevationM": 220,
+          "headingDeg": 49,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

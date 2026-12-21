@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "id": "santa_caterina",
+  "name": "Santa Caterina Valfurva — Deborah Compagnoni",
+  "country": "ITA",
+  "region": "Lombardy",
+  "macroRegion": "ALPS",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 1740,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": true,
+  "wscYears": [
+    1985,
+    2005
+  ],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.22,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "compagnoni_dh",
+      "name": "Deborah Compagnoni — EC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 656,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 656,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 656,
+          "endS": 1312,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1312,
+          "endS": 1968,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1968,
+          "endS": 2624,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2624,
+          "endS": 3280,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "compagnoni_dh_feat_1",
+          "name": "Salto della Foresta",
+          "type": "jump",
+          "centerS": 1050,
+          "lengthM": 38,
+          "heightM": 1.05
+        },
+        {
+          "id": "compagnoni_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1461,
+          "lengthM": 34,
+          "heightM": 0.63
+        },
+        {
+          "id": "compagnoni_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1927,
+          "lengthM": 36,
+          "heightM": 0.52
+        },
+        {
+          "id": "compagnoni_dh_feat_2",
+          "name": "Muro Compagnoni Jump",
+          "type": "jump",
+          "centerS": 2493,
+          "lengthM": 38,
+          "heightM": 1.1
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1181,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1181,
+          "endS": 2362,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2362,
+          "endS": 3280,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2560,
+          "headingDeg": 15,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 221,
+          "elevationM": 2487,
+          "headingDeg": 359,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 501,
+          "elevationM": 2401,
+          "headingDeg": 333,
+          "widthLeftM": 16,
+          "widthRightM": 15,
+          "camberDeg": 2
+        },
+        {
+          "s": 767,
+          "elevationM": 2320,
+          "headingDeg": 312,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 996,
+          "elevationM": 2259,
+          "headingDeg": 298,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 1282,
+          "elevationM": 2188,
+          "headingDeg": 291,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 1528,
+          "elevationM": 2123,
+          "headingDeg": 318,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 1753,
+          "elevationM": 2091,
+          "headingDeg": 311,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 2042,
+          "elevationM": 2048,
+          "headingDeg": 335,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 2241,
+          "elevationM": 1991,
+          "headingDeg": 347,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 2528,
+          "elevationM": 1905,
+          "headingDeg": 323,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 2751,
+          "elevationM": 1841,
+          "headingDeg": 307,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 3043,
+          "elevationM": 1789,
+          "headingDeg": 318,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 4
+        },
+        {
+          "s": 3280,
+          "elevationM": 1740,
+          "headingDeg": 307,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "compagnoni_sg",
+      "name": "Deborah Compagnoni — EC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 374,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 520,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 520,
+          "endS": 1040,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1040,
+          "endS": 1560,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1560,
+          "endS": 2080,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "compagnoni_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 724,
+          "lengthM": 41,
+          "heightM": 1.21
+        },
+        {
+          "id": "compagnoni_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 995,
+          "lengthM": 41,
+          "heightM": 0.52
+        },
+        {
+          "id": "compagnoni_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1264,
+          "lengthM": 29,
+          "heightM": 0.6
+        },
+        {
+          "id": "compagnoni_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1509,
+          "lengthM": 34,
+          "heightM": 1.05
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 910,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 910,
+          "endS": 2080,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2260,
+          "headingDeg": 20,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 232,
+          "elevationM": 2194,
+          "headingDeg": 28,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 456,
+          "elevationM": 2132,
+          "headingDeg": 14,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 697,
+          "elevationM": 2071,
+          "headingDeg": 22,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 6
+        },
+        {
+          "s": 938,
+          "elevationM": 2015,
+          "headingDeg": 4,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 7
+        },
+        {
+          "s": 1136,
+          "elevationM": 1968,
+          "headingDeg": 16,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 1391,
+          "elevationM": 1891,
+          "headingDeg": 347,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1606,
+          "elevationM": 1833,
+          "headingDeg": 13,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 6
+        },
+        {
+          "s": 1832,
+          "elevationM": 1791,
+          "headingDeg": 31,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 7
+        },
+        {
+          "s": 2080,
+          "elevationM": 1740,
+          "headingDeg": 13,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "compagnoni_gs",
+      "name": "Deborah Compagnoni — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 179,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 397,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 397,
+          "endS": 793,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 793,
+          "endS": 1190,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "compagnoni_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 627,
+          "lengthM": 30,
+          "heightM": 0.73
+        },
+        {
+          "id": "compagnoni_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 895,
+          "lengthM": 30,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 647,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 647,
+          "endS": 1190,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2100,
+          "headingDeg": 20,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 194,
+          "elevationM": 2046,
+          "headingDeg": 36,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 363,
+          "elevationM": 2003,
+          "headingDeg": 22,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 507,
+          "elevationM": 1953,
+          "headingDeg": 12,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 675,
+          "elevationM": 1897,
+          "headingDeg": 2,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 842,
+          "elevationM": 1840,
+          "headingDeg": 355,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 1005,
+          "elevationM": 1779,
+          "headingDeg": 339,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 1190,
+          "elevationM": 1740,
+          "headingDeg": 324,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

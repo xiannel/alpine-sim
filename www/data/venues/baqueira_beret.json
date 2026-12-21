@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "id": "baqueira_beret",
+  "name": "Baqueira Beret — Stadium Fernández Ochoa",
+  "country": "ESP",
+  "region": "Catalonia",
+  "macroRegion": "PYRENEES",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 1850,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "beret_sg",
+      "name": "Beret Stadium — EC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 317,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 440,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 440,
+          "endS": 880,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 880,
+          "endS": 1320,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1320,
+          "endS": 1760,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "beret_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 495,
+          "lengthM": 45,
+          "heightM": 1.16
+        },
+        {
+          "id": "beret_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 741,
+          "lengthM": 38,
+          "heightM": 0.72
+        },
+        {
+          "id": "beret_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 950,
+          "lengthM": 38,
+          "heightM": 0.64
+        },
+        {
+          "id": "beret_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1294,
+          "lengthM": 42,
+          "heightM": 0.85
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 828,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 828,
+          "endS": 1760,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2290,
+          "headingDeg": 325,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 194,
+          "elevationM": 2233,
+          "headingDeg": 348,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 366,
+          "elevationM": 2180,
+          "headingDeg": 341,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 605,
+          "elevationM": 2108,
+          "headingDeg": 327,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 759,
+          "elevationM": 2075,
+          "headingDeg": 338,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 1001,
+          "elevationM": 2020,
+          "headingDeg": 323,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 1165,
+          "elevationM": 1974,
+          "headingDeg": 328,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 8
+        },
+        {
+          "s": 1347,
+          "elevationM": 1924,
+          "headingDeg": 344,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 1586,
+          "elevationM": 1883,
+          "headingDeg": 317,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 1760,
+          "elevationM": 1850,
+          "headingDeg": 326,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beret_gs",
+      "name": "Stadium Fernández Ochoa — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 173,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 385,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 385,
+          "endS": 770,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 770,
+          "endS": 1155,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "beret_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 355,
+          "lengthM": 29,
+          "heightM": 0.51
+        },
+        {
+          "id": "beret_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 714,
+          "lengthM": 38,
+          "heightM": 0.6
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 491,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 491,
+          "endS": 1155,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2200,
+          "headingDeg": 330,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 151,
+          "elevationM": 2150,
+          "headingDeg": 316,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 352,
+          "elevationM": 2088,
+          "headingDeg": 300,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 508,
+          "elevationM": 2049,
+          "headingDeg": 304,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 650,
+          "elevationM": 2019,
+          "headingDeg": 317,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 814,
+          "elevationM": 1973,
+          "headingDeg": 303,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 979,
+          "elevationM": 1912,
+          "headingDeg": 319,
+          "widthLeftM": 27,
+          "widthRightM": 29,
+          "camberDeg": 2
+        },
+        {
+          "s": 1155,
+          "elevationM": 1850,
+          "headingDeg": 313,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beret_sl",
+      "name": "Stadium Fernández Ochoa — EC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 183,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 183,
+          "endS": 367,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 367,
+          "endS": 550,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "beret_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 387,
+          "lengthM": 34,
+          "heightM": 0.49
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 298,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 298,
+          "endS": 550,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2040,
+          "headingDeg": 330,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 105,
+          "elevationM": 1991,
+          "headingDeg": 325,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 213,
+          "elevationM": 1959,
+          "headingDeg": 317,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 327,
+          "elevationM": 1931,
+          "headingDeg": 305,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 428,
+          "elevationM": 1895,
+          "headingDeg": 300,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 550,
+          "elevationM": 1850,
+          "headingDeg": 305,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

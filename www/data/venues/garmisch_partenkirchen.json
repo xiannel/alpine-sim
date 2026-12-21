@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "id": "garmisch_partenkirchen",
+  "name": "Garmisch-Partenkirchen — Kandahar",
+  "country": "GER",
+  "region": "Bavaria",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 770,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1936
+  ],
+  "isWscHost": true,
+  "wscYears": [
+    1978,
+    2011
+  ],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "kandahar_dh",
+      "name": "Kandahar 2 — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 712,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 712,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 712,
+          "endS": 1424,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1424,
+          "endS": 2136,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 2136,
+          "endS": 2848,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2848,
+          "endS": 3560,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "kandahar_dh_feat_1",
+          "name": "Freier Fall (Free Fall)",
+          "type": "jump",
+          "centerS": 783,
+          "lengthM": 38,
+          "heightM": 1.32
+        },
+        {
+          "id": "kandahar_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1251,
+          "lengthM": 39,
+          "heightM": 0.61
+        },
+        {
+          "id": "kandahar_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1598,
+          "lengthM": 39,
+          "heightM": 0.54
+        },
+        {
+          "id": "kandahar_dh_feat_2",
+          "name": "Hölle Jump",
+          "type": "jump",
+          "centerS": 2065,
+          "lengthM": 38,
+          "heightM": 1.18
+        },
+        {
+          "id": "kandahar_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2834,
+          "lengthM": 37,
+          "heightM": 1.27
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1282,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1282,
+          "endS": 2563,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2563,
+          "endS": 3560,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1690,
+          "headingDeg": 10,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 269,
+          "elevationM": 1616,
+          "headingDeg": 30,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": 2
+        },
+        {
+          "s": 551,
+          "elevationM": 1524,
+          "headingDeg": 42,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 787,
+          "elevationM": 1448,
+          "headingDeg": 33,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 1072,
+          "elevationM": 1376,
+          "headingDeg": 21,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -4
+        },
+        {
+          "s": 1367,
+          "elevationM": 1297,
+          "headingDeg": 48,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 1647,
+          "elevationM": 1217,
+          "headingDeg": 32,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 1905,
+          "elevationM": 1177,
+          "headingDeg": 49,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 2162,
+          "elevationM": 1131,
+          "headingDeg": 44,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 2469,
+          "elevationM": 1043,
+          "headingDeg": 67,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": -6
+        },
+        {
+          "s": 2726,
+          "elevationM": 962,
+          "headingDeg": 46,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 3027,
+          "elevationM": 882,
+          "headingDeg": 27,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 3289,
+          "elevationM": 826,
+          "headingDeg": 3,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": -6
+        },
+        {
+          "s": 3560,
+          "elevationM": 770,
+          "headingDeg": 22,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kandahar_sg",
+      "name": "Kandahar — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 421,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 585,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 585,
+          "endS": 1170,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1170,
+          "endS": 1755,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1755,
+          "endS": 2340,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "kandahar_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 713,
+          "lengthM": 45,
+          "heightM": 0.8
+        },
+        {
+          "id": "kandahar_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1010,
+          "lengthM": 37,
+          "heightM": 0.57
+        },
+        {
+          "id": "kandahar_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1500,
+          "lengthM": 35,
+          "heightM": 1.04
+        },
+        {
+          "id": "kandahar_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1800,
+          "lengthM": 41,
+          "heightM": 0.61
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1081,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1081,
+          "endS": 2340,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1370,
+          "headingDeg": 15,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 231,
+          "elevationM": 1296,
+          "headingDeg": 8,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -5
+        },
+        {
+          "s": 493,
+          "elevationM": 1220,
+          "headingDeg": 346,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 778,
+          "elevationM": 1132,
+          "headingDeg": 355,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 8
+        },
+        {
+          "s": 1029,
+          "elevationM": 1079,
+          "headingDeg": 349,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 1286,
+          "elevationM": 1024,
+          "headingDeg": 357,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 1568,
+          "elevationM": 940,
+          "headingDeg": 23,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 7
+        },
+        {
+          "s": 1786,
+          "elevationM": 874,
+          "headingDeg": 359,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 2086,
+          "elevationM": 813,
+          "headingDeg": 14,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 2340,
+          "elevationM": 770,
+          "headingDeg": 32,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "gudiberg_sl",
+      "name": "Gudiberg — Men's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 193,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 193,
+          "endS": 387,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 387,
+          "endS": 580,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "gudiberg_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 162,
+          "lengthM": 30,
+          "heightM": 0.61
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 331,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 331,
+          "endS": 580,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 965,
+          "headingDeg": 355,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 117,
+          "elevationM": 927,
+          "headingDeg": 348,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 248,
+          "elevationM": 871,
+          "headingDeg": 343,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 343,
+          "elevationM": 837,
+          "headingDeg": 352,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 451,
+          "elevationM": 795,
+          "headingDeg": 5,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 580,
+          "elevationM": 765,
+          "headingDeg": 0,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

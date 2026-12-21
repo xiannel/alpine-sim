@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "diavolezza",
+  "name": "Diavolezza — Bernina Glacier",
+  "country": "SUI",
+  "region": "Graubünden",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 2560,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -8,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "diavolezza_gs",
+      "name": "Diavolezza Firn — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 164,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Glacier Start Flats",
+          "startS": 0,
+          "endS": 363,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "gs2",
+          "name": "Sustained Glacier Wall",
+          "startS": 363,
+          "endS": 727,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Arena Run-Out",
+          "startS": 727,
+          "endS": 1090,
+          "character": "flowing_camber"
+        }
+      ],
+      "features": [
+        {
+          "id": "diavolezza_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 286,
+          "lengthM": 42,
+          "heightM": 0.5
+        },
+        {
+          "id": "diavolezza_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 757,
+          "lengthM": 30,
+          "heightM": 0.69
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 484,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 484,
+          "endS": 1090,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2890,
+          "headingDeg": 20,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 172,
+          "elevationM": 2844,
+          "headingDeg": 13,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 326,
+          "elevationM": 2800,
+          "headingDeg": 1,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": -5
+        },
+        {
+          "s": 448,
+          "elevationM": 2754,
+          "headingDeg": 6,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": -3
+        },
+        {
+          "s": 636,
+          "elevationM": 2691,
+          "headingDeg": 358,
+          "widthLeftM": 29,
+          "widthRightM": 27,
+          "camberDeg": 4
+        },
+        {
+          "s": 774,
+          "elevationM": 2640,
+          "headingDeg": 348,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 4
+        },
+        {
+          "s": 915,
+          "elevationM": 2604,
+          "headingDeg": 352,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 1090,
+          "elevationM": 2560,
+          "headingDeg": 340,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "diavolezza_sl",
+      "name": "Diavolezza Firn — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 168,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 168,
+          "endS": 337,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 337,
+          "endS": 505,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "diavolezza_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 250,
+          "lengthM": 28,
+          "heightM": 0.52
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 286,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 286,
+          "endS": 505,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2735,
+          "headingDeg": 25,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 93,
+          "elevationM": 2706,
+          "headingDeg": 33,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 189,
+          "elevationM": 2672,
+          "headingDeg": 29,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 295,
+          "elevationM": 2632,
+          "headingDeg": 40,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 410,
+          "elevationM": 2581,
+          "headingDeg": 30,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 505,
+          "elevationM": 2560,
+          "headingDeg": 23,
+          "widthLeftM": 27,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

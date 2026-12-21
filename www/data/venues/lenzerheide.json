@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "id": "lenzerheide",
+  "name": "Lenzerheide — Silvano Beltrametti",
+  "country": "SUI",
+  "region": "Graubünden",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1530,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "beltrametti_sg",
+      "name": "Silvano Beltrametti — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 425,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 590,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 590,
+          "endS": 1180,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1180,
+          "endS": 1770,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1770,
+          "endS": 2360,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "beltrametti_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 522,
+          "lengthM": 38,
+          "heightM": 0.72
+        },
+        {
+          "id": "beltrametti_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 936,
+          "lengthM": 41,
+          "heightM": 1.19
+        },
+        {
+          "id": "beltrametti_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1516,
+          "lengthM": 45,
+          "heightM": 0.81
+        },
+        {
+          "id": "beltrametti_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1731,
+          "lengthM": 42,
+          "heightM": 0.65
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1095,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1095,
+          "endS": 2360,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2130,
+          "headingDeg": 85,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 239,
+          "elevationM": 2060,
+          "headingDeg": 109,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 539,
+          "elevationM": 1964,
+          "headingDeg": 118,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 786,
+          "elevationM": 1885,
+          "headingDeg": 107,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 1048,
+          "elevationM": 1833,
+          "headingDeg": 133,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 1346,
+          "elevationM": 1773,
+          "headingDeg": 138,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 1565,
+          "elevationM": 1714,
+          "headingDeg": 162,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 1812,
+          "elevationM": 1641,
+          "headingDeg": 183,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -8
+        },
+        {
+          "s": 2068,
+          "elevationM": 1588,
+          "headingDeg": 160,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 3
+        },
+        {
+          "s": 2360,
+          "elevationM": 1530,
+          "headingDeg": 173,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beltrametti_gs",
+      "name": "Silvano Beltrametti — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 198,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 440,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 440,
+          "endS": 880,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 880,
+          "endS": 1320,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "beltrametti_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 573,
+          "lengthM": 41,
+          "heightM": 0.63
+        },
+        {
+          "id": "beltrametti_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 851,
+          "lengthM": 38,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 654,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 654,
+          "endS": 1320,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1930,
+          "headingDeg": 90,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 205,
+          "elevationM": 1872,
+          "headingDeg": 106,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 397,
+          "elevationM": 1816,
+          "headingDeg": 97,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 557,
+          "elevationM": 1749,
+          "headingDeg": 110,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 775,
+          "elevationM": 1674,
+          "headingDeg": 125,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 925,
+          "elevationM": 1615,
+          "headingDeg": 131,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 1157,
+          "elevationM": 1568,
+          "headingDeg": 120,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 1320,
+          "elevationM": 1530,
+          "headingDeg": 129,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "id": "orcieres_merlette",
+  "name": "Orcières Merlette — Camile Ricou",
+  "country": "FRA",
+  "region": "Hautes-Alpes",
+  "macroRegion": "ALPS",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 1880,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.18
+  },
+  "courses": [
+    {
+      "id": "camile_ricou_dh",
+      "name": "Camile Ricou — EC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 560,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 560,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 560,
+          "endS": 1120,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1120,
+          "endS": 1680,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1680,
+          "endS": 2240,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2240,
+          "endS": 2800,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "camile_ricou_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 828,
+          "lengthM": 37,
+          "heightM": 0.99
+        },
+        {
+          "id": "camile_ricou_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1133,
+          "lengthM": 37,
+          "heightM": 0.46
+        },
+        {
+          "id": "camile_ricou_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1372,
+          "lengthM": 34,
+          "heightM": 1.12
+        },
+        {
+          "id": "camile_ricou_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1936,
+          "lengthM": 39,
+          "heightM": 0.75
+        },
+        {
+          "id": "camile_ricou_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2204,
+          "lengthM": 35,
+          "heightM": 0.93
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1008,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1008,
+          "endS": 2016,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2016,
+          "endS": 2800,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2580,
+          "headingDeg": 185,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 191,
+          "elevationM": 2524,
+          "headingDeg": 172,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -5
+        },
+        {
+          "s": 427,
+          "elevationM": 2459,
+          "headingDeg": 158,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 632,
+          "elevationM": 2399,
+          "headingDeg": 177,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 883,
+          "elevationM": 2327,
+          "headingDeg": 203,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -1
+        },
+        {
+          "s": 1082,
+          "elevationM": 2267,
+          "headingDeg": 213,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -1
+        },
+        {
+          "s": 1278,
+          "elevationM": 2214,
+          "headingDeg": 228,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 1524,
+          "elevationM": 2178,
+          "headingDeg": 211,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 1745,
+          "elevationM": 2139,
+          "headingDeg": 228,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 1967,
+          "elevationM": 2076,
+          "headingDeg": 237,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 8
+        },
+        {
+          "s": 2145,
+          "elevationM": 2020,
+          "headingDeg": 251,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 2353,
+          "elevationM": 1965,
+          "headingDeg": 238,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 2591,
+          "elevationM": 1921,
+          "headingDeg": 249,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 2800,
+          "elevationM": 1880,
+          "headingDeg": 241,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "camile_ricou_sg",
+      "name": "Camile Ricou — EC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 346,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 480,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 480,
+          "endS": 960,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 960,
+          "endS": 1440,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1440,
+          "endS": 1920,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "camile_ricou_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 624,
+          "lengthM": 40,
+          "heightM": 0.94
+        },
+        {
+          "id": "camile_ricou_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 858,
+          "lengthM": 30,
+          "heightM": 0.55
+        },
+        {
+          "id": "camile_ricou_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1065,
+          "lengthM": 36,
+          "heightM": 0.69
+        },
+        {
+          "id": "camile_ricou_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1365,
+          "lengthM": 37,
+          "heightM": 0.93
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 930,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 930,
+          "endS": 1920,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2360,
+          "headingDeg": 190,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 194,
+          "elevationM": 2306,
+          "headingDeg": 208,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 448,
+          "elevationM": 2235,
+          "headingDeg": 193,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 621,
+          "elevationM": 2179,
+          "headingDeg": 199,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 832,
+          "elevationM": 2135,
+          "headingDeg": 205,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 1093,
+          "elevationM": 2077,
+          "headingDeg": 225,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 1255,
+          "elevationM": 2025,
+          "headingDeg": 219,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 1469,
+          "elevationM": 1967,
+          "headingDeg": 199,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -7
+        },
+        {
+          "s": 1724,
+          "elevationM": 1917,
+          "headingDeg": 183,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 1920,
+          "elevationM": 1880,
+          "headingDeg": 203,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

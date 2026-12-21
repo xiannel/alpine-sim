@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "id": "cortina_dampezzo",
+  "name": "Cortina d'Ampezzo — Olimpia delle Tofane",
+  "country": "ITA",
+  "region": "Veneto",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1560,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1956,
+    2026
+  ],
+  "isWscHost": true,
+  "wscYears": [
+    1932,
+    1941,
+    2021
+  ],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "tofane_dh",
+      "name": "Olimpia delle Tofane — Women's Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 616,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 616,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 616,
+          "endS": 1232,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1232,
+          "endS": 1848,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1848,
+          "endS": 2464,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2464,
+          "endS": 3080,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "tofane_dh_feat_1",
+          "name": "Tofanaschuss",
+          "type": "jump",
+          "centerS": 616,
+          "lengthM": 38,
+          "heightM": 1.15
+        },
+        {
+          "id": "tofane_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1042,
+          "lengthM": 40,
+          "heightM": 0.74
+        },
+        {
+          "id": "tofane_dh_feat_2",
+          "name": "Duca d’Aosta Jump",
+          "type": "jump",
+          "centerS": 1725,
+          "lengthM": 38,
+          "heightM": 1.05
+        },
+        {
+          "id": "tofane_dh_feat_3",
+          "name": "Scarpadon",
+          "type": "roller",
+          "centerS": 2402,
+          "lengthM": 34,
+          "heightM": 0.78
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1109,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1109,
+          "endS": 2218,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2218,
+          "endS": 3080,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2360,
+          "headingDeg": 110,
+          "widthLeftM": 15,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 259,
+          "elevationM": 2283,
+          "headingDeg": 137,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 499,
+          "elevationM": 2212,
+          "headingDeg": 110,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 709,
+          "elevationM": 2145,
+          "headingDeg": 122,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 926,
+          "elevationM": 2089,
+          "headingDeg": 96,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": -9
+        },
+        {
+          "s": 1216,
+          "elevationM": 2003,
+          "headingDeg": 117,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 1407,
+          "elevationM": 1955,
+          "headingDeg": 105,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 6
+        },
+        {
+          "s": 1662,
+          "elevationM": 1910,
+          "headingDeg": 109,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 1
+        },
+        {
+          "s": 1909,
+          "elevationM": 1867,
+          "headingDeg": 131,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 2103,
+          "elevationM": 1806,
+          "headingDeg": 156,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 2344,
+          "elevationM": 1739,
+          "headingDeg": 152,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 2619,
+          "elevationM": 1655,
+          "headingDeg": 168,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 2827,
+          "elevationM": 1608,
+          "headingDeg": 141,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 3080,
+          "elevationM": 1560,
+          "headingDeg": 125,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "tofane_sg",
+      "name": "Olimpia delle Tofane — Women's Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 416,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 578,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 578,
+          "endS": 1155,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1155,
+          "endS": 1733,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1733,
+          "endS": 2310,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "tofane_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 808,
+          "lengthM": 35,
+          "heightM": 1.06
+        },
+        {
+          "id": "tofane_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1017,
+          "lengthM": 30,
+          "heightM": 0.55
+        },
+        {
+          "id": "tofane_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1495,
+          "lengthM": 30,
+          "heightM": 0.53
+        },
+        {
+          "id": "tofane_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1753,
+          "lengthM": 42,
+          "heightM": 0.87
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1221,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1221,
+          "endS": 2310,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2160,
+          "headingDeg": 115,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 262,
+          "elevationM": 2072,
+          "headingDeg": 88,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 531,
+          "elevationM": 1994,
+          "headingDeg": 105,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 8
+        },
+        {
+          "s": 772,
+          "elevationM": 1929,
+          "headingDeg": 97,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 997,
+          "elevationM": 1871,
+          "headingDeg": 87,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 1298,
+          "elevationM": 1804,
+          "headingDeg": 115,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 4
+        },
+        {
+          "s": 1548,
+          "elevationM": 1735,
+          "headingDeg": 144,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 9
+        },
+        {
+          "s": 1780,
+          "elevationM": 1662,
+          "headingDeg": 174,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 2032,
+          "elevationM": 1609,
+          "headingDeg": 190,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 2310,
+          "elevationM": 1560,
+          "headingDeg": 171,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "tofane_gs",
+      "name": "Olimpia delle Tofane — Women's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 194,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 430,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 430,
+          "endS": 860,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 860,
+          "endS": 1290,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "tofane_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 309,
+          "lengthM": 33,
+          "heightM": 0.63
+        },
+        {
+          "id": "tofane_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 590,
+          "lengthM": 34,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 747,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 747,
+          "endS": 1290,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1950,
+          "headingDeg": 118,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 185,
+          "elevationM": 1880,
+          "headingDeg": 112,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 370,
+          "elevationM": 1814,
+          "headingDeg": 116,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 573,
+          "elevationM": 1768,
+          "headingDeg": 110,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 726,
+          "elevationM": 1734,
+          "headingDeg": 119,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 928,
+          "elevationM": 1677,
+          "headingDeg": 128,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 1100,
+          "elevationM": 1620,
+          "headingDeg": 123,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 1290,
+          "elevationM": 1560,
+          "headingDeg": 139,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

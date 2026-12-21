@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "meiringen_hasliberg",
+  "name": "Meiringen-Hasliberg — Käserstatt",
+  "country": "SUI",
+  "region": "Bernese Oberland",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1540,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.22,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "kaeserstatt_gs",
+      "name": "Käserstatt — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 154,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 342,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 342,
+          "endS": 683,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 683,
+          "endS": 1025,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "kaeserstatt_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 238,
+          "lengthM": 29,
+          "heightM": 0.5
+        },
+        {
+          "id": "kaeserstatt_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 482,
+          "lengthM": 34,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 568,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 568,
+          "endS": 1025,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1850,
+          "headingDeg": 185,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 149,
+          "elevationM": 1796,
+          "headingDeg": 193,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 290,
+          "elevationM": 1746,
+          "headingDeg": 184,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 451,
+          "elevationM": 1707,
+          "headingDeg": 174,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 605,
+          "elevationM": 1669,
+          "headingDeg": 161,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 737,
+          "elevationM": 1632,
+          "headingDeg": 172,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 867,
+          "elevationM": 1588,
+          "headingDeg": 164,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1025,
+          "elevationM": 1540,
+          "headingDeg": 169,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kaeserstatt_sl",
+      "name": "Käserstatt — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 165,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 165,
+          "endS": 330,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 330,
+          "endS": 495,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "kaeserstatt_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 122,
+          "lengthM": 36,
+          "heightM": 0.67
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 257,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 257,
+          "endS": 495,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1710,
+          "headingDeg": 190,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 103,
+          "elevationM": 1680,
+          "headingDeg": 185,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 210,
+          "elevationM": 1636,
+          "headingDeg": 196,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 300,
+          "elevationM": 1603,
+          "headingDeg": 191,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 394,
+          "elevationM": 1563,
+          "headingDeg": 185,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 495,
+          "elevationM": 1540,
+          "headingDeg": 196,
+          "widthLeftM": 29,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "id": "kvitfjell",
+  "name": "Kvitfjell — Olympiabakken",
+  "country": "NOR",
+  "region": "Innlandet",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 182,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1994
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "olympiabakken_dh",
+      "name": "Olympiabakken — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 656,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 820,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 820,
+          "endS": 1640,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1640,
+          "endS": 2460,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 2460,
+          "endS": 3280,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "olympiabakken_dh_feat_1",
+          "name": "Russi Jump",
+          "type": "jump",
+          "centerS": 722,
+          "lengthM": 38,
+          "heightM": 1.28
+        },
+        {
+          "id": "olympiabakken_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1143,
+          "lengthM": 37,
+          "heightM": 0.52
+        },
+        {
+          "id": "olympiabakken_dh_feat_2",
+          "name": "Tommy Moe S-Turn",
+          "type": "roller",
+          "centerS": 1837,
+          "lengthM": 34,
+          "heightM": 0.72
+        },
+        {
+          "id": "olympiabakken_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2441,
+          "lengthM": 43,
+          "heightM": 0.8
+        },
+        {
+          "id": "olympiabakken_dh_feat_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2821,
+          "lengthM": 38,
+          "heightM": 1.05
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1181,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1181,
+          "endS": 2362,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2362,
+          "endS": 3280,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1020,
+          "headingDeg": 75,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 276,
+          "elevationM": 939,
+          "headingDeg": 83,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 507,
+          "elevationM": 864,
+          "headingDeg": 65,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 764,
+          "elevationM": 785,
+          "headingDeg": 72,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 1040,
+          "elevationM": 728,
+          "headingDeg": 60,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 1256,
+          "elevationM": 684,
+          "headingDeg": 71,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 1543,
+          "elevationM": 620,
+          "headingDeg": 59,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 1779,
+          "elevationM": 569,
+          "headingDeg": 68,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 2014,
+          "elevationM": 523,
+          "headingDeg": 83,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 2262,
+          "elevationM": 453,
+          "headingDeg": 95,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 2549,
+          "elevationM": 364,
+          "headingDeg": 82,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 4
+        },
+        {
+          "s": 2809,
+          "elevationM": 292,
+          "headingDeg": 95,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 3006,
+          "elevationM": 243,
+          "headingDeg": 81,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 3280,
+          "elevationM": 182,
+          "headingDeg": 98,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "olympiabakken_sg",
+      "name": "Olympiabakken — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 421,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 585,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Long Gliding Flats",
+          "startS": 585,
+          "endS": 1170,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "sg3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1170,
+          "endS": 1755,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "sg4",
+          "name": "Finish Schuss",
+          "startS": 1755,
+          "endS": 2340,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "olympiabakken_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 691,
+          "lengthM": 41,
+          "heightM": 1.26
+        },
+        {
+          "id": "olympiabakken_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1010,
+          "lengthM": 31,
+          "heightM": 0.51
+        },
+        {
+          "id": "olympiabakken_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1611,
+          "lengthM": 41,
+          "heightM": 1.27
+        },
+        {
+          "id": "olympiabakken_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1902,
+          "lengthM": 41,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1182,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1182,
+          "endS": 2340,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 782,
+          "headingDeg": 80,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 282,
+          "elevationM": 704,
+          "headingDeg": 69,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 551,
+          "elevationM": 631,
+          "headingDeg": 86,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 799,
+          "elevationM": 585,
+          "headingDeg": 78,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 1007,
+          "elevationM": 543,
+          "headingDeg": 86,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 1292,
+          "elevationM": 485,
+          "headingDeg": 71,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": -5
+        },
+        {
+          "s": 1590,
+          "elevationM": 390,
+          "headingDeg": 65,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 1835,
+          "elevationM": 312,
+          "headingDeg": 73,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 2077,
+          "elevationM": 239,
+          "headingDeg": 60,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 2340,
+          "elevationM": 182,
+          "headingDeg": 73,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "kranjska_gora",
+  "name": "Kranjska Gora — Podkoren",
+  "country": "SLO",
+  "region": "Upper Carniola",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 836,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.18,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "podkoren_gs",
+      "name": "Podkoren 3 — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 204,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 453,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 453,
+          "endS": 907,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 907,
+          "endS": 1360,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "podkoren_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 328,
+          "lengthM": 35,
+          "heightM": 0.75
+        },
+        {
+          "id": "podkoren_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 916,
+          "lengthM": 29,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 737,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 737,
+          "endS": 1360,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1255,
+          "headingDeg": 5,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 180,
+          "elevationM": 1210,
+          "headingDeg": 355,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 376,
+          "elevationM": 1162,
+          "headingDeg": 344,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 604,
+          "elevationM": 1072,
+          "headingDeg": 353,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 780,
+          "elevationM": 1013,
+          "headingDeg": 359,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 952,
+          "elevationM": 952,
+          "headingDeg": 5,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -6
+        },
+        {
+          "s": 1153,
+          "elevationM": 879,
+          "headingDeg": 1,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 1360,
+          "elevationM": 836,
+          "headingDeg": 9,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "podkoren_sl",
+      "name": "Podkoren 3 — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 197,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 197,
+          "endS": 393,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 393,
+          "endS": 590,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "podkoren_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 225,
+          "lengthM": 34,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 251,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 251,
+          "endS": 590,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1040,
+          "headingDeg": 8,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 107,
+          "elevationM": 1005,
+          "headingDeg": 20,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 244,
+          "elevationM": 955,
+          "headingDeg": 14,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 358,
+          "elevationM": 910,
+          "headingDeg": 5,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 465,
+          "elevationM": 868,
+          "headingDeg": 0,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 590,
+          "elevationM": 836,
+          "headingDeg": 9,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

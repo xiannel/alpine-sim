@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "id": "soldeu",
+  "name": "Soldeu — Àliga & Avet",
+  "country": "AND",
+  "region": "Grandvalira",
+  "macroRegion": "PYRENEES",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1700,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.2
+  },
+  "courses": [
+    {
+      "id": "aliga_dh",
+      "name": "Àliga — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 636,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 636,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 636,
+          "endS": 1272,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1272,
+          "endS": 1908,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1908,
+          "endS": 2544,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2544,
+          "endS": 3180,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "aliga_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 740,
+          "lengthM": 35,
+          "heightM": 0.81
+        },
+        {
+          "id": "aliga_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 978,
+          "lengthM": 36,
+          "heightM": 0.48
+        },
+        {
+          "id": "aliga_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1506,
+          "lengthM": 35,
+          "heightM": 0.85
+        },
+        {
+          "id": "aliga_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2065,
+          "lengthM": 32,
+          "heightM": 0.51
+        },
+        {
+          "id": "aliga_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2479,
+          "lengthM": 46,
+          "heightM": 0.86
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1145,
+          "surface": "granular_salted",
+          "roughness": 0.22
+        },
+        {
+          "startS": 1145,
+          "endS": 2290,
+          "surface": "hard_packed",
+          "roughness": 0.18
+        },
+        {
+          "startS": 2290,
+          "endS": 3180,
+          "surface": "granular_salted",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2520,
+          "headingDeg": 310,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 254,
+          "elevationM": 2448,
+          "headingDeg": 299,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 493,
+          "elevationM": 2370,
+          "headingDeg": 305,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 702,
+          "elevationM": 2313,
+          "headingDeg": 281,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 957,
+          "elevationM": 2238,
+          "headingDeg": 265,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 1246,
+          "elevationM": 2167,
+          "headingDeg": 289,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 1478,
+          "elevationM": 2101,
+          "headingDeg": 312,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 8
+        },
+        {
+          "s": 1731,
+          "elevationM": 2064,
+          "headingDeg": 327,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 1924,
+          "elevationM": 2034,
+          "headingDeg": 348,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 6
+        },
+        {
+          "s": 2227,
+          "elevationM": 1944,
+          "headingDeg": 7,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 7
+        },
+        {
+          "s": 2444,
+          "elevationM": 1876,
+          "headingDeg": 343,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 2705,
+          "elevationM": 1796,
+          "headingDeg": 354,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 2957,
+          "elevationM": 1741,
+          "headingDeg": 1,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 6
+        },
+        {
+          "s": 3180,
+          "elevationM": 1700,
+          "headingDeg": 11,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "aliga_sg",
+      "name": "Àliga — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 421,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 585,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 585,
+          "endS": 1170,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1170,
+          "endS": 1755,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1755,
+          "endS": 2340,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "aliga_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 662,
+          "lengthM": 43,
+          "heightM": 1.05
+        },
+        {
+          "id": "aliga_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1215,
+          "lengthM": 39,
+          "heightM": 0.67
+        },
+        {
+          "id": "aliga_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1491,
+          "lengthM": 38,
+          "heightM": 0.74
+        },
+        {
+          "id": "aliga_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1732,
+          "lengthM": 42,
+          "heightM": 1.28
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 988,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 988,
+          "endS": 2340,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2300,
+          "headingDeg": 315,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 228,
+          "elevationM": 2230,
+          "headingDeg": 301,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 507,
+          "elevationM": 2153,
+          "headingDeg": 317,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 1
+        },
+        {
+          "s": 753,
+          "elevationM": 2078,
+          "headingDeg": 336,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 1046,
+          "elevationM": 2005,
+          "headingDeg": 324,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 1268,
+          "elevationM": 1949,
+          "headingDeg": 328,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -4
+        },
+        {
+          "s": 1549,
+          "elevationM": 1867,
+          "headingDeg": 312,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 1806,
+          "elevationM": 1798,
+          "headingDeg": 302,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 2060,
+          "elevationM": 1754,
+          "headingDeg": 323,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 9
+        },
+        {
+          "s": 2340,
+          "elevationM": 1700,
+          "headingDeg": 349,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "avet_gs",
+      "name": "Avet — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 198,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 440,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 440,
+          "endS": 880,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 880,
+          "endS": 1320,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "avet_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 293,
+          "lengthM": 36,
+          "heightM": 0.47
+        },
+        {
+          "id": "avet_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 627,
+          "lengthM": 39,
+          "heightM": 0.71
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 640,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 640,
+          "endS": 1320,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2240,
+          "headingDeg": 325,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 167,
+          "elevationM": 2195,
+          "headingDeg": 321,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 383,
+          "elevationM": 2136,
+          "headingDeg": 312,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 574,
+          "elevationM": 2061,
+          "headingDeg": 325,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 762,
+          "elevationM": 1992,
+          "headingDeg": 318,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 950,
+          "elevationM": 1921,
+          "headingDeg": 313,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 1126,
+          "elevationM": 1883,
+          "headingDeg": 329,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 1320,
+          "elevationM": 1840,
+          "headingDeg": 323,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

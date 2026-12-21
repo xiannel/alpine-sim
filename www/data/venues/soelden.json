@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "soelden",
+  "name": "Sölden — Rettenbach Glacier",
+  "country": "AUT",
+  "region": "Tyrol",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 2670,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.42,
+    "flatLightRisk": 0.4
+  },
+  "courses": [
+    {
+      "id": "rettenbach_gs",
+      "name": "Rettenbachferner — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 183,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Glacier Start Flats",
+          "startS": 0,
+          "endS": 407,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "gs2",
+          "name": "Sustained Glacier Wall",
+          "startS": 407,
+          "endS": 813,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Arena Run-Out",
+          "startS": 813,
+          "endS": 1220,
+          "character": "flowing_camber"
+        }
+      ],
+      "features": [
+        {
+          "id": "rettenbach_gs_feat_1",
+          "name": "Steilhang Rollover",
+          "type": "roller",
+          "centerS": 415,
+          "lengthM": 34,
+          "heightM": 0.72
+        },
+        {
+          "id": "rettenbach_gs_feat_2",
+          "name": "Arena Transition",
+          "type": "roller",
+          "centerS": 952,
+          "lengthM": 34,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 687,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 687,
+          "endS": 1220,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3040,
+          "headingDeg": 145,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 171,
+          "elevationM": 2995,
+          "headingDeg": 136,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 3
+        },
+        {
+          "s": 357,
+          "elevationM": 2944,
+          "headingDeg": 147,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 4
+        },
+        {
+          "s": 535,
+          "elevationM": 2873,
+          "headingDeg": 153,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 717,
+          "elevationM": 2801,
+          "headingDeg": 142,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 863,
+          "elevationM": 2750,
+          "headingDeg": 148,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 1031,
+          "elevationM": 2710,
+          "headingDeg": 136,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        },
+        {
+          "s": 1220,
+          "elevationM": 2670,
+          "headingDeg": 131,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

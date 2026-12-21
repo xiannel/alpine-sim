@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "park_city",
+  "name": "Park City — CB’s Run / Eagle Arena",
+  "country": "USA",
+  "region": "Utah",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 2110,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    2002
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.2,
+    "flatLightRisk": 0.18
+  },
+  "courses": [
+    {
+      "id": "cbs_run_gs",
+      "name": "CB's Run — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 122,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 270,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 270,
+          "endS": 540,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 540,
+          "endS": 810,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "cbs_run_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 251,
+          "lengthM": 29,
+          "heightM": 0.46
+        },
+        {
+          "id": "cbs_run_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 528,
+          "lengthM": 31,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 401,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 401,
+          "endS": 810,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2355,
+          "headingDeg": 40,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 106,
+          "elevationM": 2321,
+          "headingDeg": 23,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 218,
+          "elevationM": 2286,
+          "headingDeg": 9,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 346,
+          "elevationM": 2251,
+          "headingDeg": 354,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 457,
+          "elevationM": 2220,
+          "headingDeg": 347,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 588,
+          "elevationM": 2178,
+          "headingDeg": 331,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 710,
+          "elevationM": 2141,
+          "headingDeg": 338,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 810,
+          "elevationM": 2110,
+          "headingDeg": 346,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "eagle_arena_sl",
+      "name": "Eagle Race Arena — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 140,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 140,
+          "endS": 280,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 280,
+          "endS": 420,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "eagle_arena_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 274,
+          "lengthM": 30,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 189,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 189,
+          "endS": 420,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2255,
+          "headingDeg": 45,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 82,
+          "elevationM": 2224,
+          "headingDeg": 35,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 172,
+          "elevationM": 2194,
+          "headingDeg": 39,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 245,
+          "elevationM": 2170,
+          "headingDeg": 35,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 327,
+          "elevationM": 2142,
+          "headingDeg": 24,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 420,
+          "elevationM": 2110,
+          "headingDeg": 29,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

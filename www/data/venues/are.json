@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "are",
+  "name": "Åre — Nationalarenan",
+  "country": "SWE",
+  "region": "Jämtland",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 396,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": true,
+  "wscYears": [
+    1954,
+    2007,
+    2019
+  ],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.4,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "stortloppsbacken_gs",
+      "name": "Störtloppsbacken — Women's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 198,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 440,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 440,
+          "endS": 880,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 880,
+          "endS": 1320,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "stortloppsbacken_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 708,
+          "lengthM": 40,
+          "heightM": 0.57
+        },
+        {
+          "id": "stortloppsbacken_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 917,
+          "lengthM": 38,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 651,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 651,
+          "endS": 1320,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 796,
+          "headingDeg": 205,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 195,
+          "elevationM": 732,
+          "headingDeg": 215,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 378,
+          "elevationM": 668,
+          "headingDeg": 232,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 572,
+          "elevationM": 626,
+          "headingDeg": 216,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 750,
+          "elevationM": 587,
+          "headingDeg": 231,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 945,
+          "elevationM": 525,
+          "headingDeg": 225,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 1133,
+          "elevationM": 452,
+          "headingDeg": 242,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 1320,
+          "elevationM": 396,
+          "headingDeg": 226,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "gastrappet_sl",
+      "name": "Gästrappet — Women's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 192,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 192,
+          "endS": 383,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 383,
+          "endS": 575,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "gastrappet_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 339,
+          "lengthM": 34,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 250,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 250,
+          "endS": 575,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 596,
+          "headingDeg": 210,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 123,
+          "elevationM": 561,
+          "headingDeg": 221,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 234,
+          "elevationM": 515,
+          "headingDeg": 212,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 340,
+          "elevationM": 475,
+          "headingDeg": 206,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 452,
+          "elevationM": 429,
+          "headingDeg": 210,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 575,
+          "elevationM": 396,
+          "headingDeg": 222,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "id": "st_moritz",
+  "name": "St. Moritz — Corviglia",
+  "country": "SUI",
+  "region": "Graubünden",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 2030,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1928,
+    1948
+  ],
+  "isWscHost": true,
+  "wscYears": [
+    1934,
+    1974,
+    2003,
+    2017
+  ],
+  "climate": {
+    "typicalAirTempC": -8,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.42,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "corviglia_dh",
+      "name": "Corviglia — Women's Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 624,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 624,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 624,
+          "endS": 1248,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1248,
+          "endS": 1872,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1872,
+          "endS": 2496,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2496,
+          "endS": 3120,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "corviglia_dh_feat_1",
+          "name": "Free Fall Start Lip",
+          "type": "jump",
+          "centerS": 437,
+          "lengthM": 38,
+          "heightM": 1.05
+        },
+        {
+          "id": "corviglia_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 891,
+          "lengthM": 41,
+          "heightM": 0.61
+        },
+        {
+          "id": "corviglia_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1713,
+          "lengthM": 32,
+          "heightM": 0.6
+        },
+        {
+          "id": "corviglia_dh_feat_2",
+          "name": "Rominger Jump",
+          "type": "jump",
+          "centerS": 1934,
+          "lengthM": 38,
+          "heightM": 1.15
+        },
+        {
+          "id": "corviglia_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2350,
+          "lengthM": 42,
+          "heightM": 0.92
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1123,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1123,
+          "endS": 2246,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2246,
+          "endS": 3120,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2840,
+          "headingDeg": 135,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 256,
+          "elevationM": 2753,
+          "headingDeg": 147,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 464,
+          "elevationM": 2690,
+          "headingDeg": 133,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 751,
+          "elevationM": 2604,
+          "headingDeg": 123,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 993,
+          "elevationM": 2538,
+          "headingDeg": 104,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 1184,
+          "elevationM": 2486,
+          "headingDeg": 117,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 7
+        },
+        {
+          "s": 1435,
+          "elevationM": 2412,
+          "headingDeg": 107,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": -8
+        },
+        {
+          "s": 1681,
+          "elevationM": 2374,
+          "headingDeg": 122,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -7
+        },
+        {
+          "s": 1893,
+          "elevationM": 2341,
+          "headingDeg": 126,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 2177,
+          "elevationM": 2253,
+          "headingDeg": 113,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 2376,
+          "elevationM": 2192,
+          "headingDeg": 92,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 2668,
+          "elevationM": 2121,
+          "headingDeg": 101,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 2877,
+          "elevationM": 2077,
+          "headingDeg": 81,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 3120,
+          "elevationM": 2030,
+          "headingDeg": 102,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "corviglia_sg",
+      "name": "Corviglia — Women's Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 412,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 573,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 573,
+          "endS": 1145,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1145,
+          "endS": 1718,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1718,
+          "endS": 2290,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "corviglia_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 624,
+          "lengthM": 39,
+          "heightM": 0.47
+        },
+        {
+          "id": "corviglia_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 895,
+          "lengthM": 35,
+          "heightM": 0.95
+        },
+        {
+          "id": "corviglia_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1096,
+          "lengthM": 32,
+          "heightM": 0.47
+        },
+        {
+          "id": "corviglia_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1643,
+          "lengthM": 44,
+          "heightM": 1.2
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1261,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1261,
+          "endS": 2290,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2610,
+          "headingDeg": 140,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 289,
+          "elevationM": 2521,
+          "headingDeg": 113,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -9
+        },
+        {
+          "s": 491,
+          "elevationM": 2460,
+          "headingDeg": 122,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 798,
+          "elevationM": 2379,
+          "headingDeg": 103,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 8
+        },
+        {
+          "s": 989,
+          "elevationM": 2332,
+          "headingDeg": 128,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 1247,
+          "elevationM": 2274,
+          "headingDeg": 158,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 1502,
+          "elevationM": 2199,
+          "headingDeg": 132,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 1794,
+          "elevationM": 2123,
+          "headingDeg": 160,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 8
+        },
+        {
+          "s": 2025,
+          "elevationM": 2080,
+          "headingDeg": 141,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 2290,
+          "elevationM": 2030,
+          "headingDeg": 162,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

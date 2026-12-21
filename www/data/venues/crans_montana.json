@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "id": "crans_montana",
+  "name": "Crans-Montana — Nationale & Mont Lachaux",
+  "country": "SUI",
+  "region": "Valais",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1530,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": true,
+  "wscYears": [
+    1987,
+    2027
+  ],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "nationale_dh",
+      "name": "Piste Nationale — Downhill (WSC 2027)",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 672,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 672,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 672,
+          "endS": 1344,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1344,
+          "endS": 2016,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 2016,
+          "endS": 2688,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2688,
+          "endS": 3360,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "nationale_dh_feat_1",
+          "name": "Bella Lui Jump",
+          "type": "jump",
+          "centerS": 941,
+          "lengthM": 38,
+          "heightM": 1.15
+        },
+        {
+          "id": "nationale_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1141,
+          "lengthM": 40,
+          "heightM": 0.49
+        },
+        {
+          "id": "nationale_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 2263,
+          "lengthM": 35,
+          "heightM": 0.52
+        },
+        {
+          "id": "nationale_dh_feat_2",
+          "name": "Barzettes Jump",
+          "type": "jump",
+          "centerS": 2554,
+          "lengthM": 38,
+          "heightM": 1.05
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1210,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1210,
+          "endS": 2419,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2419,
+          "endS": 3360,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2370,
+          "headingDeg": 175,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 281,
+          "elevationM": 2287,
+          "headingDeg": 159,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 493,
+          "elevationM": 2226,
+          "headingDeg": 151,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 798,
+          "elevationM": 2127,
+          "headingDeg": 146,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 1003,
+          "elevationM": 2069,
+          "headingDeg": 128,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": -5
+        },
+        {
+          "s": 1267,
+          "elevationM": 1992,
+          "headingDeg": 120,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 1529,
+          "elevationM": 1925,
+          "headingDeg": 147,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 1778,
+          "elevationM": 1882,
+          "headingDeg": 170,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 2043,
+          "elevationM": 1838,
+          "headingDeg": 184,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 2319,
+          "elevationM": 1793,
+          "headingDeg": 203,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 1
+        },
+        {
+          "s": 2610,
+          "elevationM": 1705,
+          "headingDeg": 187,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 2855,
+          "elevationM": 1628,
+          "headingDeg": 179,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 3072,
+          "elevationM": 1587,
+          "headingDeg": 205,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 8
+        },
+        {
+          "s": 3360,
+          "elevationM": 1530,
+          "headingDeg": 213,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "mont_lachaux_sg",
+      "name": "Mont Lachaux — Super-G (WSC 2027)",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 423,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 588,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 588,
+          "endS": 1175,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1175,
+          "endS": 1763,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1763,
+          "endS": 2350,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "mont_lachaux_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 537,
+          "lengthM": 37,
+          "heightM": 0.47
+        },
+        {
+          "id": "mont_lachaux_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 750,
+          "lengthM": 39,
+          "heightM": 0.88
+        },
+        {
+          "id": "mont_lachaux_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1184,
+          "lengthM": 33,
+          "heightM": 0.67
+        },
+        {
+          "id": "mont_lachaux_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1522,
+          "lengthM": 38,
+          "heightM": 0.85
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1296,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1296,
+          "endS": 2350,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2130,
+          "headingDeg": 180,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 290,
+          "elevationM": 2039,
+          "headingDeg": 160,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 548,
+          "elevationM": 1963,
+          "headingDeg": 173,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 811,
+          "elevationM": 1888,
+          "headingDeg": 164,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -7
+        },
+        {
+          "s": 1023,
+          "elevationM": 1840,
+          "headingDeg": 186,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 1318,
+          "elevationM": 1767,
+          "headingDeg": 161,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 7
+        },
+        {
+          "s": 1568,
+          "elevationM": 1701,
+          "headingDeg": 188,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 1793,
+          "elevationM": 1635,
+          "headingDeg": 160,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 2087,
+          "elevationM": 1581,
+          "headingDeg": 175,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 2350,
+          "elevationM": 1530,
+          "headingDeg": 195,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "mont_lachaux_gs",
+      "name": "Mont Lachaux — Giant Slalom (WSC 2027)",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 194,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 430,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 430,
+          "endS": 860,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 860,
+          "endS": 1290,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "mont_lachaux_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 703,
+          "lengthM": 39,
+          "heightM": 0.72
+        },
+        {
+          "id": "mont_lachaux_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 941,
+          "lengthM": 34,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 636,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 636,
+          "endS": 1290,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1920,
+          "headingDeg": 185,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 166,
+          "elevationM": 1864,
+          "headingDeg": 190,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 391,
+          "elevationM": 1781,
+          "headingDeg": 177,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 574,
+          "elevationM": 1739,
+          "headingDeg": 188,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 711,
+          "elevationM": 1710,
+          "headingDeg": 194,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 937,
+          "elevationM": 1647,
+          "headingDeg": 209,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": -4
+        },
+        {
+          "s": 1099,
+          "elevationM": 1594,
+          "headingDeg": 198,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 1290,
+          "elevationM": 1530,
+          "headingDeg": 207,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "mont_lachaux_sl",
+      "name": "Mont Lachaux — Slalom (WSC 2027)",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 193,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 193,
+          "endS": 387,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 387,
+          "endS": 580,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "mont_lachaux_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 234,
+          "lengthM": 37,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 307,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 307,
+          "endS": 580,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1730,
+          "headingDeg": 185,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 103,
+          "elevationM": 1690,
+          "headingDeg": 197,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 227,
+          "elevationM": 1649,
+          "headingDeg": 192,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 360,
+          "elevationM": 1614,
+          "headingDeg": 199,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 476,
+          "elevationM": 1567,
+          "headingDeg": 211,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 580,
+          "elevationM": 1530,
+          "headingDeg": 219,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

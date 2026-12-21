@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "id": "reiteralm",
+  "name": "Reiteralm — Gasselhöhe",
+  "country": "AUT",
+  "region": "Styria",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1210,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.2,
+    "flatLightRisk": 0.26
+  },
+  "courses": [
+    {
+      "id": "gasselhoehe_sg",
+      "name": "Gasselhöhe — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 302,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 420,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 420,
+          "endS": 840,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 840,
+          "endS": 1260,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1260,
+          "endS": 1680,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "gasselhoehe_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 464,
+          "lengthM": 38,
+          "heightM": 1.09
+        },
+        {
+          "id": "gasselhoehe_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 696,
+          "lengthM": 33,
+          "heightM": 0.76
+        },
+        {
+          "id": "gasselhoehe_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1039,
+          "lengthM": 28,
+          "heightM": 0.69
+        },
+        {
+          "id": "gasselhoehe_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1265,
+          "lengthM": 44,
+          "heightM": 1.24
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 896,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 896,
+          "endS": 1680,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1630,
+          "headingDeg": 350,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 177,
+          "elevationM": 1581,
+          "headingDeg": 354,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 371,
+          "elevationM": 1524,
+          "headingDeg": 327,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -7
+        },
+        {
+          "s": 544,
+          "elevationM": 1478,
+          "headingDeg": 306,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 745,
+          "elevationM": 1436,
+          "headingDeg": 332,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 8
+        },
+        {
+          "s": 948,
+          "elevationM": 1387,
+          "headingDeg": 312,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 1132,
+          "elevationM": 1330,
+          "headingDeg": 287,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 1324,
+          "elevationM": 1280,
+          "headingDeg": 301,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 1492,
+          "elevationM": 1248,
+          "headingDeg": 271,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 1680,
+          "elevationM": 1210,
+          "headingDeg": 293,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "finale_grande_gs",
+      "name": "Finale Grande — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 158,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 352,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 352,
+          "endS": 703,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 703,
+          "endS": 1055,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "finale_grande_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 396,
+          "lengthM": 31,
+          "heightM": 0.63
+        },
+        {
+          "id": "finale_grande_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 712,
+          "lengthM": 30,
+          "heightM": 0.5
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 594,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 594,
+          "endS": 1055,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1530,
+          "headingDeg": 355,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 149,
+          "elevationM": 1486,
+          "headingDeg": 2,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 310,
+          "elevationM": 1443,
+          "headingDeg": 353,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 439,
+          "elevationM": 1401,
+          "headingDeg": 359,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 611,
+          "elevationM": 1341,
+          "headingDeg": 351,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -4
+        },
+        {
+          "s": 747,
+          "elevationM": 1289,
+          "headingDeg": 341,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 890,
+          "elevationM": 1243,
+          "headingDeg": 327,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 1055,
+          "elevationM": 1210,
+          "headingDeg": 318,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "reiteralm_sl",
+      "name": "Preunegg — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 168,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 168,
+          "endS": 337,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 337,
+          "endS": 505,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "reiteralm_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 239,
+          "lengthM": 37,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 233,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 233,
+          "endS": 505,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1385,
+          "headingDeg": 0,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 91,
+          "elevationM": 1353,
+          "headingDeg": 5,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 199,
+          "elevationM": 1315,
+          "headingDeg": 14,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 316,
+          "elevationM": 1283,
+          "headingDeg": 5,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 414,
+          "elevationM": 1246,
+          "headingDeg": 12,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": -2
+        },
+        {
+          "s": 505,
+          "elevationM": 1210,
+          "headingDeg": 7,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

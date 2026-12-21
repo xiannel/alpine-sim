@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "killington",
+  "name": "Killington — Superstar",
+  "country": "USA",
+  "region": "Vermont",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 760,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.38,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "superstar_gs",
+      "name": "Superstar — Women's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 174,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 387,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 387,
+          "endS": 773,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 773,
+          "endS": 1160,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "superstar_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 514,
+          "lengthM": 30,
+          "heightM": 0.72
+        },
+        {
+          "id": "superstar_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 749,
+          "lengthM": 29,
+          "heightM": 0.52
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 514,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 514,
+          "endS": 1160,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1110,
+          "headingDeg": 55,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 168,
+          "elevationM": 1066,
+          "headingDeg": 50,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 323,
+          "elevationM": 1024,
+          "headingDeg": 62,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 475,
+          "elevationM": 976,
+          "headingDeg": 67,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 654,
+          "elevationM": 913,
+          "headingDeg": 52,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 806,
+          "elevationM": 858,
+          "headingDeg": 60,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 998,
+          "elevationM": 795,
+          "headingDeg": 67,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 1160,
+          "elevationM": 760,
+          "headingDeg": 57,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "superstar_sl",
+      "name": "Superstar — Women's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 188,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 188,
+          "endS": 377,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 377,
+          "endS": 565,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "superstar_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 451,
+          "lengthM": 41,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 336,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 336,
+          "endS": 565,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 955,
+          "headingDeg": 50,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 111,
+          "elevationM": 911,
+          "headingDeg": 43,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 2
+        },
+        {
+          "s": 238,
+          "elevationM": 873,
+          "headingDeg": 53,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 334,
+          "elevationM": 848,
+          "headingDeg": 58,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 456,
+          "elevationM": 799,
+          "headingDeg": 54,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 565,
+          "elevationM": 760,
+          "headingDeg": 42,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

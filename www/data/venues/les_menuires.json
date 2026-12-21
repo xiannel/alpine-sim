@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "les_menuires",
+  "name": "Les Menuires — Stade Olympique",
+  "country": "FRA",
+  "region": "Savoie",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1850,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1992
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "stade_menuires_gs",
+      "name": "Stade de Slalom — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 154,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 342,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 342,
+          "endS": 683,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 683,
+          "endS": 1025,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "stade_menuires_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 268,
+          "lengthM": 38,
+          "heightM": 0.72
+        },
+        {
+          "id": "stade_menuires_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 728,
+          "lengthM": 38,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 529,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 529,
+          "endS": 1025,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2160,
+          "headingDeg": 270,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 160,
+          "elevationM": 2120,
+          "headingDeg": 284,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 302,
+          "elevationM": 2081,
+          "headingDeg": 290,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 442,
+          "elevationM": 2025,
+          "headingDeg": 302,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 577,
+          "elevationM": 1972,
+          "headingDeg": 292,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 740,
+          "elevationM": 1914,
+          "headingDeg": 285,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 860,
+          "elevationM": 1886,
+          "headingDeg": 299,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -6
+        },
+        {
+          "s": 1025,
+          "elevationM": 1850,
+          "headingDeg": 292,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "stade_menuires_sl",
+      "name": "Stade de Slalom — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 165,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 165,
+          "endS": 330,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 330,
+          "endS": 495,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "stade_menuires_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 380,
+          "lengthM": 31,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 251,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 251,
+          "endS": 495,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2020,
+          "headingDeg": 275,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 107,
+          "elevationM": 1989,
+          "headingDeg": 281,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 195,
+          "elevationM": 1954,
+          "headingDeg": 272,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 297,
+          "elevationM": 1912,
+          "headingDeg": 277,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 384,
+          "elevationM": 1875,
+          "headingDeg": 289,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 495,
+          "elevationM": 1850,
+          "headingDeg": 296,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

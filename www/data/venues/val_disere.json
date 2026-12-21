@@ -1,0 +1,660 @@
+{
+  "schemaVersion": 1,
+  "id": "val_disere",
+  "name": "Val d'Isère — Face de Bellevarde & OK",
+  "country": "FRA",
+  "region": "Savoie",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1810,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1992,
+    2030
+  ],
+  "isWscHost": true,
+  "wscYears": [
+    2009
+  ],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.35,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "ok_dh",
+      "name": "Oreiller-Killy (OK) — Women's Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 656,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 820,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 820,
+          "endS": 1640,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1640,
+          "endS": 2460,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 2460,
+          "endS": 3280,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "ok_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 835,
+          "lengthM": 33,
+          "heightM": 0.68
+        },
+        {
+          "id": "ok_dh_feat_1",
+          "name": "Bosse à Émile",
+          "type": "jump",
+          "centerS": 1050,
+          "lengthM": 38,
+          "heightM": 0.95
+        },
+        {
+          "id": "ok_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1356,
+          "lengthM": 29,
+          "heightM": 0.66
+        },
+        {
+          "id": "ok_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2424,
+          "lengthM": 42,
+          "heightM": 1.24
+        },
+        {
+          "id": "ok_dh_feat_2",
+          "name": "Daille Finish Jump",
+          "type": "jump",
+          "centerS": 2755,
+          "lengthM": 38,
+          "heightM": 0.9
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1181,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1181,
+          "endS": 2362,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2362,
+          "endS": 3280,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2630,
+          "headingDeg": 35,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 233,
+          "elevationM": 2562,
+          "headingDeg": 48,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 485,
+          "elevationM": 2482,
+          "headingDeg": 33,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 731,
+          "elevationM": 2418,
+          "headingDeg": 15,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 995,
+          "elevationM": 2362,
+          "headingDeg": 7,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 1262,
+          "elevationM": 2313,
+          "headingDeg": 356,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 1509,
+          "elevationM": 2265,
+          "headingDeg": 351,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 1782,
+          "elevationM": 2206,
+          "headingDeg": 357,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 2038,
+          "elevationM": 2132,
+          "headingDeg": 10,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 2256,
+          "elevationM": 2067,
+          "headingDeg": 25,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 2502,
+          "elevationM": 2004,
+          "headingDeg": 41,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 2755,
+          "elevationM": 1926,
+          "headingDeg": 36,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 3001,
+          "elevationM": 1866,
+          "headingDeg": 32,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 3280,
+          "elevationM": 1810,
+          "headingDeg": 15,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "ok_sg",
+      "name": "Oreiller-Killy (OK) — Women's Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 423,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 588,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 588,
+          "endS": 1175,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1175,
+          "endS": 1763,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1763,
+          "endS": 2350,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "ok_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 638,
+          "lengthM": 35,
+          "heightM": 0.84
+        },
+        {
+          "id": "ok_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 878,
+          "lengthM": 33,
+          "heightM": 0.57
+        },
+        {
+          "id": "ok_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1374,
+          "lengthM": 37,
+          "heightM": 0.7
+        },
+        {
+          "id": "ok_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1712,
+          "lengthM": 44,
+          "heightM": 1.08
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1281,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1281,
+          "endS": 2350,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2410,
+          "headingDeg": 40,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 251,
+          "elevationM": 2333,
+          "headingDeg": 21,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 511,
+          "elevationM": 2255,
+          "headingDeg": 28,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 3
+        },
+        {
+          "s": 792,
+          "elevationM": 2179,
+          "headingDeg": 3,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 1024,
+          "elevationM": 2125,
+          "headingDeg": 21,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 1309,
+          "elevationM": 2057,
+          "headingDeg": 11,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -8
+        },
+        {
+          "s": 1546,
+          "elevationM": 1982,
+          "headingDeg": 359,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 1850,
+          "elevationM": 1900,
+          "headingDeg": 17,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 2121,
+          "elevationM": 1854,
+          "headingDeg": 26,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 2350,
+          "elevationM": 1810,
+          "headingDeg": 33,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "face_bellevarde_gs",
+      "name": "Face de Bellevarde — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 212,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 470,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 470,
+          "endS": 940,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 940,
+          "endS": 1410,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "face_bellevarde_gs_feat_1",
+          "name": "Ancolie Pitch Roll",
+          "type": "roller",
+          "centerS": 635,
+          "lengthM": 34,
+          "heightM": 0.7
+        },
+        {
+          "id": "face_bellevarde_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 982,
+          "lengthM": 35,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 765,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 765,
+          "endS": 1410,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2290,
+          "headingDeg": 325,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 201,
+          "elevationM": 2238,
+          "headingDeg": 312,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 384,
+          "elevationM": 2184,
+          "headingDeg": 325,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 585,
+          "elevationM": 2110,
+          "headingDeg": 318,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 804,
+          "elevationM": 2022,
+          "headingDeg": 331,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": -9
+        },
+        {
+          "s": 985,
+          "elevationM": 1963,
+          "headingDeg": 345,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 1185,
+          "elevationM": 1897,
+          "headingDeg": 339,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 1410,
+          "elevationM": 1850,
+          "headingDeg": 347,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "face_bellevarde_sl",
+      "name": "Face de Bellevarde — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 200,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 200,
+          "endS": 400,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 400,
+          "endS": 600,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "face_bellevarde_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 256,
+          "lengthM": 35,
+          "heightM": 0.5
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 320,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 320,
+          "endS": 600,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2060,
+          "headingDeg": 330,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 108,
+          "elevationM": 2025,
+          "headingDeg": 341,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 226,
+          "elevationM": 1976,
+          "headingDeg": 333,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 356,
+          "elevationM": 1922,
+          "headingDeg": 341,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 486,
+          "elevationM": 1875,
+          "headingDeg": 333,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 600,
+          "elevationM": 1850,
+          "headingDeg": 339,
+          "widthLeftM": 27,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

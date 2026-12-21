@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "st_lambrecht",
+  "name": "St. Lambrecht — Grebenzen",
+  "country": "AUT",
+  "region": "Styria",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1050,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.18,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "grebenzen_gs",
+      "name": "Grebenzen — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 149,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 330,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 330,
+          "endS": 660,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 660,
+          "endS": 990,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "grebenzen_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 346,
+          "lengthM": 31,
+          "heightM": 0.59
+        },
+        {
+          "id": "grebenzen_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 613,
+          "lengthM": 36,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 519,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 519,
+          "endS": 990,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1350,
+          "headingDeg": 25,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 151,
+          "elevationM": 1302,
+          "headingDeg": 30,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 301,
+          "elevationM": 1251,
+          "headingDeg": 45,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 405,
+          "elevationM": 1226,
+          "headingDeg": 62,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 580,
+          "elevationM": 1184,
+          "headingDeg": 58,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 689,
+          "elevationM": 1154,
+          "headingDeg": 44,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 858,
+          "elevationM": 1090,
+          "headingDeg": 55,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 990,
+          "elevationM": 1050,
+          "headingDeg": 43,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "grebenzen_sl",
+      "name": "Grebenzen — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 160,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 160,
+          "endS": 320,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 320,
+          "endS": 480,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "grebenzen_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 285,
+          "lengthM": 32,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 241,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 241,
+          "endS": 480,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1215,
+          "headingDeg": 30,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 109,
+          "elevationM": 1171,
+          "headingDeg": 23,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 191,
+          "elevationM": 1146,
+          "headingDeg": 9,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 291,
+          "elevationM": 1123,
+          "headingDeg": 0,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 377,
+          "elevationM": 1088,
+          "headingDeg": 9,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 480,
+          "elevationM": 1050,
+          "headingDeg": 18,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "obereggen",
+  "name": "Obereggen — Maierl",
+  "country": "ITA",
+  "region": "South Tyrol",
+  "macroRegion": "ALPS",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 1550,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.16,
+    "flatLightRisk": 0.2
+  },
+  "courses": [
+    {
+      "id": "maierl_sl",
+      "name": "Maierl — EC Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 188,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 188,
+          "endS": 377,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 377,
+          "endS": 565,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "maierl_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 314,
+          "lengthM": 34,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 313,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 313,
+          "endS": 565,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1745,
+          "headingDeg": 305,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 128,
+          "elevationM": 1703,
+          "headingDeg": 311,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 223,
+          "elevationM": 1679,
+          "headingDeg": 300,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 339,
+          "elevationM": 1648,
+          "headingDeg": 310,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 447,
+          "elevationM": 1601,
+          "headingDeg": 321,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 565,
+          "elevationM": 1550,
+          "headingDeg": 312,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "oberholz_gs",
+      "name": "Oberholz — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 164,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 363,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 363,
+          "endS": 727,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 727,
+          "endS": 1090,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "oberholz_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 265,
+          "lengthM": 29,
+          "heightM": 0.72
+        },
+        {
+          "id": "oberholz_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 673,
+          "lengthM": 32,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 489,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 489,
+          "endS": 1090,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1880,
+          "headingDeg": 310,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 136,
+          "elevationM": 1829,
+          "headingDeg": 299,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": -1
+        },
+        {
+          "s": 301,
+          "elevationM": 1779,
+          "headingDeg": 316,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 456,
+          "elevationM": 1736,
+          "headingDeg": 329,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": -6
+        },
+        {
+          "s": 637,
+          "elevationM": 1700,
+          "headingDeg": 341,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 771,
+          "elevationM": 1656,
+          "headingDeg": 324,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 919,
+          "elevationM": 1599,
+          "headingDeg": 331,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 1090,
+          "elevationM": 1550,
+          "headingDeg": 320,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

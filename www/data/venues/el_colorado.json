@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "id": "el_colorado",
+  "name": "El Colorado — Farellones",
+  "country": "CHI",
+  "region": "Santiago Metropolitan",
+  "macroRegion": "SOUTH_AMERICA",
+  "tier": "COC",
+  "circuit": "SAC",
+  "baseAltitudeM": 2670,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.16
+  },
+  "courses": [
+    {
+      "id": "cornisa_dh",
+      "name": "La Cornisa — SAC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 464,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 464,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 464,
+          "endS": 928,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 928,
+          "endS": 1392,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1392,
+          "endS": 1856,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 1856,
+          "endS": 2320,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "cornisa_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 558,
+          "lengthM": 41,
+          "heightM": 0.93
+        },
+        {
+          "id": "cornisa_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 789,
+          "lengthM": 30,
+          "heightM": 0.67
+        },
+        {
+          "id": "cornisa_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1200,
+          "lengthM": 37,
+          "heightM": 1.12
+        },
+        {
+          "id": "cornisa_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1425,
+          "lengthM": 41,
+          "heightM": 0.47
+        },
+        {
+          "id": "cornisa_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1774,
+          "lengthM": 39,
+          "heightM": 1.08
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 835,
+          "surface": "granular_salted",
+          "roughness": 0.22
+        },
+        {
+          "startS": 835,
+          "endS": 1670,
+          "surface": "hard_packed",
+          "roughness": 0.18
+        },
+        {
+          "startS": 1670,
+          "endS": 2320,
+          "surface": "granular_salted",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3250,
+          "headingDeg": 220,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 174,
+          "elevationM": 3203,
+          "headingDeg": 200,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -8
+        },
+        {
+          "s": 380,
+          "elevationM": 3138,
+          "headingDeg": 206,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 5
+        },
+        {
+          "s": 536,
+          "elevationM": 3094,
+          "headingDeg": 227,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 3
+        },
+        {
+          "s": 706,
+          "elevationM": 3048,
+          "headingDeg": 203,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -7
+        },
+        {
+          "s": 888,
+          "elevationM": 2998,
+          "headingDeg": 207,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -3
+        },
+        {
+          "s": 1086,
+          "elevationM": 2942,
+          "headingDeg": 218,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 1269,
+          "elevationM": 2915,
+          "headingDeg": 209,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 1442,
+          "elevationM": 2890,
+          "headingDeg": 226,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 1611,
+          "elevationM": 2840,
+          "headingDeg": 233,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 1773,
+          "elevationM": 2791,
+          "headingDeg": 208,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 1954,
+          "elevationM": 2746,
+          "headingDeg": 198,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -7
+        },
+        {
+          "s": 2152,
+          "elevationM": 2708,
+          "headingDeg": 208,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 8
+        },
+        {
+          "s": 2320,
+          "elevationM": 2670,
+          "headingDeg": 183,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "cornisa_sg",
+      "name": "La Cornisa — SAC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 310,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 430,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 430,
+          "endS": 860,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 860,
+          "endS": 1290,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1290,
+          "endS": 1720,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "cornisa_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 386,
+          "lengthM": 32,
+          "heightM": 0.65
+        },
+        {
+          "id": "cornisa_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 580,
+          "lengthM": 43,
+          "heightM": 1.05
+        },
+        {
+          "id": "cornisa_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 914,
+          "lengthM": 41,
+          "heightM": 0.45
+        },
+        {
+          "id": "cornisa_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1174,
+          "lengthM": 36,
+          "heightM": 0.88
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 734,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 734,
+          "endS": 1720,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3100,
+          "headingDeg": 225,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 206,
+          "elevationM": 3038,
+          "headingDeg": 240,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 381,
+          "elevationM": 2989,
+          "headingDeg": 224,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 6
+        },
+        {
+          "s": 570,
+          "elevationM": 2928,
+          "headingDeg": 249,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 753,
+          "elevationM": 2892,
+          "headingDeg": 273,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -1
+        },
+        {
+          "s": 957,
+          "elevationM": 2842,
+          "headingDeg": 280,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -7
+        },
+        {
+          "s": 1166,
+          "elevationM": 2787,
+          "headingDeg": 255,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 1331,
+          "elevationM": 2740,
+          "headingDeg": 267,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 1525,
+          "elevationM": 2704,
+          "headingDeg": 241,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 1720,
+          "elevationM": 2670,
+          "headingDeg": 270,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "el_embudo_sl",
+      "name": "El Embudo — SAC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 175,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 175,
+          "endS": 350,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 350,
+          "endS": 525,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "el_embudo_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 291,
+          "lengthM": 38,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 277,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 277,
+          "endS": 525,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2850,
+          "headingDeg": 230,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 103,
+          "elevationM": 2807,
+          "headingDeg": 221,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 218,
+          "elevationM": 2769,
+          "headingDeg": 209,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 323,
+          "elevationM": 2742,
+          "headingDeg": 219,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 415,
+          "elevationM": 2711,
+          "headingDeg": 207,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 525,
+          "elevationM": 2670,
+          "headingDeg": 214,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

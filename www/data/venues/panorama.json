@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "id": "panorama",
+  "name": "Panorama Mountain Resort — Roller Coaster",
+  "country": "CAN",
+  "region": "British Columbia",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "COC",
+  "circuit": "NAC",
+  "baseAltitudeM": 1180,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -8,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.2,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "panorama_dh",
+      "name": "Old Timer — Nor-Am Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 552,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 552,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 552,
+          "endS": 1104,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1104,
+          "endS": 1656,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1656,
+          "endS": 2208,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2208,
+          "endS": 2760,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "panorama_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 630,
+          "lengthM": 40,
+          "heightM": 0.83
+        },
+        {
+          "id": "panorama_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1017,
+          "lengthM": 40,
+          "heightM": 0.54
+        },
+        {
+          "id": "panorama_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1427,
+          "lengthM": 43,
+          "heightM": 1.02
+        },
+        {
+          "id": "panorama_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1735,
+          "lengthM": 33,
+          "heightM": 0.75
+        },
+        {
+          "id": "panorama_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2169,
+          "lengthM": 45,
+          "heightM": 0.98
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 994,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 994,
+          "endS": 1987,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1987,
+          "endS": 2760,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1870,
+          "headingDeg": 65,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 240,
+          "elevationM": 1797,
+          "headingDeg": 41,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 406,
+          "elevationM": 1753,
+          "headingDeg": 60,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -3
+        },
+        {
+          "s": 620,
+          "elevationM": 1683,
+          "headingDeg": 38,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 860,
+          "elevationM": 1618,
+          "headingDeg": 55,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 1053,
+          "elevationM": 1568,
+          "headingDeg": 70,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 8
+        },
+        {
+          "s": 1252,
+          "elevationM": 1512,
+          "headingDeg": 65,
+          "widthLeftM": 15,
+          "widthRightM": 15,
+          "camberDeg": -7
+        },
+        {
+          "s": 1514,
+          "elevationM": 1466,
+          "headingDeg": 86,
+          "widthLeftM": 15,
+          "widthRightM": 16,
+          "camberDeg": 3
+        },
+        {
+          "s": 1722,
+          "elevationM": 1433,
+          "headingDeg": 110,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 1936,
+          "elevationM": 1376,
+          "headingDeg": 100,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 2135,
+          "elevationM": 1314,
+          "headingDeg": 114,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 2318,
+          "elevationM": 1268,
+          "headingDeg": 105,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": -7
+        },
+        {
+          "s": 2575,
+          "elevationM": 1220,
+          "headingDeg": 128,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -7
+        },
+        {
+          "s": 2760,
+          "elevationM": 1180,
+          "headingDeg": 153,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "panorama_sg",
+      "name": "Roller Coaster — Nor-Am Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 353,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 490,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 490,
+          "endS": 980,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 980,
+          "endS": 1470,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1470,
+          "endS": 1960,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "panorama_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 522,
+          "lengthM": 39,
+          "heightM": 0.52
+        },
+        {
+          "id": "panorama_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 733,
+          "lengthM": 34,
+          "heightM": 0.92
+        },
+        {
+          "id": "panorama_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1021,
+          "lengthM": 37,
+          "heightM": 0.67
+        },
+        {
+          "id": "panorama_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1376,
+          "lengthM": 35,
+          "heightM": 0.92
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1035,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1035,
+          "endS": 1960,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1670,
+          "headingDeg": 70,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 231,
+          "elevationM": 1605,
+          "headingDeg": 44,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 429,
+          "elevationM": 1543,
+          "headingDeg": 38,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 6
+        },
+        {
+          "s": 630,
+          "elevationM": 1488,
+          "headingDeg": 49,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -3
+        },
+        {
+          "s": 854,
+          "elevationM": 1440,
+          "headingDeg": 68,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 1079,
+          "elevationM": 1393,
+          "headingDeg": 76,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 1303,
+          "elevationM": 1324,
+          "headingDeg": 80,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 1524,
+          "elevationM": 1265,
+          "headingDeg": 73,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 1721,
+          "elevationM": 1229,
+          "headingDeg": 96,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 1960,
+          "elevationM": 1180,
+          "headingDeg": 110,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "panorama_gs",
+      "name": "Hayfever — Nor-Am Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 179,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 397,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 397,
+          "endS": 793,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 793,
+          "endS": 1190,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "panorama_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 579,
+          "lengthM": 37,
+          "heightM": 0.64
+        },
+        {
+          "id": "panorama_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 874,
+          "lengthM": 33,
+          "heightM": 0.5
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 696,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 696,
+          "endS": 1190,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1540,
+          "headingDeg": 70,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 165,
+          "elevationM": 1479,
+          "headingDeg": 83,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": -4
+        },
+        {
+          "s": 336,
+          "elevationM": 1422,
+          "headingDeg": 67,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 500,
+          "elevationM": 1384,
+          "headingDeg": 75,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 690,
+          "elevationM": 1339,
+          "headingDeg": 92,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 833,
+          "elevationM": 1294,
+          "headingDeg": 104,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 1008,
+          "elevationM": 1239,
+          "headingDeg": 94,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 1190,
+          "elevationM": 1180,
+          "headingDeg": 100,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "panorama_sl",
+      "name": "Showoff — Nor-Am Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 188,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 188,
+          "endS": 377,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 377,
+          "endS": 565,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "panorama_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 458,
+          "lengthM": 38,
+          "heightM": 0.5
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 323,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 323,
+          "endS": 565,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1375,
+          "headingDeg": 75,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 103,
+          "elevationM": 1344,
+          "headingDeg": 68,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 231,
+          "elevationM": 1291,
+          "headingDeg": 76,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 337,
+          "elevationM": 1248,
+          "headingDeg": 69,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 438,
+          "elevationM": 1211,
+          "headingDeg": 75,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 565,
+          "elevationM": 1180,
+          "headingDeg": 83,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "id": "nakiska",
+  "name": "Nakiska — Mount Allan",
+  "country": "CAN",
+  "region": "Alberta",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1525,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1988
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -9,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.2
+  },
+  "courses": [
+    {
+      "id": "nakiska_sg",
+      "name": "Legacy — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 310,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 430,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Long Gliding Flats",
+          "startS": 430,
+          "endS": 860,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "sg3",
+          "name": "Rolling Speed Sweep",
+          "startS": 860,
+          "endS": 1290,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "sg4",
+          "name": "Finish Schuss",
+          "startS": 1290,
+          "endS": 1720,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "nakiska_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 672,
+          "lengthM": 43,
+          "heightM": 1.18
+        },
+        {
+          "id": "nakiska_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 880,
+          "lengthM": 36,
+          "heightM": 0.46
+        },
+        {
+          "id": "nakiska_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1076,
+          "lengthM": 42,
+          "heightM": 0.53
+        },
+        {
+          "id": "nakiska_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1267,
+          "lengthM": 39,
+          "heightM": 0.86
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 751,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 751,
+          "endS": 1720,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1955,
+          "headingDeg": 60,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 197,
+          "elevationM": 1901,
+          "headingDeg": 68,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": -2
+        },
+        {
+          "s": 363,
+          "elevationM": 1856,
+          "headingDeg": 76,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 565,
+          "elevationM": 1815,
+          "headingDeg": 63,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 742,
+          "elevationM": 1783,
+          "headingDeg": 53,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 941,
+          "elevationM": 1740,
+          "headingDeg": 41,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 1155,
+          "elevationM": 1679,
+          "headingDeg": 34,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 1326,
+          "elevationM": 1632,
+          "headingDeg": 50,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 1540,
+          "elevationM": 1565,
+          "headingDeg": 37,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 1720,
+          "elevationM": 1525,
+          "headingDeg": 26,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "nakiska_gs",
+      "name": "Mapmaker — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 158,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 352,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 352,
+          "endS": 703,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 703,
+          "endS": 1055,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "nakiska_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 302,
+          "lengthM": 38,
+          "heightM": 0.63
+        },
+        {
+          "id": "nakiska_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 834,
+          "lengthM": 41,
+          "heightM": 0.74
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 505,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 505,
+          "endS": 1055,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1845,
+          "headingDeg": 65,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 148,
+          "elevationM": 1793,
+          "headingDeg": 48,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 285,
+          "elevationM": 1751,
+          "headingDeg": 32,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 465,
+          "elevationM": 1703,
+          "headingDeg": 47,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -6
+        },
+        {
+          "s": 612,
+          "elevationM": 1671,
+          "headingDeg": 30,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 763,
+          "elevationM": 1622,
+          "headingDeg": 38,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": -1
+        },
+        {
+          "s": 886,
+          "elevationM": 1574,
+          "headingDeg": 52,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 1055,
+          "elevationM": 1525,
+          "headingDeg": 35,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

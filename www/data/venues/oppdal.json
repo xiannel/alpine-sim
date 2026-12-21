@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 1,
+  "id": "oppdal",
+  "name": "Oppdal — Vangslia",
+  "country": "NOR",
+  "region": "Trøndelag",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 570,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.32,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "vangslia_dh",
+      "name": "Vangslia — EC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 488,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 610,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 610,
+          "endS": 1220,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1220,
+          "endS": 1830,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 1830,
+          "endS": 2440,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "vangslia_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 629,
+          "lengthM": 44,
+          "heightM": 1.08
+        },
+        {
+          "id": "vangslia_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 952,
+          "lengthM": 38,
+          "heightM": 0.51
+        },
+        {
+          "id": "vangslia_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1249,
+          "lengthM": 37,
+          "heightM": 1.08
+        },
+        {
+          "id": "vangslia_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1491,
+          "lengthM": 36,
+          "heightM": 0.73
+        },
+        {
+          "id": "vangslia_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1771,
+          "lengthM": 43,
+          "heightM": 1.25
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 878,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 878,
+          "endS": 1757,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1757,
+          "endS": 2440,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1180,
+          "headingDeg": 155,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 177,
+          "elevationM": 1130,
+          "headingDeg": 151,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 357,
+          "elevationM": 1075,
+          "headingDeg": 159,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 6
+        },
+        {
+          "s": 558,
+          "elevationM": 1017,
+          "headingDeg": 146,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 730,
+          "elevationM": 985,
+          "headingDeg": 129,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 947,
+          "elevationM": 942,
+          "headingDeg": 133,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 1107,
+          "elevationM": 909,
+          "headingDeg": 117,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -5
+        },
+        {
+          "s": 1334,
+          "elevationM": 866,
+          "headingDeg": 108,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 1526,
+          "elevationM": 810,
+          "headingDeg": 125,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 1677,
+          "elevationM": 766,
+          "headingDeg": 109,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 1868,
+          "elevationM": 713,
+          "headingDeg": 114,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 2074,
+          "elevationM": 658,
+          "headingDeg": 101,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 2277,
+          "elevationM": 608,
+          "headingDeg": 93,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 2440,
+          "elevationM": 570,
+          "headingDeg": 102,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "vangslia_sg",
+      "name": "Vangslia — EC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 324,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 450,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Long Gliding Flats",
+          "startS": 450,
+          "endS": 900,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "sg3",
+          "name": "Rolling Speed Sweep",
+          "startS": 900,
+          "endS": 1350,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "sg4",
+          "name": "Finish Schuss",
+          "startS": 1350,
+          "endS": 1800,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "vangslia_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 526,
+          "lengthM": 36,
+          "heightM": 1.1
+        },
+        {
+          "id": "vangslia_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 718,
+          "lengthM": 36,
+          "heightM": 0.56
+        },
+        {
+          "id": "vangslia_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1046,
+          "lengthM": 36,
+          "heightM": 0.66
+        },
+        {
+          "id": "vangslia_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1272,
+          "lengthM": 45,
+          "heightM": 0.83
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 951,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 951,
+          "endS": 1800,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1020,
+          "headingDeg": 160,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 207,
+          "elevationM": 966,
+          "headingDeg": 165,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 3
+        },
+        {
+          "s": 402,
+          "elevationM": 914,
+          "headingDeg": 153,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 587,
+          "elevationM": 878,
+          "headingDeg": 162,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 818,
+          "elevationM": 834,
+          "headingDeg": 156,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 992,
+          "elevationM": 798,
+          "headingDeg": 140,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 1200,
+          "elevationM": 735,
+          "headingDeg": 135,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 1372,
+          "elevationM": 682,
+          "headingDeg": 123,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 1618,
+          "elevationM": 609,
+          "headingDeg": 117,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -5
+        },
+        {
+          "s": 1800,
+          "elevationM": 570,
+          "headingDeg": 105,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "vangslia_gs",
+      "name": "Vangslia — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 173,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 385,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 385,
+          "endS": 770,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 770,
+          "endS": 1155,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "vangslia_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 643,
+          "lengthM": 29,
+          "heightM": 0.67
+        },
+        {
+          "id": "vangslia_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 843,
+          "lengthM": 33,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 650,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 650,
+          "endS": 1155,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 920,
+          "headingDeg": 160,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 144,
+          "elevationM": 874,
+          "headingDeg": 151,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 338,
+          "elevationM": 807,
+          "headingDeg": 134,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 493,
+          "elevationM": 772,
+          "headingDeg": 140,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 659,
+          "elevationM": 738,
+          "headingDeg": 131,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 837,
+          "elevationM": 683,
+          "headingDeg": 137,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 4
+        },
+        {
+          "s": 985,
+          "elevationM": 628,
+          "headingDeg": 127,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 1155,
+          "elevationM": 570,
+          "headingDeg": 117,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "vangslia_sl",
+      "name": "Vangslia — EC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 183,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 183,
+          "endS": 367,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 367,
+          "endS": 550,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "vangslia_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 424,
+          "lengthM": 31,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 315,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 315,
+          "endS": 550,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 760,
+          "headingDeg": 165,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 101,
+          "elevationM": 725,
+          "headingDeg": 176,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 227,
+          "elevationM": 686,
+          "headingDeg": 170,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 318,
+          "elevationM": 663,
+          "headingDeg": 160,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 448,
+          "elevationM": 610,
+          "headingDeg": 167,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 550,
+          "elevationM": 570,
+          "headingDeg": 156,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

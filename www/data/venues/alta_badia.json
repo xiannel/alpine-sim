@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "alta_badia",
+  "name": "Alta Badia — Gran Risa",
+  "country": "ITA",
+  "region": "South Tyrol",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1433,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.16,
+    "flatLightRisk": 0.25
+  },
+  "courses": [
+    {
+      "id": "gran_risa_gs",
+      "name": "Gran Risa — Men's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 213,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 473,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 473,
+          "endS": 947,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 947,
+          "endS": 1420,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "gran_risa_gs_feat_1",
+          "name": "Gatto Pitch Roll",
+          "type": "roller",
+          "centerS": 511,
+          "lengthM": 34,
+          "heightM": 0.68
+        },
+        {
+          "id": "gran_risa_gs_feat_2",
+          "name": "La Villa Final Wall",
+          "type": "roller",
+          "centerS": 1051,
+          "lengthM": 34,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 822,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 822,
+          "endS": 1420,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1877,
+          "headingDeg": 20,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 201,
+          "elevationM": 1831,
+          "headingDeg": 13,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 406,
+          "elevationM": 1779,
+          "headingDeg": 21,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 587,
+          "elevationM": 1710,
+          "headingDeg": 31,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 814,
+          "elevationM": 1627,
+          "headingDeg": 39,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 998,
+          "elevationM": 1555,
+          "headingDeg": 27,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 1205,
+          "elevationM": 1477,
+          "headingDeg": 14,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -7
+        },
+        {
+          "s": 1420,
+          "elevationM": 1433,
+          "headingDeg": 21,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "gran_risa_sl",
+      "name": "Gran Risa — Men's Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 202,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 202,
+          "endS": 403,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 403,
+          "endS": 605,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "gran_risa_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 137,
+          "lengthM": 30,
+          "heightM": 0.69
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 349,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 349,
+          "endS": 605,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1645,
+          "headingDeg": 25,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 125,
+          "elevationM": 1596,
+          "headingDeg": 36,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 250,
+          "elevationM": 1560,
+          "headingDeg": 42,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 374,
+          "elevationM": 1527,
+          "headingDeg": 34,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 489,
+          "elevationM": 1477,
+          "headingDeg": 30,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 605,
+          "elevationM": 1433,
+          "headingDeg": 26,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "abetone",
+  "name": "Abetone — Zeno Colò",
+  "country": "ITA",
+  "region": "Tuscany",
+  "macroRegion": "SOUTHERN_EUROPE",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1380,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -1,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "zeno_gs",
+      "name": "Zeno 2 — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 114,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 253,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 253,
+          "endS": 507,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 507,
+          "endS": 760,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "zeno_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 312,
+          "lengthM": 40,
+          "heightM": 0.74
+        },
+        {
+          "id": "zeno_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 543,
+          "lengthM": 34,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 354,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 354,
+          "endS": 760,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1610,
+          "headingDeg": 20,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 95,
+          "elevationM": 1582,
+          "headingDeg": 4,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 209,
+          "elevationM": 1541,
+          "headingDeg": 348,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 313,
+          "elevationM": 1508,
+          "headingDeg": 341,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 439,
+          "elevationM": 1474,
+          "headingDeg": 347,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 549,
+          "elevationM": 1443,
+          "headingDeg": 354,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 637,
+          "elevationM": 1414,
+          "headingDeg": 358,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 760,
+          "elevationM": 1380,
+          "headingDeg": 348,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "zeno_sl",
+      "name": "Stadio da Slalom — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 135,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 135,
+          "endS": 270,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 270,
+          "endS": 405,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "zeno_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 132,
+          "lengthM": 30,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 215,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 215,
+          "endS": 405,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1520,
+          "headingDeg": 25,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 75,
+          "elevationM": 1490,
+          "headingDeg": 36,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -4
+        },
+        {
+          "s": 155,
+          "elevationM": 1461,
+          "headingDeg": 47,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 247,
+          "elevationM": 1434,
+          "headingDeg": 35,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 326,
+          "elevationM": 1404,
+          "headingDeg": 41,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 405,
+          "elevationM": 1380,
+          "headingDeg": 50,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "flachau",
+  "name": "Flachau — Hermann Maier Weltcupstrecke",
+  "country": "AUT",
+  "region": "Salzburg",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 965,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.15,
+    "flatLightRisk": 0.18
+  },
+  "courses": [
+    {
+      "id": "hermann_maier_sl",
+      "name": "Hermann Maier Piste — Women's Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 193,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 193,
+          "endS": 387,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 387,
+          "endS": 580,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "hermann_maier_sl_feat_1",
+          "name": "Arena Roller",
+          "type": "roller",
+          "centerS": 302,
+          "lengthM": 34,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 336,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 336,
+          "endS": 580,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1165,
+          "headingDeg": 65,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 107,
+          "elevationM": 1128,
+          "headingDeg": 60,
+          "widthLeftM": 29,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 216,
+          "elevationM": 1092,
+          "headingDeg": 69,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 359,
+          "elevationM": 1054,
+          "headingDeg": 75,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 469,
+          "elevationM": 1013,
+          "headingDeg": 66,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 580,
+          "elevationM": 965,
+          "headingDeg": 61,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}
