@@ -3,58 +3,151 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>alpine-sim — Step 2 Race Sandbox</title>
+  <title>alpine-sim — 2026–27 FIS Alpine Racing</title>
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/weekend.css" />
 </head>
 <body>
-  
+
   <nav class="mode-bar">
-    <button id="btnModeWeekend" class="mode-btn active">🏆 Race Weekend (Step 3)</button>
-    <button id="btnModeSandbox" class="mode-btn">⛷ 1v1 Sandbox (Step 2)</button>
+    <button id="btnModeWeekend" class="mode-btn active">🏆 Race Weekend</button>
+    <button id="btnModeSandbox" class="mode-btn">⛷ 1v1 Sandbox</button>
   </nav>
 
   <main id="weekendView" class="app-shell">
-    <!-- Weekend Setup (Collapsible) -->
-    <details class="card" open>
-      <summary>Race Weekend Setup (2026+ FIS Rules)</summary>
-      <div style="margin-bottom:8px;">
-        <label for="wkEventSelect">Venue &amp; Discipline</label>
-        <select id="wkEventSelect"></select>
-      </div>
-      <div class="grid-3">
+    <!-- Weekend Setup (Step 4B.5 Venue & Real 2026-27 Roster Picker) -->
+    <details id="wkSetupCard" class="card" open>
+      <summary>Race Weekend Setup (106 Venues · 5,000 FIS Skiers)</summary>
+
+      <!-- Gender & Race Tier -->
+      <div class="grid-2" style="align-items:end; margin-bottom:8px;">
         <div>
-          <label for="wkTierSelect">FIS Tier</label>
+          <label>Tour Category</label>
+          <div class="wk-seg-group">
+            <button type="button" id="wkGenderM" class="wk-seg-btn active" data-gender="M">♂ Men</button>
+            <button type="button" id="wkGenderW" class="wk-seg-btn" data-gender="W">♀ Women</button>
+          </div>
+        </div>
+        <div>
+          <label for="wkTierSelect">FIS Race Tier</label>
           <select id="wkTierSelect">
-            <option value="WC" selected>World Cup</option>
-            <option value="COC">Europa / COC</option>
-            <option value="FIS">FIS Open</option>
-            <option value="ENL">Entry League</option>
+            <option value="WC" selected>World Cup (WC)</option>
+            <option value="COC">Continental Cup (COC)</option>
+            <option value="FIS">FIS Open (FIS)</option>
+            <option value="ENL">Entry League (ENL)</option>
           </select>
         </div>
+      </div>
+
+      <!-- Venue & Course Picker -->
+      <div class="wk-picker-box">
+        <div class="wk-picker-head">
+          <span>🏔 Venue &amp; Course Picker</span>
+          <span id="wkCourseCount" class="wk-count-pill">Loading...</span>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label for="wkVenueTierFilter">Venue Tier</label>
+            <select id="wkVenueTierFilter">
+              <option value="MATCH" selected>Match Race Tier</option>
+              <option value="ALL">All 106 Venues</option>
+              <option value="WC">WC / WSC / OWG</option>
+              <option value="COC">COC</option>
+              <option value="FIS">FIS</option>
+              <option value="ENL">ENL</option>
+            </select>
+          </div>
+          <div>
+            <label for="wkCircuitFilter">Circuit</label>
+            <select id="wkCircuitFilter">
+              <option value="ALL" selected>All Circuits</option>
+              <option value="WC">WC</option>
+              <option value="EC">EC (Europa)</option>
+              <option value="NAC">NAC (Nor-Am)</option>
+              <option value="FEC">FEC (Far East)</option>
+              <option value="SAC">SAC (South Am)</option>
+              <option value="ANC">ANC (Aus/NZ)</option>
+              <option value="FIS">FIS</option>
+              <option value="ENL">ENL</option>
+            </select>
+          </div>
+          <div>
+            <label for="wkDiscFilter">Discipline</label>
+            <select id="wkDiscFilter">
+              <option value="ALL" selected>All (4)</option>
+              <option value="DH">DH (Downhill)</option>
+              <option value="SG">SG (Super-G)</option>
+              <option value="GS">GS (Giant SL)</option>
+              <option value="SL">SL (Slalom)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:6px;">
+          <input id="wkVenueSearch" type="search" placeholder="Search mountain, country, region (e.g. Solden, Kitzbuhel, USA)..." />
+        </div>
+
+        <div style="margin-top:6px;">
+          <label for="wkCourseSelect">Selected Course</label>
+          <select id="wkCourseSelect"></select>
+        </div>
+
+        <div id="wkCourseMeta" class="wk-meta-strip">Loading venue library...</div>
+      </div>
+
+      <!-- Real 2026-27 Roster / Custom Racer Picker -->
+      <div class="wk-picker-box" style="margin-top:8px;">
+        <div class="wk-picker-head">
+          <span>⛷ Your Racer (Oct 1, 2026 FIS List 466)</span>
+          <div class="wk-seg-mini">
+            <button type="button" id="wkRosterModeReal" class="wk-seg-btn active" data-rmode="real">Real Skier</button>
+            <button type="button" id="wkRosterModePreset" class="wk-seg-btn" data-rmode="preset">Preset</button>
+          </div>
+        </div>
+
+        <div id="wkRealPickerWrap">
+          <input id="wkRosterSearch" type="search" placeholder="Search 2,500 skiers by name, nation (AUT, SUI, USA) or FIS#..." />
+          <div style="margin-top:6px;">
+            <select id="wkRealAthleteSelect"></select>
+          </div>
+          <div id="wkAthletePreview" class="wk-athlete-card">Loading real 2026–27 roster...</div>
+        </div>
+
+        <div id="wkPresetPickerWrap" class="hidden">
+          <div class="grid-2">
+            <div>
+              <label for="wkPresetSelect">Preset Archetype</label>
+              <select id="wkPresetSelect"></select>
+            </div>
+            <div>
+              <label for="wkCustomNameInput">Custom Name (Optional)</label>
+              <input id="wkCustomNameInput" type="text" placeholder="Keep preset name" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Field, Weather & Seed -->
+      <div class="grid-3" style="margin-top:8px;">
         <div>
           <label for="wkFieldSize">Field Size</label>
           <select id="wkFieldSize">
             <option value="30">30 Skiers</option>
-            <option value="45" selected>45 Skiers</option>
-            <option value="60">60 Skiers</option>
+            <option value="45">45 Skiers</option>
+            <option value="60" selected>60 Skiers</option>
           </select>
         </div>
         <div>
-          <label for="wkSeedInput">Seed</label>
-          <input id="wkSeedInput" type="text" value="fis-2026" />
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top:8px;">
-        <div>
-          <label for="wkPresetSelect">Your Athlete</label>
-          <select id="wkPresetSelect"></select>
-        </div>
-        <div>
-          <label for="wkWeatherSelect">Weather / Jury Roll</label>
+          <label for="wkWeatherSelect">Weather / Jury</label>
           <select id="wkWeatherSelect"></select>
         </div>
+        <div>
+          <label for="wkSeedInput">Seed</label>
+          <div class="wk-seed-row"><input id="wkSeedInput" type="text" value="fis-2026" /><button id="wkBtnRollSeed" type="button" class="wk-seed-roll" title="Roll new random seed">🎲</button></div>
+        </div>
       </div>
+
       <div class="btn-row" style="justify-content:space-between; align-items:center;">
         <label class="wk-toggle-inline"><input id="wkUnderdog" type="checkbox" /> Underdog Late Bib</label>
         <label class="wk-toggle-inline"><input id="wkNoCancel" type="checkbox" /> No Jury Cancel</label>
@@ -121,7 +214,7 @@
         </div>
       </details>
 
-      <!-- Hoop Land-style Chunked Pacing Controls -->
+      <!-- Chunked Pacing Controls -->
       <div class="wk-pace-grid">
         <button id="wkBtnStep1">▶ +1 Bib</button>
         <button id="wkBtnStep5">⏩ +5 Bibs</button>
@@ -190,376 +283,189 @@
     </section>
   </main>
 
+  <!-- Step 2 1v1 Sandbox (Untouched) -->
   <div id="sandboxView" class="hidden">
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>ALPINE-SIM</h1>
+          <div class="subtitle">Step 2 Sandbox • 2026+ FIS Physics &amp; Downward 2D Viewer</div>
+        </div>
+        <button id="btnSimulate" class="primary">⛷ Simulate Run</button>
+      </header>
 
-  
-  <nav class="mode-bar">
-    <button id="btnModeWeekend" class="mode-btn active">🏆 Race Weekend (Step 3)</button>
-    <button id="btnModeSandbox" class="mode-btn">⛷ 1v1 Sandbox (Step 2)</button>
-  </nav>
+      <!-- Downward 2D Canvas Viewer + Live Telemetry HUD -->
+      <section class="card viewer-card">
+        <div class="hud-strip">
+          <div class="hud-item"><span>Time</span><div id="hudTime" class="hud-val">0.00s</div></div>
+          <div class="hud-item"><span>Speed</span><div id="hudSpeed" class="hud-val">0.0 km/h</div></div>
+          <div class="hud-item"><span>G-Load</span><div id="hudGLoad" class="hud-val">1.00 G</div></div>
+          <div class="hud-item"><span>Stab</span><div id="hudStab" class="hud-val">100%</div></div>
+          <div class="hud-item"><span>Ghost Δ</span><div id="hudDelta" class="hud-val">--</div></div>
+        </div>
 
-  <main id="weekendView" class="app-shell">
-    <!-- Weekend Setup (Collapsible) -->
-    <details class="card" open>
-      <summary>Race Weekend Setup (2026+ FIS Rules)</summary>
-      <div style="margin-bottom:8px;">
-        <label for="wkEventSelect">Venue &amp; Discipline</label>
-        <select id="wkEventSelect"></select>
-      </div>
-      <div class="grid-3">
-        <div>
-          <label for="wkTierSelect">FIS Tier</label>
-          <select id="wkTierSelect">
-            <option value="WC" selected>World Cup</option>
-            <option value="COC">Europa / COC</option>
-            <option value="FIS">FIS Open</option>
-            <option value="ENL">Entry League</option>
-          </select>
+        <div class="canvas-wrap">
+          <canvas id="raceCanvas"></canvas>
         </div>
-        <div>
-          <label for="wkFieldSize">Field Size</label>
-          <select id="wkFieldSize">
-            <option value="30">30 Skiers</option>
-            <option value="45" selected>45 Skiers</option>
-            <option value="60">60 Skiers</option>
-          </select>
-        </div>
-        <div>
-          <label for="wkSeedInput">Seed</label>
-          <input id="wkSeedInput" type="text" value="fis-2026" />
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top:8px;">
-        <div>
-          <label for="wkPresetSelect">Your Athlete</label>
-          <select id="wkPresetSelect"></select>
-        </div>
-        <div>
-          <label for="wkWeatherSelect">Weather / Jury Roll</label>
-          <select id="wkWeatherSelect"></select>
-        </div>
-      </div>
-      <div class="btn-row" style="justify-content:space-between; align-items:center;">
-        <label class="wk-toggle-inline"><input id="wkUnderdog" type="checkbox" /> Underdog Late Bib</label>
-        <label class="wk-toggle-inline"><input id="wkNoCancel" type="checkbox" /> No Jury Cancel</label>
-      </div>
-      <div class="grid-2" style="margin-top:8px;">
-        <button id="wkBtnStart" class="primary">🏁 Start Race Weekend</button>
-        <button id="wkBtnMacro">⚡ Quick Macro Sim</button>
-      </div>
-    </details>
 
-    <!-- Live FIS Jury & Weather Bulletin -->
-    <section class="card" style="display:flex; flex-direction:column; gap:7px;">
-      <div id="wkJuryBanner" class="wk-jury-banner jury-green"></div>
-      <div class="wk-progress-track"><div id="wkProgressFill" class="wk-progress-fill"></div></div>
-      <div id="wkTicker" class="wk-ticker">Ready.</div>
-
-      <!-- DH Training Panel (shown only in DH_TRAINING phase) -->
-      <div id="wkDhPanel" class="wk-player-callout hidden">
-        <div class="subhead" style="margin:0; color:#38bdf8;">Mandatory DH Training Run</div>
-        <div class="grid-2" style="align-items:end;">
-          <div>
-            <label for="wkDhEffortSelect">Training Effort</label>
-            <select id="wkDhEffortSelect"></select>
+        <div class="playback-bar">
+          <input id="scrubSlider" type="range" min="0" max="1000" value="0" />
+          <div class="playback-row">
+            <div class="speed-group">
+              <button id="btnPlayPause">▶ Play</button>
+              <button id="btnReplay">↺ Replay</button>
+            </div>
+            <div class="speed-group">
+              <button class="speed-btn" data-speed="0.5">0.5x</button>
+              <button class="speed-btn active" data-speed="1">1x</button>
+              <button class="speed-btn" data-speed="2">2x</button>
+              <button class="speed-btn" data-speed="4">4x</button>
+            </div>
           </div>
-          <button id="wkBtnDhTrain" class="primary">🎿 Run DH Training</button>
         </div>
-      </div>
 
-      <!-- Player Gate Setup (Wax & Tactics) -->
-      <details id="wkPlayerPrepCard" class="wk-player-callout">
-        <summary style="color:#f8fafc;">Your Gate Setup (Wax &amp; Tactics)</summary>
-        <div id="wkPlayerGateInfo" style="font-size:11.5px;"></div>
-        <div class="grid-2" style="align-items:end;">
-          <div>
-            <label for="wkWaxSelect">Fluoro-Free Wax</label>
-            <select id="wkWaxSelect"></select>
-          </div>
-          <button id="wkBtnTechSuggest">🔧 Tech Suggest</button>
-        </div>
-        <div id="wkTechNote" class="note-muted" style="font-size:11px;"></div>
+        <div id="runReportBox" class="report-box"></div>
+      </section>
+
+      <!-- Course, Weather & Ghost Comparison -->
+      <section class="card">
+        <div class="section-head">Course, Weather &amp; Ghost Comparison</div>
         <div class="grid-2">
           <div>
-            <label for="wkRiskInput">Risk: <strong id="wkRiskVal">58%</strong></label>
-            <input id="wkRiskInput" type="range" min="15" max="98" value="58" />
+            <label for="courseSelect">Venue &amp; Course</label>
+            <select id="courseSelect"></select>
           </div>
           <div>
-            <label for="wkLineSelect">Line Choice</label>
-            <select id="wkLineSelect">
+            <label for="ghostSelect">Ghost Comparison</label>
+            <select id="ghostSelect"></select>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:8px;">
+          <div>
+            <label for="weatherSelect">Weather</label>
+            <select id="weatherSelect"></select>
+          </div>
+          <div>
+            <label for="setterSelect">Course Setter</label>
+            <select id="setterSelect">
+              <option value="classic">Classic</option>
+              <option value="turny">Turny</option>
+              <option value="fast">Fast</option>
+              <option value="rhythmic_trap">Rhythmic Trap</option>
+            </select>
+          </div>
+          <div>
+            <label for="runNumberSelect">Run</label>
+            <select id="runNumberSelect">
+              <option value="1">Run 1</option>
+              <option value="2">Run 2 (Evolved)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label for="bibInput">Start Bib #<span id="bibVal">1</span></label>
+            <input id="bibInput" type="range" min="1" max="65" value="1" />
+          </div>
+          <div>
+            <label for="seedInput">Determinism Seed</label>
+            <input id="seedInput" type="text" value="streif-2026" />
+          </div>
+        </div>
+        <div id="weatherSummary" class="weather-banner"></div>
+      </section>
+
+      <!-- Equipment, Fluoro-Free Wax & Ski Tech Advisor -->
+      <details class="card" open>
+        <summary>Equipment, Fluoro-Free Wax &amp; Ski Tech Advisor</summary>
+        <div class="grid-2">
+          <div>
+            <label for="gearTierSelect">Ski Quality Tier</label>
+            <select id="gearTierSelect"></select>
+          </div>
+          <div>
+            <label for="skiTechSelect">Ski Tech / Serviceman</label>
+            <select id="skiTechSelect"></select>
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <label for="waxSelect">2026+ Fluoro-Free Race Wax</label>
+          <select id="waxSelect"></select>
+        </div>
+        <div class="grid-2" style="margin-top:8px; align-items:end;">
+          <div>
+            <label for="dinInput">Binding DIN: <strong id="dinVal">14.0</strong></label>
+            <input id="dinInput" type="range" min="6" max="20" step="0.5" value="14" />
+          </div>
+          <button id="btnTechSuggest">🔧 Ask Tech Suggest</button>
+        </div>
+        <div id="techAdviceBox" class="weather-banner"></div>
+      </details>
+
+      <!-- Pre-Run Tactics (Autonomous Override Target) -->
+      <details class="card">
+        <summary>Pre-Run Tactics ("Your Character, Their Decision")</summary>
+        <div class="grid-2">
+          <div>
+            <label for="riskInput">Planned Risk: <strong id="riskVal">55%</strong></label>
+            <input id="riskInput" type="range" min="10" max="98" value="55" />
+          </div>
+          <div>
+            <label for="lineSelect">Planned Line Choice</label>
+            <select id="lineSelect">
               <option value="round">Round (Safe)</option>
               <option value="balanced" selected>Balanced</option>
               <option value="tight">Tight (Attack)</option>
             </select>
           </div>
         </div>
-        <div class="grid-2">
+        <div class="grid-2" style="margin-top:8px;">
           <div>
-            <label for="wkTuckInput">Tuck: <strong id="wkTuckVal">72%</strong></label>
-            <input id="wkTuckInput" type="range" min="15" max="98" value="72" />
+            <label for="tuckInput">Tuck Aggression: <strong id="tuckVal">70%</strong></label>
+            <input id="tuckInput" type="range" min="15" max="98" value="70" />
           </div>
           <div>
-            <label for="wkJumpInput">Jump Absorb: <strong id="wkJumpVal">70%</strong></label>
-            <input id="wkJumpInput" type="range" min="15" max="98" value="70" />
+            <label for="jumpInput">Jump Absorption: <strong id="jumpVal">70%</strong></label>
+            <input id="jumpInput" type="range" min="15" max="98" value="70" />
           </div>
         </div>
       </details>
 
-      <!-- Hoop Land-style Chunked Pacing Controls -->
-      <div class="wk-pace-grid">
-        <button id="wkBtnStep1">▶ +1 Bib</button>
-        <button id="wkBtnStep5">⏩ +5 Bibs</button>
-        <button id="wkBtnToPlayer" class="primary">⚡ To My Bib</button>
-        <button id="wkBtnSkiMine" class="accent-green" disabled>⛷ Ski My Run</button>
-        <button id="wkBtnToFinal5" class="accent-amber">🔥 To Final 5</button>
-        <button id="wkBtnFinishRun">🏁 Finish Run</button>
-        <button id="wkBtnNextPhase" class="primary span-2 hidden">Next Phase →</button>
-      </div>
-    </section>
-
-    <!-- Downward 2D Canvas Replay Viewport -->
-    <section class="card viewer-card">
-      <div class="section-head">
-        <span>2D On-Demand Replay</span>
-        <label class="wk-toggle-inline"><input id="wkGhostLeader" type="checkbox" checked /> vs Leader Ghost</label>
-      </div>
-      <div class="hud-strip">
-        <div class="hud-item"><span>Time</span><div id="wkHudTime" class="hud-val">0.00s</div></div>
-        <div class="hud-item"><span>Speed</span><div id="wkHudSpeed" class="hud-val">0.0 km/h</div></div>
-        <div class="hud-item"><span>G-Load</span><div id="wkHudGLoad" class="hud-val">1.00 G</div></div>
-        <div class="hud-item"><span>Stab</span><div id="wkHudStab" class="hud-val">100%</div></div>
-        <div class="hud-item"><span>Leader Δ</span><div id="wkHudDelta" class="hud-val">--</div></div>
-      </div>
-
-      <div class="canvas-wrap">
-        <canvas id="wkCanvas"></canvas>
-      </div>
-
-      <div class="playback-bar">
-        <input id="wkScrubSlider" type="range" min="0" max="1000" value="0" />
-        <div class="playback-row">
-          <div class="speed-group">
-            <button id="wkBtnPlayPause">▶ Play</button>
-            <button id="wkBtnReplay">↺ Replay</button>
+      <!-- Athlete Preset, AI Generator & Fog of War Card -->
+      <details class="card" open>
+        <summary>Athlete Profile &amp; Fog of War Scouting</summary>
+        <div class="grid-2">
+          <div>
+            <label for="presetSelect">Curated Preset Skier</label>
+            <select id="presetSelect"></select>
           </div>
-          <div class="speed-group">
-            <button class="speed-btn wk-spd-btn" data-speed="0.5">0.5x</button>
-            <button class="speed-btn wk-spd-btn active" data-speed="1">1x</button>
-            <button class="speed-btn wk-spd-btn" data-speed="2">2x</button>
-            <button class="speed-btn wk-spd-btn" data-speed="4">4x</button>
+          <div>
+            <label for="aiTierSelect">Roll Random AI Tier</label>
+            <div style="display:flex; gap:6px;">
+              <select id="aiTierSelect">
+                <option value="entry">Entry</option>
+                <option value="fis">FIS</option>
+                <option value="ec">Europa Cup</option>
+                <option value="wc">World Cup</option>
+              </select>
+              <button id="btnGenAi">🎲 Roll</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div id="wkRunReport" class="report-box"></div>
-    </section>
+        <div class="btn-row">
+          <button id="btnToggleFog">🌫 Fog of War: ON</button>
+          <button id="btnScoutEvent">🔎 Scout Camp + Race</button>
+        </div>
 
-    <!-- Race Center: Standings / Start List / Official FIS Sheet -->
-    <section class="card">
-      <div class="wk-tabs">
-        <button class="wk-tab-btn active" data-wktab="results">Leaderboard</button>
-        <button class="wk-tab-btn" data-wktab="startlist">Start List</button>
-        <button class="wk-tab-btn" data-wktab="official">FIS &amp; Money</button>
-      </div>
-      <div id="wkFilterBar" class="wk-filter-row">
-        <div class="wk-filter-pills">
-          <button class="wk-chip active" data-filter="all">All</button>
-          <button class="wk-chip" data-filter="top15">Top 15</button>
-          <button class="wk-chip" data-filter="out">DNF / DNQ</button>
-        </div>
-        <span class="note-muted" style="font-size:10.5px;">Tap ▶ on any row for 2D replay</span>
-      </div>
-      <div id="wkCenterBody"></div>
-    </section>
-  </main>
-
-  <div id="sandboxView" class="hidden">
-
-  <main class="app-shell">
-    <header class="topbar">
-      <div>
-        <h1>ALPINE-SIM</h1>
-        <div class="subtitle">Step 2 Sandbox • 2026+ FIS Physics &amp; Downward 2D Viewer</div>
-      </div>
-      <button id="btnSimulate" class="primary">⛷ Simulate Run</button>
-    </header>
-
-    <!-- Downward 2D Canvas Viewer + Live Telemetry HUD -->
-    <section class="card viewer-card">
-      <div class="hud-strip">
-        <div class="hud-item"><span>Time</span><div id="hudTime" class="hud-val">0.00s</div></div>
-        <div class="hud-item"><span>Speed</span><div id="hudSpeed" class="hud-val">0.0 km/h</div></div>
-        <div class="hud-item"><span>G-Load</span><div id="hudGLoad" class="hud-val">1.00 G</div></div>
-        <div class="hud-item"><span>Stab</span><div id="hudStab" class="hud-val">100%</div></div>
-        <div class="hud-item"><span>Ghost Δ</span><div id="hudDelta" class="hud-val">--</div></div>
-      </div>
-
-      <div class="canvas-wrap">
-        <canvas id="raceCanvas"></canvas>
-      </div>
-
-      <div class="playback-bar">
-        <input id="scrubSlider" type="range" min="0" max="1000" value="0" />
-        <div class="playback-row">
-          <div class="speed-group">
-            <button id="btnPlayPause">▶ Play</button>
-            <button id="btnReplay">↺ Replay</button>
-          </div>
-          <div class="speed-group">
-            <button class="speed-btn" data-speed="0.5">0.5x</button>
-            <button class="speed-btn active" data-speed="1">1x</button>
-            <button class="speed-btn" data-speed="2">2x</button>
-            <button class="speed-btn" data-speed="4">4x</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="runReportBox" class="report-box"></div>
-    </section>
-
-    <!-- Course, Weather & Ghost Comparison -->
-    <section class="card">
-      <div class="section-head">Course, Weather &amp; Ghost Comparison</div>
-      <div class="grid-2">
-        <div>
-          <label for="courseSelect">Venue &amp; Course</label>
-          <select id="courseSelect"></select>
-        </div>
-        <div>
-          <label for="ghostSelect">Ghost Comparison</label>
-          <select id="ghostSelect"></select>
-        </div>
-      </div>
-      <div class="grid-3" style="margin-top:8px;">
-        <div>
-          <label for="weatherSelect">Weather</label>
-          <select id="weatherSelect"></select>
-        </div>
-        <div>
-          <label for="setterSelect">Course Setter</label>
-          <select id="setterSelect">
-            <option value="classic">Classic</option>
-            <option value="turny">Turny</option>
-            <option value="fast">Fast</option>
-            <option value="rhythmic_trap">Rhythmic Trap</option>
-          </select>
-        </div>
-        <div>
-          <label for="runNumberSelect">Run</label>
-          <select id="runNumberSelect">
-            <option value="1">Run 1</option>
-            <option value="2">Run 2 (Evolved)</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top:8px;">
-        <div>
-          <label for="bibInput">Start Bib #<span id="bibVal">1</span></label>
-          <input id="bibInput" type="range" min="1" max="65" value="1" />
-        </div>
-        <div>
-          <label for="seedInput">Determinism Seed</label>
-          <input id="seedInput" type="text" value="streif-2026" />
-        </div>
-      </div>
-      <div id="weatherSummary" class="weather-banner"></div>
-    </section>
-
-    <!-- Equipment, Fluoro-Free Wax & Ski Tech Advisor -->
-    <details class="card" open>
-      <summary>Equipment, Fluoro-Free Wax &amp; Ski Tech Advisor</summary>
-      <div class="grid-2">
-        <div>
-          <label for="gearTierSelect">Ski Quality Tier</label>
-          <select id="gearTierSelect"></select>
-        </div>
-        <div>
-          <label for="skiTechSelect">Ski Tech / Serviceman</label>
-          <select id="skiTechSelect"></select>
-        </div>
-      </div>
-      <div style="margin-top:8px;">
-        <label for="waxSelect">2026+ Fluoro-Free Race Wax</label>
-        <select id="waxSelect"></select>
-      </div>
-      <div class="grid-2" style="margin-top:8px; align-items:end;">
-        <div>
-          <label for="dinInput">Binding DIN: <strong id="dinVal">14.0</strong></label>
-          <input id="dinInput" type="range" min="6" max="20" step="0.5" value="14" />
-        </div>
-        <button id="btnTechSuggest">🔧 Ask Tech Suggest</button>
-      </div>
-      <div id="techAdviceBox" class="weather-banner"></div>
-    </details>
-
-    <!-- Pre-Run Tactics (Autonomous Override Target) -->
-    <details class="card">
-      <summary>Pre-Run Tactics ("Your Character, Their Decision")</summary>
-      <div class="grid-2">
-        <div>
-          <label for="riskInput">Planned Risk: <strong id="riskVal">55%</strong></label>
-          <input id="riskInput" type="range" min="10" max="98" value="55" />
-        </div>
-        <div>
-          <label for="lineSelect">Planned Line Choice</label>
-          <select id="lineSelect">
-            <option value="round">Round (Safe)</option>
-            <option value="balanced" selected>Balanced</option>
-            <option value="tight">Tight (Attack)</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top:8px;">
-        <div>
-          <label for="tuckInput">Tuck Aggression: <strong id="tuckVal">70%</strong></label>
-          <input id="tuckInput" type="range" min="15" max="98" value="70" />
-        </div>
-        <div>
-          <label for="jumpInput">Jump Absorption: <strong id="jumpVal">70%</strong></label>
-          <input id="jumpInput" type="range" min="15" max="98" value="70" />
-        </div>
-      </div>
-    </details>
-
-    <!-- Athlete Preset, AI Generator & Fog of War Card -->
-    <details class="card" open>
-      <summary>Athlete Profile &amp; Fog of War Scouting</summary>
-      <div class="grid-2">
-        <div>
-          <label for="presetSelect">Curated Preset Skier</label>
-          <select id="presetSelect"></select>
-        </div>
-        <div>
-          <label for="aiTierSelect">Roll Random AI Tier</label>
-          <div style="display:flex; gap:6px;">
-            <select id="aiTierSelect">
-              <option value="entry">Entry</option>
-              <option value="fis">FIS</option>
-              <option value="ec">Europa Cup</option>
-              <option value="wc">World Cup</option>
-            </select>
-            <button id="btnGenAi">🎲 Roll</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <button id="btnToggleFog">🌫 Fog of War: ON</button>
-        <button id="btnScoutEvent">🔎 Scout Camp + Race</button>
-      </div>
-
-      <div id="athleteHeader" style="margin-top:8px;"></div>
-      <div id="intrinsicBox"></div>
-      <div id="extrinsicBox"></div>
-    </details>
-  </main>
-
-  </div>
-
+        <div id="athleteHeader" style="margin-top:8px;"></div>
+        <div id="intrinsicBox"></div>
+        <div id="extrinsicBox"></div>
+      </details>
+    </main>
   </div>
 
   <script type="module" src="./js/app.js"></script>
-  <script type="module" src="./js/ui/weekendApp.js"></script>
   <script type="module" src="./js/ui/weekendApp.js"></script>
 </body>
 </html>

@@ -252,13 +252,14 @@ function pickAiSetup({
     }
   }
 
-  const lineChoices = ['tight', 'balanced', 'round'];
-  const baseRisk = clamp(0.42 + ((athlete?.intrinsic?.riskAppetite ?? 55) - 50) * 0.004 + (rand() - 0.5) * 0.14, 0.25, 0.88);
+  const riskApp = athlete?.intrinsic?.riskAppetite ?? 55;
+  const nerve = athlete?.intrinsic?.speedNerve ?? 62;
+  const baseRisk = clamp(0.54 + (riskApp - 55) * 0.0032 + (rand() - 0.5) * 0.08, 0.36, 0.88);
   const preRunTactics = defaultTactics || competitor.preRunTactics || {
     riskLevel: round2(baseRisk),
-    lineChoice: baseRisk > 0.65 ? 'tight' : baseRisk < 0.40 ? 'round' : lineChoices[Math.floor(rand() * 3)],
-    tuckAggression: round2(clamp(0.55 + (rand() - 0.5) * 0.24, 0.35, 0.92)),
-    jumpAbsorption: round2(clamp(0.65 + (rand() - 0.5) * 0.24, 0.35, 0.92)),
+    lineChoice: baseRisk > 0.67 ? 'tight' : baseRisk < 0.43 ? 'round' : 'balanced',
+    tuckAggression: round2(clamp(0.72 + (nerve - 60) * 0.0035 + (rand() - 0.5) * 0.08, 0.45, 0.96)),
+    jumpAbsorption: round2(clamp(0.68 + (rand() - 0.5) * 0.16, 0.40, 0.92)),
   };
 
   return { waxId, preRunTactics, advice };
@@ -320,8 +321,8 @@ function applyPostRunEffects({
           : 7.5;
   const staminaFactor = 1.15 - ((athlete?.extrinsic?.stamina ?? 65) / 100) * 0.35;
   const fatigueDelta = round2(baseFatigue * staminaFactor);
-  if (mutateAthletes && athlete?.condition && typeof athlete.condition.fatigue === 'number') {
-    athlete.condition.fatigue = round2(clamp(athlete.condition.fatigue + fatigueDelta, 0, 100));
+  if (mutateAthletes && athlete?.condition && typeof (athlete.condition.acuteFatigue ?? athlete.condition.fatigue) === "number") {
+    const fk=typeof athlete.condition.acuteFatigue==="number"?"acuteFatigue":"fatigue";athlete.condition[fk]=round2(clamp(athlete.condition[fk]+fatigueDelta,0,100));if(typeof athlete.condition.chronicLoad==="number")athlete.condition.chronicLoad=round2(clamp(athlete.condition.chronicLoad+fatigueDelta*0.35,0,100));
   }
 
   // 3. Post-crash injury evaluation
@@ -341,17 +342,17 @@ function applyPostRunEffects({
       injuryReport &&
       (injuryReport.injured || injuryReport.active || (injuryReport.recoveryDays ?? 0) > 0)
     );
-    if (sufferedInjury && mutateAthletes && athlete?.injury) {
-      athlete.injury.active = true;
-      athlete.injury.bodyPart = injuryReport.bodyPart ?? injuryReport.location ?? 'knee';
-      athlete.injury.severity = injuryReport.severity ?? 'moderate';
-      athlete.injury.recoveryDays = injuryReport.recoveryDays ?? 14;
-      if (Array.isArray(athlete.injury.history)) {
-        athlete.injury.history.push({
+    const injT=athlete?.health?.injury||athlete?.injury;if(sufferedInjury&&mutateAthletes&&injT){
+      injT.active = true;
+      injT.bodyPart = injuryReport.bodyPart ?? injuryReport.location ?? 'knee';
+      injT.severity = injuryReport.severity ?? 'moderate';
+      injT.recoveryDays = injuryReport.recoveryDays ?? 14;
+      if (Array.isArray(injT.history)) {
+        injT.history.push({
           discipline,
-          bodyPart: athlete.injury.bodyPart,
-          severity: athlete.injury.severity,
-          recoveryDays: athlete.injury.recoveryDays,
+          bodyPart: injT.bodyPart,
+          severity: injT.severity,
+          recoveryDays: injT.recoveryDays,
           isTraining,
         });
       }
@@ -389,7 +390,7 @@ function executeDeterministicBibRun({
   const skiToUse = skiSnapshot || competitor.ski;
 
   const athleteForRun = conditionSnapshot
-    ? { ...competitor.athlete, condition: conditionSnapshot, injury: { active: false, bodyPart: null, severity: null, recoveryDays: 0, history: [] } }
+    ? { ...competitor.athlete, condition: conditionSnapshot, health: { ...(competitor.athlete.health||{}), injury: { active: null, bodyPart: null, severity: null, recoveryDays: 0, history: [] } } }
     : competitor.athlete;
   const built = buildPhysicalSkier({
     athlete: athleteForRun,
@@ -493,7 +494,7 @@ export function createRaceWeekend({
       dhTrainingTimes: [],
       dhEligible: !isDh, // DH requires >= 1 completed training run!
       waxSpentEur: 0,
-      injuredOut: Boolean(entry.athlete?.injury?.active),
+      injuredOut: Boolean((entry.athlete?.health?.injury?.active ?? entry.athlete?.injury?.active)),
     };
     const eq = resolveCompetitorEquipment(comp, d);
     comp.quiver = eq.quiver;

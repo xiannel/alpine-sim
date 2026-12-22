@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "2.0",
+  "rosterVersion": "2026-10-01-fis-list-466",
+  "anchorDate": "2026-10-01",
+  "sourceCsv": "FIS-points-list-AL-2027-466.csv",
+  "totalAthletes": 5000,
+  "counts": {
+    "M": 2500,
+    "W": 2500
+  },
+  "tiersBySex": {
+    "M": {
+      "wc": 180,
+      "ec": 500,
+      "fis": 900,
+      "entry": 920
+    },
+    "W": {
+      "wc": 180,
+      "ec": 500,
+      "fis": 900,
+      "entry": 920
+    }
+  },
+  "bioSources": {
+    "override": 35,
+    "inferred": 4834,
+    "wikidata": 131
+  },
+  "uniqueNations": 87,
+  "excludedRetirees": 7,
+  "builtAt": "2026-12-21T20:10:44.012Z"
+}

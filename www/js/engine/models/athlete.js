@@ -1,22 +1,37 @@
 /**
- * alpine-sim — Step 2.1: Curated Intrinsic/Extrinsic Athlete Schema,
- * Realistic Genetic Ceilings, Fog of War Scouting & Generators.
+ * alpine-sim — Athlete Model v2.0 (Step 4B.2)
+ *
+ * Implements the locked Athlete Design Spec v2.0:
+ *  - Area 1: Intrinsic Genetics (Body + 7 Physical/Wiring Ratings),
+ *            Extrinsic Skills (Physical, Technical, Snow Mastery Retention,
+ *            Racecraft, 4 Discipline Craft ratings) + lightweight disciplineBias
+ *  - Area 2: 13-Value Hard-Locked Alpine Nature (+ Tier 1/2/3), 4 Hidden Career DNA
+ *            Ratings, and 3-mode Fog of War ('authentic' | 'balanced' | 'open_sheet')
+ *  - Area 3: Condition (acuteFatigue, chronicLoad, sharpness, form, morale, crashYips),
+ *            Symmetrical Aging Curve (3 split clocks), 4-Zone Permanent Wear & Health
  *
  * Pure headless ES Module (zero DOM dependencies).
  */
 
 import { createRng } from '../physics/prng.js';
 
+export const ATHLETE_SCHEMA_VERSION = '2.0';
+
 export const SKELETAL_FRAMES = Object.freeze(['compact', 'medium', 'heavy']);
-export const TEMPERAMENTS = Object.freeze([
-  'calculated',
-  'aggressive',
-  'ice_cold',
-  'volatile',
-  'grinder',
-  'daredevil',
-]);
 export const ATHLETE_TIERS = Object.freeze(['entry', 'fis', 'ec', 'wc']);
+const DISCIPLINES = Object.freeze(['DH', 'SG', 'GS', 'SL']);
+export const DISCIPLINE_CRAFT_KEYS = Object.freeze(['sl', 'gs', 'sg', 'dh']);
+export const DISCIPLINE_BIASES = Object.freeze([
+  'sl',
+  'gs',
+  'tech',
+  'all_round',
+  'speed',
+  'sg',
+  'dh',
+]);
+
+// Legacy archetype list preserved for backward compatibility with Step 2/3 callers
 export const ARCHETYPES = Object.freeze([
   'downhill_specialist',
   'speed',
@@ -25,6 +40,7 @@ export const ARCHETYPES = Object.freeze([
   'slalom_specialist',
   'balanced',
 ]);
+
 export const FUNDING_TIERS = Object.freeze([
   'self_funded',
   'club_support',
@@ -35,35 +51,73 @@ export const FUNDING_TIERS = Object.freeze([
   'wc_privateer',
 ]);
 
-// 7 fixed 1–99 genetic ratings (+ skeletalFrame/height genetics + temperament = 8 intrinsic pillars)
+// --- Area 2: 13-Value Hard-Locked Alpine Nature Grid ---
+
+export const NATURE_AXES = Object.freeze(['attack', 'composure', 'drive', 'nerve']);
+export const NATURE_TIERS = Object.freeze([1, 2, 3]);
+export const NATURE_TIER_MAGNITUDES = Object.freeze({ 1: 0.05, 2: 0.10, 3: 0.15 });
+
+export const NATURE_SPECS = Object.freeze({
+  fierce: Object.freeze({ id: 'fierce', label: 'Fierce', boost: 'attack', penalty: 'composure' }),
+  relentless: Object.freeze({ id: 'relentless', label: 'Relentless', boost: 'attack', penalty: 'nerve' }),
+  wild: Object.freeze({ id: 'wild', label: 'Wild', boost: 'attack', penalty: 'drive' }),
+  calculated: Object.freeze({ id: 'calculated', label: 'Calculated', boost: 'composure', penalty: 'attack' }),
+  stoic: Object.freeze({ id: 'stoic', label: 'Stoic', boost: 'composure', penalty: 'drive' }),
+  clinical: Object.freeze({ id: 'clinical', label: 'Clinical', boost: 'composure', penalty: 'nerve' }),
+  obsessive: Object.freeze({ id: 'obsessive', label: 'Obsessive', boost: 'drive', penalty: 'composure' }),
+  grinder: Object.freeze({ id: 'grinder', label: 'Grinder', boost: 'drive', penalty: 'attack' }),
+  monastic: Object.freeze({ id: 'monastic', label: 'Monastic', boost: 'drive', penalty: 'nerve' }),
+  fearless: Object.freeze({ id: 'fearless', label: 'Fearless', boost: 'nerve', penalty: 'composure' }),
+  clutch: Object.freeze({ id: 'clutch', label: 'Clutch', boost: 'nerve', penalty: 'drive' }),
+  steadfast: Object.freeze({ id: 'steadfast', label: 'Steadfast', boost: 'nerve', penalty: 'attack' }),
+  composed: Object.freeze({ id: 'composed', label: 'Composed', boost: null, penalty: null }),
+});
+
+export const ALPINE_NATURES = Object.freeze(Object.keys(NATURE_SPECS));
+// Backward-compatible export alias for any Step 2 callers
+export const TEMPERAMENTS = ALPINE_NATURES;
+
+export const VISIBILITY_MODES = Object.freeze(['authentic', 'balanced', 'open_sheet']);
+export const AGING_CURVES = Object.freeze(['early_bloomer', 'normal', 'late_bloomer']);
+export const HEALTH_WEAR_ZONES = Object.freeze(['knees', 'back', 'upperBody', 'head']);
+
+// 7 fixed core physical & wiring genetic ratings
+// Note: fiberBias is 0–100 (0=slow-twitch endurance, 100=fast-twitch explosiveness); all others 1–99
 export const INTRINSIC_RATING_KEYS = Object.freeze([
-  'fastTwitch',
-  'slowTwitch',
+  'fiberBias',
+  'aerobicCeiling',
   'reflexProprioception',
   'structuralResilience',
-  'fearThreshold',
-  'trainability',
+  'speedNerve',
   'riskAppetite',
+  'trainability',
 ]);
 
-// 15 trainable 1–99 ratings (+ massKg = 16 extrinsic attributes)
+// 4 hidden Career DNA intrinsic ratings (1–99)
+export const CAREER_DNA_KEYS = Object.freeze([
+  'workEthic',
+  'bigStageNerve',
+  'mentalResilience',
+  'ambition',
+]);
+
+// 14 trainable 1–99 core extrinsic ratings (+ massKg + 4 disciplineCraft ratings)
 export const EXTRINSIC_RATING_KEYS = Object.freeze([
   // Physical (massKg + 3)
   'legStrength',
   'coreStability',
   'stamina',
-  // Technical (6)
+  // Technical (5; startPush folded into legStrength + fiberBias)
   'carvingEdgeFeel',
   'glidingAero',
   'quickFeetRhythm',
-  'startPush',
   'jumpTerrainTech',
   'recoverySave',
-  // Snow Mastery (3)
+  // Snow Mastery — Surface Retention Multipliers (3)
   'iceGrip',
   'softSlushFeel',
   'rutRoughHandling',
-  // Mental / Racecraft (3)
+  // Racecraft (3)
   'courseLineIQ',
   'raceComposure',
   'consistency',
@@ -75,18 +129,47 @@ export const EXTRINSIC_GROUPS = Object.freeze({
     'carvingEdgeFeel',
     'glidingAero',
     'quickFeetRhythm',
-    'startPush',
     'jumpTerrainTech',
     'recoverySave',
   ]),
   snowMastery: Object.freeze(['iceGrip', 'softSlushFeel', 'rutRoughHandling']),
+  racecraft: Object.freeze(['courseLineIQ', 'raceComposure', 'consistency']),
   mental: Object.freeze(['courseLineIQ', 'raceComposure', 'consistency']),
+  disciplineCraft: DISCIPLINE_CRAFT_KEYS,
+});
+
+const LEGACY_TEMPERAMENT_MAP = Object.freeze({
+  daredevil: { nature: 'fearless', tier: 3 },
+  aggressive: { nature: 'fierce', tier: 2 },
+  volatile: { nature: 'wild', tier: 2 },
+  ice_cold: { nature: 'clinical', tier: 2 },
+  calculated: { nature: 'calculated', tier: 2 },
+  grinder: { nature: 'grinder', tier: 2 },
+});
+
+const ARCHETYPE_TO_BIAS = Object.freeze({
+  downhill_specialist: 'dh',
+  speed: 'speed',
+  all_rounder: 'all_round',
+  tech: 'tech',
+  slalom_specialist: 'sl',
+  balanced: 'all_round',
+});
+
+const BIAS_TO_ARCHETYPE = Object.freeze({
+  dh: 'downhill_specialist',
+  sg: 'speed',
+  speed: 'speed',
+  all_round: 'all_rounder',
+  tech: 'tech',
+  gs: 'tech',
+  sl: 'slalom_specialist',
 });
 
 const TIER_CONFIG = Object.freeze({
   entry: {
     intrinsicMean: 50,
-    intrinsicSd: 12,
+    intrinsicSd: 11,
     devMin: 0.34,
     devMax: 0.56,
     ageMin: 15,
@@ -98,8 +181,8 @@ const TIER_CONFIG = Object.freeze({
     baseScoutConf: 0.10,
   },
   fis: {
-    intrinsicMean: 55,
-    intrinsicSd: 12,
+    intrinsicMean: 56,
+    intrinsicSd: 11,
     devMin: 0.50,
     devMax: 0.72,
     ageMin: 17,
@@ -111,57 +194,54 @@ const TIER_CONFIG = Object.freeze({
     baseScoutConf: 0.24,
   },
   ec: {
-    intrinsicMean: 63,
-    intrinsicSd: 11,
+    intrinsicMean: 65,
+    intrinsicSd: 10,
     devMin: 0.68,
     devMax: 0.86,
     ageMin: 19,
     ageMax: 28,
     fisPtsRange: [18, 46],
     fundingTier: 'national_b_team',
-    balanceRange: [15000, 65000],
-    monthlyExpense: 5400,
-    baseScoutConf: 0.42,
+    balanceRange: [18000, 65000],
+    monthlyExpense: 6200,
+    baseScoutConf: 0.44,
   },
   wc: {
-    intrinsicMean: 72,
-    intrinsicSd: 10,
+    intrinsicMean: 76,
+    intrinsicSd: 9,
     devMin: 0.82,
-    devMax: 0.98,
+    devMax: 0.97,
     ageMin: 21,
-    ageMax: 35,
-    fisPtsRange: [0, 19],
+    ageMax: 34,
+    fisPtsRange: [0.5, 18],
     fundingTier: 'national_a_team',
-    balanceRange: [55000, 420000],
-    monthlyExpense: 9500,
-    baseScoutConf: 0.62,
+    balanceRange: [65000, 320000],
+    monthlyExpense: 14500,
+    baseScoutConf: 0.68,
   },
 });
 
 const NATIONS = Object.freeze([
-  'AUT', 'SUI', 'ITA', 'NOR', 'FRA', 'USA', 'GER', 'CAN', 'SWE', 'SLO', 'CRO', 'JPN', 'GBR', 'NZL',
+  'AUT', 'SUI', 'NOR', 'ITA', 'FRA', 'USA', 'GER', 'SWE', 'CAN', 'SLO', 'CRO', 'JPN', 'FIN', 'CZE', 'GBR', 'AND', 'POL',
 ]);
 
 const FIRST_NAMES_M = Object.freeze([
-  'Lukas', 'Marco', 'Henrik', 'Aleksander', 'Clement', 'Stefan', 'Dominik',
-  'Matteo', 'Loic', 'Bode', 'Manuel', 'Linus', 'Filip', 'Atle', 'Vincent',
-  'Daniel', 'Nils', 'Tanguy', 'River', 'Sebastian',
+  'Lukas', 'Marco', 'Henrik', 'Matteo', 'Clement', 'River', 'Linus', 'Filip', 'Alexis', 'Dominik',
+  'Stefan', 'Atle', 'Loic', 'Manuel', 'Vincent', 'Daniel', 'Fabian', 'Johannes', 'Adrian', 'Tobias',
 ]);
 
 const FIRST_NAMES_W = Object.freeze([
-  'Lara', 'Mikaela', 'Sofia', 'Federica', 'Petra', 'Sara', 'Cornelia',
-  'Wendy', 'Alice', 'Paula', 'Lena', 'Marta', 'Kajsa', 'Zrinka', 'Corinne',
-  'Katharina', 'Romane', 'Camille', 'Ragnhild', 'Emma',
+  'Lena', 'Lara', 'Mikaela', 'Sofia', 'Federica', 'Sara', 'Katharina', 'Wendy', 'Corinne', 'Marta',
+  'Alice', 'Paula', 'Petra', 'Emma', 'Zrinka', 'Kajsa', 'Camille', 'Cornelia', 'Stephanie', 'Clara',
 ]);
 
 const LAST_NAMES = Object.freeze([
-  'Gruber', 'Odermatt', 'Kristoffersen', 'Kilde', 'Noel', 'Paris', 'Meillard',
-  'Feller', 'Strasser', 'Zubcic', 'Kriechmayr', 'Huetter', 'Brignone', 'Goggia',
-  'Holdener', 'Hector', 'Duerr', 'Ljutic', 'Vlhova', 'Rast', 'Brennsteiner',
-  'Cochran', 'Schwarz', 'McGrath', 'Baber', 'Albrecht', 'Moser', 'Strolz',
+  'Gruber', 'Meillard', 'Kristoffersen', 'Paris', 'Noel', 'Radamus', 'Strasser', 'Zubcic', 'Pinturault', 'Bauer',
+  'Hofer', 'Solberg', 'Feller', 'Kriechmayr', 'Schwarz', 'Caviezel', 'Haugan', 'Vogt', 'Keller', 'Steiner',
+  'Goggia', 'Brignone', 'Hector', 'Holdener', 'Suter', 'Gut', 'Liensberger', 'Rast', 'Aicher', 'Moltzan',
 ]);
 
-// --- Internal Math & Deterministic PRNG Helpers ---
+// --- Utility Helpers ---
 
 function clamp(v, min, max) {
   const n = Number(v);
@@ -171,6 +251,14 @@ function clamp(v, min, max) {
 
 function clampRating(v) {
   return Math.round(clamp(v, 1, 99));
+}
+
+function clampPct(v) {
+  return Math.round(clamp(v, 0, 100));
+}
+
+function clampCraft(v) {
+  return Math.round(clamp(v, 0, 99));
 }
 
 function roundTo(v, decimals = 2) {
@@ -185,11 +273,7 @@ function makeRng(seed) {
       ? () => raw()
       : typeof raw?.next === 'function'
         ? () => raw.next()
-        : typeof raw?.random === 'function'
-          ? () => raw.random()
-          : () => {
-              throw new Error('createRng returned an unsupported PRNG shape');
-            };
+        : () => raw.random();
 
   return {
     next,
@@ -200,7 +284,7 @@ function makeRng(seed) {
       return Math.floor(min + next() * (max - min + 1));
     },
     pick(arr) {
-      return arr[Math.floor(next() * arr.length) % arr.length];
+      return arr[Math.floor(next() * arr.length)];
     },
     gaussian(mean = 0, sd = 1) {
       const u1 = Math.max(1e-12, next());
@@ -212,474 +296,639 @@ function makeRng(seed) {
 }
 
 function stableUnitHash(str) {
-  let h = 2166136261 >>> 0;
-  for (let i = 0; i < str.length; i += 1) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619) >>> 0;
+  let h = 2166136261;
+  const s = String(str);
+  for (let i = 0; i < s.length; i += 1) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
   }
-  return (h % 10000) / 10000;
+  return ((h >>> 0) % 100000) / 100000;
 }
 
-// --- Biological & Genetic Helpers ---
+// --- Area 1: Body Growth & Healthy Mass Bounds ---
 
 /**
- * Computes current stature along the realistic age 15–19 growth curve.
- * Locks permanently at adultHeightM once growth completes.
+ * Computes current stature from fixed adult genetic height and age.
+ * Matures ages 15–19, then locks permanently.
  */
 export function computeCurrentHeight(adultHeightM, age, gender = 'M') {
-  const adult = clamp(adultHeightM, 1.48, 2.08);
-  const matureAge = gender === 'W' ? 18 : 19;
+  const adult = clamp(adultHeightM, 1.50, 2.08);
   const a = clamp(age, 14, 50);
-
-  if (a >= matureAge) return roundTo(adult, 3);
-
-  const yearsRemaining = matureAge - a;
-  // ~1.35% per year remaining for males, ~0.95% for females
-  const shrinkPerYear = gender === 'W' ? 0.0095 : 0.0135;
-  const factor = Math.max(0.90, 1 - yearsRemaining * shrinkPerYear);
-  return roundTo(clamp(adult * factor, 1.45, adult), 3);
+  if (a >= 19) return roundTo(adult, 3);
+  if (gender === 'W') {
+    const frac = a <= 15 ? 0.978 : a <= 16 ? 0.988 : a <= 17 ? 0.995 : 0.999;
+    return roundTo(adult * frac, 3);
+  }
+  const frac = a <= 15 ? 0.945 : a <= 16 ? 0.968 : a <= 17 ? 0.985 : 0.995;
+  return roundTo(adult * frac, 3);
 }
 
 /**
- * Returns healthy athletic mass window (kg) for a given stature, frame & gender,
- * strictly bounded within Step 1 physics contract [45, 115] kg.
+ * Computes healthy athletic weight bounds (kg) from current height, skeletalFrame, and gender.
  */
 export function getHealthyMassBounds(heightM, skeletalFrame = 'medium', gender = 'M') {
   const h = clamp(heightM, 1.45, 2.08);
-  const bmiBands =
-    gender === 'W'
-      ? {
-          compact: [19.4, 21.1, 22.8],
-          medium: [21.2, 23.0, 24.8],
-          heavy: [23.2, 25.3, 27.5],
-        }
-      : {
-          compact: [21.0, 22.8, 24.6],
-          medium: [23.2, 25.1, 27.2],
-          heavy: [25.6, 27.8, 30.2],
-        };
-
-  const [minBmi, idealBmi, maxBmi] = bmiBands[skeletalFrame] || bmiBands.medium;
   const h2 = h * h;
+  const isW = gender === 'W';
 
-  const minKg = roundTo(clamp(minBmi * h2, 45, 108), 1);
-  const idealKg = roundTo(clamp(idealBmi * h2, minKg + 1, 112), 1);
-  const maxKg = roundTo(clamp(maxBmi * h2, idealKg + 1, 115), 1);
+  const bmiTable = isW
+    ? {
+        compact: [19.4, 22.8],
+        medium: [21.2, 24.8],
+        heavy: [23.2, 27.2],
+      }
+    : {
+        compact: [21.4, 24.8],
+        medium: [23.4, 27.2],
+        heavy: [25.6, 29.8],
+      };
 
-  return { minKg, idealKg, maxKg };
+  const [minBmi, maxBmi] = bmiTable[skeletalFrame] || bmiTable.medium;
+  return {
+    minKg: roundTo(minBmi * h2, 1),
+    maxKg: roundTo(maxBmi * h2, 1),
+    idealKg: roundTo(((minBmi + maxBmi) * 0.5) * h2, 1),
+  };
 }
 
-export function deriveTemperament(intrinsic) {
-  const fear = intrinsic.fearThreshold ?? 55;
-  const risk = intrinsic.riskAppetite ?? 55;
-  const reflex = intrinsic.reflexProprioception ?? 55;
-  const slow = intrinsic.slowTwitch ?? 55;
-
-  if (fear >= 78 && risk >= 76) return 'daredevil';
-  if (fear >= 72 && risk <= 46) return 'ice_cold';
-  if (risk >= 74 && fear < 62) return 'volatile';
-  if (risk >= 66 && reflex >= 64) return 'aggressive';
-  if (slow >= 68 && risk <= 55) return 'grinder';
-  return 'calculated';
-}
+// --- Area 2: Alpine Nature Modifiers & Formatting ---
 
 /**
- * Hard genetic ceilings for every trainable Extrinsic rating.
- * Used to enforce realistic limits on AI athletes and career training progression.
- * (Player character creation remains unrestricted and can bypass ceilings if desired.)
+ * Returns the 4-axis effective modifiers (`attack`, `composure`, `drive`, `nerve`)
+ * for a given hard-locked Alpine Nature and Tier (1/2/3 => ±5% / ±10% / ±15%).
  */
-export function computeExtrinsicCeilings(intrinsic, gender = 'M') {
-  const h = intrinsic.adultHeightM ?? (gender === 'W' ? 1.70 : 1.81);
-  const avgH = gender === 'W' ? 1.69 : 1.81;
-  const heightDelta = h - avgH; // positive = taller than average
+export function getNatureModifiers(nature = 'composed', natureTier = 1) {
+  const spec = NATURE_SPECS[nature] || NATURE_SPECS.composed;
+  const tier = NATURE_TIERS.includes(Number(natureTier)) ? Number(natureTier) : 1;
+  const mag = spec.boost ? (NATURE_TIER_MAGNITUDES[tier] ?? 0.05) : 0;
 
-  const frame = intrinsic.skeletalFrame || 'medium';
-  const frameHeavyBonus = frame === 'heavy' ? 6 : frame === 'medium' ? 1 : -5;
-  const frameCompactBonus = frame === 'compact' ? 6 : frame === 'medium' ? 1 : -6;
-
-  const ft = intrinsic.fastTwitch;
-  const st = intrinsic.slowTwitch;
-  const rp = intrinsic.reflexProprioception;
-  const sr = intrinsic.structuralResilience;
-  const fear = intrinsic.fearThreshold;
-  const tr = intrinsic.trainability;
-  const risk = intrinsic.riskAppetite;
-
-  // Trainability lifts ceilings broadly but cannot override structural/neurological limits
-  const trLift = (tr - 55) * 0.28;
-  const cap = (v) => clampRating(clamp(v, 28, 99));
+  const deltas = { attack: 0, composure: 0, drive: 0, nerve: 0 };
+  if (spec.boost) deltas[spec.boost] = +mag;
+  if (spec.penalty) deltas[spec.penalty] = -mag;
 
   return {
-    legStrength: cap(48 + ft * 0.34 + st * 0.14 + frameHeavyBonus * 1.1 + trLift),
-    coreStability: cap(46 + rp * 0.28 + sr * 0.24 + frameHeavyBonus * 0.4 + trLift),
-    stamina: cap(40 + st * 0.56 - ft * 0.08 + trLift),
-
-    carvingEdgeFeel: cap(42 + rp * 0.40 + tr * 0.26 + frameCompactBonus * 0.3),
-    glidingAero: cap(44 + fear * 0.24 + tr * 0.24 + frameHeavyBonus * 0.9 + heightDelta * 28),
-    quickFeetRhythm: cap(
-      40 + rp * 0.36 + ft * 0.24 + frameCompactBonus * 1.15 - heightDelta * 34 + trLift * 0.7
-    ),
-    startPush: cap(38 + ft * 0.52 + frameHeavyBonus * 0.4 + trLift * 0.8),
-    jumpTerrainTech: cap(38 + rp * 0.34 + fear * 0.28 + sr * 0.08 + trLift * 0.8),
-    recoverySave: cap(36 + rp * 0.46 + ft * 0.18 + sr * 0.12 + trLift * 0.6),
-
-    iceGrip: cap(42 + rp * 0.30 + ft * 0.18 + tr * 0.24),
-    softSlushFeel: cap(42 + rp * 0.26 + st * 0.20 + tr * 0.24),
-    rutRoughHandling: cap(40 + sr * 0.24 + rp * 0.24 + st * 0.18 + frameHeavyBonus * 0.6 + trLift),
-
-    courseLineIQ: cap(44 + tr * 0.44 + rp * 0.16),
-    raceComposure: cap(44 + fear * 0.32 + tr * 0.24 - Math.max(0, risk - 78) * 0.35),
-    consistency: cap(46 + rp * 0.24 + tr * 0.26 - Math.max(0, risk - 72) * 0.45),
+    nature: spec.id,
+    label: spec.label,
+    tier,
+    magnitude: mag,
+    boostAxis: spec.boost,
+    penaltyAxis: spec.penalty,
+    deltas,
+    multipliers: {
+      attack: roundTo(1 + deltas.attack, 3),
+      composure: roundTo(1 + deltas.composure, 3),
+      drive: roundTo(1 + deltas.drive, 3),
+      nerve: roundTo(1 + deltas.nerve, 3),
+    },
   };
 }
 
 /**
- * Computes intuitive 1–99 discipline overview ratings for UI cards & sorting.
+ * Formats an Alpine Nature cleanly for UI display, e.g.:
+ *  - style 'roman': 'Fierce II' (or 'Composed')
+ *  - style 'dots':  'Fierce ●●○' (or 'Composed')
+ */
+export function formatNatureLabel(nature = 'composed', natureTier = 1, style = 'roman') {
+  const spec = NATURE_SPECS[nature] || NATURE_SPECS.composed;
+  if (spec.id === 'composed') return spec.label;
+  const tier = NATURE_TIERS.includes(Number(natureTier)) ? Number(natureTier) : 1;
+  if (style === 'dots') {
+    const dots = '●'.repeat(tier) + '○'.repeat(3 - tier);
+    return `${spec.label} ${dots}`;
+  }
+  const roman = tier === 1 ? 'I' : tier === 2 ? 'II' : 'III';
+  return `${spec.label} ${roman}`;
+}
+
+/**
+ * Deterministically derives an Alpine Nature & Tier from intrinsic personality cues
+ * when not explicitly specified.
+ */
+export function deriveNature(intrinsic = {}, careerDna = {}) {
+  const attack = intrinsic.riskAppetite ?? 55;
+  const nerve = intrinsic.speedNerve ?? 55;
+  const drive = careerDna.workEthic ?? intrinsic.trainability ?? 55;
+  const composure = 100 - Math.abs(attack - 55) * 0.65 + (careerDna.mentalResilience ?? 55) * 0.45 - 20;
+
+  const scores = [
+    { axis: 'attack', val: attack },
+    { axis: 'nerve', val: nerve },
+    { axis: 'drive', val: drive },
+    { axis: 'composure', val: composure },
+  ].sort((a, b) => b.val - a.val);
+
+  const spread = scores[0].val - scores[3].val;
+  if (spread < 9) {
+    return { nature: 'composed', natureTier: 1 };
+  }
+
+  const boost = scores[0].axis;
+  const penalty = scores[3].axis;
+  const matched = Object.values(NATURE_SPECS).find(
+    (s) => s.boost === boost && s.penalty === penalty
+  );
+  const tier = spread >= 28 ? 3 : spread >= 17 ? 2 : 1;
+  return {
+    nature: matched ? matched.id : 'composed',
+    natureTier: tier,
+  };
+}
+
+// Backward-compatible alias
+export function deriveTemperament(intrinsic = {}, careerDna = {}) {
+  return deriveNature(intrinsic, careerDna).nature;
+}
+
+// --- Area 3: Symmetrical Aging Curve (3 Split Clocks) ---
+
+/**
+ * Pure window shift (±2.5 yrs) on 3 split physiological clocks:
+ *  - quickness: reflexes / quick feet / fast-twitch peak early
+ *  - strength:  leg strength / power / gliding peak mid-career
+ *  - racecraft: courseLineIQ / snow mastery / composure peak latest
+ * Never inflates maximum ceiling above genetic `trainability`.
+ */
+export function getAgingCurvePhase(age, agingCurve = 'normal') {
+  const a = clamp(age, 15, 45);
+  const shift = agingCurve === 'early_bloomer' ? -2.5 : agingCurve === 'late_bloomer' ? +2.5 : 0;
+
+  const clockFactor = (peakStart, peakEnd, risePerYr, decayPerYr) => {
+    const ps = peakStart + shift;
+    const pe = peakEnd + shift;
+    if (a < ps) {
+      return roundTo(clamp(1.0 - (ps - a) * risePerYr, 0.52, 1.0), 3);
+    }
+    if (a <= pe) return 1.0;
+    return roundTo(clamp(1.0 - (a - pe) * decayPerYr, 0.68, 1.0), 3);
+  };
+
+  return {
+    agingCurve,
+    shiftYears: shift,
+    quickness: clockFactor(21, 27, 0.050, 0.028),
+    strength: clockFactor(23, 30, 0.048, 0.022),
+    racecraft: clockFactor(25, 34, 0.042, 0.012),
+  };
+}
+
+// --- Genetic Ceilings & Discipline Ratings ---
+
+/**
+ * Computes hard genetic ceilings (1–99) for every Extrinsic skill from fixed v2.0 genetics.
+ * Aging curve NEVER inflates these ceilings.
+ */
+export function computeExtrinsicCeilings(intrinsic, gender = 'M') {
+  const fiber = clamp(intrinsic.fiberBias ?? 50, 0, 100);
+  const aero = clampRating(intrinsic.aerobicCeiling ?? 55);
+  const rp = clampRating(intrinsic.reflexProprioception ?? 55);
+  const sr = clampRating(intrinsic.structuralResilience ?? 55);
+  const nerve = clampRating(intrinsic.speedNerve ?? 55);
+  const risk = clampRating(intrinsic.riskAppetite ?? 55);
+  const tr = clampRating(intrinsic.trainability ?? 55);
+  const h = clamp(intrinsic.adultHeightM ?? (gender === 'W' ? 1.70 : 1.81), 1.50, 2.08);
+  const frame = intrinsic.skeletalFrame || 'medium';
+
+  const natureMods = getNatureModifiers(intrinsic.nature, intrinsic.natureTier);
+  const trLift = (tr - 50) * 0.24;
+  const frameHeavyBonus = frame === 'heavy' ? 6 : frame === 'compact' ? -4 : 0;
+  const frameCompactBonus = frame === 'compact' ? 5 : frame === 'heavy' ? -4 : 0;
+  const heightNorm = (h - (gender === 'W' ? 1.69 : 1.80)) * 42;
+
+  const fastComp = fiber; // 0..100
+  const slowComp = 100 - fiber; // 0..100
+  const nerveMod = natureMods.deltas.nerve * 36;
+  const compMod = natureMods.deltas.composure * 36;
+  const driveMod = natureMods.deltas.drive * 32;
+  const atkMod = natureMods.deltas.attack * 24;
+
+  const cap = (v) => clampRating(v);
+
+  return {
+    // Physical
+    legStrength: cap(42 + fastComp * 0.28 + sr * 0.22 + frameHeavyBonus + trLift + driveMod * 0.5),
+    coreStability: cap(40 + sr * 0.26 + rp * 0.22 + aero * 0.14 + trLift),
+    stamina: cap(36 + aero * 0.42 + slowComp * 0.22 + trLift + driveMod * 0.6),
+
+    // Technical
+    carvingEdgeFeel: cap(38 + rp * 0.36 + fastComp * 0.14 + tr * 0.18 + trLift * 0.6),
+    glidingAero: cap(38 + nerve * 0.22 + rp * 0.18 + frameHeavyBonus * 0.8 + heightNorm * 0.5 + trLift + nerveMod * 0.4),
+    quickFeetRhythm: cap(36 + rp * 0.36 + fastComp * 0.28 + frameCompactBonus + trLift * 0.7),
+    jumpTerrainTech: cap(36 + rp * 0.30 + nerve * 0.28 + sr * 0.10 + trLift * 0.6 + nerveMod * 0.5),
+    recoverySave: cap(38 + rp * 0.38 + sr * 0.20 + fastComp * 0.08 + trLift * 0.6),
+
+    // Snow Mastery (Surface Retention Multipliers)
+    iceGrip: cap(38 + rp * 0.30 + tr * 0.24 + fastComp * 0.10 + trLift * 0.7),
+    softSlushFeel: cap(38 + rp * 0.28 + aero * 0.18 + tr * 0.22 + trLift * 0.7),
+    rutRoughHandling: cap(38 + sr * 0.24 + rp * 0.28 + tr * 0.18 + trLift * 0.7),
+
+    // Racecraft
+    courseLineIQ: cap(40 + tr * 0.36 + rp * 0.16 + trLift + compMod * 0.3),
+    raceComposure: cap(40 + nerve * 0.22 + tr * 0.24 + (100 - Math.abs(risk - 55)) * 0.14 + trLift * 0.6 + compMod),
+    consistency: cap(40 + tr * 0.28 + rp * 0.18 + (100 - risk) * 0.14 + trLift * 0.7 + compMod * 0.6 - atkMod * 0.35),
+
+    // Discipline Craft
+    disciplineCraft: {
+      sl: cap(38 + rp * 0.28 + fastComp * 0.22 + tr * 0.20 + frameCompactBonus * 0.6 + trLift * 0.6),
+      gs: cap(40 + rp * 0.26 + fastComp * 0.14 + aero * 0.12 + tr * 0.20 + trLift * 0.6),
+      sg: cap(38 + nerve * 0.24 + rp * 0.22 + tr * 0.20 + frameHeavyBonus * 0.5 + trLift * 0.6),
+      dh: cap(36 + nerve * 0.30 + sr * 0.18 + tr * 0.18 + frameHeavyBonus * 0.8 + trLift * 0.6),
+    },
+  };
+}
+
+/**
+ * Computes transparent 1–99 overall discipline scores (DH, SG, GS, SL)
+ * for UI cards, AI seeding, and scouting views.
  */
 export function computeDisciplineRatings(athlete) {
   const e = athlete.extrinsic;
   const i = athlete.intrinsic;
+  const craft = e.disciplineCraft || { sl: 60, gs: 60, sg: 60, dh: 60 };
+  const fastProxy = clamp(i.fiberBias ?? 50, 0, 100);
 
-  const DH = clampRating(
-    e.glidingAero * 0.22 +
-      e.jumpTerrainTech * 0.17 +
-      e.carvingEdgeFeel * 0.13 +
-      e.legStrength * 0.11 +
-      e.stamina * 0.10 +
-      e.courseLineIQ * 0.09 +
-      e.rutRoughHandling * 0.08 +
-      i.fearThreshold * 0.10
-  );
-
-  const SG = clampRating(
-    e.glidingAero * 0.17 +
-      e.carvingEdgeFeel * 0.17 +
-      e.courseLineIQ * 0.15 +
+  // Aligned 72/28 base-to-disciplineCraft blend matching macroSolver.js
+  const dhBase =
+    (e.glidingAero * 0.22 +
       e.jumpTerrainTech * 0.14 +
-      e.legStrength * 0.11 +
-      e.rutRoughHandling * 0.09 +
-      e.raceComposure * 0.08 +
-      i.fearThreshold * 0.09
-  );
+      e.carvingEdgeFeel * 0.12 +
+      e.legStrength * 0.10 +
+      e.coreStability * 0.07 +
+      e.courseLineIQ * 0.08 +
+      i.speedNerve * 0.11) /
+    0.84;
+  const dh = clampRating(dhBase * 0.72 + craft.dh * 0.28);
 
-  const GS = clampRating(
-    e.carvingEdgeFeel * 0.24 +
-      e.legStrength * 0.15 +
-      e.coreStability * 0.12 +
-      e.iceGrip * 0.12 +
-      e.quickFeetRhythm * 0.11 +
+  const sgBase =
+    (e.carvingEdgeFeel * 0.18 +
+      e.glidingAero * 0.17 +
+      e.courseLineIQ * 0.12 +
+      e.jumpTerrainTech * 0.10 +
+      e.legStrength * 0.09 +
+      e.coreStability * 0.07 +
+      i.speedNerve * 0.09 +
+      e.raceComposure * 0.04) /
+    0.86;
+  const sg = clampRating(sgBase * 0.72 + craft.sg * 0.28);
+
+  const gsBase =
+    (e.carvingEdgeFeel * 0.23 +
+      e.legStrength * 0.13 +
+      e.coreStability * 0.10 +
+      e.quickFeetRhythm * 0.08 +
       e.courseLineIQ * 0.10 +
-      e.rutRoughHandling * 0.08 +
-      e.consistency * 0.08
-  );
+      e.iceGrip * 0.07 +
+      e.stamina * 0.06 +
+      e.consistency * 0.07) /
+    0.84;
+  const gs = clampRating(gsBase * 0.72 + craft.gs * 0.28);
 
-  const SL = clampRating(
-    e.quickFeetRhythm * 0.26 +
-      e.recoverySave * 0.15 +
+  const slBase =
+    (e.quickFeetRhythm * 0.22 +
       e.carvingEdgeFeel * 0.14 +
-      e.iceGrip * 0.11 +
-      e.startPush * 0.09 +
-      e.coreStability * 0.09 +
-      e.raceComposure * 0.08 +
-      e.consistency * 0.08
-  );
+      i.reflexProprioception * 0.12 +
+      e.recoverySave * 0.09 +
+      e.rutRoughHandling * 0.07 +
+      fastProxy * 0.06 +
+      e.courseLineIQ * 0.07 +
+      e.raceComposure * 0.06) /
+    0.83;
+  const sl = clampRating(slBase * 0.72 + craft.sl * 0.28);
 
-  const sorted = [DH, SG, GS, SL].sort((a, b) => b - a);
-  const overall = clampRating(sorted[0] * 0.48 + sorted[1] * 0.30 + sorted[2] * 0.14 + sorted[3] * 0.08);
-
-  return { DH, SG, GS, SL, overall };
+  return { DH: dh, SG: sg, GS: gs, SL: sl };
 }
 
-// --- Fog of War Scouting System ---
+// --- Area 2: Fog of War & Scouting Intel ---
 
-const TRAIT_TAGS = Object.freeze({
-  fastTwitch: [
-    [35, 'Sluggish Launch'],
-    [52, 'Modest Snap'],
-    [68, 'Quick Twitch'],
-    [82, 'Explosive Fibers'],
-    [99, 'Freak Ignition'],
+const TRAIT_QUALITATIVE_BANDS = Object.freeze({
+  fiberBias: [
+    [25, 'Endurance Dominant'],
+    [44, 'Slow-Twitch Leaning'],
+    [56, 'Balanced Fiber Profile'],
+    [75, 'Fast-Twitch Leaning'],
+    [100, 'Explosive Fast-Twitch'],
   ],
-  slowTwitch: [
-    [35, 'Fades Late'],
-    [52, 'Average Engine'],
-    [68, 'Good Stamina Base'],
-    [82, 'Deep Aerobic Engine'],
-    [99, 'Iron Diesel'],
+  aerobicCeiling: [
+    [35, 'Shallow Engine'],
+    [55, 'Solid Aerobic Base'],
+    [74, 'High Endurance Ceiling'],
+    [88, 'Elite VO2 Engine'],
+    [99, 'World-Class Engine'],
   ],
   reflexProprioception: [
-    [35, 'Heavy Hands'],
-    [52, 'Steady Balance'],
-    [68, 'Sharp Balance'],
-    [82, 'Cat-Like Reflexes'],
-    [99, 'Spatial Prodigy'],
+    [35, 'Heavy-Footed'],
+    [55, 'Steady Balance'],
+    [74, 'Sharp Edge Reflexes'],
+    [88, 'Cat-Like Balance'],
+    [99, 'Generational Feel'],
   ],
   structuralResilience: [
-    [32, 'Fragile Knees'],
-    [48, 'Injury Prone'],
-    [66, 'Average Durability'],
-    [82, 'Tough Joints'],
-    [99, 'Iron Ligaments'],
+    [35, 'Injury-Prone Frame'],
+    [55, 'Average Durability'],
+    [74, 'Durable Joints'],
+    [88, 'Iron-Kneed'],
+    [99, 'Indestructible Build'],
   ],
-  fearThreshold: [
-    [35, 'Speed Shy'],
-    [52, 'Cautious Nerve'],
-    [68, 'Composed At Speed'],
-    [82, 'Ice-Cold Nerves'],
-    [99, 'Fearless'],
-  ],
-  trainability: [
-    [35, 'Hard Ceiling'],
-    [52, 'Slow Builder'],
-    [68, 'Solid Upside'],
-    [82, 'High Ceiling'],
-    [99, 'Generational Upside'],
+  speedNerve: [
+    [35, 'Speed-Cautious'],
+    [55, 'Composed on Flats'],
+    [74, 'Bold at 120 km/h'],
+    [88, 'Streif-Ready Nerve'],
+    [99, 'Ice-Cold Fearless'],
   ],
   riskAppetite: [
-    [35, 'Conservative'],
-    [52, 'Measured'],
-    [68, 'Attacking'],
-    [82, 'Aggressive'],
-    [99, 'Full-Send Gambler'],
+    [35, 'Ultra-Safe Tactician'],
+    [55, 'Measured Attacker'],
+    [74, 'Aggressive Racer'],
+    [88, 'Full-Send Gambler'],
+    [99, 'Zero-Margin Daredevil'],
+  ],
+  trainability: [
+    [35, 'Slow Adapter'],
+    [55, 'Steady Learner'],
+    [74, 'Quick Study'],
+    [88, 'Rapid Developer'],
+    [99, 'Sponge / Prodigy'],
+  ],
+  workEthic: [
+    [35, 'Coasts on Talent'],
+    [55, 'Steady Trainer'],
+    [74, 'Dedicated Gym Rat'],
+    [88, 'Relentless Worker'],
+    [99, 'Obsessive Professional'],
+  ],
+  bigStageNerve: [
+    [35, 'Tightens Under Lights'],
+    [55, 'Steady Under Pressure'],
+    [74, 'Rises in Classics'],
+    [88, 'Clutch Performer'],
+    [99, 'Born for Championships'],
+  ],
+  mentalResilience: [
+    [35, 'Fragile Confidence'],
+    [55, 'Recovers Normally'],
+    [74, 'Quick Bounce-Back'],
+    [88, 'Teflon Mentality'],
+    [99, 'Unshakeable Mind'],
+  ],
+  ambition: [
+    [35, 'Content on Tour'],
+    [55, 'Driven Competitor'],
+    [74, 'Podium Hunter'],
+    [88, 'Crystal Globe Chaser'],
+    [99, 'All-Time Great Hunger'],
   ],
 });
 
-function lookupTraitTag(traitKey, trueVal) {
-  const tiers = TRAIT_TAGS[traitKey];
-  if (!tiers) return 'Observed';
-  for (const [maxVal, label] of tiers) {
-    if (trueVal <= maxVal) return label;
+function getBandLabel(key, val) {
+  const bands = TRAIT_QUALITATIVE_BANDS[key];
+  if (!bands) return 'Rated';
+  for (const [maxVal, label] of bands) {
+    if (val <= maxVal) return label;
   }
-  return tiers[tiers.length - 1][1];
+  return bands[bands.length - 1][1];
 }
 
-export function createInitialScoutingIntel({
-  isPlayer = false,
-  tier = 'entry',
-  revealAll = false,
-} = {}) {
-  const baseConf = revealAll
-    ? 1.0
-    : isPlayer
-      ? 0.25
-      : TIER_CONFIG[tier]?.baseScoutConf ?? 0.15;
+export function createInitialScoutingIntel({ isPlayer = false, tier = 'entry', revealAll = false } = {}) {
+  const cfg = TIER_CONFIG[tier] || TIER_CONFIG.entry;
+  const baseConf = revealAll ? 1.0 : isPlayer ? 0.14 : cfg.baseScoutConf;
 
   const traits = {};
   for (const key of INTRINSIC_RATING_KEYS) {
     let conf = baseConf;
     if (!revealAll && isPlayer) {
-      // A young skier knows roughly how explosive/tired they feel,
-      // but doesn't truly know their knee durability, fear threshold, or hard ceiling yet.
-      if (key === 'fastTwitch' || key === 'slowTwitch') conf = 0.38;
+      if (key === 'fiberBias' || key === 'aerobicCeiling') conf = 0.36;
       else if (key === 'reflexProprioception' || key === 'riskAppetite') conf = 0.30;
-      else if (key === 'fearThreshold') conf = 0.22;
+      else if (key === 'speedNerve') conf = 0.22;
+      else if (key === 'structuralResilience') conf = 0.08;
       else if (key === 'trainability') conf = 0.18;
-      else if (key === 'structuralResilience') conf = 0.12;
     }
-    traits[key] = roundTo(clamp(conf, 0, 1), 3);
+    traits[key] = roundTo(clamp(conf, 0, 1), 2);
+  }
+
+  for (const key of CAREER_DNA_KEYS) {
+    const dnaConf = revealAll ? 1.0 : roundTo(clamp(baseConf * 0.55, 0.04, 0.72), 2);
+    traits[key] = dnaConf;
   }
 
   return {
+    isPlayer,
+    baseConfidence: roundTo(baseConf, 2),
     traits,
-    temperamentKnown: revealAll || baseConf >= 0.40,
-    eventsObserved: 0,
+    natureKnown: revealAll || baseConf >= 0.42,
+    natureTierKnown: revealAll || baseConf >= 0.65,
+    agingCurveKnown: revealAll || baseConf >= 0.78,
+    // Compat alias
+    temperamentKnown: revealAll || baseConf >= 0.42,
     notes: [],
   };
 }
 
-/**
- * Directly adjusts scouting confidence on one or more intrinsic traits.
- */
 export function revealScoutingIntel(athlete, traitDeltas = {}, note = null) {
   if (!athlete.scoutingIntel) {
-    athlete.scoutingIntel = createInitialScoutingIntel({
-      isPlayer: athlete.isPlayer,
-      tier: athlete.tier,
-    });
+    athlete.scoutingIntel = createInitialScoutingIntel({ isPlayer: athlete.isPlayer, tier: athlete.tier });
   }
+  const t = athlete.scoutingIntel.traits;
   for (const [key, delta] of Object.entries(traitDeltas)) {
-    if (key in athlete.scoutingIntel.traits) {
-      athlete.scoutingIntel.traits[key] = roundTo(
-        clamp(athlete.scoutingIntel.traits[key] + delta, 0, 1),
-        3
-      );
+    if (key in t) {
+      t[key] = roundTo(clamp((t[key] ?? 0) + Number(delta || 0), 0, 1), 2);
     }
   }
-  const fearC = athlete.scoutingIntel.traits.fearThreshold ?? 0;
-  const riskC = athlete.scoutingIntel.traits.riskAppetite ?? 0;
-  if ((fearC + riskC) * 0.5 >= 0.45) {
+  const riskC = t.riskAppetite ?? 0;
+  const nerveC = t.speedNerve ?? 0;
+  if (riskC >= 0.45 && nerveC >= 0.40) {
+    athlete.scoutingIntel.natureKnown = true;
     athlete.scoutingIntel.temperamentKnown = true;
   }
-  athlete.scoutingIntel.eventsObserved += 1;
+  if (riskC >= 0.68 && nerveC >= 0.60) {
+    athlete.scoutingIntel.natureTierKnown = true;
+  }
   if (note) {
-    athlete.scoutingIntel.notes.push(note);
-    if (athlete.scoutingIntel.notes.length > 25) {
+    athlete.scoutingIntel.notes.push(String(note));
+    if (athlete.scoutingIntel.notes.length > 20) {
       athlete.scoutingIntel.notes.shift();
     }
   }
   return athlete.scoutingIntel;
 }
 
-/**
- * Career/race event hook that organically lifts Fog of War over time.
- */
 export function recordScoutingEvent(athlete, eventType, detail = '') {
-  const eventMap = {
-    training_camp: {
-      deltas: { trainability: 0.16, fastTwitch: 0.12, slowTwitch: 0.12 },
-      note: 'Training block exposed physiological response and learning rate.',
+  const events = {
+    season_block: {
+      deltas: { trainability: 0.16, fiberBias: 0.12, aerobicCeiling: 0.12, workEthic: 0.14 },
+      note: 'Training block progress clarified physical ceiling and work ethic.',
     },
     speed_race: {
-      deltas: { fearThreshold: 0.18, riskAppetite: 0.14, slowTwitch: 0.08 },
-      note: 'High-speed run tested nerve and tuck commitment.',
+      deltas: { speedNerve: 0.18, riskAppetite: 0.14, aerobicCeiling: 0.08 },
+      note: 'High-speed race run revealed nerve at terminal velocity.',
     },
     tech_race: {
-      deltas: { reflexProprioception: 0.16, fastTwitch: 0.10, riskAppetite: 0.10 },
-      note: 'Technical race revealed edge-to-edge reaction ceiling.',
+      deltas: { reflexProprioception: 0.16, fiberBias: 0.10, riskAppetite: 0.10 },
+      note: 'Technical race highlighted balance reflexes and attack instincts.',
+    },
+    big_stage_race: {
+      deltas: { bigStageNerve: 0.24, mentalResilience: 0.14, speedNerve: 0.08 },
+      note: 'High-stakes run revealed true big-stage composure.',
     },
     crash_survived: {
-      deltas: { structuralResilience: 0.24, fearThreshold: 0.12 },
-      note: 'High-G crash impact tested joint and ligament resilience.',
+      deltas: { structuralResilience: 0.26, speedNerve: 0.12, mentalResilience: 0.12 },
+      note: 'Heavy fall tested joint resilience and mental rebound.',
     },
     injury_suffered: {
-      deltas: { structuralResilience: 0.35 },
-      note: 'Medical imaging clarified structural tissue durability.',
+      deltas: { structuralResilience: 0.48, mentalResilience: 0.14 },
+      note: 'Medical scan after injury exposed true ligament durability.',
     },
-    start_split_check: {
-      deltas: { fastTwitch: 0.18 },
-      note: 'Start-wand acceleration data narrowed fast-twitch estimate.',
+    combine_test_sprint: {
+      deltas: { fiberBias: 0.22 },
+      note: 'Jump/sprint lab profile mapped fast- vs slow-twitch fiber bias.',
     },
-    late_run_fade: {
-      deltas: { slowTwitch: 0.18 },
-      note: 'Final-sector fatigue telemetry clarified aerobic fiber ratio.',
+    combine_test_vo2: {
+      deltas: { aerobicCeiling: 0.24 },
+      note: 'VO2 max endurance test measured aerobic ceiling.',
     },
-    medical_combine: {
+    combine_test_full: {
       deltas: {
-        fastTwitch: 0.30,
-        slowTwitch: 0.30,
+        fiberBias: 0.30,
+        aerobicCeiling: 0.30,
         reflexProprioception: 0.25,
-        structuralResilience: 0.25,
-        trainability: 0.20,
+        structuralResilience: 0.18,
+        speedNerve: 0.14,
+        riskAppetite: 0.14,
+        trainability: 0.18,
       },
-      note: 'National lab combine produced high-confidence physiological report.',
+      note: 'National sports science lab combine narrowed genetic profile.',
     },
   };
 
-  const spec = eventMap[eventType];
-  if (!spec) {
-    throw new Error(`Unknown scouting eventType: ${eventType}`);
+  const spec = events[eventType];
+  if (!spec) return athlete.scoutingIntel;
+  const fullNote = detail ? `${spec.note} (${detail})` : spec.note;
+  return revealScoutingIntel(athlete, spec.deltas, fullNote);
+}
+
+function buildTraitViewEntry(key, trueVal, conf, visibilityMode, revealAll, athleteId) {
+  const isFiber = key === 'fiberBias';
+  const minBound = isFiber ? 0 : 1;
+  const maxBound = isFiber ? 100 : 99;
+
+  if (revealAll || visibilityMode === 'open_sheet') {
+    return {
+      status: 'exact',
+      confidence: 1.0,
+      value: trueVal,
+      range: [trueVal, trueVal],
+      label: getBandLabel(key, trueVal),
+      display: `${trueVal} (${getBandLabel(key, trueVal)})`,
+    };
   }
-  const msg = detail ? `${spec.note} (${detail})` : spec.note;
-  return revealScoutingIntel(athlete, spec.deltas, msg);
+
+  const effConf = visibilityMode === 'balanced' ? clamp(conf + 0.30, 0, 0.92) : conf;
+
+  if (effConf < 0.25) {
+    return {
+      status: 'unknown',
+      confidence: roundTo(conf, 2),
+      value: null,
+      range: null,
+      label: 'Unknown',
+      display: '???',
+    };
+  }
+
+  if (effConf < 0.55) {
+    return {
+      status: 'qualitative',
+      confidence: roundTo(conf, 2),
+      value: null,
+      range: null,
+      label: getBandLabel(key, trueVal),
+      display: getBandLabel(key, trueVal),
+    };
+  }
+
+  if (effConf < 0.80) {
+    const halfWidth = Math.max(3, Math.round((0.85 - effConf) * 28));
+    const jitter = Math.round((stableUnitHash(`${athleteId}:${key}:fog`) - 0.5) * halfWidth * 0.6);
+    const low = clamp(Math.round(trueVal - halfWidth + jitter), minBound, maxBound);
+    const high = clamp(Math.round(trueVal + halfWidth + jitter), low, maxBound);
+    return {
+      status: 'range',
+      confidence: roundTo(conf, 2),
+      value: null,
+      range: [low, high],
+      label: getBandLabel(key, trueVal),
+      display: `${low}–${high}`,
+    };
+  }
+
+  return {
+    status: 'exact',
+    confidence: roundTo(conf, 2),
+    value: trueVal,
+    range: [trueVal, trueVal],
+    label: getBandLabel(key, trueVal),
+    display: `${trueVal}`,
+  };
 }
 
 /**
- * Returns the player-facing / scouted view of an athlete without leaking
- * obscured intrinsic numbers unless revealAll === true or confidence >= 0.95.
+ * Returns the UI-safe public profile respecting Fog of War visibility mode:
+ *  - 'authentic': strict scouting fog (unknown -> qualitative -> range -> exact)
+ *  - 'balanced':  softened scouting fog (+0.30 confidence lift, nature name shown)
+ *  - 'open_sheet': full transparent RPG sheet (all genetics, DNA, ceilings visible)
  */
-export function getPublicProfile(athlete, { revealAll = false } = {}) {
-  const intel = athlete.scoutingIntel || createInitialScoutingIntel({ isPlayer: athlete.isPlayer });
+export function getPublicProfile(athlete, { visibilityMode = 'authentic', revealAll = false } = {}) {
+  const mode = revealAll
+    ? 'open_sheet'
+    : VISIBILITY_MODES.includes(visibilityMode)
+      ? visibilityMode
+      : 'authentic';
+  const intel = athlete.scoutingIntel || createInitialScoutingIntel({ isPlayer: athlete.isPlayer, tier: athlete.tier });
+
   const intrinsicView = {};
-
   for (const key of INTRINSIC_RATING_KEYS) {
-    const trueVal = athlete.intrinsic[key];
-    const conf = revealAll ? 1.0 : clamp(intel.traits[key] ?? 0, 0, 1);
-
-    if (revealAll || conf >= 0.95) {
-      intrinsicView[key] = {
-        status: 'confirmed',
-        confidence: roundTo(conf, 2),
-        tag: lookupTraitTag(key, trueVal),
-        range: [trueVal, trueVal],
-        label: `${trueVal} (${lookupTraitTag(key, trueVal)})`,
-        exact: trueVal,
-      };
-      continue;
-    }
-
-    if (conf < 0.20) {
-      intrinsicView[key] = {
-        status: 'unknown',
-        confidence: roundTo(conf, 2),
-        tag: null,
-        range: null,
-        label: 'Unknown',
-        exact: null,
-      };
-      continue;
-    }
-
-    // Deterministic per-athlete, per-trait estimation bias so bands tighten smoothly without jitter
-    const biasUnit = stableUnitHash(`${athlete.id}:${key}`) * 2 - 1; // [-1, +1]
-    const halfWidth = Math.max(2, Math.round((1 - conf) * 24));
-    const biasShift = Math.round(biasUnit * halfWidth * 0.45);
-    const estCenter = clamp(trueVal + biasShift, 1, 99);
-    let low = clampRating(estCenter - halfWidth);
-    let high = clampRating(estCenter + halfWidth);
-
-    // Guarantee the true value always sits within the scouted interval once scouted (>= 0.50)
-    if (conf >= 0.50) {
-      if (trueVal < low) low = trueVal;
-      if (trueVal > high) high = trueVal;
-    }
-
-    const tag = lookupTraitTag(key, clampRating(estCenter));
-    if (conf < 0.50) {
-      intrinsicView[key] = {
-        status: 'rumor',
-        confidence: roundTo(conf, 2),
-        tag,
-        range: [low, high],
-        label: `${tag} (~${low}–${high})`,
-        exact: null,
-      };
-    } else if (conf < 0.85) {
-      intrinsicView[key] = {
-        status: 'scouted',
-        confidence: roundTo(conf, 2),
-        tag,
-        range: [low, high],
-        label: `${low}–${high} (${tag})`,
-        exact: null,
-      };
-    } else {
-      intrinsicView[key] = {
-        status: 'high_confidence',
-        confidence: roundTo(conf, 2),
-        tag,
-        range: [low, high],
-        label: `${low}–${high} (${tag})`,
-        exact: null,
-      };
-    }
+    const conf = intel.traits?.[key] ?? 0;
+    intrinsicView[key] = buildTraitViewEntry(key, athlete.intrinsic[key], conf, mode, revealAll, athlete.id);
   }
 
-  const matureAge = athlete.gender === 'W' ? 18 : 19;
-  const heightMatured = athlete.age >= matureAge;
-  const adultHeightView =
-    revealAll || heightMatured
-      ? { known: true, exactM: athlete.intrinsic.adultHeightM, label: `${athlete.intrinsic.adultHeightM.toFixed(2)} m` }
-      : {
-          known: false,
-          exactM: null,
-          label: `Est. ${(athlete.intrinsic.currentHeightM + 0.02).toFixed(2)}–${Math.min(2.08, athlete.intrinsic.currentHeightM + 0.08).toFixed(2)} m`,
-        };
+  const careerDnaView = {};
+  const dna = athlete.intrinsic.careerDna || {};
+  for (const key of CAREER_DNA_KEYS) {
+    const conf = intel.traits?.[key] ?? 0;
+    careerDnaView[key] = buildTraitViewEntry(key, dna[key] ?? 55, conf, mode, revealAll, athlete.id);
+  }
 
-  const temperamentVisible = revealAll || Boolean(intel.temperamentKnown);
-  const ceilingsVisible = revealAll || (intel.traits.trainability ?? 0) >= 0.90;
+  const natureVisible = mode === 'open_sheet' || mode === 'balanced' || Boolean(intel.natureKnown);
+  const tierVisible = mode === 'open_sheet' || Boolean(intel.natureTierKnown);
+  const agingVisible = mode === 'open_sheet' || Boolean(intel.agingCurveKnown);
+
+  const natureLabel = !natureVisible
+    ? 'Unknown'
+    : tierVisible
+      ? formatNatureLabel(athlete.intrinsic.nature, athlete.intrinsic.natureTier, 'roman')
+      : (NATURE_SPECS[athlete.intrinsic.nature]?.label || 'Composed');
+
+  const natureDots = !natureVisible
+    ? '???'
+    : tierVisible
+      ? formatNatureLabel(athlete.intrinsic.nature, athlete.intrinsic.natureTier, 'dots')
+      : (NATURE_SPECS[athlete.intrinsic.nature]?.label || 'Composed');
 
   return {
     id: athlete.id,
     name: athlete.name,
     gender: athlete.gender,
     nationality: athlete.nationality,
-    birthDate: athlete.birthDate,
+    club: athlete.club || null,
     age: athlete.age,
-    isPlayer: athlete.isPlayer,
+    birthDate: athlete.birthDate,
     tier: athlete.tier,
+    disciplineBias: athlete.disciplineBias,
     archetype: athlete.archetype,
+    isPlayer: athlete.isPlayer,
+    visibilityMode: mode,
     body: {
       currentHeightM: athlete.intrinsic.currentHeightM,
+      adultHeightM: mode === 'open_sheet' || athlete.age >= 19 ? athlete.intrinsic.adultHeightM : null,
       skeletalFrame: athlete.intrinsic.skeletalFrame,
       massKg: athlete.extrinsic.massKg,
       healthyMassBounds: getHealthyMassBounds(
@@ -687,183 +936,176 @@ export function getPublicProfile(athlete, { revealAll = false } = {}) {
         athlete.intrinsic.skeletalFrame,
         athlete.gender
       ),
-      adultHeight: adultHeightView,
     },
+    nature: natureVisible ? athlete.intrinsic.nature : 'unknown',
+    natureTier: natureVisible && tierVisible ? athlete.intrinsic.natureTier : null,
+    natureLabel,
+    natureDots,
+    // Backward-compatible alias for Step 2 Sandbox UI
+    temperament: natureLabel,
+    agingCurve: agingVisible ? athlete.intrinsic.agingCurve : 'unknown',
     intrinsicView,
-    temperament: temperamentVisible ? athlete.intrinsic.temperament : 'Unknown',
-    extrinsic: { ...athlete.extrinsic },
-    extrinsicCeilings: ceilingsVisible
-      ? computeExtrinsicCeilings(athlete.intrinsic, athlete.gender)
-      : null,
+    careerDnaView,
+    extrinsic: structuredClone(athlete.extrinsic),
     disciplineRatings: computeDisciplineRatings(athlete),
-    condition: { ...athlete.condition },
-    injury: { ...athlete.injury, history: [...athlete.injury.history] },
-    finances: {
-      ...athlete.finances,
-      sponsors: athlete.finances.sponsors.map((s) => ({ ...s })),
-    },
-    fis: {
-      fisCode: athlete.fis.fisCode,
-      points: { ...athlete.fis.points },
-      wcslPoints: { ...athlete.fis.wcslPoints },
-      wcPoints: { ...athlete.fis.wcPoints },
-      careerStarts: athlete.fis.careerStarts,
-      careerWins: athlete.fis.careerWins,
-      careerPodiums: athlete.fis.careerPodiums,
-      careerDnfs: athlete.fis.careerDnfs,
-    },
-    scoutingSummary: {
-      avgConfidence: roundTo(
-        INTRINSIC_RATING_KEYS.reduce((acc, k) => acc + (revealAll ? 1 : intel.traits[k] ?? 0), 0) /
-          INTRINSIC_RATING_KEYS.length,
-        2
-      ),
-      eventsObserved: intel.eventsObserved,
-      recentNotes: intel.notes.slice(-5),
-    },
+    condition: structuredClone(athlete.condition),
+    health: structuredClone(athlete.health),
+    finances: structuredClone(athlete.finances),
+    fis: structuredClone(athlete.fis),
+    equipmentSlots: structuredClone(athlete.equipmentSlots),
+    scoutingNotes: [...(intel.notes || [])],
   };
 }
 
-// --- Archetype Weight Biases ---
+// --- AI & Player Generators ---
 
-const ARCHETYPE_EXTRINSIC_BIAS = Object.freeze({
-  downhill_specialist: {
-    glidingAero: +11, jumpTerrainTech: +10, legStrength: +6, stamina: +6,
-    rutRoughHandling: +5, courseLineIQ: +4, quickFeetRhythm: -10, recoverySave: -5,
+const BIAS_EXTRINSIC_SHIFT = Object.freeze({
+  dh: {
+    glidingAero: +11, jumpTerrainTech: +10, legStrength: +6, coreStability: +5,
+    quickFeetRhythm: -8, softSlushFeel: +3,
+  },
+  sg: {
+    glidingAero: +9, jumpTerrainTech: +7, carvingEdgeFeel: +4, courseLineIQ: +5,
+    quickFeetRhythm: -5,
   },
   speed: {
-    glidingAero: +8, jumpTerrainTech: +8, legStrength: +5, courseLineIQ: +5,
-    carvingEdgeFeel: +3, quickFeetRhythm: -6,
+    glidingAero: +9, jumpTerrainTech: +8, legStrength: +5, coreStability: +4,
+    quickFeetRhythm: -6,
   },
-  all_rounder: {
-    carvingEdgeFeel: +4, glidingAero: +3, quickFeetRhythm: +3, courseLineIQ: +5,
-    stamina: +4, coreStability: +4,
+  all_round: {
+    carvingEdgeFeel: +5, courseLineIQ: +6, stamina: +5, consistency: +4,
+    glidingAero: +3, quickFeetRhythm: +3,
   },
   tech: {
-    carvingEdgeFeel: +8, quickFeetRhythm: +7, iceGrip: +6, coreStability: +5,
-    startPush: +4, glidingAero: -6, jumpTerrainTech: -6,
+    carvingEdgeFeel: +9, quickFeetRhythm: +8, iceGrip: +6, rutRoughHandling: +5,
+    glidingAero: -6, jumpTerrainTech: -6,
   },
-  slalom_specialist: {
-    quickFeetRhythm: +12, recoverySave: +9, startPush: +8, iceGrip: +7,
-    carvingEdgeFeel: +5, glidingAero: -12, jumpTerrainTech: -11,
+  gs: {
+    carvingEdgeFeel: +10, legStrength: +6, coreStability: +5, iceGrip: +5,
+    glidingAero: -4, jumpTerrainTech: -5,
   },
-  balanced: {},
+  sl: {
+    quickFeetRhythm: +12, recoverySave: +9, iceGrip: +7, rutRoughHandling: +8,
+    glidingAero: -10, jumpTerrainTech: -10,
+  },
 });
 
-// --- AI Generator (Strict Realistic Genetics & Hard Ceilings) ---
+const BIAS_CRAFT_TARGET = Object.freeze({
+  dh: { dh: 1.00, sg: 0.86, gs: 0.45, sl: 0.24 },
+  sg: { dh: 0.88, sg: 1.00, gs: 0.62, sl: 0.30 },
+  speed: { dh: 0.96, sg: 0.96, gs: 0.54, sl: 0.28 },
+  all_round: { dh: 0.78, sg: 0.88, gs: 0.94, sl: 0.80 },
+  tech: { dh: 0.30, sg: 0.50, gs: 0.96, sl: 0.94 },
+  gs: { dh: 0.36, sg: 0.62, gs: 1.00, sl: 0.76 },
+  sl: { dh: 0.22, sg: 0.30, gs: 0.78, sl: 1.00 },
+});
 
+function resolveBias(disciplineBias, archetype, rng) {
+  if (disciplineBias && DISCIPLINE_BIASES.includes(disciplineBias)) return disciplineBias;
+  if (archetype && ARCHETYPE_TO_BIAS[archetype]) return ARCHETYPE_TO_BIAS[archetype];
+  return rng.pick(DISCIPLINE_BIASES);
+}
+
+/**
+ * Generates a realistic, genetically bounded v2.0 AI athlete.
+ * Deterministically seeded; enforces hard genetic ceilings on all AI extrinsic stats.
+ */
 export function generateAiAthlete({
-  seed = 'ai-athlete-1',
+  seed = 'ai-seed-1',
   tier = 'fis',
   gender = 'M',
   age = null,
-  archetype = 'auto',
+  disciplineBias = null,
+  archetype = null,
   nationality = null,
   name = null,
   id = null,
   seasonYear = 2026,
 } = {}) {
-  if (!TIER_CONFIG[tier]) {
-    throw new Error(`Invalid tier "${tier}". Expected one of: ${ATHLETE_TIERS.join(', ')}`);
-  }
-  const cfg = TIER_CONFIG[tier];
-  const rng = makeRng(`athlete:${seed}`);
+  const rng = makeRng(seed);
+  const cfg = TIER_CONFIG[tier] || TIER_CONFIG.fis;
   const g = gender === 'W' ? 'W' : 'M';
-
+  const resolvedBias = resolveBias(disciplineBias, archetype, rng);
+  const resolvedArchetype = BIAS_TO_ARCHETYPE[resolvedBias] || 'all_rounder';
   const resolvedAge = age != null ? clamp(Math.round(age), 15, 42) : rng.int(cfg.ageMin, cfg.ageMax);
+
   const birthYear = seasonYear - resolvedAge;
   const birthMonth = String(rng.int(1, 12)).padStart(2, '0');
   const birthDay = String(rng.int(1, 28)).padStart(2, '0');
   const birthDate = `${birthYear}-${birthMonth}-${birthDay}`;
 
-  // Stature & frame distribution (realistic alpine body types)
-  const heightMean = g === 'W' ? 1.69 : 1.81;
-  const adultHeightM = roundTo(clamp(rng.gaussian(heightMean, 0.062), 1.54, 2.02), 3);
+  const isSpeedBias = resolvedBias === 'dh' || resolvedBias === 'sg' || resolvedBias === 'speed';
+  const isTechBias = resolvedBias === 'sl' || resolvedBias === 'gs' || resolvedBias === 'tech';
+
+  // Height & frame correlate subtly with discipline bias
+  const baseHeight = g === 'W' ? 1.69 : 1.81;
+  const heightShift =
+    resolvedBias === 'dh' ? +0.035 : resolvedBias === 'speed' || resolvedBias === 'sg' ? +0.022 : resolvedBias === 'sl' ? -0.022 : 0;
+  const adultHeightM = roundTo(clamp(rng.gaussian(baseHeight + heightShift, 0.052), g === 'W' ? 1.54 : 1.66, g === 'W' ? 1.86 : 1.98), 3);
   const currentHeightM = computeCurrentHeight(adultHeightM, resolvedAge, g);
 
-  const frameRoll = rng.next() + (adultHeightM - heightMean) * 2.2;
-  const skeletalFrame = frameRoll < 0.32 ? 'compact' : frameRoll < 0.72 ? 'medium' : 'heavy';
+  const frameRoll = rng.next() + (isSpeedBias ? 0.18 : isTechBias ? -0.14 : 0);
+  const skeletalFrame = frameRoll < 0.30 ? 'compact' : frameRoll > 0.70 ? 'heavy' : 'medium';
 
-  // Choose archetype organically from body if 'auto'
-  let resolvedArchetype = archetype;
-  if (resolvedArchetype === 'auto') {
-    const r = rng.next();
-    if (skeletalFrame === 'heavy' && adultHeightM >= heightMean) {
-      resolvedArchetype = r < 0.42 ? 'downhill_specialist' : r < 0.78 ? 'speed' : 'all_rounder';
-    } else if (skeletalFrame === 'compact' && adultHeightM <= heightMean) {
-      resolvedArchetype = r < 0.42 ? 'slalom_specialist' : r < 0.78 ? 'tech' : 'all_rounder';
-    } else {
-      resolvedArchetype = rng.pick(['speed', 'tech', 'all_rounder', 'balanced']);
-    }
-  }
+  // Pick Alpine Nature + Tier first so it subtly biases starting genetic rolls
+  const natureRoll = rng.next();
+  const nature = natureRoll < 0.12 ? 'composed' : rng.pick(ALPINE_NATURES);
+  const tierRoll = rng.next();
+  const natureTier = nature === 'composed' ? 1 : tierRoll < 0.50 ? 1 : tierRoll < 0.84 ? 2 : 3;
+  const nMods = getNatureModifiers(nature, natureTier);
 
-  // Generate fixed genetic Intrinsic ratings with realistic distributions & fiber trade-off
-  const drawGenetic = (meanShift = 0, sdScale = 1) =>
-    clampRating(rng.gaussian(cfg.intrinsicMean + meanShift, cfg.intrinsicSd * sdScale));
+  const drawGenetic = (bias = 0) => clampRating(rng.gaussian(cfg.intrinsicMean + bias, cfg.intrinsicSd));
 
-  const speedBias =
-    resolvedArchetype === 'downhill_specialist' ? 5 : resolvedArchetype === 'speed' ? 3 : 0;
-  const techBias =
-    resolvedArchetype === 'slalom_specialist' ? 5 : resolvedArchetype === 'tech' ? 3 : 0;
+  const speedDelta = isSpeedBias ? +8 : isTechBias ? -4 : 0;
+  const techDelta = isTechBias ? +7 : isSpeedBias ? -4 : 0;
 
-  // Muscle fiber composition trade-off: fastTwitch and slowTwitch negatively correlated (~ -0.35)
-  const fastTwitch = drawGenetic(techBias * 0.6);
-  const fiberOffset = (58 - fastTwitch) * 0.35;
-  const slowTwitch = clampRating(
-    rng.gaussian(cfg.intrinsicMean + fiberOffset + speedBias * 0.4, cfg.intrinsicSd * 0.92)
-  );
-  const reflexProprioception = drawGenetic(techBias * 0.5);
-  // Structural resilience is cruel: mostly independent of tier (even WC stars can have glass knees)
-  const structuralResilience = clampRating(rng.gaussian(56 + (tier === 'wc' ? 4 : 0), 16));
-  const fearThreshold = drawGenetic(speedBias * 0.9 - techBias * 0.3);
-  const trainability = drawGenetic(tier === 'wc' ? 2 : -1, 0.95);
-  const riskAppetite = clampRating(rng.gaussian(54 + speedBias * 0.5, 16));
+  // fiberBias (0..100): SL/GS lean fast-twitch, speed/all-round lean balanced-to-endurance
+  const fiberMean =
+    resolvedBias === 'sl' ? 68 : resolvedBias === 'tech' ? 62 : resolvedBias === 'gs' ? 58 : resolvedBias === 'dh' ? 44 : 52;
+  const fiberBias = clampPct(rng.gaussian(fiberMean, 15));
+
+  const aerobicCeiling = drawGenetic((resolvedBias === 'dh' || resolvedBias === 'all_round' ? +4 : 0) + nMods.deltas.drive * 40);
+  const reflexProprioception = drawGenetic(techDelta * 0.85);
+  const structuralResilience = drawGenetic(isSpeedBias ? +4 : 0);
+  const speedNerve = drawGenetic(speedDelta * 1.0 + nMods.deltas.nerve * 65);
+  const riskAppetite = clampRating(rng.gaussian(54 + (isSpeedBias ? 7 : 0) + nMods.deltas.attack * 85 - nMods.deltas.composure * 35, 16));
+  const trainability = drawGenetic(nMods.deltas.drive * 30);
+
+  const careerDna = {
+    workEthic: clampRating(rng.gaussian(cfg.intrinsicMean + nMods.deltas.drive * 85, 14)),
+    bigStageNerve: clampRating(rng.gaussian(cfg.intrinsicMean + nMods.deltas.nerve * 45 + nMods.deltas.composure * 45, 15)),
+    mentalResilience: clampRating(rng.gaussian(cfg.intrinsicMean + nMods.deltas.composure * 60, 14)),
+    ambition: clampRating(rng.gaussian(cfg.intrinsicMean + 4, 16)),
+  };
+
+  const curveRoll = rng.next();
+  const agingCurve = curveRoll < 0.22 ? 'early_bloomer' : curveRoll > 0.78 ? 'late_bloomer' : 'normal';
 
   const intrinsic = {
     adultHeightM,
     currentHeightM,
     skeletalFrame,
-    fastTwitch,
-    slowTwitch,
+    fiberBias,
+    aerobicCeiling,
     reflexProprioception,
     structuralResilience,
-    fearThreshold,
-    trainability,
+    speedNerve,
     riskAppetite,
-    temperament: 'calculated',
+    trainability,
+    nature,
+    natureTier,
+    careerDna,
+    agingCurve,
   };
-  intrinsic.temperament = deriveTemperament(intrinsic);
 
-  // Compute strict hard genetic ceilings for Extrinsic ratings
   const ceilings = computeExtrinsicCeilings(intrinsic, g);
-
-  // Age development factor (15yo is far from peak; 24–29 near peak; 33+ slight physical decline)
-  const ageCurve =
-    resolvedAge <= 16
-      ? 0.66
-      : resolvedAge <= 18
-        ? 0.78
-        : resolvedAge <= 21
-          ? 0.89
-          : resolvedAge <= 30
-            ? 1.0
-            : Math.max(0.84, 1.0 - (resolvedAge - 30) * 0.022);
-
+  const clock = getAgingCurvePhase(resolvedAge, agingCurve);
   const tierDev = rng.range(cfg.devMin, cfg.devMax);
-  const devProgress = clamp(tierDev * ageCurve, 0.30, 0.99);
 
-  // Healthy athletic mass chosen inside frame window (speed skis heavier, slalom skis leaner)
+  // Healthy athletic mass inside frame window
   const massBounds = getHealthyMassBounds(currentHeightM, skeletalFrame, g);
   const massBias =
-    resolvedArchetype === 'downhill_specialist'
-      ? 0.78
-      : resolvedArchetype === 'speed'
-        ? 0.65
-        : resolvedArchetype === 'slalom_specialist'
-          ? 0.26
-          : resolvedArchetype === 'tech'
-            ? 0.38
-            : 0.50;
+    resolvedBias === 'dh' ? 0.78 : resolvedBias === 'speed' || resolvedBias === 'sg' ? 0.65 : resolvedBias === 'sl' ? 0.26 : resolvedBias === 'tech' ? 0.38 : 0.50;
   const massKg = roundTo(
     clamp(
       massBounds.minKg + (massBounds.maxKg - massBounds.minKg) * clamp(massBias + rng.gaussian(0, 0.14), 0.05, 0.95),
@@ -873,59 +1115,95 @@ export function generateAiAthlete({
     1
   );
 
-  const biasMap = ARCHETYPE_EXTRINSIC_BIAS[resolvedArchetype] || {};
+  const shiftMap = BIAS_EXTRINSIC_SHIFT[resolvedBias] || {};
   const extrinsic = { massKg };
+
+  const clockForKey = (k) => {
+    if (k === 'quickFeetRhythm' || k === 'recoverySave') return clock.quickness;
+    if (k === 'courseLineIQ' || k === 'raceComposure' || k === 'consistency' || k === 'iceGrip' || k === 'softSlushFeel' || k === 'rutRoughHandling') {
+      return clock.racecraft;
+    }
+    return clock.strength;
+  };
 
   for (const key of EXTRINSIC_RATING_KEYS) {
     const ceiling = ceilings[key];
-    const archShift = biasMap[key] || 0;
-    const rawTarget = ceiling * devProgress + archShift * 0.55 + rng.gaussian(0, 4.5);
+    const devProgress = clamp(tierDev * clockForKey(key), 0.30, 0.99);
+    const biasShift = shiftMap[key] || 0;
+    const rawTarget = ceiling * devProgress + biasShift * 0.50 + rng.gaussian(0, 4.2);
     // HARD CEILING ENFORCED FOR AI
     extrinsic[key] = clampRating(Math.min(ceiling, Math.max(12, rawTarget)));
   }
 
-  // FIS points seeded realistically by tier & archetype specialization
+  const craftMults = BIAS_CRAFT_TARGET[resolvedBias] || BIAS_CRAFT_TARGET.all_round;
+  extrinsic.disciplineCraft = {};
+  for (const ck of DISCIPLINE_CRAFT_KEYS) {
+    const cCeil = ceilings.disciplineCraft[ck];
+    const target = cCeil * clamp(tierDev * clock.racecraft, 0.32, 0.98) * craftMults[ck] + rng.gaussian(0, 3.5);
+    extrinsic.disciplineCraft[ck] = clampCraft(Math.min(cCeil, Math.max(15, target)));
+  }
+
+  // FIS points seeded realistically by tier & bias
   const [minPts, maxPts] = cfg.fisPtsRange;
   const makeFisPts = (disc) => {
-    const isSpec =
-      (disc === 'DH' && (resolvedArchetype === 'downhill_specialist' || resolvedArchetype === 'speed')) ||
-      (disc === 'SG' && (resolvedArchetype === 'downhill_specialist' || resolvedArchetype === 'speed' || resolvedArchetype === 'all_rounder')) ||
-      (disc === 'GS' && (resolvedArchetype === 'tech' || resolvedArchetype === 'all_rounder')) ||
-      (disc === 'SL' && (resolvedArchetype === 'slalom_specialist' || resolvedArchetype === 'tech'));
+    const ck = disc.toLowerCase();
+    const isPrimary = (craftMults[ck] ?? 0.5) >= 0.78;
     const base = rng.range(minPts, maxPts);
-    const pts = isSpec ? base : base + rng.range(18, 65);
+    const pts = isPrimary ? base : base + rng.range(20, 75);
     return roundTo(clamp(pts, 0, 990), 2);
   };
+
+  // Realistic starting 4-zone permanent wear scaled by age & speed exposure
+  const ageYears = Math.max(0, resolvedAge - 16);
+  const speedWear = isSpeedBias ? 1.15 : 0.95;
+  const resProtect = 1.15 - (structuralResilience / 100) * 0.55;
+  const makeWear = (baseRate) =>
+    clampPct(100 - ageYears * baseRate * speedWear * resProtect - rng.range(0, 4));
 
   const resolvedNation = nationality || rng.pick(NATIONS);
   const firstPool = g === 'W' ? FIRST_NAMES_W : FIRST_NAMES_M;
   const resolvedName = name || `${rng.pick(firstPool)} ${rng.pick(LAST_NAMES)}`;
   const resolvedId = id || `ai_${tier}_${Math.floor(stableUnitHash(`${seed}:${resolvedName}`) * 1e6)}`;
 
-  const athlete = {
+  return {
+    schemaVersion: ATHLETE_SCHEMA_VERSION,
     id: resolvedId,
     name: resolvedName,
     gender: g,
     nationality: resolvedNation,
+    club: null,
     birthDate,
     age: resolvedAge,
     isPlayer: false,
     tier,
+    disciplineBias: resolvedBias,
     archetype: resolvedArchetype,
     intrinsic,
     extrinsic,
     condition: {
-      fatigue: roundTo(rng.range(4, 18), 1),
-      form: roundTo(rng.range(42, 62), 1), // 0–100 (50 neutral)
-      morale: roundTo(rng.range(48, 72), 1),
-      sharpness: roundTo(rng.range(50, 75), 1),
+      acuteFatigue: roundTo(rng.range(4, 16), 1),
+      chronicLoad: roundTo(rng.range(18, 42), 1),
+      sharpness: roundTo(rng.range(52, 76), 1),
+      form: roundTo(rng.range(44, 62), 1),
+      morale: roundTo(rng.range(50, 72), 1),
+      crashYips: 0,
     },
-    injury: {
-      active: false,
-      bodyPart: null,
-      severity: null,
-      recoveryDays: 0,
-      history: [],
+    health: {
+      wear: {
+        knees: makeWear(1.05),
+        back: makeWear(0.80),
+        upperBody: makeWear(0.55),
+        head: makeWear(0.35),
+      },
+      injury: {
+        active: null,
+        bodyPart: null,
+        severity: null,
+        recoveryDays: 0,
+        history: [],
+      },
+      retired: false,
+      retirementReason: null,
     },
     finances: {
       balanceEur: Math.round(rng.range(cfg.balanceRange[0], cfg.balanceRange[1])),
@@ -948,6 +1226,7 @@ export function generateAiAthlete({
       },
       wcslPoints: { DH: 0, SG: 0, GS: 0, SL: 0 },
       wcPoints: { DH: 0, SG: 0, GS: 0, SL: 0, overall: 0 },
+      cocPoints: { DH: 0, SG: 0, GS: 0, SL: 0, overall: 0 },
       careerStarts: tier === 'entry' ? rng.int(0, 12) : tier === 'fis' ? rng.int(15, 70) : rng.int(60, 220),
       careerWins: tier === 'wc' ? rng.int(0, 14) : 0,
       careerPodiums: tier === 'wc' ? rng.int(0, 32) : 0,
@@ -967,8 +1246,6 @@ export function generateAiAthlete({
     },
     scoutingIntel: createInitialScoutingIntel({ isPlayer: false, tier }),
   };
-
-  return athlete;
 }
 
 // --- Unrestricted Player Builder ---
@@ -976,22 +1253,28 @@ export function generateAiAthlete({
 /**
  * Creates a player career athlete.
  * Can roll realistic starting genetics from seed+tier OR freely override ANY
- * Intrinsic or Extrinsic rating (no AI ceiling caps enforced on player customization).
+ * Intrinsic, Career DNA, Nature, Aging Curve, Extrinsic, or Discipline Craft rating
+ * (no AI ceiling caps enforced on player customization).
  */
 export function createPlayerAthlete({
   id = 'player_main',
   name = 'Alex Mercer',
   gender = 'M',
   nationality = 'AUT',
+  club = null,
   age = 16,
   birthDate = null,
   seasonYear = 2026,
   tier = 'entry',
+  disciplineBias = null,
   archetype = 'balanced',
   seed = 'player-seed-1',
   intrinsic = {},
+  careerDna = {},
   extrinsic = {},
+  disciplineCraft = null,
   condition = {},
+  health = {},
   finances = {},
   fis = {},
   skiTechTier = null,
@@ -1002,6 +1285,7 @@ export function createPlayerAthlete({
     tier,
     gender,
     age,
+    disciplineBias,
     archetype,
     nationality,
     name,
@@ -1009,30 +1293,69 @@ export function createPlayerAthlete({
     seasonYear,
   });
 
-  const resolvedAge = clamp(Math.round(age), 15, 45);
   const g = gender === 'W' ? 'W' : 'M';
-
-  // Apply unrestricted Intrinsic overrides (safe physics bounds only)
-  const adultHeightM =
-    intrinsic.adultHeightM != null
-      ? roundTo(clamp(intrinsic.adultHeightM, 1.48, 2.08), 3)
-      : base.intrinsic.adultHeightM;
-
+  const resolvedAge = clamp(Math.round(age), 15, 45);
+  const adultHeightM = roundTo(
+    clamp(intrinsic.adultHeightM ?? base.intrinsic.adultHeightM, 1.45, 2.08),
+    3
+  );
   const currentHeightM =
     intrinsic.currentHeightM != null
       ? roundTo(clamp(intrinsic.currentHeightM, 1.45, 2.08), 3)
       : computeCurrentHeight(adultHeightM, resolvedAge, g);
 
-  const skeletalFrame = SKELETAL_FRAMES.includes(intrinsic.skeletalFrame)
-    ? intrinsic.skeletalFrame
-    : base.intrinsic.skeletalFrame;
+  // Support legacy overrides (fastTwitch/slowTwitch -> fiberBias, fearThreshold -> speedNerve, temperament -> nature)
+  let resolvedFiber = base.intrinsic.fiberBias;
+  if (intrinsic.fiberBias != null) {
+    resolvedFiber = clampPct(intrinsic.fiberBias);
+  } else if (intrinsic.fastTwitch != null || intrinsic.slowTwitch != null) {
+    const ft = intrinsic.fastTwitch ?? 55;
+    const st = intrinsic.slowTwitch ?? 55;
+    resolvedFiber = clampPct(50 + (ft - st) * 0.75);
+  }
+
+  let resolvedSpeedNerve = base.intrinsic.speedNerve;
+  if (intrinsic.speedNerve != null) resolvedSpeedNerve = clampRating(intrinsic.speedNerve);
+  else if (intrinsic.fearThreshold != null) resolvedSpeedNerve = clampRating(intrinsic.fearThreshold);
+
+  let resolvedNature = base.intrinsic.nature;
+  let resolvedNatureTier = base.intrinsic.natureTier;
+  if (intrinsic.nature && ALPINE_NATURES.includes(intrinsic.nature)) {
+    resolvedNature = intrinsic.nature;
+    resolvedNatureTier =
+      resolvedNature === 'composed'
+        ? 1
+        : NATURE_TIERS.includes(Number(intrinsic.natureTier))
+          ? Number(intrinsic.natureTier)
+          : 2;
+  } else if (intrinsic.temperament && LEGACY_TEMPERAMENT_MAP[intrinsic.temperament]) {
+    resolvedNature = LEGACY_TEMPERAMENT_MAP[intrinsic.temperament].nature;
+    resolvedNatureTier = intrinsic.natureTier ?? LEGACY_TEMPERAMENT_MAP[intrinsic.temperament].tier;
+  } else if (intrinsic.natureTier != null && NATURE_TIERS.includes(Number(intrinsic.natureTier))) {
+    resolvedNatureTier = resolvedNature === 'composed' ? 1 : Number(intrinsic.natureTier);
+  }
+
+  const rawDna = { ...(intrinsic.careerDna || {}), ...(careerDna || {}) };
+  const mergedCareerDna = {
+    workEthic: rawDna.workEthic != null ? clampRating(rawDna.workEthic) : base.intrinsic.careerDna.workEthic,
+    bigStageNerve: rawDna.bigStageNerve != null ? clampRating(rawDna.bigStageNerve) : base.intrinsic.careerDna.bigStageNerve,
+    mentalResilience: rawDna.mentalResilience != null ? clampRating(rawDna.mentalResilience) : base.intrinsic.careerDna.mentalResilience,
+    ambition: rawDna.ambition != null ? clampRating(rawDna.ambition) : base.intrinsic.careerDna.ambition,
+  };
 
   const mergedIntrinsic = {
     adultHeightM,
     currentHeightM,
-    skeletalFrame,
-    fastTwitch: intrinsic.fastTwitch != null ? clampRating(intrinsic.fastTwitch) : base.intrinsic.fastTwitch,
-    slowTwitch: intrinsic.slowTwitch != null ? clampRating(intrinsic.slowTwitch) : base.intrinsic.slowTwitch,
+    skeletalFrame: SKELETAL_FRAMES.includes(intrinsic.skeletalFrame)
+      ? intrinsic.skeletalFrame
+      : base.intrinsic.skeletalFrame,
+    fiberBias: resolvedFiber,
+    aerobicCeiling:
+      intrinsic.aerobicCeiling != null
+        ? clampRating(intrinsic.aerobicCeiling)
+        : intrinsic.slowTwitch != null
+          ? clampRating(intrinsic.slowTwitch)
+          : base.intrinsic.aerobicCeiling,
     reflexProprioception:
       intrinsic.reflexProprioception != null
         ? clampRating(intrinsic.reflexProprioception)
@@ -1041,32 +1364,59 @@ export function createPlayerAthlete({
       intrinsic.structuralResilience != null
         ? clampRating(intrinsic.structuralResilience)
         : base.intrinsic.structuralResilience,
-    fearThreshold:
-      intrinsic.fearThreshold != null ? clampRating(intrinsic.fearThreshold) : base.intrinsic.fearThreshold,
-    trainability:
-      intrinsic.trainability != null ? clampRating(intrinsic.trainability) : base.intrinsic.trainability,
+    speedNerve: resolvedSpeedNerve,
     riskAppetite:
       intrinsic.riskAppetite != null ? clampRating(intrinsic.riskAppetite) : base.intrinsic.riskAppetite,
-    temperament: 'calculated',
+    trainability:
+      intrinsic.trainability != null ? clampRating(intrinsic.trainability) : base.intrinsic.trainability,
+    nature: resolvedNature,
+    natureTier: resolvedNatureTier,
+    careerDna: mergedCareerDna,
+    agingCurve: AGING_CURVES.includes(intrinsic.agingCurve)
+      ? intrinsic.agingCurve
+      : base.intrinsic.agingCurve,
   };
 
-  mergedIntrinsic.temperament = TEMPERAMENTS.includes(intrinsic.temperament)
-    ? intrinsic.temperament
-    : deriveTemperament(mergedIntrinsic);
-
-  // Apply unrestricted Extrinsic overrides (player can go 1–99 freely)
-  const massBounds = getHealthyMassBounds(currentHeightM, skeletalFrame, g);
+  // Unrestricted extrinsic overrides (player can freely customize any rating)
   const mergedExtrinsic = {
-    massKg:
-      extrinsic.massKg != null
-        ? roundTo(clamp(extrinsic.massKg, 45, 115), 1)
-        : roundTo(clamp(base.extrinsic.massKg, massBounds.minKg, massBounds.maxKg), 1),
+    ...base.extrinsic,
+    massKg: extrinsic.massKg != null ? roundTo(clamp(extrinsic.massKg, 42, 120), 1) : base.extrinsic.massKg,
+  };
+  for (const key of EXTRINSIC_RATING_KEYS) {
+    if (extrinsic[key] != null) {
+      mergedExtrinsic[key] = clampRating(extrinsic[key]);
+    }
+  }
+  const rawCraft = { ...(extrinsic.disciplineCraft || {}), ...(disciplineCraft || {}) };
+  mergedExtrinsic.disciplineCraft = {
+    sl: rawCraft.sl != null ? clampCraft(rawCraft.sl) : base.extrinsic.disciplineCraft.sl,
+    gs: rawCraft.gs != null ? clampCraft(rawCraft.gs) : base.extrinsic.disciplineCraft.gs,
+    sg: rawCraft.sg != null ? clampCraft(rawCraft.sg) : base.extrinsic.disciplineCraft.sg,
+    dh: rawCraft.dh != null ? clampCraft(rawCraft.dh) : base.extrinsic.disciplineCraft.dh,
   };
 
-  for (const key of EXTRINSIC_RATING_KEYS) {
-    mergedExtrinsic[key] =
-      extrinsic[key] != null ? clampRating(extrinsic[key]) : base.extrinsic[key];
+  const mergedCondition = {
+    ...base.condition,
+    ...condition,
+  };
+  if (condition.fatigue != null && condition.acuteFatigue == null) {
+    mergedCondition.acuteFatigue = condition.fatigue;
   }
+  delete mergedCondition.fatigue;
+
+  const mergedHealth = {
+    wear: {
+      ...base.health.wear,
+      ...(health.wear || {}),
+    },
+    injury: {
+      ...base.health.injury,
+      ...(health.injury || {}),
+      history: [...(health.injury?.history || base.health.injury.history || [])],
+    },
+    retired: Boolean(health.retired ?? base.health.retired),
+    retirementReason: health.retirementReason ?? base.health.retirementReason ?? null,
+  };
 
   return {
     ...base,
@@ -1074,21 +1424,18 @@ export function createPlayerAthlete({
     name,
     gender: g,
     nationality,
+    club: club ?? base.club,
     age: resolvedAge,
-    birthDate: birthDate || `${seasonYear - resolvedAge}-01-15`,
+    birthDate: birthDate || base.birthDate,
     isPlayer: true,
     tier,
-    archetype,
     intrinsic: mergedIntrinsic,
     extrinsic: mergedExtrinsic,
-    condition: {
-      ...base.condition,
-      ...condition,
-    },
+    condition: mergedCondition,
+    health: mergedHealth,
     finances: {
       ...base.finances,
       ...finances,
-      sponsors: finances.sponsors ? finances.sponsors.map((s) => ({ ...s })) : base.finances.sponsors,
     },
     fis: {
       ...base.fis,
@@ -1096,6 +1443,7 @@ export function createPlayerAthlete({
       points: { ...base.fis.points, ...(fis.points || {}) },
       wcslPoints: { ...base.fis.wcslPoints, ...(fis.wcslPoints || {}) },
       wcPoints: { ...base.fis.wcPoints, ...(fis.wcPoints || {}) },
+      cocPoints: { ...base.fis.cocPoints, ...(fis.cocPoints || {}) },
     },
     equipmentSlots: {
       ...base.equipmentSlots,
@@ -1105,7 +1453,7 @@ export function createPlayerAthlete({
   };
 }
 
-// --- Curated Benchmark Presets (for Physics Testing & Step 2.4 Sandbox) ---
+// --- Curated v2.0 Test / Sandbox Presets ---
 
 export const PRESET_ATHLETE_IDS = Object.freeze([
   'wc_ice_specialist',
@@ -1117,307 +1465,370 @@ export const PRESET_ATHLETE_IDS = Object.freeze([
   'entry_rookie_15',
 ]);
 
+const PRESET_ALIASES = Object.freeze({
+  wc_slalom_ace: 'wc_ice_specialist',
+  wc_all_rounder: 'wc_slush_bruiser',
+});
+
 export function createPresetAthlete(presetId) {
-  switch (presetId) {
+  const resolvedPreset = PRESET_ALIASES[presetId] || presetId;
+
+  switch (resolvedPreset) {
     case 'wc_ice_specialist':
       return createPlayerAthlete({
-        id: 'preset_ice_spec',
-        name: 'Manuel Eisner',
+        id: 'preset_wc_ice_specialist',
+        name: 'Lukas Brenner',
         gender: 'M',
         nationality: 'AUT',
         age: 26,
         tier: 'wc',
-        archetype: 'slalom_specialist',
+        disciplineBias: 'tech',
         seed: 'preset-ice',
         intrinsic: {
-          adultHeightM: 1.76,
+          adultHeightM: 1.78,
           skeletalFrame: 'compact',
-          fastTwitch: 90,
-          slowTwitch: 64,
-          reflexProprioception: 93,
-          structuralResilience: 74,
-          fearThreshold: 70,
-          trainability: 84,
+          fiberBias: 78,
+          aerobicCeiling: 74,
+          reflexProprioception: 92,
+          structuralResilience: 78,
+          speedNerve: 70,
           riskAppetite: 64,
+          trainability: 84,
+          nature: 'clinical',
+          natureTier: 2,
+          agingCurve: 'normal',
+          careerDna: { workEthic: 84, bigStageNerve: 86, mentalResilience: 82, ambition: 88 },
         },
         extrinsic: {
-          massKg: 74,
+          massKg: 77.5,
           legStrength: 86,
-          coreStability: 91,
-          stamina: 78,
+          coreStability: 88,
+          stamina: 80,
           carvingEdgeFeel: 94,
-          glidingAero: 72,
-          quickFeetRhythm: 95,
-          startPush: 90,
+          glidingAero: 76,
+          quickFeetRhythm: 93,
           jumpTerrainTech: 74,
-          recoverySave: 92,
+          recoverySave: 91,
           iceGrip: 97,
-          softSlushFeel: 56,
-          rutRoughHandling: 72,
+          softSlushFeel: 54,
+          rutRoughHandling: 82,
           courseLineIQ: 90,
           raceComposure: 88,
-          consistency: 86,
+          consistency: 89,
+          disciplineCraft: { sl: 95, gs: 90, sg: 64, dh: 42 },
+        },
+        fis: {
+          points: { DH: 48.0, SG: 26.0, GS: 4.8, SL: 1.9 },
+          wcslPoints: { DH: 0, SG: 40, GS: 360, SL: 540 },
         },
         skiTechTier: 'dedicated_wc_serviceman',
       });
 
     case 'wc_slush_bruiser':
       return createPlayerAthlete({
-        id: 'preset_slush_bruiser',
-        name: 'Torstein Solbakken',
+        id: 'preset_wc_slush_bruiser',
+        name: 'Henrik Solberg',
         gender: 'M',
         nationality: 'NOR',
         age: 27,
         tier: 'wc',
-        archetype: 'all_rounder',
+        disciplineBias: 'all_round',
         seed: 'preset-slush',
         intrinsic: {
-          adultHeightM: 1.87,
+          adultHeightM: 1.85,
           skeletalFrame: 'heavy',
-          fastTwitch: 74,
-          slowTwitch: 89,
-          reflexProprioception: 81,
-          structuralResilience: 88,
-          fearThreshold: 84,
+          fiberBias: 56,
+          aerobicCeiling: 88,
+          reflexProprioception: 84,
+          structuralResilience: 86,
+          speedNerve: 84,
+          riskAppetite: 68,
           trainability: 82,
-          riskAppetite: 62,
+          nature: 'grinder',
+          natureTier: 2,
+          agingCurve: 'normal',
+          careerDna: { workEthic: 91, bigStageNerve: 82, mentalResilience: 86, ambition: 85 },
         },
         extrinsic: {
-          massKg: 96,
-          legStrength: 95,
-          coreStability: 92,
-          stamina: 93,
-          carvingEdgeFeel: 84,
-          glidingAero: 89,
-          quickFeetRhythm: 76,
-          startPush: 80,
-          jumpTerrainTech: 88,
-          recoverySave: 85,
-          iceGrip: 60,
+          massKg: 91.5,
+          legStrength: 92,
+          coreStability: 90,
+          stamina: 91,
+          carvingEdgeFeel: 86,
+          glidingAero: 87,
+          quickFeetRhythm: 80,
+          jumpTerrainTech: 84,
+          recoverySave: 84,
+          iceGrip: 56,
           softSlushFeel: 96,
-          rutRoughHandling: 96,
-          courseLineIQ: 86,
+          rutRoughHandling: 94,
+          courseLineIQ: 85,
           raceComposure: 84,
-          consistency: 87,
+          consistency: 86,
+          disciplineCraft: { sl: 74, gs: 92, sg: 88, dh: 82 },
+        },
+        fis: {
+          points: { DH: 8.5, SG: 4.2, GS: 3.6, SL: 15.2 },
+          wcslPoints: { DH: 260, SG: 420, GS: 480, SL: 120 },
         },
         skiTechTier: 'dedicated_wc_serviceman',
       });
 
     case 'wc_speed_daredevil':
       return createPlayerAthlete({
-        id: 'preset_daredevil',
-        name: 'Beat Vonlanthen',
+        id: 'preset_wc_speed_daredevil',
+        name: 'Matteo Bellini',
         gender: 'M',
-        nationality: 'SUI',
+        nationality: 'ITA',
         age: 28,
         tier: 'wc',
-        archetype: 'downhill_specialist',
+        disciplineBias: 'dh',
         seed: 'preset-daredevil',
         intrinsic: {
-          adultHeightM: 1.89,
+          adultHeightM: 1.87,
           skeletalFrame: 'heavy',
-          fastTwitch: 82,
-          slowTwitch: 84,
-          reflexProprioception: 80,
-          structuralResilience: 68,
-          fearThreshold: 96,
-          trainability: 80,
+          fiberBias: 48,
+          aerobicCeiling: 84,
+          reflexProprioception: 84,
+          structuralResilience: 82,
+          speedNerve: 96,
           riskAppetite: 95,
-          temperament: 'daredevil',
+          trainability: 78,
+          nature: 'fearless',
+          natureTier: 3,
+          agingCurve: 'normal',
+          careerDna: { workEthic: 76, bigStageNerve: 92, mentalResilience: 78, ambition: 91 },
         },
         extrinsic: {
-          massKg: 98,
-          legStrength: 93,
-          coreStability: 86,
-          stamina: 88,
-          carvingEdgeFeel: 83,
+          massKg: 95.0,
+          legStrength: 92,
+          coreStability: 88,
+          stamina: 85,
+          carvingEdgeFeel: 84,
           glidingAero: 96,
-          quickFeetRhythm: 66,
-          startPush: 84,
+          quickFeetRhythm: 71,
           jumpTerrainTech: 95,
-          recoverySave: 78,
-          iceGrip: 82,
-          softSlushFeel: 80,
-          rutRoughHandling: 86,
-          courseLineIQ: 82,
-          raceComposure: 66,
-          consistency: 61,
+          recoverySave: 85,
+          iceGrip: 86,
+          softSlushFeel: 82,
+          rutRoughHandling: 84,
+          courseLineIQ: 86,
+          raceComposure: 54,
+          consistency: 68,
+          disciplineCraft: { sl: 28, gs: 62, sg: 93, dh: 97 },
+        },
+        fis: {
+          points: { DH: 1.2, SG: 3.1, GS: 24.0, SL: 88.0 },
+          wcslPoints: { DH: 620, SG: 450, GS: 45, SL: 0 },
         },
         skiTechTier: 'dedicated_wc_serviceman',
       });
 
     case 'wc_composed_technician':
       return createPlayerAthlete({
-        id: 'preset_composed',
-        name: 'Elena Cavalli',
+        id: 'preset_wc_composed_technician',
+        name: 'Elena Lindqvist',
         gender: 'W',
-        nationality: 'ITA',
-        age: 25,
+        nationality: 'SUI',
+        age: 26,
         tier: 'wc',
-        archetype: 'tech',
+        disciplineBias: 'all_round',
         seed: 'preset-composed',
         intrinsic: {
           adultHeightM: 1.71,
           skeletalFrame: 'medium',
-          fastTwitch: 83,
-          slowTwitch: 79,
-          reflexProprioception: 90,
-          structuralResilience: 80,
-          fearThreshold: 80,
-          trainability: 88,
+          fiberBias: 64,
+          aerobicCeiling: 82,
+          reflexProprioception: 91,
+          structuralResilience: 84,
+          speedNerve: 82,
           riskAppetite: 36,
-          temperament: 'ice_cold',
+          trainability: 90,
+          nature: 'calculated',
+          natureTier: 3,
+          agingCurve: 'normal',
+          careerDna: { workEthic: 92, bigStageNerve: 94, mentalResilience: 93, ambition: 90 },
         },
         extrinsic: {
-          massKg: 67,
+          massKg: 67.5,
           legStrength: 86,
-          coreStability: 90,
-          stamina: 86,
-          carvingEdgeFeel: 93,
-          glidingAero: 82,
+          coreStability: 91,
+          stamina: 85,
+          carvingEdgeFeel: 95,
+          glidingAero: 88,
           quickFeetRhythm: 90,
-          startPush: 82,
-          jumpTerrainTech: 80,
-          recoverySave: 88,
-          iceGrip: 89,
-          softSlushFeel: 84,
-          rutRoughHandling: 84,
-          courseLineIQ: 94,
-          raceComposure: 95,
-          consistency: 94,
+          jumpTerrainTech: 85,
+          recoverySave: 91,
+          iceGrip: 93,
+          softSlushFeel: 86,
+          rutRoughHandling: 89,
+          courseLineIQ: 96,
+          raceComposure: 96,
+          consistency: 96,
+          disciplineCraft: { sl: 92, gs: 96, sg: 88, dh: 84 },
+        },
+        fis: {
+          points: { DH: 7.4, SG: 4.5, GS: 1.1, SL: 2.3 },
+          wcslPoints: { DH: 280, SG: 410, GS: 680, SL: 520 },
         },
         skiTechTier: 'dedicated_wc_serviceman',
       });
 
     case 'glass_knees_phenom':
       return createPlayerAthlete({
-        id: 'preset_glass_knees',
-        name: 'Caleb Vance',
+        id: 'preset_glass_knees_phenom',
+        name: 'Julien Valois',
         gender: 'M',
-        nationality: 'USA',
-        age: 21,
+        nationality: 'FRA',
+        age: 22,
         tier: 'wc',
-        archetype: 'all_rounder',
+        disciplineBias: 'gs',
         seed: 'preset-glass',
         intrinsic: {
-          adultHeightM: 1.83,
+          adultHeightM: 1.82,
           skeletalFrame: 'medium',
-          fastTwitch: 95,
-          slowTwitch: 80,
-          reflexProprioception: 94,
-          structuralResilience: 18, // Brutal genetic flaw
-          fearThreshold: 89,
-          trainability: 95,
-          riskAppetite: 84,
+          fiberBias: 84,
+          aerobicCeiling: 78,
+          reflexProprioception: 96,
+          structuralResilience: 18,
+          speedNerve: 89,
+          riskAppetite: 86,
+          trainability: 94,
+          nature: 'fierce',
+          natureTier: 3,
+          agingCurve: 'early_bloomer',
+          careerDna: { workEthic: 82, bigStageNerve: 88, mentalResilience: 62, ambition: 95 },
         },
         extrinsic: {
-          massKg: 84,
-          legStrength: 90,
+          massKg: 83.0,
+          legStrength: 91,
           coreStability: 84,
-          stamina: 84,
-          carvingEdgeFeel: 92,
-          glidingAero: 90,
-          quickFeetRhythm: 91,
-          startPush: 94,
-          jumpTerrainTech: 91,
-          recoverySave: 89,
-          iceGrip: 88,
-          softSlushFeel: 84,
-          rutRoughHandling: 76,
-          courseLineIQ: 88,
-          raceComposure: 80,
+          stamina: 82,
+          carvingEdgeFeel: 95,
+          glidingAero: 88,
+          quickFeetRhythm: 94,
+          jumpTerrainTech: 90,
+          recoverySave: 92,
+          iceGrip: 92,
+          softSlushFeel: 86,
+          rutRoughHandling: 84,
+          courseLineIQ: 90,
+          raceComposure: 74,
           consistency: 78,
+          disciplineCraft: { sl: 88, gs: 95, sg: 82, dh: 70 },
         },
-        skiTechTier: 'national_pool_tech',
+        health: {
+          wear: { knees: 58, back: 84, upperBody: 90, head: 95 },
+        },
+        fis: {
+          points: { DH: 22.0, SG: 11.5, GS: 2.4, SL: 6.1 },
+          wcslPoints: { DH: 40, SG: 180, GS: 520, SL: 290 },
+        },
+        skiTechTier: 'dedicated_wc_serviceman',
       });
 
     case 'iron_knees_grinder':
       return createPlayerAthlete({
-        id: 'preset_iron_knees',
-        name: 'Stefan Lindner',
+        id: 'preset_iron_knees_grinder',
+        name: 'Stefan Hofer',
         gender: 'M',
-        nationality: 'GER',
+        nationality: 'AUT',
         age: 29,
         tier: 'ec',
-        archetype: 'balanced',
+        disciplineBias: 'speed',
         seed: 'preset-iron',
         intrinsic: {
-          adultHeightM: 1.82,
+          adultHeightM: 1.84,
           skeletalFrame: 'heavy',
-          fastTwitch: 60,
-          slowTwitch: 91,
+          fiberBias: 36,
+          aerobicCeiling: 91,
           reflexProprioception: 72,
-          structuralResilience: 96, // Indestructible
-          fearThreshold: 76,
-          trainability: 68,
-          riskAppetite: 48,
-          temperament: 'grinder',
+          structuralResilience: 96,
+          speedNerve: 78,
+          riskAppetite: 52,
+          trainability: 74,
+          nature: 'steadfast',
+          natureTier: 2,
+          agingCurve: 'late_bloomer',
+          careerDna: { workEthic: 94, bigStageNerve: 76, mentalResilience: 92, ambition: 74 },
         },
         extrinsic: {
-          massKg: 91,
-          legStrength: 85,
-          coreStability: 88,
+          massKg: 91.0,
+          legStrength: 86,
+          coreStability: 89,
           stamina: 92,
-          carvingEdgeFeel: 79,
+          carvingEdgeFeel: 74,
           glidingAero: 82,
-          quickFeetRhythm: 72,
-          startPush: 68,
-          jumpTerrainTech: 79,
-          recoverySave: 80,
-          iceGrip: 78,
+          quickFeetRhythm: 66,
+          jumpTerrainTech: 78,
+          recoverySave: 82,
+          iceGrip: 76,
           softSlushFeel: 82,
-          rutRoughHandling: 90,
-          courseLineIQ: 84,
-          raceComposure: 86,
+          rutRoughHandling: 86,
+          courseLineIQ: 80,
+          raceComposure: 84,
           consistency: 88,
+          disciplineCraft: { sl: 35, gs: 68, sg: 84, dh: 86 },
+        },
+        health: {
+          wear: { knees: 94, back: 91, upperBody: 93, head: 96 },
+        },
+        fis: {
+          points: { DH: 19.5, SG: 21.0, GS: 32.0, SL: 64.0 },
+          wcslPoints: { DH: 32, SG: 20, GS: 0, SL: 0 },
         },
         skiTechTier: 'national_pool_tech',
       });
 
     case 'entry_rookie_15':
       return createPlayerAthlete({
-        id: 'preset_rookie_15',
-        name: 'Kai Delgado',
-        gender: 'M',
-        nationality: 'PHI',
+        id: 'preset_entry_rookie_15',
+        name: 'Clara Vogt',
+        gender: 'W',
+        nationality: 'GER',
         age: 15,
         tier: 'entry',
-        archetype: 'balanced',
-        seed: 'preset-rookie-15',
+        disciplineBias: 'tech',
+        seed: 'preset-rookie',
         intrinsic: {
-          adultHeightM: 1.79,
+          adultHeightM: 1.72,
           skeletalFrame: 'medium',
-          fastTwitch: 74,
-          slowTwitch: 68,
-          reflexProprioception: 79,
-          structuralResilience: 66,
-          fearThreshold: 71,
-          trainability: 84,
-          riskAppetite: 68,
+          fiberBias: 62,
+          aerobicCeiling: 68,
+          reflexProprioception: 76,
+          structuralResilience: 74,
+          speedNerve: 71,
+          riskAppetite: 58,
+          trainability: 88,
+          nature: 'obsessive',
+          natureTier: 2,
+          agingCurve: 'normal',
+          careerDna: { workEthic: 88, bigStageNerve: 74, mentalResilience: 76, ambition: 92 },
         },
         extrinsic: {
-          massKg: 66,
-          legStrength: 44,
-          coreStability: 46,
-          stamina: 48,
-          carvingEdgeFeel: 47,
-          glidingAero: 42,
-          quickFeetRhythm: 51,
-          startPush: 49,
-          jumpTerrainTech: 38,
-          recoverySave: 45,
-          iceGrip: 41,
+          massKg: 59.5,
+          legStrength: 46,
+          coreStability: 49,
+          stamina: 52,
+          carvingEdgeFeel: 54,
+          glidingAero: 44,
+          quickFeetRhythm: 56,
+          jumpTerrainTech: 42,
+          recoverySave: 50,
+          iceGrip: 48,
           softSlushFeel: 46,
-          rutRoughHandling: 39,
-          courseLineIQ: 44,
-          raceComposure: 43,
-          consistency: 42,
+          rutRoughHandling: 44,
+          courseLineIQ: 48,
+          raceComposure: 50,
+          consistency: 47,
+          disciplineCraft: { sl: 54, gs: 52, sg: 30, dh: 20 },
         },
-        finances: {
-          balanceEur: 4200,
-          monthlyExpenseEur: 1650,
-          fundingTier: 'self_funded',
-          sponsors: [],
+        health: {
+          wear: { knees: 100, back: 100, upperBody: 100, head: 100 },
+        },
+        fis: {
+          points: { DH: 220.0, SG: 185.0, GS: 142.0, SL: 130.0 },
+          wcslPoints: { DH: 0, SG: 0, GS: 0, SL: 0 },
         },
         skiTechTier: 'self_tuned',
       });
@@ -1427,66 +1838,115 @@ export function createPresetAthlete(presetId) {
   }
 }
 
-// --- Schema Validator ---
+// --- Validator ---
 
 export function validateAthlete(athlete) {
   const errors = [];
   if (!athlete || typeof athlete !== 'object') {
     return { valid: false, errors: ['Athlete must be an object'] };
   }
-
-  if (!athlete.id) errors.push('Missing id');
-  if (!athlete.name) errors.push('Missing name');
+  if (!athlete.id) errors.push('Missing athlete.id');
+  if (!athlete.name) errors.push('Missing athlete.name');
   if (athlete.gender !== 'M' && athlete.gender !== 'W') errors.push(`Invalid gender: ${athlete.gender}`);
-  if (!Number.isFinite(athlete.age) || athlete.age < 14 || athlete.age > 55) {
-    errors.push(`Invalid age: ${athlete.age}`);
+  if (!ATHLETE_TIERS.includes(athlete.tier)) errors.push(`Invalid tier: ${athlete.tier}`);
+  if (!DISCIPLINE_BIASES.includes(athlete.disciplineBias)) {
+    errors.push(`Invalid disciplineBias: ${athlete.disciplineBias}`);
   }
 
   const i = athlete.intrinsic;
   if (!i) {
-    errors.push('Missing intrinsic object');
+    errors.push('Missing athlete.intrinsic');
   } else {
-    if (!Number.isFinite(i.adultHeightM) || i.adultHeightM < 1.45 || i.adultHeightM > 2.08) {
-      errors.push(`adultHeightM out of bounds: ${i.adultHeightM}`);
-    }
-    if (!Number.isFinite(i.currentHeightM) || i.currentHeightM < 1.45 || i.currentHeightM > 2.08) {
-      errors.push(`currentHeightM out of bounds: ${i.currentHeightM}`);
-    }
     if (!SKELETAL_FRAMES.includes(i.skeletalFrame)) {
       errors.push(`Invalid skeletalFrame: ${i.skeletalFrame}`);
     }
-    if (!TEMPERAMENTS.includes(i.temperament)) {
-      errors.push(`Invalid temperament: ${i.temperament}`);
+    if (!ALPINE_NATURES.includes(i.nature)) {
+      errors.push(`Invalid nature: ${i.nature}`);
     }
-    for (const k of INTRINSIC_RATING_KEYS) {
-      if (!Number.isFinite(i[k]) || i[k] < 1 || i[k] > 99) {
-        errors.push(`Intrinsic ${k} out of [1, 99]: ${i[k]}`);
+    if (!NATURE_TIERS.includes(Number(i.natureTier))) {
+      errors.push(`Invalid natureTier: ${i.natureTier}`);
+    }
+    if (!AGING_CURVES.includes(i.agingCurve)) {
+      errors.push(`Invalid agingCurve: ${i.agingCurve}`);
+    }
+    if (!(i.adultHeightM >= 1.40 && i.adultHeightM <= 2.15)) {
+      errors.push(`Out-of-bounds adultHeightM: ${i.adultHeightM}`);
+    }
+    if (!(i.currentHeightM >= 1.35 && i.currentHeightM <= 2.15)) {
+      errors.push(`Out-of-bounds currentHeightM: ${i.currentHeightM}`);
+    }
+    if (!(typeof i.fiberBias === 'number' && i.fiberBias >= 0 && i.fiberBias <= 100)) {
+      errors.push(`Out-of-bounds intrinsic.fiberBias: ${i.fiberBias}`);
+    }
+    for (const key of INTRINSIC_RATING_KEYS) {
+      if (key === 'fiberBias') continue;
+      const v = i[key];
+      if (!(typeof v === 'number' && v >= 1 && v <= 99)) {
+        errors.push(`Out-of-bounds intrinsic.${key}: ${v}`);
+      }
+    }
+    if (!i.careerDna || typeof i.careerDna !== 'object') {
+      errors.push('Missing intrinsic.careerDna');
+    } else {
+      for (const dk of CAREER_DNA_KEYS) {
+        const v = i.careerDna[dk];
+        if (!(typeof v === 'number' && v >= 1 && v <= 99)) {
+          errors.push(`Out-of-bounds intrinsic.careerDna.${dk}: ${v}`);
+        }
       }
     }
   }
 
   const e = athlete.extrinsic;
   if (!e) {
-    errors.push('Missing extrinsic object');
+    errors.push('Missing athlete.extrinsic');
   } else {
-    if (!Number.isFinite(e.massKg) || e.massKg < 45 || e.massKg > 115) {
-      errors.push(`massKg out of Step 1 bounds [45, 115]: ${e.massKg}`);
+    if (!(typeof e.massKg === 'number' && e.massKg >= 40 && e.massKg <= 130)) {
+      errors.push(`Out-of-bounds extrinsic.massKg: ${e.massKg}`);
     }
-    for (const k of EXTRINSIC_RATING_KEYS) {
-      if (!Number.isFinite(e[k]) || e[k] < 1 || e[k] > 99) {
-        errors.push(`Extrinsic ${k} out of [1, 99]: ${e[k]}`);
+    for (const key of EXTRINSIC_RATING_KEYS) {
+      const v = e[key];
+      if (!(typeof v === 'number' && v >= 1 && v <= 99)) {
+        errors.push(`Out-of-bounds extrinsic.${key}: ${v}`);
+      }
+    }
+    if (!e.disciplineCraft || typeof e.disciplineCraft !== 'object') {
+      errors.push('Missing extrinsic.disciplineCraft');
+    } else {
+      for (const ck of DISCIPLINE_CRAFT_KEYS) {
+        const v = e.disciplineCraft[ck];
+        if (!(typeof v === 'number' && v >= 0 && v <= 99)) {
+          errors.push(`Out-of-bounds extrinsic.disciplineCraft.${ck}: ${v}`);
+        }
       }
     }
   }
 
-  if (!athlete.finances || !Number.isFinite(athlete.finances.balanceEur)) {
-    errors.push('Missing finances.balanceEur');
+  const cond = athlete.condition;
+  if (!cond) {
+    errors.push('Missing athlete.condition');
+  } else {
+    for (const ck of ['acuteFatigue', 'chronicLoad', 'sharpness', 'form', 'morale', 'crashYips']) {
+      const v = cond[ck];
+      if (!(typeof v === 'number' && v >= 0 && v <= 100)) {
+        errors.push(`Out-of-bounds condition.${ck}: ${v}`);
+      }
+    }
   }
-  if (!athlete.condition || !Number.isFinite(athlete.condition.fatigue)) {
-    errors.push('Missing condition.fatigue');
-  }
-  if (!athlete.scoutingIntel || !athlete.scoutingIntel.traits) {
-    errors.push('Missing scoutingIntel.traits');
+
+  const h = athlete.health;
+  if (!h || !h.wear || !h.injury) {
+    errors.push('Missing athlete.health (wear + injury)');
+  } else {
+    for (const z of HEALTH_WEAR_ZONES) {
+      const v = h.wear[z];
+      if (!(typeof v === 'number' && v >= 0 && v <= 100)) {
+        errors.push(`Out-of-bounds health.wear.${z}: ${v}`);
+      }
+    }
+    if (!Array.isArray(h.injury.history)) {
+      errors.push('health.injury.history must be an array');
+    }
   }
 
   return { valid: errors.length === 0, errors };

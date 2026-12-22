@@ -17,52 +17,7 @@ import {
   solveMacroRace,
 } from '../engine/index.js';
 import { RaceViewer2D } from './raceViewer2D.js';
-
-const EVENTS = [
-  {
-    id: 'schlad_sl',
-    label: 'Schladming — Planai Night SL (2-Run Rev-30)',
-    venueUrl: './data/venues/schladming.json',
-    courseId: 'planai_sl',
-    discipline: 'SL',
-    isNightRace: true,
-  },
-  {
-    id: 'schlad_gs',
-    label: 'Schladming — Planai GS (2-Run Rev-30)',
-    venueUrl: './data/venues/schladming.json',
-    courseId: 'planai_gs',
-    discipline: 'GS',
-    isNightRace: false,
-  },
-  {
-    id: 'kitz_sg',
-    label: 'Kitzbühel — Streifalm SG (1-Run Speed)',
-    venueUrl: './data/venues/kitzbuehel.json',
-    courseId: 'streifalm_sg',
-    discipline: 'SG',
-    isNightRace: false,
-  },
-  {
-    id: 'kitz_dh',
-    label: 'Kitzbühel — Streif DH (Training + 1-Run)',
-    venueUrl: './data/venues/kitzbuehel.json',
-    courseId: 'streif_dh',
-    discipline: 'DH',
-    isNightRace: false,
-  },
-];
-
-const venueCache = new Map();
-
-async function loadVenue(url) {
-  if (venueCache.has(url)) return venueCache.get(url);
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Failed to load venue: ${url}`);
-  const data = await res.json();
-  venueCache.set(url, data);
-  return data;
-}
+import { PickerController } from './pickerController.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -99,51 +54,6 @@ function esc(str) {
     .replaceAll('"', '&quot;');
 }
 
-function buildField({ discipline, tier, fieldSize, presetId, seed, playerUnderdog }) {
-  const player = createPresetAthlete(presetId);
-  const tierKey = tier === 'WC' ? 'wc' : tier === 'COC' ? 'ec' : tier === 'FIS' ? 'fis' : 'entry';
-
-  if (playerUnderdog) {
-    player.fis.wcslPoints[discipline] = 0;
-    player.fis.points[discipline] = tier === 'WC' ? 28.5 : tier === 'COC' ? 42.0 : 85.0;
-  } else if (tier === 'WC' && (player.fis.wcslPoints?.[discipline] ?? 0) === 0) {
-    player.fis.wcslPoints[discipline] = 240;
-    player.fis.points[discipline] = Math.min(player.fis.points?.[discipline] ?? 12, 8.5);
-  }
-
-  const athletes = [player];
-  const aiCount = Math.max(11, fieldSize - 1);
-  for (let i = 0; i < aiCount; i++) {
-    let aiTier = tierKey;
-    if (tier === 'WC') aiTier = i < 28 ? 'wc' : i < 48 ? 'ec' : 'fis';
-    else if (tier === 'COC') aiTier = i < 18 ? 'ec' : 'fis';
-    else if (tier === 'FIS') aiTier = i < 24 ? 'fis' : 'entry';
-
-    const a = generateAiAthlete({
-      seed: `${seed}:ai_${discipline}_${i}`,
-      tier: aiTier,
-      gender: 'M',
-    });
-
-    if (tier === 'WC') {
-      a.fis.wcslPoints[discipline] = i < 32 ? Math.max(10, (32 - i) * 24) : 0;
-      a.fis.points[discipline] = i < 30 ? Number((0.4 + i * 0.55).toFixed(2)) : Number((18 + i * 0.7).toFixed(2));
-    } else if (tier === 'COC') {
-      a.fis.wcslPoints[discipline] = 0;
-      a.fis.points[discipline] = Number((12 + i * 1.15).toFixed(2));
-    } else if (tier === 'FIS') {
-      a.fis.wcslPoints[discipline] = 0;
-      a.fis.points[discipline] = Number((22 + i * 1.6).toFixed(2));
-    } else {
-      a.fis.wcslPoints[discipline] = 0;
-      a.fis.points[discipline] = Number((58 + i * 2.4).toFixed(2));
-    }
-    athletes.push(a);
-  }
-
-  return { athletes, player };
-}
-
 class WeekendController {
   constructor() {
     this.state = null;
@@ -159,22 +69,33 @@ class WeekendController {
       onFrame: (f) => this.updateHud(f),
     });
 
+    this.picker = new PickerController({
+      onConfigChanged: () => {
+        if (!this.isStepping && (!this.state || (this.state.run1?.nextBibIdx ?? 0) === 0)) {
+          this.startWeekend().catch((err) => {
+            $('wkTicker').textContent = `Load error: ${err.message}`;
+          });
+        } else {
+          $('wkTicker').textContent = 'Setup updated — tap 🏁 Start Race Weekend to load the new event.';
+        }
+      },
+    });
+
     this.bindEvents();
     try {
       this.populateControls();
-      this.startWeekend().catch((err) => {
-        $('wkTicker').textContent = `Init error: ${err.message}`;
-      });
+      this.picker
+        .init()
+        .then(() => this.startWeekend())
+        .catch((err) => {
+          $('wkTicker').textContent = `Init error: ${err.message}`;
+        });
     } catch (err) {
       $('wkTicker').textContent = `UI error: ${err.message}`;
     }
   }
 
   populateControls() {
-    $('wkEventSelect').innerHTML = EVENTS.map(
-      (e) => `<option value="${e.id}">${esc(e.label)}</option>`
-    ).join('');
-
     $('wkPresetSelect').innerHTML = PRESET_ATHLETE_IDS.map((id) => {
       const p = createPresetAthlete(id);
       const nm = p.name || id;
@@ -208,19 +129,16 @@ class WeekendController {
     $('btnModeWeekend').addEventListener('click', () => this.switchMode('weekend'));
     $('btnModeSandbox').addEventListener('click', () => this.switchMode('sandbox'));
 
+    $('wkBtnRollSeed')?.addEventListener('click', () => {
+      const nextSeed = `fis-2027-${Math.floor(1000 + Math.random() * 9000)}`;
+      if ($('wkSeedInput')) $('wkSeedInput').value = nextSeed;
+      if ($('wkTicker')) $('wkTicker').textContent = `🎲 Seed rolled to "${nextSeed}" — tap Start Race Weekend or Instant Macro!`;
+    });
     $('wkBtnStart').addEventListener('click', () =>
       this.startWeekend().catch((e) => { $('wkTicker').textContent = `Start error: ${e.message}`; })
     );
     $('wkBtnMacro').addEventListener('click', () =>
       this.runQuickMacro().catch((e) => { $('wkTicker').textContent = `Macro error: ${e.message}`; })
-    );
-
-    // Changing Event or Tier starts a fresh weekend automatically so users don't get stuck on stale state
-    $('wkEventSelect').addEventListener('change', () =>
-      this.startWeekend().catch((e) => { $('wkTicker').textContent = `Load error: ${e.message}`; })
-    );
-    $('wkTierSelect').addEventListener('change', () =>
-      this.startWeekend().catch((e) => { $('wkTicker').textContent = `Load error: ${e.message}`; })
     );
 
     $('wkBtnDhTrain').addEventListener('click', () => this.handleDhTraining());
@@ -358,25 +276,24 @@ class WeekendController {
 
   async startWeekend() {
     if (this.isStepping) return;
-    const ev = EVENTS.find((e) => e.id === $('wkEventSelect').value) || EVENTS[0];
-    const tier = $('wkTierSelect').value || 'WC';
-    const fieldSize = Number($('wkFieldSize').value || 45);
-    const presetId = $('wkPresetSelect').value || PRESET_ATHLETE_IDS[0];
-    const weatherPreset = $('wkWeatherSelect').value || null;
-    const seed = ($('wkSeedInput').value || 'fis-2026').trim();
-    const skipJuryCancel = $('wkNoCancel').checked;
-    const playerUnderdog = $('wkUnderdog').checked;
+    $('wkTicker').textContent = 'Loading venue & 2026–27 FIS start list...';
 
-    $('wkTicker').textContent = `Loading ${ev.label}...`;
-    const venueJson = await loadVenue(ev.venueUrl);
-    const { athletes, player } = buildField({
-      discipline: ev.discipline,
+    const cfg = await this.picker.resolveRaceConfig();
+    const {
+      venueJson,
+      courseMeta,
+      courseId,
+      discipline,
       tier,
+      gender,
+      isNightRace,
+      athletes,
+      player,
       fieldSize,
-      presetId,
+      weatherPreset,
       seed,
-      playerUnderdog,
-    });
+      skipJuryCancel,
+    } = cfg;
 
     this.viewer.pause();
     this.macroResult = null;
@@ -386,15 +303,15 @@ class WeekendController {
 
     this.state = createRaceWeekend({
       venueJson,
-      courseId: ev.courseId,
-      discipline: ev.discipline,
+      courseId,
+      discipline,
       tier,
       athletes,
       playerAthleteId: player.id,
       seed,
       weatherPreset,
-      isNightRace: ev.isNightRace,
-      dhTrainingSessionsPlanned: ev.discipline === 'DH' ? 1 : 0,
+      isNightRace,
+      dhTrainingSessionsPlanned: discipline === 'DH' ? 1 : 0,
       skipJuryCancel,
       mutateAthletes: true,
     });
@@ -408,23 +325,26 @@ class WeekendController {
 
     this.applyTechSuggestion();
 
+    const sexTag = gender === 'W' ? "Women's" : "Men's";
+    const eventLabel = `${venueJson.name} · ${sexTag} ${tier} ${discipline}`;
+
     if (this.state.isDh) {
-      $('wkTicker').textContent = `Step 1: Run mandatory DH Training at ${venueJson.name} before Race Day.`;
+      $('wkTicker').textContent = `Step 1: Run mandatory DH Training at ${venueJson.name} (${player.name}) before Race Day.`;
       this.clearViewerOverlay(
         true,
-        `<strong>⛷ Streif DH Training Day</strong><span>FIS requires at least 1 completed training run before DH Race Day.</span><span>Tap <b>🎿 Run DH Training</b> above to qualify &amp; watch your run!</span>`
+        `<strong>⛷ ${esc(venueJson.name)} DH Training Day</strong><span>FIS requires at least 1 completed training run before DH Race Day (${esc(courseMeta.name)}).</span><span>Tap <b>🎿 Run DH Training</b> above to qualify &amp; watch ${esc(player.name)}!</span>`
       );
     } else if (this.state.cancelled) {
-      $('wkTicker').textContent = `FIS Jury Cancelled Race: ${this.state.cancellationReason || 'Severe Weather'}. Check "No Jury Cancel" or change Seed to retry.`;
+      $('wkTicker').textContent = `FIS Jury Cancelled ${eventLabel}: ${this.state.cancellationReason || 'Severe Weather'}. Check "No Jury Cancel" or change Seed.`;
       this.clearViewerOverlay(
         true,
         `<strong>⛔ Race Cancelled by FIS Jury</strong><span>${esc(this.state.cancellationReason || 'Severe alpine weather')}</span><span>Tick <b>No Jury Cancel</b> or pick another Seed to restart.</span>`
       );
     } else {
-      $('wkTicker').textContent = `${venueJson.name} ${ev.discipline} ready (${fieldSize} skiers). Tap "⚡ Sim to My Bib" or "▶ +1 Bib" to start!`;
+      $('wkTicker').textContent = `${eventLabel} ready (${fieldSize} skiers · You: ${player.name}). Tap "⚡ To My Bib" or "▶ +1 Bib"!`;
       this.clearViewerOverlay(
         true,
-        `<strong>🏁 ${esc(venueJson.name)} · ${esc(ev.discipline)} Ready</strong><span>Tap <b>⚡ Sim to My Bib</b> (or <b>▶ +1 Bib</b>) above to start Run 1.</span><span>Your 2D run replays automatically here when you drop!</span>`
+        `<strong>🏁 ${esc(eventLabel)} Ready</strong><span>Racing as <b>${esc(player.name)}</b> (${esc(player.nationality || 'FIS')}) in a ${fieldSize}-skier field.</span><span>Tap <b>⚡ To My Bib</b> (or <b>▶ +1 Bib</b>) above to start Run 1.</span>`
       );
     }
 
@@ -434,37 +354,36 @@ class WeekendController {
 
   async runQuickMacro() {
     if (this.isStepping) return;
-    const ev = EVENTS.find((e) => e.id === $('wkEventSelect').value) || EVENTS[0];
-    const tier = $('wkTierSelect').value || 'WC';
-    const fieldSize = Number($('wkFieldSize').value || 45);
-    const presetId = $('wkPresetSelect').value || PRESET_ATHLETE_IDS[0];
-    const weatherPreset = $('wkWeatherSelect').value || null;
-    const seed = ($('wkSeedInput').value || 'fis-2026').trim();
-    const skipJuryCancel = $('wkNoCancel').checked;
-    const playerUnderdog = $('wkUnderdog').checked;
+    $('wkTicker').textContent = 'Solving full FIS race via macro engine...';
 
-    const venueJson = await loadVenue(ev.venueUrl);
-    const { athletes, player } = buildField({
-      discipline: ev.discipline,
+    const cfg = await this.picker.resolveRaceConfig();
+    const {
+      venueJson,
+      courseId,
+      discipline,
       tier,
+      gender,
+      isNightRace,
+      athletes,
+      player,
       fieldSize,
-      presetId,
+      weatherPreset,
       seed,
-      playerUnderdog,
-    });
+      skipJuryCancel,
+    } = cfg;
 
     const t0 = performance.now();
     const res = solveMacroRace({
       venueJson,
-      courseId: ev.courseId,
-      discipline: ev.discipline,
+      courseId,
+      discipline,
       tier,
       athletes,
       playerAthleteId: player.id,
       seed,
       weatherPreset,
-      isNightRace: ev.isNightRace,
-      dhTrainingSessionsPlanned: ev.discipline === 'DH' ? 1 : 0,
+      isNightRace,
+      dhTrainingSessionsPlanned: discipline === 'DH' ? 1 : 0,
       skipJuryCancel,
       mutateAthletes: true,
     });
@@ -479,15 +398,16 @@ class WeekendController {
     this.activeTab = 'results';
     document.querySelectorAll('.wk-tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.wktab === 'results'));
 
+    const sexTag = gender === 'W' ? "Women's" : "Men's";
     this.clearViewerOverlay(
       true,
-      `<strong>⚡ Instant Macro Race Finished (${dt.toFixed(2)} ms)</strong><span>Macro mode simulates full ${fieldSize}-skier FIS races without 2D traces for Career Mode speed.</span><span>Tap <b>🏁 Start Race Weekend</b> for interactive 2D replays.</span>`
+      `<strong>⚡ ${esc(venueJson.name)} ${sexTag} ${esc(tier)} ${esc(discipline)} (${dt.toFixed(2)} ms)</strong><span>Solved full ${fieldSize}-skier real 2026–27 field without 2D traces for Career Mode speed.</span><span>Tap <b>🏁 Start Race Weekend</b> for interactive 2D replays.</span>`
     );
 
     $('wkTicker').textContent = res.cancelled
       ? `⚡ Macro Sim (${dt.toFixed(2)} ms): Cancelled by FIS Jury.`
       : `⚡ Macro Sim (${dt.toFixed(2)} ms): Winner ${res.officialResults?.standings?.[0]?.name || '—'} (${fmtSec(res.officialResults?.winnerTimeSec)})`;
-    $('wkRunReport').innerHTML = `<span class="note-ok">⚡ Full ${fieldSize}-skier ${ev.discipline} solved in <b>${dt.toFixed(2)} ms</b>. See official standings &amp; FIS Penalty below.</span>`;
+    $('wkRunReport').innerHTML = `<span class="note-ok">⚡ Full ${fieldSize}-skier ${esc(sexTag)} ${esc(tier)} ${esc(discipline)} solved in <b>${dt.toFixed(2)} ms</b>. See official standings &amp; FIS Penalty below.</span>`;
 
     this.renderAll();
   }
@@ -1004,7 +924,7 @@ class WeekendController {
       nextBtn.textContent = done
         ? '🏁 Advance to DH Race Day →'
         : '🔒 Run DH Training Above First (0/1 Done)';
-    } else if (s?.phase === 'RUN1_DONE' && s.isTwoRun) {
+    } else if ((s?.phase === 'RUN1_DONE' || s?.phase === 'RUN2_READY') && s.isTwoRun) {
       nextBtn.disabled = this.isStepping;
       nextBtn.textContent = '🔄 Start Run 2 (Reverse-30) →';
     } else if (s?.phase === 'RUN1_DONE' || s?.phase === 'RUN2_DONE') {

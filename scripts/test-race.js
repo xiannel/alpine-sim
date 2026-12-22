@@ -260,7 +260,7 @@ test('DH Training: mandatory eligibility (skip -> DNS) & familiarity bonus impro
   assert.ok(playerComp.dhEligible, 'Player must be eligible after completing DH training');
   assert.ok(playerComp.dhFamiliarityBonus >= 0.08, `Expected familiarity bonus >= 0.08, got ${playerComp.dhFamiliarityBonus}`);
   assert.notEqual(playerRow.status, 'DNS');
-  assert.ok(fieldB[0].condition.fatigue > 0, 'DH training + race must apply fatigue');
+  assert.ok((fieldB[0].condition.acuteFatigue ?? fieldB[0].condition.fatigue) > 0, 'DH training + race must apply fatigue');
   assert.notEqual(fieldB[0].finances.balanceEur, startBalance, 'Race settlement must update player balanceEur');
 
   // Scenario C: Forced LOWERED_RESERVE_START shortens Streif DH significantly

@@ -11,7 +11,10 @@
     "test:models": "node scripts/test-models.js",
     "test:race": "node scripts/test-race.js",
     "build:venues": "node scripts/build-venues.js",
-    "test:venues": "node scripts/test-venues.js"
+    "test:venues": "node scripts/test-venues.js",
+    "enrich:bios": "node scripts/enrich-bios.js",
+    "build:roster": "node scripts/build-roster.js",
+    "test:roster": "node scripts/test-roster.js"
   },
   "dependencies": {
     "@capacitor/android": "^8.7.1",

@@ -35,3 +35,6 @@ export * from "./race/macroSolver.js";
 
 // Step 4A: Global 2026-27 Unified Tier-1 Venue & Course Library
 export * from "./data/venueRegistry.js";
+
+// Step 4B: Oct 1, 2026 Real FIS 5,000-Skier Roster Loader
+export * from "./data/rosterLoader.js";

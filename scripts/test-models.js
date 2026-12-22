@@ -5,28 +5,36 @@ import {
   loadCourseTerrain,
   generateCourse,
   simulateRun,
-  // Step 2 re-exports via engine/index.js
+  // Step 2 / v2.0 re-exports via engine/index.js
+  ALPINE_NATURES,
+  AGING_CURVES,
   ATHLETE_TIERS,
-  INTRINSIC_RATING_KEYS,
+  CAREER_DNA_KEYS,
+  DISCIPLINE_CRAFT_KEYS,
   EXTRINSIC_RATING_KEYS,
+  INTRINSIC_RATING_KEYS,
   PRESET_ATHLETE_IDS,
-  SKI_TECH_TIERS,
   SKI_TECH_SPECS,
+  SKI_TECH_TIERS,
   WEATHER_PRESETS,
   applyRunWear,
   buildPhysicalSkier,
   buildRaceConditionsForBib,
   computeCurrentHeight,
   computeExtrinsicCeilings,
-  computeWaxMatch,
   createPlayerAthlete,
   createPresetAthlete,
   createSkiPair,
   createStarterQuiver,
   evaluatePostRunInjury,
+  evaluateServicemanFeelRoi,
+  evaluateSkiStiffnessMatch,
   evolveWeatherToRun2,
+  formatNatureLabel,
   generateAiAthlete,
   generateRaceWeather,
+  getAgingCurvePhase,
+  getNatureModifiers,
   getPublicProfile,
   recordScoutingEvent,
   suggestRaceSetup,
@@ -35,9 +43,8 @@ import {
   validateSki,
 } from '../www/js/engine/index.js';
 
-console.log('=== alpine-sim Step 2 Full Verification Suite (2.1 + 2.2 + 2.3 Physics Integration) ===\n');
+console.log('=== alpine-sim Step 2 / Athlete v2.0 Verification Suite ===\n');
 
-// Compatibility helpers for Step 1 terrain/course loaders
 function loadCourseCompat(venuePath, courseId) {
   const venueJson = JSON.parse(fs.readFileSync(venuePath, 'utf8'));
   try {
@@ -63,32 +70,77 @@ function generateCourseCompat(terrain, opts = {}) {
 }
 
 // =========================================================================
-// PART A: STEP 2.1 + 2.2 REGRESSION CHECKS
+// PART A: ATHLETE v2.0 SCHEMA, NATURES, FOG OF WAR & CEILING REGRESSION
 // =========================================================================
+assert.equal(ALPINE_NATURES.length, 13, 'Must have exactly 13 Alpine Natures');
+assert.equal(INTRINSIC_RATING_KEYS.length, 7, 'Must have exactly 7 Intrinsic ratings');
+assert.equal(CAREER_DNA_KEYS.length, 4, 'Must have exactly 4 Career DNA ratings');
+assert.equal(EXTRINSIC_RATING_KEYS.length, 14, 'Must have exactly 14 core Extrinsic ratings (+ massKg + 4 disciplineCraft)');
+assert.equal(AGING_CURVES.length, 3, 'Must have 3 symmetrical aging curves');
+
+// Alpine Nature tier math (±5% / ±10% / ±15%) and formatting
+assert.equal(getNatureModifiers('fierce', 1).deltas.attack, +0.05);
+assert.equal(getNatureModifiers('fierce', 2).deltas.composure, -0.10);
+assert.equal(getNatureModifiers('fearless', 3).deltas.nerve, +0.15);
+assert.equal(getNatureModifiers('composed', 2).magnitude, 0);
+assert.equal(formatNatureLabel('fierce', 2, 'roman'), 'Fierce II');
+assert.equal(formatNatureLabel('fierce', 2, 'dots'), 'Fierce ●●○');
+assert.equal(formatNatureLabel('composed', 1, 'dots'), 'Composed');
+
+// Symmetrical aging curve check (pure window shift, never inflates peak above 1.0)
+const early21 = getAgingCurvePhase(21, 'early_bloomer');
+const late21 = getAgingCurvePhase(21, 'late_bloomer');
+const early33 = getAgingCurvePhase(33, 'early_bloomer');
+const late33 = getAgingCurvePhase(33, 'late_bloomer');
+assert.ok(early21.quickness > late21.quickness, 'Early bloomer peaks earlier at age 21');
+assert.ok(late33.strength > early33.strength, 'Late bloomer holds strength longer at age 33');
+assert.ok(early21.quickness <= 1.0 && late33.racecraft <= 1.0, 'Aging curve never inflates ceiling above 1.0');
+
 for (const presetId of PRESET_ATHLETE_IDS) {
-  assert.equal(validateAthlete(createPresetAthlete(presetId)).valid, true);
+  const p = createPresetAthlete(presetId);
+  const v = validateAthlete(p);
+  assert.equal(v.valid, true, `Preset ${presetId} failed validation: ${v.errors.join(', ')}`);
+  assert.equal(p.health.injury.active, null, 'Healthy baseline must have health.injury.active === null');
 }
 assert.equal(computeCurrentHeight(1.85, 19, 'M'), 1.85);
 assert.deepEqual(
   generateAiAthlete({ seed: 'det-42', tier: 'ec', gender: 'M' }),
   generateAiAthlete({ seed: 'det-42', tier: 'ec', gender: 'M' })
 );
+
 for (const tier of ATHLETE_TIERS) {
   for (let i = 0; i < 25; i += 1) {
     const a = generateAiAthlete({ seed: `ceil-${tier}-${i}`, tier, gender: i % 2 === 0 ? 'M' : 'W' });
+    const v = validateAthlete(a);
+    assert.equal(v.valid, true, `Generated AI failed validation: ${v.errors.join(', ')}`);
     const ceilings = computeExtrinsicCeilings(a.intrinsic, a.gender);
     for (const k of EXTRINSIC_RATING_KEYS) {
       assert.ok(a.extrinsic[k] <= ceilings[k], `AI ceiling breach on ${k}`);
     }
+    for (const ck of DISCIPLINE_CRAFT_KEYS) {
+      assert.ok(a.extrinsic.disciplineCraft[ck] <= ceilings.disciplineCraft[ck], `AI craft ceiling breach on ${ck}`);
+    }
   }
 }
 
+// Fog of War 3 modes: authentic vs balanced vs open_sheet
 const rookie = createPresetAthlete('entry_rookie_15');
-assert.equal(getPublicProfile(rookie).intrinsicView.structuralResilience.status, 'unknown');
+const profAuth = getPublicProfile(rookie, { visibilityMode: 'authentic' });
+const profBal = getPublicProfile(rookie, { visibilityMode: 'balanced' });
+const profOpen = getPublicProfile(rookie, { visibilityMode: 'open_sheet' });
+
+assert.equal(profAuth.intrinsicView.structuralResilience.status, 'unknown');
+assert.equal(profAuth.nature, 'unknown');
+assert.equal(profBal.nature, 'obsessive');
+assert.equal(profOpen.intrinsicView.structuralResilience.value, 74);
+assert.equal(profOpen.careerDnaView.workEthic.value, 88);
+assert.equal(profOpen.natureLabel, 'Obsessive II');
+
 recordScoutingEvent(rookie, 'crash_survived');
 recordScoutingEvent(rookie, 'injury_suffered');
 assert.ok(getPublicProfile(rookie).intrinsicView.structuralResilience.confidence >= 0.70);
 
+// Equipment & Weather regression checks
 const wcTech = createPresetAthlete('wc_ice_specialist');
 const wcQuiver = createStarterQuiver(wcTech);
 const freshGs = createSkiPair({ discipline: 'GS', tier: 'fis_race_stock', gender: 'M' });
@@ -113,10 +165,27 @@ const suggestTest = suggestRaceSetup({
   seed: 'sug-1',
 });
 assert.ok(suggestTest.recommendedWaxId && SKI_TECH_SPECS.dedicated_wc_serviceman.monthlyCostEur > 0);
-console.log('[PASS] Step 2.1 + 2.2 regression checks green via www/js/engine/index.js.');
+
+// Synergy checks: Body-to-Ski Stiffness Match & Serviceman Feel ROI
+const lightOnStiff = evaluateSkiStiffnessMatch({ massKg: 60, legStrength: 45, gender: 'M', skiStiffness: 0.94, discipline: 'GS' });
+const heavyOnSoft = evaluateSkiStiffnessMatch({ massKg: 98, legStrength: 92, gender: 'M', skiStiffness: 0.52, discipline: 'DH', snowProfile: { iceWeight: 0.9 } });
+const matchedSki = evaluateSkiStiffnessMatch({ massKg: 82, legStrength: 82, gender: 'M', skiStiffness: 0.76, discipline: 'GS' });
+assert.equal(lightOnStiff.status, 'too_stiff');
+assert.equal(heavyOnSoft.status, 'too_soft');
+assert.equal(matchedSki.status, 'sweet_spot');
+assert.ok(matchedSki.carvingDelta > lightOnStiff.carvingDelta && matchedSki.carvingDelta > heavyOnSoft.carvingDelta);
+
+const rawWcRoi = evaluateServicemanFeelRoi({ skiTechTier: 'dedicated_wc_serviceman', carvingEdgeFeel: 35, courseLineIQ: 35 });
+const eliteWcRoi = evaluateServicemanFeelRoi({ skiTechTier: 'dedicated_wc_serviceman', carvingEdgeFeel: 95, courseLineIQ: 92 });
+const rawSelfRoi = evaluateServicemanFeelRoi({ skiTechTier: 'self_tuned', carvingEdgeFeel: 35, courseLineIQ: 35 });
+const eliteSelfRoi = evaluateServicemanFeelRoi({ skiTechTier: 'self_tuned', carvingEdgeFeel: 95, courseLineIQ: 92 });
+assert.ok(eliteWcRoi.carvingDelta > rawWcRoi.carvingDelta, 'Elite-feel skier must extract higher ROI from WC serviceman');
+assert.ok(eliteSelfRoi.carvingDelta < rawSelfRoi.carvingDelta, 'Elite-feel skier must drop sharper on dull self-tuned skis');
+
+console.log('[PASS] Athlete v2.0 schema, natures, fog of war, stiffness match & serviceman ROI green.');
 
 // =========================================================================
-// PART B: COMPLETE 8 INTRINSIC + 16 EXTRINSIC SENSITIVITY AUDIT
+// PART B: COMPLETE v2.0 SENSITIVITY AUDIT (ALL INTRINSIC + EXTRINSIC + HOOKS)
 // =========================================================================
 const baseAthlete = createPlayerAthlete({
   id: 'audit_base',
@@ -126,13 +195,16 @@ const baseAthlete = createPlayerAthlete({
   intrinsic: {
     adultHeightM: 1.80,
     skeletalFrame: 'medium',
-    fastTwitch: 60,
-    slowTwitch: 60,
+    fiberBias: 50,
+    aerobicCeiling: 60,
     reflexProprioception: 60,
     structuralResilience: 60,
-    fearThreshold: 60,
-    trainability: 60,
+    speedNerve: 60,
     riskAppetite: 60,
+    trainability: 60,
+    nature: 'composed',
+    natureTier: 1,
+    careerDna: { workEthic: 60, bigStageNerve: 60, mentalResilience: 60, ambition: 60 },
   },
   extrinsic: {
     massKg: 80,
@@ -142,7 +214,6 @@ const baseAthlete = createPlayerAthlete({
     carvingEdgeFeel: 60,
     glidingAero: 60,
     quickFeetRhythm: 60,
-    startPush: 60,
     jumpTerrainTech: 60,
     recoverySave: 60,
     iceGrip: 60,
@@ -151,6 +222,7 @@ const baseAthlete = createPlayerAthlete({
     courseLineIQ: 60,
     raceComposure: 60,
     consistency: 60,
+    disciplineCraft: { sl: 60, gs: 60, sg: 60, dh: 60 },
   },
 });
 
@@ -170,10 +242,10 @@ const baseBuilt = buildPhysicalSkier({
   discipline: 'DH',
   raceConditions: auditCond,
   preRunTactics: { riskLevel: 0.55, lineChoice: 'balanced', tuckAggression: 0.70, jumpAbsorption: 0.65 },
+  raceContext: { stakesPressure: 0.85, isBigStage: true },
   seed: 'audit-seed',
 });
 
-// Verify Step 1 bounds strictly
 for (const [k, v] of Object.entries(baseBuilt.physicalSkier.skills)) {
   assert.ok(v >= 0.10 && v <= 1.00, `Skill ${k} out of Step 1 [0.10, 1.00]: ${v}`);
 }
@@ -181,10 +253,13 @@ for (const [k, v] of Object.entries(baseBuilt.physicalSkier.skills)) {
 const serializeSnap = (built) => JSON.stringify(built.physicalSkier);
 const baseSnap = serializeSnap(baseBuilt);
 
-// Test every Intrinsic attribute (height, frame + 7 ratings)
 const intrinsicTests = [
   ['currentHeightM', (a) => { a.intrinsic.currentHeightM = 1.94; }],
   ['skeletalFrame', (a) => { a.intrinsic.skeletalFrame = 'heavy'; }],
+  ['nature', (a) => { a.intrinsic.nature = 'fierce'; a.intrinsic.natureTier = 3; }],
+  ['bigStageNerve', (a) => { a.intrinsic.careerDna.bigStageNerve = 94; }],
+  ['crashYips', (a) => { a.condition.crashYips = 45; }],
+  ['health.wear.knees', (a) => { a.health.wear.knees = 45; }],
   ...INTRINSIC_RATING_KEYS.map((k) => [k, (a) => { a.intrinsic[k] = 92; }]),
 ];
 
@@ -196,18 +271,19 @@ for (const [label, mutate] of intrinsicTests) {
     discipline: 'DH',
     raceConditions: auditCond,
     preRunTactics: { riskLevel: 0.55, lineChoice: 'balanced', tuckAggression: 0.70, jumpAbsorption: 0.65 },
+    raceContext: { stakesPressure: 0.85, isBigStage: true },
     seed: 'audit-seed',
   });
   assert.notEqual(
     serializeSnap(built),
     baseSnap,
-    `Intrinsic attribute "${label}" had ZERO effect on physicalSkier!`
+    `v2.0 intrinsic/hook "${label}" had ZERO effect on physicalSkier!`
   );
 }
 
-// Test every Extrinsic attribute (massKg + 15 ratings)
 const extrinsicTests = [
   ['massKg', (a) => { a.extrinsic.massKg = 92; }],
+  ['disciplineCraft.dh', (a) => { a.extrinsic.disciplineCraft.dh = 92; }],
   ...EXTRINSIC_RATING_KEYS.map((k) => [k, (a) => { a.extrinsic[k] = 92; }]),
 ];
 
@@ -219,15 +295,16 @@ for (const [label, mutate] of extrinsicTests) {
     discipline: 'DH',
     raceConditions: auditCond,
     preRunTactics: { riskLevel: 0.55, lineChoice: 'balanced', tuckAggression: 0.70, jumpAbsorption: 0.65 },
+    raceContext: { stakesPressure: 0.85, isBigStage: true },
     seed: 'audit-seed',
   });
   assert.notEqual(
     serializeSnap(built),
     baseSnap,
-    `Extrinsic attribute "${label}" had ZERO effect on physicalSkier!`
+    `v2.0 extrinsic "${label}" had ZERO effect on physicalSkier!`
   );
 }
-console.log('[PASS] Sensitivity audit: ALL 8 Intrinsic pillars & ALL 16 Extrinsic stats measurably drive physicalSkier.');
+console.log('[PASS] Sensitivity audit: ALL v2.0 Intrinsic, Nature, BigStage, Yips, Wear & Extrinsic stats drive physicalSkier.');
 
 // =========================================================================
 // PART C: END-TO-END STEP 1 PHYSICS VERIFICATION (KITZBÜHEL & SCHLADMING)
@@ -262,21 +339,22 @@ function runAvgFinishedTime(terrain, coursePlan, buildFn, raceConditions, runs =
   return { avgTime: finished > 0 ? sum / finished : Infinity, finished, dnfs };
 }
 
-// --- Experiment 1: Ice Specialist vs Slush Bruiser on Injected Ice vs Warm Slush (Planai GS) ---
-// Create matched-overall twin athletes differing primarily on Ice vs Slush + Rut Mastery
+// --- Experiment 1: Ice Retention Specialist vs Slush Retention Specialist (Planai GS) ---
 const iceTwin = createPlayerAthlete({
   id: 'twin_ice',
   name: 'Ice Specialist',
   age: 26,
   tier: 'wc',
   intrinsic: {
-    adultHeightM: 1.80, skeletalFrame: 'medium', fastTwitch: 82, slowTwitch: 80,
-    reflexProprioception: 85, structuralResilience: 78, fearThreshold: 78, trainability: 80, riskAppetite: 55,
+    adultHeightM: 1.80, skeletalFrame: 'medium', fiberBias: 62, aerobicCeiling: 80,
+    reflexProprioception: 85, structuralResilience: 78, speedNerve: 78, trainability: 80, riskAppetite: 55,
+    nature: 'composed', natureTier: 1,
   },
   extrinsic: {
     massKg: 82, legStrength: 86, coreStability: 86, stamina: 84, carvingEdgeFeel: 88,
-    glidingAero: 84, quickFeetRhythm: 85, startPush: 84, jumpTerrainTech: 80, recoverySave: 84,
+    glidingAero: 84, quickFeetRhythm: 85, jumpTerrainTech: 80, recoverySave: 84,
     iceGrip: 98, softSlushFeel: 35, rutRoughHandling: 82, courseLineIQ: 86, raceComposure: 88, consistency: 95,
+    disciplineCraft: { sl: 84, gs: 90, sg: 80, dh: 74 },
   },
   skiTechTier: 'dedicated_wc_serviceman',
 });
@@ -286,9 +364,9 @@ const slushTwin = createPlayerAthlete({
   name: 'Slush Specialist',
   age: 26,
   tier: 'wc',
-  intrinsic: { ...iceTwin.intrinsic },
+  intrinsic: structuredClone(iceTwin.intrinsic),
   extrinsic: {
-    ...iceTwin.extrinsic,
+    ...structuredClone(iceTwin.extrinsic),
     iceGrip: 35,
     softSlushFeel: 98,
   },
@@ -388,7 +466,7 @@ assert.ok(
   `WC gear (${wcGearRun.avgTime.toFixed(2)}s) should beat used club setup (${cheapGearRun.avgTime.toFixed(2)}s) by >1.5s on the Streif`
 );
 
-// --- Experiment 3: Wax Hit vs Wax Miss (Same Athlete, Same WC Skis, Streif DH Warm Slush) ---
+// --- Experiment 3: Wax Hit vs Wax Miss (Streif DH Warm Slush) ---
 const warmDhWeather = generateRaceWeather({
   weatherPreset: 'warm_foehn_spring',
   discipline: 'DH',
@@ -423,7 +501,7 @@ assert.ok(
   `Wax Hit (${waxHitRun.avgTime.toFixed(2)}s) must decisively beat Wax Miss (${waxMissRun.avgTime.toFixed(2)}s)`
 );
 
-// --- Experiment 4: Reckless Daredevil vs Composed Ice-Cold Autonomous Tactical Override ---
+// --- Experiment 4: Fearless III vs Calculated III Autonomous Tactical Override ---
 const daredevil = createPresetAthlete('wc_speed_daredevil');
 const composed = createPresetAthlete('wc_composed_technician');
 const identicalConservativePlan = { riskLevel: 0.35, lineChoice: 'round', tuckAggression: 0.60, jumpAbsorption: 0.80 };
@@ -449,15 +527,15 @@ const compBuilt = buildPhysicalSkier({
 
 assert.ok(
   dareBuilt.physicalSkier.tactics.riskLevel > compBuilt.physicalSkier.tactics.riskLevel + 0.15,
-  'Daredevil must autonomously push far higher risk than Ice-Cold technician under identical conservative coaching'
+  'Fearless III daredevil must autonomously push far higher risk than Calculated III technician'
 );
 assert.notEqual(
   dareBuilt.physicalSkier.tactics.lineChoice,
   identicalConservativePlan.lineChoice,
-  'Daredevil should autonomously tighten line choice off a conservative round plan'
+  'Fearless III daredevil should autonomously tighten line choice off a conservative round plan'
 );
 
-// --- Experiment 5: Glass Knees (18) vs Iron Knees (96) Post-Crash Injury Audit (100 Crashes) ---
+// --- Experiment 5: Glass Knees (18 + 58% wear) vs Iron Knees (96 + 94% wear) 100 DH Crashes ---
 const glassKnees = createPresetAthlete('glass_knees_phenom');
 const ironKnees = createPresetAthlete('iron_knees_grinder');
 const crankedSki = createSkiPair({ discipline: 'DH', tier: 'wc_service_course', dinSetting: 19, athleteMassKg: 84 });
@@ -484,7 +562,7 @@ for (let i = 0; i < 100; i += 1) {
 assert.ok(glassSevere > ironSevere + 30, `Glass Knees severe injuries (${glassSevere}%) should vastly exceed Iron Knees (${ironSevere}%)`);
 assert.ok(glassDays > ironDays * 4, 'Glass Knees average recovery days should dwarf Iron Knees');
 
-console.log('[PASS] All 5 Step 1 + Step 2 live physics integration experiments verified:');
+console.log('[PASS] All 5 Step 1 + Athlete v2.0 live physics integration experiments verified:');
 console.table([
   {
     experiment: '1a. Planai GS (Injected Ice)',
@@ -512,16 +590,16 @@ console.table([
   },
   {
     experiment: '4. Tactical Override (Plan=0.35)',
-    sideA: `Daredevil: risk ${dareBuilt.physicalSkier.tactics.riskLevel} (${dareBuilt.physicalSkier.tactics.lineChoice})`,
-    sideB: `Ice-Cold: risk ${compBuilt.physicalSkier.tactics.riskLevel} (${compBuilt.physicalSkier.tactics.lineChoice})`,
+    sideA: `Fearless III: risk ${dareBuilt.physicalSkier.tactics.riskLevel} (${dareBuilt.physicalSkier.tactics.lineChoice})`,
+    sideB: `Calculated III: risk ${compBuilt.physicalSkier.tactics.riskLevel} (${compBuilt.physicalSkier.tactics.lineChoice})`,
     delta: `+${(dareBuilt.physicalSkier.tactics.riskLevel - compBuilt.physicalSkier.tactics.riskLevel).toFixed(2)} autonomous risk`,
   },
   {
-    experiment: '5. 100 DH Crashes (Resilience)',
+    experiment: '5. 100 DH Crashes (Resilience + Wear)',
     sideA: `Glass Knees (18): ${glassSevere}% ACL, ${(glassDays / 100).toFixed(0)}d avg`,
     sideB: `Iron Knees (96): ${ironSevere}% ACL, ${(ironDays / 100).toFixed(0)}d avg`,
     delta: `${(glassDays / Math.max(1, ironDays)).toFixed(1)}x rehab burden`,
   },
 ]);
 
-console.log('\nALL STEP 2.1 + 2.2 + 2.3 CHECKS PASSED.');
+console.log('\nALL ATHLETE v2.0 + PHYSICS INTEGRATION CHECKS PASSED.');
