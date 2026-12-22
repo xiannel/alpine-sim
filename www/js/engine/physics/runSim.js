@@ -32,8 +32,8 @@ function buildRacingLine(coursePlan, skier) {
       : discipline === 'SG'
       ? 1.55
       : 2.20;
-  const lineMult = line === 'tight' ? 0.72 : line === 'round' ? 1.40 : 1.0;
-  const riskTrim = 1.0 - 0.16 * (risk - 0.5);
+  const lineMult = line === 'tight' ? 0.86 : line === 'round' ? 1.16 : 1.0;
+  const riskTrim = 1.0 - 0.10 * (risk - 0.5);
 
   const knots = [{ s: 0, d: 0, forcedSlope: 0 }];
 
@@ -211,10 +211,10 @@ function computeSkierControl({
   }
 
   const safeLatG =
-    (discipline === 'SL' ? 1.85 : discipline === 'GS' ? 1.80 : discipline === 'SG' ? 1.72 : 1.60) * Math.cos(terrainPt.pitchRad) *
-    (0.82 + 0.30 * skier.tactics.riskLevel) *
-    (0.88 + 0.22 * skier.skills.carving) *
-    (1.0 - 0.15 * rutDepth - 0.10 * fatigue);
+    (discipline === 'SL' ? 1.64 : discipline === 'GS' ? 2.05 : discipline === 'SG' ? 1.82 : 1.68) * Math.cos(terrainPt.pitchRad) *
+    (0.93 + 0.12 * skier.tactics.riskLevel) *
+    (0.90 + 0.18 * skier.skills.carving) *
+    (1.0 - 0.08 * rutDepth - 0.07 * fatigue);
 
   const vCurveSafe = peakKappa > 1e-4 ? Math.sqrt((safeLatG * GRAVITY) / peakKappa) : 99;
   const lineSlip = Math.abs(nowRef.d - d);
@@ -223,13 +223,13 @@ function computeSkierControl({
   let intentionalBrakeG = 0;
   if (speed > vCurveSafe) {
     const overspeed = (speed - vCurveSafe) / Math.max(5, vCurveSafe);
-    intentionalBrakeG = clamp(overspeed * (discipline === 'SL' ? 1.30 : 1.35), 0, 1.00);
+    intentionalBrakeG = clamp(overspeed * (discipline === 'SL' ? 1.15 : 1.00), 0, 0.85);
   }
   if (lineSlip > slipThreshold) {
     intentionalBrakeG = clamp(
-      intentionalBrakeG + ((lineSlip - slipThreshold) / slipThreshold) * 0.45,
+      intentionalBrakeG + ((lineSlip - slipThreshold) / slipThreshold) * 0.38,
       0,
-      1.15
+      0.95
     );
   }
 
@@ -237,13 +237,13 @@ function computeSkierControl({
   let tuckFactor = 0;
   if (discipline === 'DH') {
     tuckFactor = clamp(
-      (0.90 - 0.52 * turnIntensity - 0.45 * intentionalBrakeG) * (0.78 + 0.28 * skier.tactics.tuckAggression),
+      (0.90 - 0.52 * turnIntensity - 0.45 * intentionalBrakeG) * (0.84 + 0.20 * skier.tactics.tuckAggression),
       0.10,
       1.0
     );
   } else if (discipline === 'SG') {
     tuckFactor = clamp(
-      (0.76 - 0.56 * turnIntensity - 0.45 * intentionalBrakeG) * (0.74 + 0.32 * skier.tactics.tuckAggression),
+      (0.76 - 0.56 * turnIntensity - 0.45 * intentionalBrakeG) * (0.80 + 0.24 * skier.tactics.tuckAggression),
       0.05,
       0.95
     );
@@ -281,12 +281,13 @@ function checkGateCrossing({ gate, prevS, prevD, s, d, discipline, rutDepth, fat
       }
 
       const distToInner = Math.abs(dCross - gate.innerPole.d);
-      const straddleZone = discipline === 'SL' ? 0.22 : discipline === 'GS' ? 0.08 : 0.0;
+      const slPushRut = discipline === 'SL' ? (Math.max(0, skier.tactics.riskLevel - 0.58) * 0.18 + Math.max(0, rutDepth - 0.08) * 0.16) : 0;
+      const straddleZone = discipline === 'SL' ? (0.120 + slPushRut) : discipline === 'GS' ? 0.060 : 0.0;
       if (straddleZone > 0 && distToInner < straddleZone) {
         const proximity = 1 - distToInner / straddleZone;
-        const riskFactor = 0.025 + 0.11 * skier.tactics.riskLevel + 0.09 * rutDepth + 0.08 * fatigue;
-        const skillResist = 0.60 + 0.45 * skier.skills.agility;
-        const straddleProb = clamp((proximity * riskFactor) / skillResist, 0.006, 0.28);
+        const riskFactor = 0.001 + 0.028 * Math.max(0, skier.tactics.riskLevel - 0.30) + 0.16 * Math.max(0, skier.tactics.riskLevel - 0.58) + 0.022 * rutDepth + 0.12 * Math.max(0, rutDepth - 0.08) + 0.018 * fatigue;
+        const skillResist = 0.60 + 0.58 * skier.skills.agility;
+        const straddleProb = clamp((proximity * riskFactor) / skillResist, 0.0002, 0.12);
         if (rng.chance(straddleProb)) {
           return { event: 'straddle', dCross };
         }
@@ -309,7 +310,7 @@ function checkGateCrossing({ gate, prevS, prevD, s, d, discipline, rutDepth, fat
       const poleDist = Math.min(Math.abs(s - gate.innerPole.s), Math.abs(s - gate.outerPole.s));
       if (poleDist < 0.18) {
         const prob = clamp(
-          (0.03 + 0.09 * skier.tactics.riskLevel + 0.08 * rutDepth) / (0.62 + 0.42 * skier.skills.agility),
+          (0.003 + 0.021 * skier.tactics.riskLevel + 0.10 * Math.max(0, skier.tactics.riskLevel - 0.58) + 0.019 * rutDepth + 0.08 * Math.max(0, rutDepth - 0.08)) / (0.62 + 0.54 * skier.skills.agility),
           0.006,
           0.22
         );
@@ -548,7 +549,7 @@ export function simulateRun({
         );
 
         const normalG = clamp(normalForceN / (skier.massKg * GRAVITY), 0.15, 1.35);
-        const overload = clamp(snow.loadRatio - (0.98 - 0.12 * rutDepth), 0, 1.5);
+        const overload = clamp(snow.loadRatio - (0.85 - 0.12 * rutDepth), 0, 1.5);
         const rutShock =
           rutDepth *
           (speed / (discipline === 'SL' ? 18 : 34)) *
@@ -560,10 +561,49 @@ export function simulateRun({
             ? overload * normalG * (2.0 + 2.0 * skier.tactics.riskLevel + 1.2 * fatigue) * (1.25 - 0.55 * skier.skills.balance)
             : 0;
 
-        const microBump =
+        let microBump =
           rutShock > 0.18 && rng.chance(DT * (0.18 + 0.65 * skier.tactics.riskLevel) * rutDepth)
             ? rng.range(0.08, 0.24) * (1.15 - 0.55 * skier.skills.balance)
             : 0;
+
+        // Dynamic edge-catch / washout bobble under real turn load or high-speed compression
+        if (latG > 0.72 || (speed > 23 && gLoad > 1.25)) {
+          const pushRutMult =
+            discipline === 'DH' ? 1.0
+              : (1.0
+                + (discipline === 'SG' ? 6.8 : discipline === 'GS' ? 4.4 : 9.0) * Math.max(0, skier.tactics.riskLevel - 0.58)
+                + (discipline === 'SG' ? 6.0 : discipline === 'GS' ? 3.2 : 6.5) * Math.max(0, rutDepth - 0.08));
+          const discHazard =
+            (discipline === 'SG' ? 0.0145 : discipline === 'DH' ? 0.0110 : discipline === 'GS' ? 0.0155 : 0.0036) * pushRutMult;
+          const loadDrive = clamp(
+            Math.max(0, latG - 0.55) * 0.65 + snow.skidRatio * 1.15 + Math.max(0, speed - 24) * 0.032,
+            0.18,
+            2.4
+          );
+          const riskDrive = 0.40 + 1.25 * Math.pow(skier.tactics.riskLevel, 1.35);
+          const skillVuln =
+            clamp(1.38 - 0.72 * skier.skills.balance - 0.24 * skier.skills.composure, 0.34, 1.25) *
+            (1.0 + Math.max(0, 0.90 - skier.equipment.edgeSharpness) * 1.5);
+          const envMult =
+            (1.0 + 0.55 * rutDepth + 0.45 * fatigue) *
+            (1.0 + Math.max(0, 0.85 - conditions.visibility) * 0.75);
+          const bobbleProb = DT * discHazard * loadDrive * riskDrive * skillVuln * envMult;
+          if (rng.chance(bobbleProb)) {
+            const severity = rng.range(0.32, 0.66) * (1.18 - 0.42 * skier.skills.balance);
+            microBump += severity;
+            // Realistic recovery scrub on a saved bobble
+            vS *= 1.0 - clamp(severity * 0.045, 0.008, 0.035);
+            // Unrecoverable edge-catch / washout if already destabilized or critical blow-out
+            const critProb = clamp(
+              0.16 + 0.26 * skier.tactics.riskLevel + 0.24 * snow.skidRatio + 0.14 * rutDepth - 0.22 * skier.skills.balance,
+              0.05,
+              0.78
+            );
+            if (stability - microBump < 0.22 || rng.chance(critProb)) {
+              microBump = stability + 0.05;
+            }
+          }
+        }
 
         const recommendedDin = clamp(skier.massKg / 6.2, 8, 18);
         if (
@@ -587,7 +627,7 @@ export function simulateRun({
         }
 
         const recoverRate =
-          (0.42 + 0.35 * skier.skills.balance + 0.20 * skier.skills.composure) * (1 - 0.35 * fatigue);
+          (0.30 + 0.26 * skier.skills.balance + 0.15 * skier.skills.composure) * (1 - 0.35 * fatigue);
         stability = clamp(
           stability + (recoverRate - chatterHit - rutShock * 0.55) * DT - microBump,
           0,

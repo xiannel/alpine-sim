@@ -203,8 +203,10 @@ export function computeAeroForce({
 
   // Wind blows FROM windHeadingDeg -> velocity vector points opposite (windHeadingDeg + 180)
   const windToRad = (conditions.windHeadingDeg + 180) * DEG_TO_RAD;
-  const wx = conditions.windSpeedMs * Math.sin(windToRad);
-  const wy = conditions.windSpeedMs * Math.cos(windToRad);
+  // Surface boundary-layer shear (~1m skier height vs 10m ridge mast) + piste/tree-line shelter
+  const effWindMs = conditions.windSpeedMs * 0.28;
+  const wx = effWindMs * Math.sin(windToRad);
+  const wy = effWindMs * Math.cos(windToRad);
 
   // Project horizontal wind onto local track tangent T and right R
   const windS = wx * terrainPt.tangent.x + wy * terrainPt.tangent.y;
@@ -261,7 +263,7 @@ export function computeSnowAndTurnForces({
   // 1. Kinetic snow-ski glide friction (mu)
   const waxPenalty = (1 - skier.equipment.waxMatch) * 0.022;
   const glideBonus = (skier.skills.gliding - 0.5) * 0.008;
-  const rutFriction = rutDepth * (discipline === 'SL' || discipline === 'GS' ? 0.011 : 0.008);
+  const rutFriction = rutDepth * (discipline === 'SL' || discipline === 'GS' ? 0.0075 : 0.0055);
   const muGlide = clamp(surf.baseMu + waxPenalty - glideBonus + rutFriction, 0.014, 0.14);
   const glideDragN = muGlide * normalForceN;
 
@@ -278,7 +280,7 @@ export function computeSnowAndTurnForces({
     0.14 * skier.skills.strength -
     0.18 * fatigue;
 
-  const rutGripPenalty = 1.0 - Math.min(0.28, rutDepth * (0.20 - 0.08 * skier.skills.balance));
+  const rutGripPenalty = 1.0 - Math.min(0.20, rutDepth * (0.14 - 0.06 * skier.skills.balance));
   const discGripBase =
     discipline === 'SL'
       ? 2.65
@@ -332,7 +334,7 @@ export function computeSnowAndTurnForces({
   // Skidding scrapes sideways across snow, bleeding speed noticeably
   const skidDragCoeff =
     (discipline === 'SL' ? 0.34 : discipline === 'GS' ? 0.28 : 0.22) *
-    (1.0 + 0.25 * rutDepth);
+    (1.0 + 0.16 * rutDepth);
   const skidDragN = normalForceN * skidDragCoeff * skidRatio * (0.35 + 0.65 * Math.min(1.6, edgeLoadG));
 
   return {

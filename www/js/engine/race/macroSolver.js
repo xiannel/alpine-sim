@@ -6,6 +6,7 @@
  */
 
 import { createRng } from '../physics/prng.js';
+import { getNatureModifiers } from '../models/athlete.js';
 import {
   GEAR_TIER_SPECS,
   FLUORO_FREE_WAX_CATALOG,
@@ -27,7 +28,7 @@ import { DH_TRAINING_EFFORTS, MAX_DH_FAMILIARITY_BONUS } from './raceWeekend.js'
 
 const DISCIPLINE_CALIBRATION = Object.freeze({
   DH: Object.freeze({
-    refSpeedMs: 30.45,
+    refSpeedMs: 31.60,
     refGrade: 0.258,
     gradeSpeedExp: 0.34,
     skillSpreadPct: 0.095,
@@ -57,7 +58,7 @@ const DISCIPLINE_CALIBRATION = Object.freeze({
     dnfReasons: ['MISSED_GATE', 'CRASH'],
   }),
   SL: Object.freeze({
-    refSpeedMs: 10.65,
+    refSpeedMs: 11.00,
     refGrade: 0.335,
     gradeSpeedExp: 0.18,
     skillSpreadPct: 0.125,
@@ -172,8 +173,10 @@ function getCourseGeometry(venueJson, courseId, reserveStartS = 0) {
 function computeDisciplineSkill01(athlete, discipline) {
   const inn = athlete?.intrinsic;
   const ext = athlete?.extrinsic;
-  const massKg = ext && typeof ext.massKg === 'number' ? ext.massKg : 78;
-  const massBonus = clamp((massKg - 78) * 0.0022, -0.04, 0.05);
+  const isWomen = athlete?.gender === 'W';
+  const refMassKg = isWomen ? 65 : 78;
+  const massKg = ext && typeof ext.massKg === 'number' ? ext.massKg : refMassKg;
+  const massBonus = clamp((massKg - refMassKg) * 0.0020, -0.038, 0.045);
 
   const glidingAero = (ext?.glidingAero ?? 65) * 0.01;
   const jumpTech = (ext?.jumpTerrainTech ?? 65) * 0.01;
@@ -182,39 +185,40 @@ function computeDisciplineSkill01(athlete, discipline) {
   const lineIQ = (ext?.courseLineIQ ?? 65) * 0.01;
   const core = (ext?.coreStability ?? 65) * 0.01;
   const quickFeet = (ext?.quickFeetRhythm ?? 65) * 0.01;
-  const startPush = (ext?.startPush ?? 65) * 0.01;
   const stamina = (ext?.stamina ?? 65) * 0.01;
   const composure = (ext?.raceComposure ?? 65) * 0.01;
-  const fear = (inn?.fearThreshold ?? 65) * 0.01;
-  const fastTwitch = (inn?.fastTwitch ?? 65) * 0.01;
+  const speedNerve = (inn?.speedNerve ?? inn?.fearThreshold ?? 65) * 0.01;
+  const fiberFast = (inn?.fiberBias ?? inn?.fastTwitch ?? 55) * 0.01;
   const reflex = (inn?.reflexProprioception ?? 65) * 0.01;
+  const startPop = ext?.startPush != null
+    ? ext.startPush * 0.01
+    : (legStr * 0.45 + quickFeet * 0.30 + fiberFast * 0.25);
 
+  let base;
   if (discipline === 'DH') {
-    return clamp(
-      glidingAero * 0.21 + jumpTech * 0.16 + carving * 0.14 + fear * 0.13 +
-      legStr * 0.11 + lineIQ * 0.10 + core * 0.07 + startPush * 0.04 + stamina * 0.04 + massBonus,
-      0.15, 1.05
-    );
-  }
-  if (discipline === 'SG') {
-    return clamp(
+    base =
+      glidingAero * 0.22 + jumpTech * 0.16 + carving * 0.13 + speedNerve * 0.13 +
+      legStr * 0.11 + lineIQ * 0.10 + core * 0.07 + startPop * 0.04 + stamina * 0.04 + massBonus;
+  } else if (discipline === 'SG') {
+    base =
       carving * 0.20 + glidingAero * 0.17 + lineIQ * 0.15 + jumpTech * 0.12 +
-      legStr * 0.12 + fear * 0.09 + core * 0.08 + composure * 0.07 + massBonus * 0.65,
-      0.15, 1.05
-    );
-  }
-  if (discipline === 'GS') {
-    return clamp(
+      legStr * 0.12 + speedNerve * 0.09 + core * 0.08 + composure * 0.07 + massBonus * 0.60;
+  } else if (discipline === 'GS') {
+    base =
       carving * 0.25 + legStr * 0.17 + lineIQ * 0.13 + core * 0.12 +
-      fastTwitch * 0.10 + quickFeet * 0.10 + stamina * 0.07 + composure * 0.06,
-      0.15, 1.05
-    );
+      fiberFast * 0.10 + quickFeet * 0.10 + stamina * 0.07 + composure * 0.06;
+  } else {
+    base =
+      quickFeet * 0.25 + reflex * 0.18 + carving * 0.16 + fiberFast * 0.12 +
+      core * 0.10 + lineIQ * 0.09 + startPop * 0.05 + composure * 0.05;
   }
-  return clamp(
-    quickFeet * 0.25 + reflex * 0.18 + carving * 0.16 + fastTwitch * 0.12 +
-    core * 0.10 + lineIQ * 0.09 + startPush * 0.05 + composure * 0.05,
-    0.15, 1.05
-  );
+
+  // Blend real v2.0 disciplineCraft (32% weight) so specialists separate cleanly
+  const craftRaw = ext?.disciplineCraft?.[discipline.toLowerCase()];
+  if (typeof craftRaw === 'number') {
+    base = base * 0.68 + (craftRaw * 0.01) * 0.32;
+  }
+  return clamp(base, 0.15, 1.05);
 }
 
 /** Pre-computes best wax + waxMatch once per skiTechTier for a given run's snow conditions. */
@@ -312,13 +316,19 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   const rut01 = (ext?.rutRoughHandling ?? 65) * 0.01;
   const rutPenaltyPct = bibFrac * cal.maxRutPenaltyPct * ctx.rutMult * (1.18 - rut01 * 0.58);
 
-  const fatiguePct = clamp(cond?.fatigue ?? 8, 0, 100) * 0.00038;
-  const formDeltaPct = (65 - clamp(cond?.form ?? 65, 0, 100)) * 0.00022;
+  const nD = comp.natureDeltas || { attack: 0, composure: 0, nerve: 0, drive: 0 };
+  const isSpeedEvent = ctx.discipline === 'DH' || ctx.discipline === 'SG';
+  const fatiguePct = clamp(cond?.acuteFatigue ?? cond?.fatigue ?? 8, 0, 100) * 0.00036 * (1 - nD.drive * 0.60);
+  const sharpnessPct = (64 - clamp(cond?.sharpness ?? 64, 0, 100)) * 0.00010;
+  const formDeltaPct = (55 - clamp(cond?.form ?? 55, 0, 100)) * 0.00016;
+  const moralePct = (62 - clamp(cond?.morale ?? 62, 0, 100)) * 0.00005;
+  const yipsPct = clamp(cond?.crashYips ?? 0, 0, 100) * 0.00018 * (isSpeedEvent ? 1.25 : 0.75) * clamp(1 - nD.nerve * 1.4, 0.55, 1.35);
+  const naturePacePct = -(isSpeedEvent ? nD.nerve * 0.018 : nD.composure * 0.010);
   const familiaritySpeedupPct = ctx.discipline === 'DH' ? -(familiarityBonus * 0.13) : 0;
 
   const risk = tacticsRisk !== null
     ? tacticsRisk
-    : clamp(0.46 + (((inn?.riskAppetite ?? 55) * 0.01) - 0.5) * 0.35 + (rand() - 0.5) * 0.12, 0.22, 0.90);
+    : clamp(0.46 + (((inn?.riskAppetite ?? 55) * 0.01) - 0.5) * 0.35 + nD.attack * 0.18 + (rand() - 0.5) * 0.12, 0.22, 0.90);
   const riskSpeedupPct = -(risk - 0.50) * 0.022;
 
   // Calibrated DNF check
@@ -329,6 +339,7 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   let dnfProb = cal.baseDnfRate *
     (0.62 + risk * 0.92) *
     (1.32 - (recovery01 * 0.42 + reflex01 * 0.25 + consistency01 * 0.18)) *
+    clamp(1.0 - nD.composure * 0.45 + nD.attack * 0.30, 0.72, 1.35) *
     (1.0 + bibFrac * 0.36 * ctx.rutMult) *
     ctx.visPenalty *
     comp.edgeDnfMult;
@@ -352,7 +363,7 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
 
   // Fast Irwin-Hall normal approximation (mean 0, std ~1) without Math.log/cos
   const z = (rand() + rand() + rand() - 1.5) * 2.0;
-  const noisePct = clamp(z * cal.noiseSigmaPct * (1.35 - consistency01 * 0.70), -0.04, 0.055);
+  const noisePct = clamp(z * cal.noiseSigmaPct * (1.35 - consistency01 * 0.70) * clamp(1 - nD.composure * 0.35, 0.78, 1.25), -0.04, 0.055);
 
   const totalMult =
     1.0 +
@@ -363,7 +374,11 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
     waxPenaltyPct +
     rutPenaltyPct +
     fatiguePct +
+    sharpnessPct +
     formDeltaPct +
+    moralePct +
+    yipsPct +
+    naturePacePct +
     familiaritySpeedupPct +
     riskSpeedupPct +
     noisePct;
@@ -395,7 +410,7 @@ function inferMacroComp(entry, discipline, isPlayer, isDh) {
   const athlete = entry.athlete;
   const raw = entry.rawEntry;
   const existingSki = raw?.ski || athlete?.quiver?.skis?.[discipline] || null;
-  const existingTech = raw?.skiTechTier || athlete?.quiver?.skiTechTier || null;
+  const existingTech = raw?.skiTechTier || athlete?.equipmentSlots?.skiTechTier || athlete?.quiver?.skiTechTier || null;
   const funding = athlete?.finances?.fundingTier;
 
   let gearTier = existingSki?.tier;
@@ -423,6 +438,7 @@ function inferMacroComp(entry, discipline, isPlayer, isDh) {
     athlete,
     isPlayer,
     skill01: computeDisciplineSkill01(athlete, discipline),
+    natureDeltas: athlete?.intrinsic?.nature ? getNatureModifiers(athlete.intrinsic.nature, athlete.intrinsic.natureTier ?? 1).deltas : { attack: 0, composure: 0, nerve: 0, drive: 0 },
     gearTier,
     gearPenaltyPct: GEAR_TIME_PENALTY[gearTier] ?? 0.011,
     edgeDeficit: Math.max(0, 0.92 - edgeSharpness),
@@ -432,7 +448,7 @@ function inferMacroComp(entry, discipline, isPlayer, isDh) {
     dhFamiliarityBonus: 0,
     dhEligible: !isDh,
     waxSpentEur: 0,
-    injuredOut: Boolean(athlete?.injury?.active),
+    injuredOut: Boolean((athlete?.health?.injury?.active ?? athlete?.injury?.active)),
   };
 }
 
