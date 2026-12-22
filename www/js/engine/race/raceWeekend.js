@@ -41,6 +41,7 @@ import {
 } from './fisPoints.js';
 import { generateStartList, buildRun2StartList } from './startList.js';
 import { resolveJuryForSession, JURY_STATUS } from './jury.js';
+import { evaluateMacroBibRun } from './macroSolver.js';
 
 export const DH_TRAINING_EFFORTS = Object.freeze({
   cruise_learn: Object.freeze({
@@ -390,39 +391,43 @@ function executeDeterministicBibRun({
   const skiToUse = skiSnapshot || competitor.ski;
 
   const athleteForRun = conditionSnapshot
-    ? { ...competitor.athlete, condition: conditionSnapshot, health: { ...(competitor.athlete.health||{}), injury: { active: null, bodyPart: null, severity: null, recoveryDays: 0, history: [] } } }
+    ? {
+        ...competitor.athlete,
+        condition: conditionSnapshot,
+        health: {
+          ...(competitor.athlete.health || {}),
+          injury: { active: null, bodyPart: null, severity: null, recoveryDays: 0, history: [] },
+        },
+      }
     : competitor.athlete;
-  const built = buildPhysicalSkier({
+
+  const { sim, built } = evaluateMacroBibRun({
+    terrain,
+    coursePlan,
+    weatherBundle,
     athlete: athleteForRun,
     discipline,
+    bibNumber,
+    runStartOrder,
+    runNumber,
     ski: skiToUse,
-    suit: competitor.suit,
     waxId,
     skiTechTier,
-    raceConditions,
-    weatherMeta: weatherBundle,
     preRunTactics,
+    familiarityBonus,
+    raceConditions,
     raceContext: {
       runNumber,
       bibNumber,
       runStartOrder,
       dhFamiliarityBonus: familiarityBonus,
     },
-    seed: `${seed}:adapt`,
-  });
-
-  const physicalSkier = applyFamiliarityToPhysicalSkier(built.physicalSkier, familiarityBonus);
-  const sim = simulateRun({
-    terrain,
-    coursePlan,
-    physicalSkier,
-    raceConditions,
-    seed: `${seed}:sim`,
+    seed,
     recordTrace,
     traceHz,
   });
 
-  return { sim, built, raceConditions, physicalSkier };
+  return { sim, built, raceConditions, physicalSkier: null };
 }
 
 /**

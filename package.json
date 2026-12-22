@@ -14,7 +14,9 @@
     "test:venues": "node scripts/test-venues.js",
     "enrich:bios": "node scripts/enrich-bios.js",
     "build:roster": "node scripts/build-roster.js",
-    "test:roster": "node scripts/test-roster.js"
+    "test:roster": "node scripts/test-roster.js",
+    "test:realism": "node scripts/test-realism.js",
+    "test:all": "npm run test:engine && npm run test:physics && npm run test:models && npm run test:race && npm run test:venues && npm run test:roster && npm run test:realism"
   },
   "dependencies": {
     "@capacitor/android": "^8.7.1",

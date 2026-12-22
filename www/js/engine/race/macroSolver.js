@@ -1,12 +1,13 @@
 /**
- * Fast Physics-Calibrated Background Macro Race Solver.
- * Consumes the exact same Athlete, Equipment, Weather, Venue & Tier inputs as `simulateRaceWeekend()`
- * and emits the exact same official FIS result / penalty / Cup points / finance object format.
+ * Official Macro-First Alpine Race Solver (v2.1).
+ * Single source of truth for both background races (solveMacroRace) and
+ * interactive Race Weekends (evaluateMacroBibRun + synthesizeMacroReplay).
  * Pure headless ES Module (zero DOM dependencies).
  */
 
 import { createRng } from '../physics/prng.js';
 import { getNatureModifiers } from '../models/athlete.js';
+import { evaluatePostRunInjury } from '../models/skierAdapter.js';
 import {
   GEAR_TIER_SPECS,
   FLUORO_FREE_WAX_CATALOG,
@@ -25,6 +26,7 @@ import {
 import { generateStartList, buildRun2StartList } from './startList.js';
 import { resolveJuryForSession, JURY_STATUS } from './jury.js';
 import { DH_TRAINING_EFFORTS, MAX_DH_FAMILIARITY_BONUS } from './raceWeekend.js';
+import { synthesizeMacroReplay } from './replaySynthesizer.js';
 
 const DISCIPLINE_CALIBRATION = Object.freeze({
   DH: Object.freeze({
@@ -36,6 +38,7 @@ const DISCIPLINE_CALIBRATION = Object.freeze({
     maxRutPenaltyPct: 0.0085,
     noiseSigmaPct: 0.0085,
     dnfReasons: ['CRASH', 'MISSED_GATE'],
+    peakSpeedMult: 1.24,
   }),
   SG: Object.freeze({
     refSpeedMs: 26.42,
@@ -46,6 +49,7 @@ const DISCIPLINE_CALIBRATION = Object.freeze({
     maxRutPenaltyPct: 0.012,
     noiseSigmaPct: 0.010,
     dnfReasons: ['MISSED_GATE', 'CRASH'],
+    peakSpeedMult: 1.21,
   }),
   GS: Object.freeze({
     refSpeedMs: 19.86,
@@ -56,6 +60,7 @@ const DISCIPLINE_CALIBRATION = Object.freeze({
     maxRutPenaltyPct: 0.022,
     noiseSigmaPct: 0.0115,
     dnfReasons: ['MISSED_GATE', 'CRASH'],
+    peakSpeedMult: 1.18,
   }),
   SL: Object.freeze({
     refSpeedMs: 11.00,
@@ -66,8 +71,15 @@ const DISCIPLINE_CALIBRATION = Object.freeze({
     maxRutPenaltyPct: 0.032,
     noiseSigmaPct: 0.0135,
     dnfReasons: ['STRADDLE', 'MISSED_GATE'],
+    peakSpeedMult: 1.15,
   }),
 });
+
+const CLASSIC_VENUE_IDS = new Set([
+  'kitzbuehel', 'wengen', 'schladming', 'adelboden', 'val_gardena',
+  'bormio', 'cortina', 'soelden', 'st_anton', 'garmisch',
+  'kranjska_gora', 'flachau', 'madonna_di_campiglio', 'alta_badia', 'val_disere',
+]);
 
 const SURFACE_TIME_MULT = Object.freeze({
   injected_ice: 0.986,
@@ -99,7 +111,7 @@ const WAX_BY_ID = new Map(FLUORO_FREE_WAX_CATALOG.map((w) => [w.id, w]));
 const courseGeometryCache = new Map();
 
 function r2(x) {
-  return Math.round(x * 100) * 0.01;
+  return Math.round(x * 100) / 100;
 }
 
 function clamp(v, lo, hi) {
@@ -153,6 +165,7 @@ function getCourseGeometry(venueJson, courseId, reserveStartS = 0) {
 
   const geom = {
     course,
+    venueId: venueJson?.id || null,
     totalLengthM: totalS,
     lengthM,
     dropM,
@@ -170,13 +183,51 @@ function getCourseGeometry(venueJson, courseId, reserveStartS = 0) {
   return geom;
 }
 
-function computeDisciplineSkill01(athlete, discipline) {
+function getGeometryFromTerrain(terrain, coursePlan) {
+  const stations = terrain?.stations || [];
+  const lengthM = Math.max(
+    250,
+    coursePlan?.finishS ?? terrain?.totalLengthM ?? (stations.length ? stations[stations.length - 1].s : 1500)
+  );
+  const startElev = stations.length ? (stations[0].elevationM ?? stations[0].z ?? 1600) : 1600;
+  const finishElev = stations.length
+    ? (stations[stations.length - 1].elevationM ?? stations[stations.length - 1].z ?? (startElev - 400))
+    : (startElev - 400);
+  const dropM = Math.max(40, startElev - finishElev);
+  const avgGrade = clamp(dropM / lengthM, 0.12, 0.55);
+  const rawSectors = coursePlan?.sectors || terrain?.course?.sectors || [];
+  const sectors = rawSectors
+    .filter((sec) => (sec.endS ?? sec.s ?? 0) > 5)
+    .map((sec, i) => {
+      const s = Math.min(lengthM, sec.endS ?? sec.s ?? ((i + 1) * lengthM / Math.max(1, rawSectors.length)));
+      return {
+        sectorId: sec.id || sec.sectorId || `sec_${i + 1}`,
+        sectorName: sec.name || sec.sectorName || `Sector ${i + 1}`,
+        s: r2(s),
+        frac: clamp(s / lengthM, 0.05, 1.0),
+      };
+    });
+
+  return {
+    course: terrain?.course || {},
+    venueId: terrain?.venue?.id || null,
+    totalLengthM: lengthM,
+    lengthM,
+    dropM,
+    avgGrade,
+    defaultSurface: terrain?.course?.defaultSurface || 'hard_packed',
+    sectors,
+    terrainStub: terrain,
+  };
+}
+
+export function computeDisciplineSkill01(athlete, discipline) {
   const inn = athlete?.intrinsic;
   const ext = athlete?.extrinsic;
   const isWomen = athlete?.gender === 'W';
-  const refMassKg = isWomen ? 65 : 78;
+  const refMassKg = isWomen ? 65 : 80;
   const massKg = ext && typeof ext.massKg === 'number' ? ext.massKg : refMassKg;
-  const massBonus = clamp((massKg - refMassKg) * 0.0020, -0.038, 0.045);
+  const massBonus = clamp((massKg - refMassKg) * 0.0018, -0.032, 0.038);
 
   const glidingAero = (ext?.glidingAero ?? 65) * 0.01;
   const jumpTech = (ext?.jumpTerrainTech ?? 65) * 0.01;
@@ -200,25 +251,71 @@ function computeDisciplineSkill01(athlete, discipline) {
       glidingAero * 0.22 + jumpTech * 0.16 + carving * 0.13 + speedNerve * 0.13 +
       legStr * 0.11 + lineIQ * 0.10 + core * 0.07 + startPop * 0.04 + stamina * 0.04 + massBonus;
   } else if (discipline === 'SG') {
+    // Trimmed SG mass edge (0.32x) so elite SG craft beats pure heavyweight gliders
     base =
-      carving * 0.20 + glidingAero * 0.17 + lineIQ * 0.15 + jumpTech * 0.12 +
-      legStr * 0.12 + speedNerve * 0.09 + core * 0.08 + composure * 0.07 + massBonus * 0.60;
+      carving * 0.21 + glidingAero * 0.17 + lineIQ * 0.16 + jumpTech * 0.12 +
+      legStr * 0.12 + speedNerve * 0.09 + core * 0.07 + composure * 0.06 + massBonus * 0.32;
   } else if (discipline === 'GS') {
+    // Trimmed SL quickFeet bias in GS so GS+Speed racers aren't docked against SL+GS technicians
     base =
-      carving * 0.25 + legStr * 0.17 + lineIQ * 0.13 + core * 0.12 +
-      fiberFast * 0.10 + quickFeet * 0.10 + stamina * 0.07 + composure * 0.06;
+      carving * 0.28 + legStr * 0.19 + lineIQ * 0.15 + core * 0.13 +
+      fiberFast * 0.08 + stamina * 0.07 + composure * 0.06 + quickFeet * 0.04;
   } else {
     base =
       quickFeet * 0.25 + reflex * 0.18 + carving * 0.16 + fiberFast * 0.12 +
       core * 0.10 + lineIQ * 0.09 + startPop * 0.05 + composure * 0.05;
   }
 
-  // Blend real v2.0 disciplineCraft (32% weight) so specialists separate cleanly
+  // Blend real v2.0 disciplineCraft (38% weight) so real specialists separate cleanly
   const craftRaw = ext?.disciplineCraft?.[discipline.toLowerCase()];
   if (typeof craftRaw === 'number') {
-    base = base * 0.68 + (craftRaw * 0.01) * 0.32;
+    base = base * 0.62 + (craftRaw * 0.01) * 0.38;
   }
   return clamp(base, 0.15, 1.05);
+}
+
+/**
+ * Evaluates "Your Character, Their Decision":
+ * Strong Alpine Natures, high riskAppetite, or crashYips may push back on pre-run tactics.
+ */
+function resolveMacroAutonomy(athlete, preRunTactics, discipline, nD, rand) {
+  const inn = athlete?.intrinsic;
+  const cond = athlete?.condition;
+  const plannedRisk = clamp(Number(preRunTactics?.riskLevel ?? 0.50), 0.15, 0.95);
+  const lineChoice = preRunTactics?.lineChoice || 'balanced';
+  let effectiveRisk = plannedRisk;
+  const notes = [];
+  let overrideTriggered = false;
+
+  const isSpeed = discipline === 'DH' || discipline === 'SG';
+  const riskApp = (inn?.riskAppetite ?? 55) * 0.01;
+  const yips = clamp(cond?.crashYips ?? 0, 0, 100);
+
+  // Aggressive natures resist overly conservative orders
+  if (plannedRisk < 0.48 && (nD.attack >= 0.09 || riskApp >= 0.78)) {
+    const push = clamp(0.07 + nD.attack * 0.45 + rand() * 0.05, 0.06, 0.16);
+    effectiveRisk = clamp(plannedRisk + push, 0.18, 0.92);
+    overrideTriggered = true;
+    notes.push(`Aggressive instinct (${inn?.nature || 'fierce'}) pushed attack +${Math.round(push * 100)}% past conservative plan.`);
+  } else if (plannedRisk > 0.72 && nD.composure >= 0.09) {
+    const dial = clamp(0.06 + nD.composure * 0.40 + rand() * 0.04, 0.05, 0.14);
+    effectiveRisk = clamp(plannedRisk - dial, 0.20, 0.90);
+    overrideTriggered = true;
+    notes.push(`Composed instinct (${inn?.nature || 'calculated'}) dialed back reckless risk -${Math.round(dial * 100)}%.`);
+  } else if (isSpeed && yips >= 30 && plannedRisk > 0.55) {
+    const pull = clamp((yips / 100) * 0.14, 0.04, 0.14);
+    effectiveRisk = clamp(plannedRisk - pull, 0.22, 0.85);
+    overrideTriggered = true;
+    notes.push(`Post-crash hesitation eased speed commitment -${Math.round(pull * 100)}%.`);
+  }
+
+  return {
+    overrideTriggered,
+    plannedRisk: r2(plannedRisk),
+    effectiveRisk: r2(effectiveRisk),
+    lineChoice,
+    notes,
+  };
 }
 
 /** Pre-computes best wax + waxMatch once per skiTechTier for a given run's snow conditions. */
@@ -264,6 +361,104 @@ function buildRunWaxTable(weatherBundle, surface) {
   return table;
 }
 
+/**
+ * Deterministic Mid-Run Weather Wave shared identically by solveMacroRace()
+ * and bib-by-bib evaluateMacroBibRun(). Models correlated multi-bib wind gusts,
+ * fog/sun visibility windows, and bib 1 -> 60 snow temperature/surface drift.
+ */
+function buildMidRunWeatherWave(weatherBundle, discipline) {
+  const actual = weatherBundle?.actual || {};
+  const wType = String(weatherBundle?.weatherType || 'high_clouds');
+  const windMs = Number.isFinite(actual.windSpeedMs) ? actual.windSpeedMs : 3.0;
+  const windHeadingDeg = Number.isFinite(actual.windHeadingDeg) ? actual.windHeadingDeg : 180;
+  const baseVis = Number.isFinite(actual.visibility) ? actual.visibility : 0.90;
+  const airTempC = Number.isFinite(actual.airTempC) ? actual.airTempC : -5.0;
+  const snowTempC = Number.isFinite(actual.snowTempC) ? actual.snowTempC : -6.0;
+
+  const waveSeed = `wave:${weatherBundle?.runNumber ?? 1}:${wType}:${airTempC}:${snowTempC}:${windMs}:${windHeadingDeg}:${baseVis}`;
+  const wrand = makeRand(waveSeed);
+
+  const windPhase1 = wrand() * Math.PI * 2;
+  const windPhase2 = wrand() * Math.PI * 2;
+  const visPhase = wrand() * Math.PI * 2;
+  const visFreq = 1.6 + wrand() * 2.2; // 1-2 weather windows across 60 bibs
+  const baseHeadTailSign = Math.cos((windHeadingDeg * Math.PI) / 180); // +1 headwind, -1 tailwind
+
+  // Volatility scales with actual alpine weather archetype
+  const visSwingAmp =
+    wType === 'heavy_snow_wind' ? 0.24 :
+    wType === 'light_snowfall' ? 0.20 :
+    wType === 'flat_light_overcast' ? 0.18 :
+    wType === 'high_clouds' ? 0.12 :
+    wType === 'warm_foehn_spring' ? 0.10 : 0.04;
+
+  // Warm days soften & turn stickier across 60 bibs; bitter cold/night stays firm or polishes slightly
+  const snowTempDriftMaxC =
+    wType === 'warm_foehn_spring' || airTempC >= 1.0 ? 1.8 :
+    airTempC >= -1.5 || snowTempC >= -2.5 ? 1.0 :
+    airTempC <= -7.0 ? -0.45 : 0.20;
+
+  const windPaceScale =
+    discipline === 'DH' ? 0.00038 :
+    discipline === 'SG' ? 0.00028 :
+    discipline === 'GS' ? 0.00012 : 0.00004;
+
+  return {
+    wType,
+    windMs,
+    baseVis,
+    snowTempC,
+    windPhase1,
+    windPhase2,
+    visPhase,
+    visFreq,
+    baseHeadTailSign,
+    visSwingAmp,
+    snowTempDriftMaxC,
+    windPaceScale,
+  };
+}
+
+function evalMidRunWeatherWave(wave, bibFrac, rand) {
+  // 1. Correlated wind wave (multi-bib gusts) + small per-bib turbulence
+  const wWave = 0.65 * Math.sin(bibFrac * 4.4 + wave.windPhase1) + 0.35 * Math.cos(bibFrac * 9.2 + wave.windPhase2);
+  const gustMs = clamp(wave.windMs * (1.0 + wWave * 0.42 + (rand() - 0.5) * 0.22), 0, 22);
+  // Effective headwind (+) slows skier; tailwind (-) gives slight push
+  const directionalFlow = clamp(wave.baseHeadTailSign * 0.55 + wWave * 0.55, -1.0, 1.0);
+  const windPacePct = clamp(directionalFlow * gustMs * wave.windPaceScale, -0.0042, 0.0045);
+  const windDnfMult = gustMs > 7.5 ? clamp(1.0 + (gustMs - 7.5) * 0.025, 1.0, 1.24) : 1.0;
+
+  // 2. Correlated visibility / fog-vs-sun window across bib groups
+  const vWave = Math.sin(bibFrac * Math.PI * wave.visFreq + wave.visPhase);
+  const effectiveVis = clamp(wave.baseVis + vWave * wave.visSwingAmp, 0.22, 1.0);
+  const visDnfMult = 1.0 + Math.max(0, 0.85 - effectiveVis) * 0.55;
+  // Flat light makes skiers check speed; sudden sun break restores crisp line confidence
+  const visPacePct = clamp((0.82 - effectiveVis) * 0.0055, -0.0014, 0.0034);
+
+  // 3. Progressive mid-run snow temp & drag drift (Bib 1 -> 60)
+  const driftProg = clamp(bibFrac / 1.1, 0, 1.15);
+  const snowTempDriftC = wave.snowTempDriftMaxC * driftProg;
+  const effectiveSnowTempC = clamp(wave.snowTempC + snowTempDriftC, -24, -0.1);
+  // Warming above -2.5C adds sticky drag + slight wax mismatch; freezing polish gives subtle speed
+  const warmDragPct = snowTempDriftC > 0
+    ? clamp(snowTempDriftC * 0.0021 * (effectiveSnowTempC > -2.5 ? 1.25 : 0.85), 0, 0.0042)
+    : clamp(snowTempDriftC * 0.0018, -0.0012, 0);
+  const waxDriftPenalty = snowTempDriftC > 0.35 ? clamp((snowTempDriftC - 0.35) * 0.028, 0, 0.045) : 0;
+
+  return {
+    gustMs: r2(gustMs),
+    effectiveVis: r2(effectiveVis),
+    snowTempDriftC: r2(snowTempDriftC),
+    windPacePct,
+    visPacePct,
+    warmDragPct,
+    waxDriftPenalty,
+    visDnfMult,
+    windDnfMult,
+    windowDeltaPct: r2((windPacePct + visPacePct + warmDragPct) * 100), // in %
+  };
+}
+
 function buildRunContext(geom, discipline, weatherBundle, setterProfile, includeSplits) {
   const cal = DISCIPLINE_CALIBRATION[discipline];
   const surface = String(
@@ -274,6 +469,7 @@ function buildRunContext(geom, discipline, weatherBundle, setterProfile, include
   const refSpeed = cal.refSpeedMs * Math.pow(geom.avgGrade / cal.refGrade, cal.gradeSpeedExp);
   const baseTimeSec = (geom.lengthM / refSpeed) * (SURFACE_TIME_MULT[surface] ?? 1.0) * (SETTER_TIME_MULT[setterProfile] ?? 1.0);
   const actual = weatherBundle?.actual || {};
+  const isClassicVenue = Boolean(geom.venueId && CLASSIC_VENUE_IDS.has(String(geom.venueId).toLowerCase()));
 
   return {
     cal,
@@ -282,17 +478,20 @@ function buildRunContext(geom, discipline, weatherBundle, setterProfile, include
     surface,
     isIce,
     isSoft,
+    isClassicVenue,
     baseTimeSec,
     rutMult: actual.rutMultiplier ?? 1.0,
     visPenalty: 1.0 + Math.max(0, 0.85 - (actual.visibility ?? 0.9)) * 0.55,
     waxPenaltyWeight: discipline === 'DH' ? 0.030 : discipline === 'SG' ? 0.024 : 0.016,
     edgePenaltyWeight: isIce ? 0.032 : 0.018,
     waxTable: buildRunWaxTable(weatherBundle, surface),
+    weatherBundle,
+    weatherWave: buildMidRunWeatherWave(weatherBundle, discipline),
     includeSplits,
   };
 }
 
-function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, rand) {
+function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, rand, opts = null) {
   const cal = ctx.cal;
   const athlete = comp.athlete;
   const inn = athlete?.intrinsic;
@@ -308,11 +507,36 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
     snowMasteryDeltaPct = (0.72 - (ext?.softSlushFeel ?? 65) * 0.01) * 0.024;
   }
 
-  const waxInfo = ctx.waxTable[comp.skiTechTier] || ctx.waxTable.club_tech;
-  const waxMatch = clamp(waxInfo.baseMatch - rand() * waxInfo.jitterScale, 0.45, 1.0);
-  const waxPenaltyPct = (1.0 - waxMatch) * ctx.waxPenaltyWeight;
-
+  // Explicit wax override (for interactive Race Weekend / player picks) or fast cached waxTable
+  let waxId;
+  let waxCostEur;
+  let waxMatch;
+  let waxReport = null;
+  if (opts?.waxId) {
+    const actual = ctx.weatherBundle?.actual || {};
+    const wm = computeWaxMatch(
+      opts.waxId,
+      {
+        snowTempC: Number.isFinite(actual.snowTempC) ? actual.snowTempC : -4,
+        snowMoisture: ctx.weatherBundle?.snowMoisture ?? 'dry',
+        surface: ctx.surface,
+      },
+      { skiTechTier: comp.skiTechTier }
+    );
+    waxId = wm.waxId;
+    waxCostEur = wm.costEur ?? (WAX_BY_ID.get(opts.waxId)?.costPerRaceEur ?? 12);
+    waxMatch = clamp(wm.waxMatch ?? 0.82, 0.45, 1.0);
+    waxReport = wm;
+  } else {
+    const waxInfo = ctx.waxTable[comp.skiTechTier] || ctx.waxTable.club_tech;
+    waxId = waxInfo.waxId;
+    waxCostEur = waxInfo.costEur;
+    waxMatch = clamp(waxInfo.baseMatch - rand() * waxInfo.jitterScale, 0.45, 1.0);
+  }
   const bibFrac = clamp((runStartOrder - 1) / 55, 0, 1.25);
+  const weatherWindow = evalMidRunWeatherWave(ctx.weatherWave, bibFrac, rand);
+  const effWaxMatch = clamp(waxMatch - weatherWindow.waxDriftPenalty, 0.40, 1.0);
+  const waxPenaltyPct = (1.0 - effWaxMatch) * ctx.waxPenaltyWeight;
   const rut01 = (ext?.rutRoughHandling ?? 65) * 0.01;
   const rutPenaltyPct = bibFrac * cal.maxRutPenaltyPct * ctx.rutMult * (1.18 - rut01 * 0.58);
 
@@ -320,15 +544,38 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   const isSpeedEvent = ctx.discipline === 'DH' || ctx.discipline === 'SG';
   const fatiguePct = clamp(cond?.acuteFatigue ?? cond?.fatigue ?? 8, 0, 100) * 0.00036 * (1 - nD.drive * 0.60);
   const sharpnessPct = (64 - clamp(cond?.sharpness ?? 64, 0, 100)) * 0.00010;
-  const formDeltaPct = (55 - clamp(cond?.form ?? 55, 0, 100)) * 0.00016;
-  const moralePct = (62 - clamp(cond?.morale ?? 62, 0, 100)) * 0.00005;
+  const neutralForm = (athlete?.schemaVersion ?? 1) >= 2 ? 50 : 65;
+  const formDeltaPct = (neutralForm - clamp(cond?.form ?? neutralForm, 0, 100)) * 0.00016;
+  const moralePct = clamp((60 - clamp(cond?.morale ?? 60, 0, 100)) * 0.000045, -0.0020, 0.0020);
   const yipsPct = clamp(cond?.crashYips ?? 0, 0, 100) * 0.00018 * (isSpeedEvent ? 1.25 : 0.75) * clamp(1 - nD.nerve * 1.4, 0.55, 1.35);
-  const naturePacePct = -(isSpeedEvent ? nD.nerve * 0.018 : nD.composure * 0.010);
+  const naturePacePct = -(isSpeedEvent ? nD.nerve * 0.016 : nD.composure * 0.009);
+
+  // Bounded hidden bigStageNerve (±0.24% max) on Classics, Run 2 Top-5 leads, WSC, or OWG
+  const isBigStage = Boolean(
+    ctx.isClassicVenue ||
+    opts?.isBigStage ||
+    (opts?.runNumber === 2 && Number(opts?.run1Rank ?? 99) <= 5) ||
+    opts?.tier === 'WSC' ||
+    opts?.tier === 'OWG'
+  );
+  const bigStageNerve = inn?.careerDna?.bigStageNerve;
+  const bigStagePct = (isBigStage && typeof bigStageNerve === 'number')
+    ? clamp(((58 - bigStageNerve) / 50) * 0.0024, -0.0024, 0.0024)
+    : 0;
+
   const familiaritySpeedupPct = ctx.discipline === 'DH' ? -(familiarityBonus * 0.13) : 0;
 
-  const risk = tacticsRisk !== null
-    ? tacticsRisk
-    : clamp(0.46 + (((inn?.riskAppetite ?? 55) * 0.01) - 0.5) * 0.35 + nD.attack * 0.18 + (rand() - 0.5) * 0.12, 0.22, 0.90);
+  // Risk & "Your Character, Their Decision" autonomous override
+  let risk;
+  let autonomyReport = null;
+  if (opts?.preRunTactics) {
+    autonomyReport = resolveMacroAutonomy(athlete, opts.preRunTactics, ctx.discipline, nD, rand);
+    risk = autonomyReport.effectiveRisk;
+  } else if (tacticsRisk !== null) {
+    risk = tacticsRisk;
+  } else {
+    risk = clamp(0.46 + (((inn?.riskAppetite ?? 55) * 0.01) - 0.5) * 0.32 + nD.attack * 0.22 + (rand() - 0.5) * 0.12, 0.22, 0.90);
+  }
   const riskSpeedupPct = -(risk - 0.50) * 0.022;
 
   // Calibrated DNF check
@@ -339,9 +586,10 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   let dnfProb = cal.baseDnfRate *
     (0.62 + risk * 0.92) *
     (1.32 - (recovery01 * 0.42 + reflex01 * 0.25 + consistency01 * 0.18)) *
-    clamp(1.0 - nD.composure * 0.45 + nD.attack * 0.30, 0.72, 1.35) *
+    clamp(1.0 - nD.composure * 0.45 + nD.attack * 0.30 - (isSpeedEvent ? nD.nerve * 0.25 : 0), 0.72, 1.35) *
     (1.0 + bibFrac * 0.36 * ctx.rutMult) *
-    ctx.visPenalty *
+    weatherWindow.visDnfMult *
+    weatherWindow.windDnfMult *
     comp.edgeDnfMult;
 
   if (ctx.discipline === 'DH' && familiarityBonus > 0) {
@@ -350,14 +598,56 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   dnfProb = clamp(dnfProb, 0.012, 0.58);
 
   if (rand() < dnfProb) {
+    const crashShare =
+      ctx.discipline === 'DH' ? 0.30 :
+      ctx.discipline === 'SG' ? 0.20 :
+      ctx.discipline === 'GS' ? 0.12 : 0.05;
+    const isCrash = rand() < crashShare;
+    const reason = isCrash
+      ? 'CRASH'
+      : (ctx.discipline === 'SL' ? (rand() < 0.70 ? 'STRADDLE' : 'MISSED_GATE') : 'MISSED_GATE');
+    const dnfS = r2(ctx.geom.lengthM * (0.18 + rand() * 0.72));
+    const impactSpeedMs = r2(cal.refSpeedMs * (0.72 + rand() * 0.34));
+    const impactGLoad = isCrash ? r2(2.3 + rand() * 3.6) : r2(1.6 + rand() * 1.2);
+    const maxSpeedKmh = r2(impactSpeedMs * 3.6);
+    const telemetrySummary = {
+      maxSpeedKmh,
+      peakGLoad: impactGLoad,
+      maxGLoad: impactGLoad,
+      avgSpeedKmh: r2(cal.refSpeedMs * 3.2),
+      longestJumpM: 0,
+      avgSkidRatio: 0.48,
+    };
+    let injuryReport = null;
+    if (isCrash) {
+      try {
+        const baseSev = impactGLoad >= 5.1 ? 'severe' : impactGLoad >= 3.9 ? 'moderate' : 'minor';
+        const pseudoSim = {
+          status: 'DNF',
+          dnf: { reason: 'CRASH', injury: { severity: baseSev } },
+          telemetrySummary,
+        };
+        injuryReport = evaluatePostRunInjury(pseudoSim, comp.athlete, {
+          discipline: ctx.discipline,
+          seed: `${ctx.discipline}:${Math.floor(rand() * 1e9)}:inj:${comp.athleteId}`,
+        });
+      } catch {
+        injuryReport = null;
+      }
+    }
     return {
       status: 'DNF',
       timeSec: null,
-      splits: null,
-      dnf: { reason: cal.dnfReasons[rand() < 0.72 ? 0 : 1], s: r2(ctx.geom.lengthM * (0.18 + rand() * 0.72)) },
-      waxId: waxInfo.waxId,
-      waxCostEur: waxInfo.costEur,
+      splits: [],
+      dnf: { reason, s: dnfS, speedMs: impactSpeedMs, gLoad: impactGLoad, injury: injuryReport },
+      injury: injuryReport,
+      telemetrySummary,
+      waxId,
+      waxCostEur,
       waxMatch,
+      waxReport,
+      autonomyReport,
+      weatherWindow,
     };
   }
 
@@ -373,53 +663,83 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
     comp.edgeDeficit * ctx.edgePenaltyWeight +
     waxPenaltyPct +
     rutPenaltyPct +
+    weatherWindow.windPacePct +
+    weatherWindow.visPacePct +
+    weatherWindow.warmDragPct +
     fatiguePct +
     sharpnessPct +
     formDeltaPct +
     moralePct +
     yipsPct +
     naturePacePct +
+    bigStagePct +
     familiaritySpeedupPct +
     riskSpeedupPct +
     noisePct;
 
   const timeSec = r2(Math.max(12.0, ctx.baseTimeSec * totalMult));
+  const avgMs = ctx.geom.lengthM / timeSec;
+  const avgKmh = r2(avgMs * 3.6);
+  const maxSpeedKmh = r2(avgKmh * cal.peakSpeedMult);
+
   let splits = null;
   if (ctx.includeSplits) {
     const secs = ctx.geom.sectors;
-    const avgKmh = r2((ctx.geom.lengthM / timeSec) * 3.6);
     splits = new Array(secs.length);
     for (let i = 0; i < secs.length; i++) {
       const s = secs[i];
-      splits[i] = { sectorId: s.sectorId, sectorName: s.sectorName, s: s.s, timeSec: r2(timeSec * s.frac), speedKmh: avgKmh };
+      // Slight deterministic mid-course wobble while finish sector stays exact
+      const wobble = i === secs.length - 1 ? 0 : (rand() - 0.5) * 0.008;
+      const frac = clamp(s.frac + wobble, 0.04, 0.99);
+      splits[i] = {
+        sectorId: s.sectorId,
+        sectorName: s.sectorName,
+        s: s.s,
+        timeSec: i === secs.length - 1 && Math.abs(s.s - ctx.geom.lengthM) < 25 ? timeSec : r2(timeSec * frac),
+        speedKmh: avgKmh,
+      };
     }
   }
 
   return {
     status: 'FINISHED',
     timeSec,
-    splits,
+    splits: splits || [],
     dnf: null,
-    waxId: waxInfo.waxId,
-    waxCostEur: waxInfo.costEur,
+    telemetrySummary: {
+      maxSpeedKmh,
+      avgSpeedKmh: avgKmh,
+      longestJumpM: isSpeedEvent ? r2(18 + rand() * 24) : 0,
+      avgSkidRatio: r2(clamp(0.32 - ((ext?.carvingEdgeFeel ?? 65) * 0.002) + bibFrac * 0.08, 0.08, 0.55)),
+    },
+    waxId,
+    waxCostEur,
     waxMatch,
+    waxReport,
+    autonomyReport,
+    weatherWindow,
   };
 }
 
 function inferMacroComp(entry, discipline, isPlayer, isDh) {
   const athlete = entry.athlete;
   const raw = entry.rawEntry;
-  const existingSki = raw?.ski || athlete?.quiver?.skis?.[discipline] || null;
+  const existingSki = raw?.ski || athlete?.equipmentSlots?.skis?.[discipline] || athlete?.quiver?.skis?.[discipline] || null;
   const existingTech = raw?.skiTechTier || athlete?.equipmentSlots?.skiTechTier || athlete?.quiver?.skiTechTier || null;
   const funding = athlete?.finances?.fundingTier;
 
   let gearTier = existingSki?.tier;
   if (!gearTier) {
-    gearTier =
-      funding === 'national_a_team' ? 'wc_service_course' :
-      funding === 'national_b_team' ? 'fis_race_stock' :
-      funding === 'regional_squad' ? 'retail_race' :
-      (entry.fisPoints <= 12 ? 'wc_service_course' : entry.fisPoints <= 35 ? 'fis_race_stock' : 'retail_race');
+    // Check athlete tier first so mid-nation WC stars (NZL/CRO/SVK) get wc_service_course skis
+    if (athlete?.tier === 'wc' || funding === 'national_a_team') {
+      gearTier = 'wc_service_course';
+    } else if (athlete?.tier === 'ec' || funding === 'national_b_team' || funding === 'national_c_team') {
+      gearTier = 'fis_race_stock';
+    } else if (athlete?.tier === 'fis' || funding === 'regional_squad') {
+      gearTier = 'retail_race';
+    } else {
+      gearTier = entry.fisPoints <= 12 ? 'wc_service_course' : entry.fisPoints <= 35 ? 'fis_race_stock' : 'retail_race';
+    }
   }
   const skiTechTier = existingTech || (
     gearTier === 'wc_service_course' ? 'dedicated_wc_serviceman' :
@@ -438,7 +758,9 @@ function inferMacroComp(entry, discipline, isPlayer, isDh) {
     athlete,
     isPlayer,
     skill01: computeDisciplineSkill01(athlete, discipline),
-    natureDeltas: athlete?.intrinsic?.nature ? getNatureModifiers(athlete.intrinsic.nature, athlete.intrinsic.natureTier ?? 1).deltas : { attack: 0, composure: 0, nerve: 0, drive: 0 },
+    natureDeltas: athlete?.intrinsic?.nature
+      ? getNatureModifiers(athlete.intrinsic.nature, athlete.intrinsic.natureTier ?? 1).deltas
+      : { attack: 0, composure: 0, nerve: 0, drive: 0 },
     gearTier,
     gearPenaltyPct: GEAR_TIME_PENALTY[gearTier] ?? 0.011,
     edgeDeficit: Math.max(0, 0.92 - edgeSharpness),
@@ -450,6 +772,134 @@ function inferMacroComp(entry, discipline, isPlayer, isDh) {
     waxSpentEur: 0,
     injuredOut: Boolean((athlete?.health?.injury?.active ?? athlete?.injury?.active)),
   };
+}
+
+/**
+ * Shared single-bib Macro runner called by raceWeekend.js (DH Training, Run 1, Run 2, and On-Demand Replay).
+ * Guarantees 100% parity between interactive Race Weekends and background solveMacroRace().
+ */
+export function evaluateMacroBibRun({
+  terrain,
+  coursePlan,
+  weatherBundle,
+  athlete,
+  discipline,
+  bibNumber,
+  runStartOrder,
+  runNumber = 1,
+  ski = null,
+  waxId = null,
+  skiTechTier = null,
+  preRunTactics = null,
+  familiarityBonus = 0,
+  raceConditions = null,
+  raceContext = null,
+  seed = 'macro-bib',
+  recordTrace = false,
+  traceHz = 5,
+}) {
+  const d = assertDiscipline(discipline);
+  const geom = getGeometryFromTerrain(terrain, coursePlan);
+  const setterProfile = coursePlan?.setterProfile || 'classic';
+  const ctx = buildRunContext(geom, d, weatherBundle, setterProfile, true);
+
+  const comp = inferMacroComp(
+    {
+      athleteId: athlete?.id || 'skier',
+      name: athlete?.name || 'Skier',
+      country: athlete?.nationality || athlete?.country || 'FIS',
+      bibNumber,
+      seedGroup: 1,
+      fisPoints: athlete?.fis?.points?.[d] ?? 25,
+      athlete,
+      rawEntry: { ski, skiTechTier },
+    },
+    d,
+    false,
+    d === 'DH'
+  );
+
+  const rand = makeRand(`${seed}:macro`);
+  const effectiveStartOrder = runNumber === 2 ? runStartOrder : bibNumber;
+  const res = simSingleFast(comp, ctx, effectiveStartOrder, null, familiarityBonus, rand, {
+    waxId,
+    preRunTactics,
+    runNumber,
+    run1Rank: raceContext?.run1Rank ?? null,
+    tier: raceContext?.tier ?? null,
+    isBigStage: raceContext?.isBigStage ?? false,
+  });
+
+  const sim = {
+    status: res.status,
+    timeSec: res.timeSec,
+    splits: res.splits || [],
+    dnf: res.dnf || null,
+    telemetrySummary: res.telemetrySummary,
+    weatherWindow: res.weatherWindow,
+  };
+
+  if (recordTrace) {
+    const synth = synthesizeMacroReplay({
+      terrain,
+      coursePlan,
+      macroSim: sim,
+      discipline: d,
+      athlete,
+      bibNumber: effectiveStartOrder,
+      raceConditions,
+      preRunTactics,
+      seed: `${seed}:replay`,
+      traceHz,
+    });
+    sim.trace = synth.trace;
+    sim.telemetrySummary = synth.telemetrySummary;
+  }
+
+  const waxReport = res.waxReport || {
+    waxId: res.waxId,
+    waxMatch: res.waxMatch,
+    costEur: res.waxCostEur,
+    diagnosis: res.waxMatch >= 0.88 ? 'Dialed fluoro-free glide' : 'Solid race wax match',
+  };
+
+  const autonomyReport = res.autonomyReport || {
+    overrideTriggered: false,
+    plannedRisk: preRunTactics?.riskLevel ?? 0.50,
+    effectiveRisk: preRunTactics?.riskLevel ?? 0.50,
+    lineChoice: preRunTactics?.lineChoice || 'balanced',
+    notes: [],
+  };
+
+  return { sim, built: { waxReport, autonomyReport } };
+}
+
+function applyMacroCrashMutation(athlete, injuryReport, discipline, isTraining = false) {
+  if (!athlete || !injuryReport) return;
+  if (injuryReport.yipsDelta && athlete.condition && typeof athlete.condition.crashYips === 'number') {
+    athlete.condition.crashYips = clamp(athlete.condition.crashYips + injuryReport.yipsDelta, 0, 100);
+  }
+  if (!injuryReport.injured) return;
+  const wearZone = injuryReport.wearZone;
+  if (wearZone && injuryReport.wearDelta && athlete.health?.wear && typeof athlete.health.wear[wearZone] === 'number') {
+    athlete.health.wear[wearZone] = clamp(athlete.health.wear[wearZone] + injuryReport.wearDelta, 0, 100);
+  }
+  const injT = athlete.health?.injury || athlete.injury;
+  if (injT) {
+    injT.active = true;
+    injT.bodyPart = injuryReport.bodyPart ?? 'knee';
+    injT.severity = injuryReport.severity ?? 'moderate';
+    injT.recoveryDays = injuryReport.recoveryDays ?? 14;
+    if (Array.isArray(injT.history)) {
+      injT.history.push({
+        discipline,
+        bodyPart: injT.bodyPart,
+        severity: injT.severity,
+        recoveryDays: injT.recoveryDays,
+        isTraining,
+      });
+    }
+  }
 }
 
 export function solveMacroRace({
@@ -514,6 +964,8 @@ export function solveMacroRace({
         bibNumber: 1,
         seed: `${seed}:dh_train_${sNum}:weather`,
         isWorldCup: tierId === 'WC' || tierId === 'WSC' || tierId === 'OWG',
+        weatherPreset,
+        forceSurfaceOverride,
       });
       let trainJury = resolveJuryForSession({
         weather: trainWeather,
@@ -547,6 +999,10 @@ export function solveMacroRace({
 
         const effortSpec = DH_TRAINING_EFFORTS[effortId] || DH_TRAINING_EFFORTS.test_gear;
         const sim = simSingleFast(comp, tCtx, comp.bibNumber, effortSpec.tactics.riskLevel, comp.dhFamiliarityBonus, rand);
+        if (mutateAthletes && sim.status === 'DNF' && sim.injury) {
+          applyMacroCrashMutation(comp.athlete, sim.injury, 'DH', true);
+          if (sim.injury.injured) comp.injuredOut = true;
+        }
         if (sim.status === 'FINISHED') {
           comp.dhTrainingCompleted += 1;
           comp.dhEligible = true;
@@ -667,6 +1123,10 @@ export function solveMacroRace({
     }
 
     const sim = simSingleFast(comp, r1Ctx, comp.bibNumber, null, isDh ? comp.dhFamiliarityBonus : 0, rand);
+    if (mutateAthletes && sim.status === 'DNF' && sim.injury) {
+      applyMacroCrashMutation(comp.athlete, sim.injury, d, false);
+      if (sim.injury.injured) comp.injuredOut = true;
+    }
     comp.waxSpentEur += sim.waxCostEur;
     run1Results[i] = {
       athleteId: comp.athleteId,
@@ -751,6 +1211,10 @@ export function solveMacroRace({
       const q = qList[i];
       const comp = compById[q.athleteId];
       const sim = simSingleFast(comp, r2Ctx, q.run2StartOrder, null, 0, rand);
+      if (mutateAthletes && sim.status === 'DNF' && sim.injury) {
+        applyMacroCrashMutation(comp.athlete, sim.injury, d, false);
+        if (sim.injury.injured) comp.injuredOut = true;
+      }
       comp.waxSpentEur += sim.waxCostEur;
       r2ById[q.athleteId] = {
         run1Rank: q.run1Rank,

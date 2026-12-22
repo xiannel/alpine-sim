@@ -38,3 +38,5 @@ export * from "./data/venueRegistry.js";
 
 // Step 4B: Oct 1, 2026 Real FIS 5,000-Skier Roster Loader
 export * from "./data/rosterLoader.js";
+
+export * from "./race/replaySynthesizer.js";

@@ -311,17 +311,22 @@ export function evaluateJuryDecision({
     pReserve = profile.allowReserveStart ? 0.24 : 0;
     pDelay = alreadyDelayed ? 0.05 : 0.18;
   } else if (severityScore >= 0.72) {
-    pCancel = 0.22 + profile.cancelBaseBoost;
+    pCancel = 0.26 + profile.cancelBaseBoost;
     pReserve = profile.allowReserveStart ? 0.28 : 0;
     pDelay = alreadyDelayed ? 0.06 : 0.26;
   } else if (severityScore >= 0.42) {
-    pCancel = 0.13 + profile.cancelBaseBoost;
-    pReserve = profile.allowReserveStart ? 0.14 : 0;
+    pCancel = 0.15 + profile.cancelBaseBoost;
+    pReserve = profile.allowReserveStart ? 0.16 : 0;
     pDelay = alreadyDelayed ? 0.04 : 0.18;
+  } else if (severityScore >= 0.18) {
+    pCancel = Math.max(0.008, 0.026 + profile.cancelBaseBoost * 0.6);
+    pReserve = profile.allowReserveStart && windRatio > 0.12 ? 0.06 : 0;
+    pDelay = alreadyDelayed ? 0.015 : 0.07;
   } else {
-    pCancel = Math.max(0.02, 0.045 + profile.cancelBaseBoost * 0.8);
-    pReserve = profile.allowReserveStart && windRatio > 0.12 ? 0.07 : 0;
-    pDelay = alreadyDelayed ? 0.02 : 0.08;
+    // Crisp clear / calm weather: cancellations are extreme rarities (~0.2%–1.1%)
+    pCancel = Math.max(0.002, 0.004 + profile.cancelBaseBoost * 0.25);
+    pReserve = 0;
+    pDelay = alreadyDelayed ? 0.005 : 0.025;
   }
 
   // DH training runs are cancelled slightly more conservatively than race day
@@ -376,7 +381,7 @@ export function evaluateJuryDecision({
     if (reasons.length === 0) reasons.push('Upper ridge wind & cloud ceiling');
     headline = `FIS Jury: Start lowered to Reserve Start (-${reserveStartS}m / -${reserveStartDropPct}%).`;
   } else if (status === JURY_STATUS.CANCELLED) {
-    if (reasons.length === 0) reasons.push('Unsafe visibility / surface deterioration');
+    if (reasons.length === 0) reasons.push(severityScore < 0.18 ? 'Sudden upper-ridge fog cell / course safety hold' : 'Unsafe visibility / surface deterioration');
     headline = `FIS Jury: ${d} ${sessionType === 'DH_TRAINING' ? 'Training' : `Run ${runNumber}`} CANCELLED (${reasons[0]}).`;
   }
 
