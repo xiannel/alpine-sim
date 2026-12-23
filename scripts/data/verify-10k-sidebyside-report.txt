@@ -1,0 +1,513 @@
+=============================================================================================================
+  ALPINE-SIM 10K SIDE-BY-SIDE VERIFICATION: Quick Macro (solveMacroRace) vs Race Weekend (simulateRaceWeekend)
+  Target: 5000 paired matchups = 10000 total races | Strict Tier-to-Course Isolation | Top 10 Output
+=============================================================================================================
+Loaded 106 venues, 32/32 active strata, strict cross-tier violations: 0 (2761 ms)
+
+=== SIDE-BY-SIDE 32-STRATUM SUMMARY (M = Quick Macro | W = Race Weekend) ===
+Stratum      | Crs | Pairs | Win(s) M / W (d%)     | #1->10 M / W  | DNF% M / W    | Cancel% M/W | Pen M/W  | Uniq M/W | Anom
+-------------+-----+-------+-----------------------+---------------+---------------+-------------+----------+----------+-----
+WC_M_DH      |  16 |   157 | 106.25/106.67 (+0.4%) |  1.49 /  1.46 |   4.4 /   4.3 | 17.2 / 17.2 |  0.0/ 0.0 |  20 /  18 | 0/0
+WC_M_SG      |  16 |   157 |  88.99/ 88.83 (-0.2%) |  1.27 /  1.23 |   7.2 /   7.5 |  5.1 /  5.1 |  0.0/ 0.0 |  19 /  21 | 0/0
+WC_M_GS      |  16 |   157 | 130.10/129.64 (-0.4%) |  1.61 /  1.64 |  10.9 /  11.8 |  9.6 /  9.6 |  0.0/ 0.0 |  18 /  16 | 0/0
+WC_M_SL      |  17 |   157 | 103.27/103.14 (-0.1%) |  1.23 /  1.30 |  17.4 /  17.0 |  3.2 /  3.2 |  0.0/ 0.0 |  20 /  19 | 0/0
+WC_W_DH      |  15 |   157 | 101.12/101.95 (+0.8%) |  1.29 /  1.32 |   4.3 /   4.8 | 21.0 / 21.0 |  0.0/ 0.0 |  22 /  20 | 0/0
+WC_W_SG      |  16 |   157 |  88.28/ 88.45 (+0.2%) |  1.23 /  1.28 |   8.0 /   7.8 |  5.7 /  5.7 |  0.0/ 0.0 |  22 /  22 | 0/0
+WC_W_GS      |  20 |   157 | 126.73/126.07 (-0.5%) |  1.55 /  1.63 |  11.2 /  11.0 |  5.1 /  5.1 |  0.0/ 0.0 |  18 /  18 | 0/0
+WC_W_SL      |  15 |   157 | 102.75/102.72 (-0.0%) |  1.55 /  1.58 |  17.2 /  17.8 |  4.5 /  4.5 |  0.0/ 0.0 |  16 /  16 | 0/0
+COC_M_DH     |  13 |   156 |  92.45/ 92.46 (+0.0%) |  1.07 /  1.14 |   5.1 /   5.1 | 19.9 / 19.9 | 17.9/17.7 |  33 /  32 | 0/0
+COC_M_SG     |  16 |   156 |  74.17/ 74.14 (-0.0%) |  0.94 /  0.93 |   8.5 /   9.0 |  7.1 /  7.1 | 17.6/17.7 |  32 /  35 | 0/0
+COC_M_GS     |  18 |   156 | 117.98/117.24 (-0.6%) |  1.09 /  1.10 |  13.7 /  14.3 | 12.2 / 12.2 | 17.4/17.4 |  37 /  40 | 0/0
+COC_M_SL     |  17 |   156 | 101.25/101.13 (-0.1%) |  1.12 /  1.15 |  19.8 /  20.0 |  7.1 /  7.1 | 17.6/17.5 |  41 /  37 | 0/0
+COC_W_DH     |  13 |   156 |  91.64/ 91.96 (+0.4%) |  1.10 /  1.13 |   5.2 /   4.8 | 14.7 / 14.7 | 26.3/26.6 |  32 /  34 | 0/0
+COC_W_SG     |  16 |   156 |  74.59/ 74.58 (-0.0%) |  1.06 /  1.01 |   8.9 /   9.1 |  8.3 /  8.3 | 27.0/27.5 |  32 /  36 | 0/0
+COC_W_GS     |  18 |   156 | 117.98/117.38 (-0.5%) |  1.09 /  1.21 |  13.0 /  14.2 | 10.3 / 10.3 | 22.0/21.7 |  39 /  37 | 0/0
+COC_W_SL     |  17 |   156 | 101.37/101.25 (-0.1%) |  1.16 /  1.23 |  21.3 /  21.2 |  5.8 /  5.8 | 21.4/21.3 |  35 /  35 | 0/0
+FIS_M_DH     |   6 |   156 |  73.91/ 73.98 (+0.1%) |  0.89 /  0.94 |   5.1 /   5.0 | 10.9 / 10.9 | 83.6/83.4 |  34 /  33 | 0/0
+FIS_M_SG     |  10 |   156 |  67.77/ 67.64 (-0.2%) |  0.90 /  0.95 |   8.6 /   9.3 |  6.4 /  6.4 | 83.8/83.6 |  34 /  32 | 0/0
+FIS_M_GS     |  21 |   156 | 106.39/105.88 (-0.5%) |  0.98 /  1.03 |  13.9 /  14.9 |  9.6 /  9.6 | 52.6/52.3 |  41 /  39 | 0/0
+FIS_M_SL     |  16 |   156 |  92.09/ 92.05 (-0.0%) |  1.13 /  1.10 |  21.6 /  22.2 |  5.8 /  5.8 | 53.3/53.3 |  37 /  40 | 0/0
+FIS_W_DH     |   6 |   156 |  72.90/ 72.97 (+0.1%) |  0.83 /  0.86 |   5.6 /   5.2 | 18.6 / 18.6 | 102.0/101.8 |  39 /  41 | 0/0
+FIS_W_SG     |  10 |   156 |  67.69/ 67.67 (-0.0%) |  0.92 /  0.89 |   9.0 /   9.1 |  6.4 /  6.4 | 104.0/104.0 |  37 /  37 | 0/0
+FIS_W_GS     |  21 |   156 | 106.03/105.47 (-0.5%) |  1.00 /  1.03 |  14.8 /  15.3 |  7.1 /  7.1 | 73.0/72.8 |  45 /  44 | 0/0
+FIS_W_SL     |  16 |   156 |  92.36/ 92.35 (-0.0%) |  1.01 /  1.13 |  22.0 /  22.7 |  9.6 /  9.6 | 72.2/71.9 |  45 /  38 | 0/0
+ENL_M_DH     |   3 |   156 |  58.46/ 58.93 (+0.8%) |  0.66 /  0.66 |   5.3 /   5.8 | 13.5 / 13.5 | 170.5/170.6 |  43 /  43 | 0/0
+ENL_M_SG     |   4 |   156 |  52.49/ 52.82 (+0.6%) |  0.65 /  0.66 |   8.9 /   9.5 |  5.1 /  5.1 | 173.9/174.0 |  46 /  43 | 0/0
+ENL_M_GS     |  19 |   156 |  78.55/ 78.41 (-0.2%) |  0.74 /  0.79 |  15.6 /  16.3 |  6.4 /  6.4 | 102.4/102.2 |  46 /  42 | 0/0
+ENL_M_SL     |  17 |   156 |  74.78/ 75.49 (+1.0%) |  0.84 /  0.88 |  24.3 /  25.5 |  9.6 /  9.6 | 99.2/99.1 |  41 /  46 | 0/0
+ENL_W_DH     |   3 |   156 |  58.45/ 58.93 (+0.8%) |  0.75 /  0.75 |   5.6 /   6.2 | 23.7 / 23.7 | 201.9/201.9 |  33 /  33 | 0/0
+ENL_W_SG     |   4 |   156 |  52.87/ 53.28 (+0.8%) |  0.75 /  0.74 |   9.6 /  11.0 | 10.3 / 10.3 | 201.8/202.0 |  36 /  35 | 0/0
+ENL_W_GS     |  19 |   156 |  79.04/ 79.41 (+0.5%) |  0.86 /  0.88 |  16.3 /  18.6 | 12.8 / 12.8 | 201.7/201.7 |  39 /  37 | 0/0
+ENL_W_SL     |  17 |   156 |  75.43/ 76.26 (+1.1%) |  0.92 /  1.00 |  25.7 /  26.2 |  6.4 /  6.4 | 187.0/186.9 |  46 /  46 | 0/0
+
+=== SIDE-BY-SIDE TOP 10 WINNERS PER STRATUM (ALL 32 STRATA) ===
+
+--- WC M DH | Courses: 16 | Completed M=130 W=130 | Top OVR in field: Franjo Von Allmen (95) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Marco Odermatt                 94  15.4% 38.5% | Franjo Von Allmen              95  20.8% 43.1%
+ 2 | Franjo Von Allmen              95  15.4% 38.5% | Marco Odermatt                 94  18.5% 37.7%
+ 3 | Dominik Paris                  93  13.1% 36.9% | Dominik Paris                  93  16.9% 46.2%
+ 4 | Ryan Cochran-Siegle            89  11.5% 17.7% | Alexis Monney                  92  13.1% 24.6%
+ 5 | Alexis Monney                  92   8.5% 26.9% | Florian Schieder               91   3.8% 17.7%
+ 6 | Florian Schieder               91   6.2% 19.2% | Vincent Kriechmayr             93   3.8% 13.8%
+ 7 | Stefan Rogentin                91   6.2% 18.5% | Ryan Cochran-Siegle            89   3.8% 13.1%
+ 8 | Giovanni Franzoni              91   4.6% 17.7% | Giovanni Franzoni              91   2.3% 18.5%
+ 9 | Nils Allegre                   89   3.1% 10.0% | Stefan Rogentin                91   2.3% 13.8%
+10 | Adrian Smiseth Sejersted       88   3.1%  7.7% | Adrian Smiseth Sejersted       88   2.3%  8.5%
+
+--- WC M SG | Courses: 16 | Completed M=149 W=149 | Top OVR in field: Marco Odermatt (94) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Franjo Von Allmen              93  12.8% 25.5% | Marco Odermatt                 94  16.8% 40.3%
+ 2 | Marco Odermatt                 94  12.1% 40.9% | Franjo Von Allmen              93  11.4% 26.8%
+ 3 | Dominik Paris                  92  11.4% 23.5% | Alexis Monney                  91  10.1% 27.5%
+ 4 | Giovanni Franzoni              91  10.1% 25.5% | Dominik Paris                  92   8.7% 23.5%
+ 5 | Stefan Rogentin                90   8.7% 25.5% | Giovanni Franzoni              91   7.4% 22.8%
+ 6 | Alexis Monney                  91   8.7% 20.1% | Vincent Kriechmayr             93   6.0% 20.1%
+ 7 | Fredrik Moeller                88   6.7% 18.8% | Fredrik Moeller                88   6.0% 13.4%
+ 8 | Vincent Kriechmayr             93   6.0% 16.8% | Raphael Haaser                 91   4.7% 14.1%
+ 9 | Ryan Cochran-Siegle            89   5.4% 18.1% | Guglielmo Bosca                85   4.7% 10.1%
+10 | Nils Allegre                   89   4.0% 12.1% | Ryan Cochran-Siegle            89   4.0% 11.4%
+
+--- WC M GS | Courses: 16 | Completed M=142 W=142 | Top OVR in field: Lucas Pinheiro Braathen (95) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Marco Odermatt                 93  21.1% 46.5% | Stefan Brennsteiner            92  22.5% 45.8%
+ 2 | Henrik Kristoffersen           93  15.5% 35.2% | Lucas Pinheiro Braathen        95  15.5% 31.0%
+ 3 | Stefan Brennsteiner            92  14.8% 38.0% | Marco Odermatt                 93  14.1% 38.7%
+ 4 | Lucas Pinheiro Braathen        95  14.8% 28.2% | Henrik Kristoffersen           93  12.7% 28.2%
+ 5 | Loic Meillard                  94  11.3% 43.0% | Loic Meillard                  94  12.0% 47.9%
+ 6 | Atle Lie Mcgrath               93   7.7% 22.5% | Atle Lie Mcgrath               93   7.7% 23.9%
+ 7 | Timon Haugan                   92   3.5% 19.7% | Timon Haugan                   92   2.1% 20.4%
+ 8 | Alexander Steen Olsen          90   2.1% 16.9% | Thomas Tumler                  88   2.1%  8.5%
+ 9 | Marco Schwarz                  92   2.1% 11.3% | Alexander Steen Olsen          90   2.1%  8.5%
+10 | Zan Kranjec                    87   1.4%  7.7% | River Radamus                  88   2.1%  4.9%
+
+--- WC M SL | Courses: 17 | Completed M=152 W=152 | Top OVR in field: Atle Lie Mcgrath (94) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Paco Rassat                    93  11.8% 30.9% | Henrik Kristoffersen           94  17.1% 34.9%
+ 2 | Clement Noel                   93  11.8% 28.9% | Clement Noel                   93  15.8% 32.9%
+ 3 | Henrik Kristoffersen           94  10.5% 27.0% | Atle Lie Mcgrath               94   9.9% 21.7%
+ 4 | Atle Lie Mcgrath               94   9.9% 25.7% | Loic Meillard                  93   7.2% 21.1%
+ 5 | Loic Meillard                  93   9.2% 23.0% | Paco Rassat                    93   7.2% 21.1%
+ 6 | Lucas Pinheiro Braathen        93   9.2% 17.1% | Timon Haugan                   93   5.9% 23.0%
+ 7 | Timon Haugan                   93   6.6% 22.4% | Lucas Pinheiro Braathen        93   5.3% 17.8%
+ 8 | Eduard Hallberg                91   5.9% 13.8% | Michael Matt                   91   5.3% 16.4%
+ 9 | Michael Matt                   91   3.9% 16.4% | Tanguy Nef                     91   4.6% 15.1%
+10 | Linus Strasser                 92   3.3%  9.2% | Eduard Hallberg                91   3.9% 16.4%
+
+--- WC W DH | Courses: 15 | Completed M=124 W=124 | Top OVR in field: Laura Pirovano (93) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Cornelia Huetter               92  14.5% 30.6% | Cornelia Huetter               92  12.9% 30.6%
+ 2 | Ariane Raedler                 91   9.7% 24.2% | Breezy Johnson                 93  12.9% 26.6%
+ 3 | Laura Pirovano                 93   8.1% 25.0% | Nicol Delago                   91  11.3% 20.2%
+ 4 | Lindsey Vonn                   92   8.1% 19.4% | Emma Aicher                    93   8.1% 27.4%
+ 5 | Nina Ortlieb                   91   8.1% 17.7% | Nina Ortlieb                   91   7.3% 25.8%
+ 6 | Emma Aicher                    93   7.3% 21.8% | Lindsey Vonn                   92   6.5% 23.4%
+ 7 | Nicol Delago                   91   7.3% 21.8% | Ariane Raedler                 91   6.5% 21.0%
+ 8 | Breezy Johnson                 93   6.5% 21.0% | Corinne Suter                  91   5.6% 16.1%
+ 9 | Sofia Goggia                   93   4.8% 16.9% | Laura Pirovano                 93   4.8% 14.5%
+10 | Jacqueline Wiles               90   4.0% 10.5% | Sofia Goggia                   93   4.0% 20.2%
+
+--- WC W SG | Courses: 16 | Completed M=148 W=148 | Top OVR in field: Sofia Goggia (93) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Sofia Goggia                   93  14.2% 32.4% | Sofia Goggia                   93  24.3% 41.9%
+ 2 | Romane Miradoli                91  10.1% 20.9% | Romane Miradoli                91  11.5% 25.0%
+ 3 | Emma Aicher                    93  10.1% 19.6% | Cornelia Huetter               91   8.8% 25.7%
+ 4 | Cornelia Huetter               91   8.8% 36.5% | Emma Aicher                    93   7.4% 22.3%
+ 5 | Alice Robinson                 92   8.1% 21.6% | Lindsey Vonn                   90   6.8% 18.2%
+ 6 | Nina Ortlieb                   88   7.4% 14.2% | Corinne Suter                  90   6.1% 18.2%
+ 7 | Corinne Suter                  90   6.8% 19.6% | Ariane Raedler                 90   5.4% 12.8%
+ 8 | Laura Pirovano                 91   4.7% 16.2% | Alice Robinson                 92   4.7% 18.2%
+ 9 | Malorie Blanc                  90   4.1% 14.2% | Malorie Blanc                  90   4.1% 12.8%
+10 | Ester Ledecka                  89   4.1% 10.8% | Breezy Johnson                 90   3.4%  6.8%
+
+--- WC W GS | Courses: 20 | Completed M=149 W=149 | Top OVR in field: Mikaela Shiffrin (96) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Mikaela Shiffrin               96  30.2% 60.4% | Julia Scheib                   94  18.8% 39.6%
+ 2 | Sara Hector                    94  22.1% 42.3% | Mikaela Shiffrin               96  18.1% 61.1%
+ 3 | Julia Scheib                   94  13.4% 40.9% | Sara Hector                    94  14.8% 45.6%
+ 4 | Camille Rast                   94  11.4% 38.9% | Camille Rast                   94  14.8% 35.6%
+ 5 | Paula Moltzan                  92   4.0% 14.1% | Thea Louise Stjernesund        90   7.4% 17.4%
+ 6 | Thea Louise Stjernesund        90   3.4% 12.1% | Paula Moltzan                  92   7.4% 13.4%
+ 7 | Maryna Gasienica-Daniel        88   2.7%  8.7% | Lara Della Mea                 89   4.7% 12.8%
+ 8 | Lara Gut-Behrami               90   2.0%  9.4% | Alice Robinson                 91   2.7% 11.4%
+ 9 | Sofia Goggia                   89   2.0%  7.4% | Zrinka Ljutic                  89   2.0%  9.4%
+10 | Lara Della Mea                 89   1.3% 14.8% | Nina O'brien                   87   2.0%  4.7%
+
+--- WC W SL | Courses: 15 | Completed M=150 W=150 | Top OVR in field: Mikaela Shiffrin (96) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Mikaela Shiffrin               96  34.7% 62.7% | Mikaela Shiffrin               96  29.3% 60.0%
+ 2 | Camille Rast                   93  16.7% 42.0% | Camille Rast                   93  18.7% 39.3%
+ 3 | Wendy Holdener                 93  14.0% 36.7% | Wendy Holdener                 93  14.0% 38.0%
+ 4 | Katharina Truppe               92   7.3% 22.7% | Anna Swenn Larsson             91   6.0% 24.7%
+ 5 | Emma Aicher                    90   4.7% 16.0% | Emma Aicher                    90   6.0% 18.0%
+ 6 | Cornelia Oehlund               88   4.7%  8.0% | Katharina Truppe               92   5.3% 20.7%
+ 7 | Marion Chevrier                88   3.3% 15.3% | Lena Duerr                     89   4.7%  9.3%
+ 8 | Paula Moltzan                  91   2.7% 17.3% | Paula Moltzan                  91   3.3% 13.3%
+ 9 | Anna Swenn Larsson             91   2.7% 16.7% | Marion Chevrier                88   3.3% 13.3%
+10 | Lena Duerr                     89   2.7% 12.7% | Sara Hector                    90   2.7% 10.0%
+
+--- COC M DH | Courses: 13 | Completed M=125 W=125 | Top OVR in field: Broderick Thompson (77) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Eric Wyler                     74  12.0% 28.0% | Eric Wyler                     74  12.0% 16.8%
+ 2 | Christophe Torrent             76   9.6% 22.4% | Broderick Thompson             77   8.8% 24.0%
+ 3 | Broderick Thompson             77   8.8% 23.2% | Denis Corthay                  73   7.2% 16.8%
+ 4 | Fabian Bachler                 75   6.4% 23.2% | Felix Hacker                   76   7.2% 16.0%
+ 5 | Aksel Hammer                   73   6.4% 12.0% | Aksel Hammer                   73   4.8% 16.0%
+ 6 | Felix Hacker                   76   4.8% 15.2% | Dominic Ott                    74   4.8% 15.2%
+ 7 | Dominic Ott                    74   4.8% 10.4% | Fabian Bachler                 75   4.8% 14.4%
+ 8 | Luis Tritscher                 73   4.8%  9.6% | Tanner Perkins                 74   4.8% 12.8%
+ 9 | Marco Abbruzzese               74   4.8%  7.2% | Christophe Torrent             76   4.0% 19.2%
+10 | Denis Corthay                  73   4.0% 18.4% | Gregorio Bernardi              76   4.0% 12.8%
+
+--- COC M SG | Courses: 16 | Completed M=145 W=145 | Top OVR in field: Adrien Fresquet (75) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Tollef Haugen                  75   9.7% 24.8% | Fabian Bachler                 75   9.7% 18.6%
+ 2 | Bradshaw Underhill             73   9.0% 19.3% | Tollef Haugen                  75   9.0% 19.3%
+ 3 | Eric Wyler                     73   8.3% 15.2% | Jacob Schramm                  74   8.3% 20.7%
+ 4 | Ander Mintegui Rivera          75   6.9% 17.2% | Denis Corthay                  72   8.3% 14.5%
+ 5 | Felix Hacker                   75   6.2%  9.0% | Jack Smith                     73   6.2% 18.6%
+ 6 | Fabian Bachler                 75   5.5% 17.9% | Felix Hacker                   75   6.2% 12.4%
+ 7 | Jack Smith                     73   5.5% 13.1% | Eric Wyler                     73   6.2%  9.7%
+ 8 | Marco Abbruzzese               73   5.5% 11.0% | Magnus Brevik                  73   4.1%  9.0%
+ 9 | Rok Aznoh                      74   4.1%  9.7% | Bradshaw Underhill             73   3.4% 14.5%
+10 | Delio Kunz                     72   3.4% 10.3% | Delio Kunz                     72   3.4% 14.5%
+
+--- COC M GS | Courses: 18 | Completed M=137 W=137 | Top OVR in field: Louis Muhlen-Schulte (75) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Noel Zwischenbrugger           75  11.7% 24.8% | Noel Zwischenbrugger           75  10.9% 29.9%
+ 2 | Sebastian Hagan                74   7.3% 13.9% | Sebastian Hagan                74   8.0% 20.4%
+ 3 | Rasmus Windingstad             75   6.6% 16.1% | Mikkel Remsoey                 74   7.3% 17.5%
+ 4 | Diego Orecchioni               74   6.6% 12.4% | Bradshaw Underhill             74   7.3% 16.1%
+ 5 | Halvor Hilde Gunleiksrud       73   5.1% 17.5% | Patrick Kenney                 73   5.1% 10.9%
+ 6 | Mikkel Remsoey                 74   5.1% 12.4% | Piotr Habdas                   74   4.4% 10.2%
+ 7 | Piotr Habdas                   74   5.1% 11.7% | Louis Muhlen-Schulte           75   4.4%  8.0%
+ 8 | Hermann Fjeldavlie Linberg     72   5.1% 10.9% | Hannes Amman                   72   4.4%  6.6%
+ 9 | Andrej Drukarov                74   4.4%  8.8% | Halvor Hilde Gunleiksrud       73   3.6% 14.6%
+10 | Ivan Kuznetsov                 75   3.6% 13.1% | William St-Germain             72   3.6% 12.4%
+
+--- COC M SL | Courses: 17 | Completed M=145 W=145 | Top OVR in field: Elias Hartford Kvael (77) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Fabian Himmelsbach             76  10.3% 16.6% | Sebastian Hagan                75   9.7% 16.6%
+ 2 | Elias Hartford Kvael           77   9.0% 15.2% | Fabian Himmelsbach             76   9.0% 22.1%
+ 3 | Stanley Buzek                  76   8.3% 20.7% | Stanley Buzek                  76   7.6% 24.1%
+ 4 | Simon Fournier                 76   6.2% 16.6% | Simon Fournier                 76   6.9% 17.2%
+ 5 | Sebastian Hagan                75   6.2% 15.9% | Aingeru Garay Fernandez        76   6.9% 11.0%
+ 6 | Marinus Sennhofer              77   4.8% 11.0% | Bradshaw Underhill             77   5.5% 15.2%
+ 7 | Bradshaw Underhill             77   4.1% 20.7% | Elias Hartford Kvael           77   5.5% 13.8%
+ 8 | Takayuki Koyama                75   4.1% 11.0% | Filip Wahlqvist                74   5.5% 11.7%
+ 9 | Liam Wallace                   73   3.4% 15.9% | Etienne Mazellier              76   4.8%  9.7%
+10 | Etienne Mazellier              76   3.4% 11.7% | Takayuki Koyama                75   4.1%  9.7%
+
+--- COC W DH | Courses: 13 | Completed M=133 W=133 | Top OVR in field: Karen Clement (74) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Celine Reichenbach             71   9.8% 20.3% | Ragnhild Mowinckel             73   9.8% 24.8%
+ 2 | Fabienne Wenger                72   8.3% 18.0% | Sina Fausch                    70   9.0% 17.3%
+ 3 | Ragnhild Mowinckel             73   6.8% 18.8% | Celine Reichenbach             71   7.5% 18.0%
+ 4 | Elisa Maria Negri              70   6.8% 14.3% | Eva Unhjem Johansen            72   6.8% 15.8%
+ 5 | Allegra Frei                   70   6.0% 13.5% | Fabienne Wenger                72   5.3% 14.3%
+ 6 | Emily Woerle                   71   6.0% 13.5% | Karen Clement                  74   4.5% 13.5%
+ 7 | Karen Clement                  74   3.8% 21.1% | Alina Willi                    68   4.5% 10.5%
+ 8 | Livia Rossi                    70   3.8% 12.0% | Laura Huber                    69   4.5%  9.8%
+ 9 | Sina Fausch                    70   3.8% 10.5% | Jordina Caminal Santure        71   4.5%  9.0%
+10 | Ludovica Righi                 72   3.8%  9.0% | Lois Abouly                    70   4.5%  9.0%
+
+--- COC W SG | Courses: 16 | Completed M=143 W=143 | Top OVR in field: Karen Clement (73) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Ragnhild Mowinckel             73  14.7% 34.3% | Ragnhild Mowinckel             73  14.0% 25.2%
+ 2 | Stephanie Jenal                72   8.4% 18.2% | Stephanie Jenal                72   7.7% 18.2%
+ 3 | Karen Clement                  73   7.7% 19.6% | Livia Rossi                    71   6.3%  9.8%
+ 4 | Sina Fausch                    70   7.7% 17.5% | Emy Charbonnier                69   5.6% 14.0%
+ 5 | Katie Rowekamp                 69   6.3% 11.9% | Karen Clement                  73   5.6% 11.2%
+ 6 | Pia Hauzenberger               68   5.6% 11.2% | Sina Fausch                    70   4.9% 18.9%
+ 7 | Carlotta De Leonardis          72   4.2% 14.7% | Jordina Caminal Santure        71   4.9% 12.6%
+ 8 | Hofi Dora Fridgeirsdottir      70   3.5% 14.0% | Pia Hauzenberger               68   4.2% 10.5%
+ 9 | Livia Rossi                    71   3.5% 11.2% | Carlotta De Leonardis          72   3.5% 11.9%
+10 | Jordina Caminal Santure        71   3.5%  9.1% | Rita Granruaz                  68   3.5%  6.3%
+
+--- COC W GS | Courses: 18 | Completed M=140 W=140 | Top OVR in field: Alessia Guerinoni (73) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Katie Rowekamp                 70   7.1% 12.9% | Ragnhild Mowinckel             71   6.4% 15.7%
+ 2 | Astrid Hedin                   70   6.4% 13.6% | Yui Ishizuka                   71   6.4% 10.7%
+ 3 | Sophia Waldauf                 72   6.4% 13.6% | Ava Sunshine                   72   5.7% 13.6%
+ 4 | Shaienne Zehnder               70   6.4% 12.1% | Axelle Chevrier                70   5.7% 12.1%
+ 5 | Alessia Guerinoni              73   5.7% 15.7% | Arianne Forget                 72   5.0% 13.6%
+ 6 | Ava Sunshine                   72   5.0% 14.3% | Astrid Hedin                   70   5.0% 12.9%
+ 7 | Axelle Chevrier                70   4.3% 10.7% | Katie Rowekamp                 70   5.0% 12.1%
+ 8 | Ragnhild Mowinckel             71   3.6% 12.9% | Victoria Palla                 71   5.0% 11.4%
+ 9 | Iria Medina Girones            72   3.6% 12.9% | Adriane Steinsvik              70   5.0% 10.7%
+10 | Juliette Fournier              70   3.6% 10.7% | Iria Medina Girones            72   4.3% 13.6%
+
+--- COC W SL | Courses: 17 | Completed M=147 W=147 | Top OVR in field: Annika Johansson (76) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Annika Johansson               76  16.3% 29.3% | Annika Johansson               76  19.0% 36.1%
+ 2 | Eleri Smart                    75  10.2% 22.4% | Eleri Smart                    75   6.1% 14.3%
+ 3 | Francesca Carolli              75   6.8% 20.4% | Caterina Sinigoi               74   6.1% 14.3%
+ 4 | Romy Ertl                      75   5.4% 11.6% | Amelie Klopfenstein            74   5.4% 15.6%
+ 5 | Caterina Sinigoi               74   5.4% 10.2% | Astrid Hedin                   73   5.4% 12.2%
+ 6 | Annika Hunt                    74   4.8% 10.9% | Annika Hunt                    74   5.4% 10.9%
+ 7 | Luisa Illig                    75   4.8%  9.5% | Francesca Carolli              75   4.8% 15.6%
+ 8 | Victoria Klotz                 74   3.4% 10.9% | Victoria Palla                 73   4.8% 15.6%
+ 9 | Maria Sole Antonini            75   3.4%  9.5% | Silja Koskinen                 72   4.8% 10.2%
+10 | Arianne Forget                 73   3.4%  8.2% | Valentina Rings-Wanner         73   4.1% 10.9%
+
+--- FIS M DH | Courses: 6 | Completed M=139 W=139 | Top OVR in field: Lars Horvath (65) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Peter Wirnsberger              63  10.8% 25.9% | Luisi Plancker                 62  14.4% 23.7%
+ 2 | Andrea Piccone                 63   7.9% 20.9% | Lars Horvath                   65  10.8% 18.7%
+ 3 | Matteo Ciarlitti               60   6.5% 14.4% | Andrea Piccone                 63   7.9% 20.1%
+ 4 | Lars Horvath                   65   5.8% 17.3% | Peter Wirnsberger              63   7.2% 16.5%
+ 5 | Andrea Schranz                 62   5.8% 17.3% | Levin Gerber                   63   5.8% 15.1%
+ 6 | Luisi Plancker                 62   5.0% 15.1% | Matteo Ciarlitti               60   5.0% 15.1%
+ 7 | Yann Braud                     64   5.0% 11.5% | Andrea Schranz                 62   4.3% 14.4%
+ 8 | Luca Maria Fiorentino          62   5.0%  9.4% | Yann Braud                     64   4.3%  9.4%
+ 9 | Jonah Fleischer                62   5.0%  9.4% | Jonah Fleischer                62   3.6% 10.8%
+10 | Finlay German                  62   3.6%  9.4% | Luca Maria Fiorentino          62   3.6% 10.1%
+
+--- FIS M SG | Courses: 10 | Completed M=146 W=146 | Top OVR in field: Peyton Wells (65) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Cormac Comerford               62   8.9% 12.3% | Simon Schinnerl                62  10.3% 17.8%
+ 2 | Simon Schinnerl                62   8.2% 19.2% | Leo Llorach                    64   7.5% 20.5%
+ 3 | Tyler Howell                   62   7.5% 19.9% | Peyton Wells                   65   6.8% 18.5%
+ 4 | Harris Humphries               61   7.5% 11.6% | Tasman Rearick                 63   6.2% 19.9%
+ 5 | Leo Llorach                    64   6.2% 16.4% | Hugo Winssinger Barluenga      63   5.5% 12.3%
+ 6 | Dominic Berger                 62   6.2% 12.3% | Cormac Comerford               62   4.8% 13.0%
+ 7 | Max Meucci                     63   5.5%  9.6% | Dreas Gibbons                  61   4.8% 13.0%
+ 8 | Tasman Rearick                 63   4.8% 13.7% | Dominic Berger                 62   4.8% 10.3%
+ 9 | Yamil Scherrer                 61   4.1% 13.0% | Yamil Scherrer                 61   4.1% 11.6%
+10 | Simon Karbon                   61   4.1%  8.9% | Tyler Howell                   62   3.4% 11.6%
+
+--- FIS M GS | Courses: 21 | Completed M=141 W=141 | Top OVR in field: Pedro Holscher (66) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Pedro Holscher                 66   9.2% 15.6% | Atanas Petrov                  64   9.9% 18.4%
+ 2 | Matthew Mcdermott              65   7.1% 16.3% | Elias Mund                     64   5.7% 12.1%
+ 3 | Peter Wirnsberger              64   6.4% 23.4% | Melvin Dahlberg                65   5.0% 10.6%
+ 4 | Nikolai Larsen                 65   5.0% 17.0% | Zac Bower                      64   5.0%  9.2%
+ 5 | Lenny Gehrig                   65   5.0% 13.5% | Espen Alexander Loedemel       64   5.0%  7.8%
+ 6 | Melvin Dahlberg                65   5.0% 11.3% | Peter Wirnsberger              64   4.3% 15.6%
+ 7 | Cameron Roy                    65   4.3% 10.6% | Gal Hajdinjak                  66   4.3% 11.3%
+ 8 | Max Kelly                      65   3.5% 12.1% | Lenny Gehrig                   65   4.3% 10.6%
+ 9 | Gal Hajdinjak                  66   3.5%  9.9% | Matthew Mcdermott              65   4.3%  9.9%
+10 | Graeme Cliff                   66   3.5%  9.9% | Johann Nicol                   65   3.5%  9.9%
+
+--- FIS M SL | Courses: 16 | Completed M=147 W=147 | Top OVR in field: Albert Preisler (69) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Alexander Boniolo Lund         68   9.5% 19.0% | Alexander Boniolo Lund         68   8.2% 16.3%
+ 2 | Will Johansson                 67   8.8% 18.4% | Will Johansson                 67   6.1% 14.3%
+ 3 | Sondre Skaret Andersen         68   6.1% 15.0% | Taiga Young                    67   5.4% 15.0%
+ 4 | Taiga Young                    67   5.4% 15.0% | Callum Hankai                  66   4.8% 11.6%
+ 5 | Jan Kolb                       67   5.4% 11.6% | Paul Prades                    67   4.8% 10.2%
+ 6 | Harris Humphries               67   5.4% 10.2% | George Brown                   67   4.8%  9.5%
+ 7 | Johannes Stampfer              65   4.8%  9.5% | Christian Skov Jensen          67   4.1% 10.2%
+ 8 | Bronson Culver                 67   4.1% 10.9% | Harris Humphries               67   4.1%  8.2%
+ 9 | Jan De Visa Mas                66   4.1% 10.9% | Nick Zondag                    66   4.1%  7.5%
+10 | TAKUTO Okuro                   67   3.4% 11.6% | Kira Tokutake                  67   4.1%  6.1%
+
+--- FIS W DH | Courses: 6 | Completed M=127 W=127 | Top OVR in field: Lynn Boesiger (62) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Lynn Boesiger                  62  11.0% 18.9% | Lynn Boesiger                  62   9.4% 16.5%
+ 2 | Livia Bertschi                 59   7.9% 15.0% | Amanda Rhyner                  61   7.9% 22.0%
+ 3 | Katharina Jaitler              58   6.3% 15.0% | Elena Ilaria Loliva            61   4.7% 12.6%
+ 4 | Amanda Rhyner                  61   5.5% 14.2% | Emma Klug                      60   4.7% 11.8%
+ 5 | Elena Ilaria Loliva            61   5.5% 12.6% | Alessia Stoessel               58   4.7% 11.8%
+ 6 | Aline Saudan                   61   5.5% 10.2% | Samantha Milne                 59   4.7% 11.0%
+ 7 | Emma Klug                      60   4.7% 12.6% | Caterina Tiengo                60   4.7%  9.4%
+ 8 | Caterina Tiengo                60   4.7%  8.7% | Livia Bertschi                 59   3.9% 15.7%
+ 9 | Alessia Stoessel               58   3.9% 15.0% | Oda Skaret Andersen            59   3.9%  9.4%
+10 | Elin Wuersch                   61   3.9% 10.2% | Orsola De Mattia               59   3.9%  4.7%
+
+--- FIS W SG | Courses: 10 | Completed M=146 W=146 | Top OVR in field: Ruby Smith (62) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Ema Bankova                    59  11.0% 24.7% | Claire Schmid                  58   8.2% 19.2%
+ 2 | Sophia Maria Andenmatten       60   9.6% 15.1% | Ema Bankova                    59   8.2% 17.8%
+ 3 | Romina Chiarugi                59   7.5% 13.7% | Ruby Smith                     62   6.8% 13.0%
+ 4 | Nicole Zanotti                 58   6.2% 11.6% | Nicole Zanotti                 58   6.2% 10.3%
+ 5 | Ruby Smith                     62   5.5% 15.8% | Romina Chiarugi                59   5.5% 11.0%
+ 6 | Nicole Piccolruaz              60   5.5% 12.3% | Jill Kaelin                    60   4.8% 11.0%
+ 7 | Jazmin Fernandez               59   4.8%  8.2% | Nicole Schlecht                58   4.8% 11.0%
+ 8 | Claire Schmid                  58   4.1% 15.1% | Dasa Vuga                      60   4.8%  9.6%
+ 9 | Josefa Lapper                  60   4.1% 10.3% | Sophia Maria Andenmatten       60   4.1% 13.7%
+10 | Gweneth Thomas                 61   3.4% 11.6% | Lorena Dorre                   59   4.1%  4.8%
+
+--- FIS W GS | Courses: 21 | Completed M=145 W=145 | Top OVR in field: Lauren Wayland (63) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Agnese Gallina                 62   7.6% 16.6% | Angelika Mazur                 62  12.4% 19.3%
+ 2 | Marianna Zandegiacomo Caneva   62   7.6% 15.9% | Lise Jourdan                   62   6.9% 18.6%
+ 3 | Angelika Mazur                 62   6.9% 14.5% | Mara Paris                     60   5.5% 11.0%
+ 4 | Lise Jourdan                   62   5.5%  9.7% | Lauren Wayland                 63   5.5% 10.3%
+ 5 | Thea Torn                      61   4.1% 13.1% | Marianna Zandegiacomo Caneva   62   4.8% 13.8%
+ 6 | Lauren Wayland                 63   4.1% 11.0% | Thea Torn                      61   4.1% 10.3%
+ 7 | Mara Paris                     60   4.1%  7.6% | Linda Trejbalova               62   4.1%  7.6%
+ 8 | Freja Bergstedt                61   4.1%  6.9% | Virginia Tramontano            60   3.4% 13.1%
+ 9 | Sofia Fapso                    59   3.4%  9.7% | Chelsea Charles                60   3.4%  7.6%
+10 | Virginia Tramontano            60   3.4%  6.9% | Lorena Dorre                   61   2.8%  9.7%
+
+--- FIS W SL | Courses: 16 | Completed M=141 W=141 | Top OVR in field: HANA Gerdej (66) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | HANA Gerdej                    66  10.6% 17.7% | Emily Turner                   65   8.5% 17.7%
+ 2 | Lucie Lopez                    64   6.4% 11.3% | HANA Gerdej                    66   6.4% 13.5%
+ 3 | Naeva Larivee                  63   6.4% 10.6% | Nelly Furst                    64   5.7% 12.8%
+ 4 | Yuka Machii                    64   4.3% 10.6% | Winter Rothwell                64   5.7% 11.3%
+ 5 | Ana Merc                       62   4.3%  6.4% | Antonia Weiss                  63   5.0% 19.1%
+ 6 | Emily Turner                   65   3.5% 14.2% | Yuka Machii                    64   5.0%  8.5%
+ 7 | Riley Christopher              65   3.5% 11.3% | Klaudia Muniak                 63   4.3% 13.5%
+ 8 | Winter Rothwell                64   3.5%  9.2% | Naeva Larivee                  63   4.3% 10.6%
+ 9 | Charlotte Wiggins              64   3.5%  8.5% | Alice Bond                     64   4.3%  9.9%
+10 | Anna Bertolotti                65   3.5%  7.8% | Kahimi Abe                     64   3.5%  7.1%
+
+--- ENL M DH | Courses: 3 | Completed M=135 W=135 | Top OVR in field: Joonatan Jarvela (58) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Noel Bislin                    56   9.6% 16.3% | Noel Bislin                    56   8.9% 16.3%
+ 2 | Oliver May                     56   8.1% 21.5% | Oliver May                     56   6.7% 15.6%
+ 3 | Brody Mitchell                 55   7.4% 14.1% | Riet Wieland                   56   5.9% 14.1%
+ 4 | Oliver Parilak                 55   5.9% 12.6% | Oliver Parilak                 55   4.4% 13.3%
+ 5 | Riet Wieland                   56   5.2% 12.6% | Alessandro Cantele Fink        52   4.4%  8.9%
+ 6 | Cooper Rust                    58   5.2% 11.9% | Bo Curtis                      56   3.7% 13.3%
+ 7 | Joonatan Jarvela               58   5.2%  9.6% | Fabio Zybach                   57   3.7% 11.1%
+ 8 | Bo Curtis                      56   3.7%  7.4% | Sky Farrell Eastman            56   3.7% 10.4%
+ 9 | Ludovico Baroncini             55   3.7%  7.4% | Cooper Rust                    58   3.7%  8.9%
+10 | Sky Farrell Eastman            56   3.0% 10.4% | Charlie Pepper                 53   3.7%  8.9%
+
+--- ENL M SG | Courses: 4 | Completed M=148 W=148 | Top OVR in field: Anton Gate (57) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Alberto Steindl                56   8.1% 14.9% | Alberto Steindl                56  10.8% 15.5%
+ 2 | ERIC Guimera Villaro           56   6.1% 16.9% | Elouan Martinet                55   8.1% 14.9%
+ 3 | Vojtech Pavlas                 54   5.4% 14.9% | Grga Kecerin                   56   4.7% 15.5%
+ 4 | Anton Gate                     57   5.4% 11.5% | Felix Granum Svensen           56   4.7% 10.8%
+ 5 | Simone Devescovi               53   4.7%  7.4% | Noah Kassels                   53   4.7%  9.5%
+ 6 | Massimo Caproni                54   4.7%  7.4% | Theo Soendgerath               56   4.1% 11.5%
+ 7 | Sigurd Haugen                  56   4.7%  7.4% | ERIC Guimera Villaro           56   4.1% 10.8%
+ 8 | Grga Kecerin                   56   4.1% 12.8% | Maxime Roy                     54   4.1% 10.1%
+ 9 | Theo Soendgerath               56   4.1% 12.2% | Timothy Wilson                 55   4.1%  6.1%
+10 | Maxime Roy                     54   4.1%  8.8% | Sigurd Haugen                  56   3.4% 10.8%
+
+--- ENL M GS | Courses: 19 | Completed M=146 W=146 | Top OVR in field: Ulrich Rossi (61) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Jason Alessandro Ruhe          58   6.2% 16.4% | Roman Popov                    59   7.5% 14.4%
+ 2 | Grga Kecerin                   60   5.5% 19.2% | HARUTO Kodama                  57   6.2% 10.3%
+ 3 | Gideon Larsson                 58   5.5% 12.3% | Gideon Larsson                 58   5.5% 12.3%
+ 4 | Remy Frawley                   58   5.5%  8.2% | Shunki Fujita                  60   5.5% 10.3%
+ 5 | Rory Cullmann                  57   4.1% 11.0% | Mattais De Jong                58   4.8% 13.7%
+ 6 | Ulrich Rossi                   61   4.1% 11.0% | Jason Alessandro Ruhe          58   4.8% 11.0%
+ 7 | Linden Bechtel                 57   4.1%  9.6% | Faiz Basha Munwar Basha        58   4.8%  9.6%
+ 8 | HARUTO Kodama                  57   4.1%  6.8% | Kai Sasaki                     56   4.8%  6.8%
+ 9 | Faiz Basha Munwar Basha        58   3.4% 11.0% | Theo Bourloud                  59   4.1%  8.2%
+10 | Antonin Guinot                 58   3.4%  8.2% | Melvin Johansson               56   4.1%  7.5%
+
+--- ENL M SL | Courses: 17 | Completed M=141 W=141 | Top OVR in field: Yadin Bumann (62) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Nacho Gutierrez Garcia         60   8.5% 17.0% | Nacho Gutierrez Garcia         60   7.8% 16.3%
+ 2 | Yadin Bumann                   62   7.1% 12.8% | Max Eriksson                   61   6.4% 12.1%
+ 3 | Eric Ebri Molina               61   5.0%  9.2% | Yadin Bumann                   62   4.3% 12.8%
+ 4 | Hugo Albihn                    60   4.3% 14.2% | Martin Dore                    61   4.3% 12.8%
+ 5 | Max Eriksson                   61   4.3% 11.3% | Anthony Jankowiak              61   4.3% 10.6%
+ 6 | Oscar Gyllenswaerd             60   4.3%  7.1% | Faiz Basha Munwar Basha        60   4.3% 10.6%
+ 7 | Jihwan Kim                     59   3.5% 13.5% | David Malkus                   61   4.3%  9.2%
+ 8 | Martin Dore                    61   3.5% 12.1% | Ferdinand Stokkebokjaer Hjels  62   4.3%  8.5%
+ 9 | Faiz Basha Munwar Basha        60   3.5%  9.9% | Anton Bauer                    59   3.5% 14.9%
+10 | Federico Valente               62   3.5%  7.8% | Lasse Gaxiola                  60   3.5% 12.1%
+
+--- ENL W DH | Courses: 3 | Completed M=119 W=119 | Top OVR in field: Paula Dingeldey (52) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Olivia Lahey                   51  11.8% 23.5% | Olivia Lahey                   51   8.4% 19.3%
+ 2 | Iselin Undal Mikalsen          51   8.4% 17.6% | Iselin Undal Mikalsen          51   8.4% 17.6%
+ 3 | Sonya Schaub                   49   8.4% 17.6% | Mia Kastlunger                 50   6.7% 17.6%
+ 4 | Nea Lindberg                   49   7.6% 17.6% | Nea Lindberg                   49   6.7% 15.1%
+ 5 | Maia Harriman                  49   5.9% 16.8% | Sonya Schaub                   49   6.7% 12.6%
+ 6 | Mariya Shkabarova              50   5.9% 10.9% | Isabella Yee                   48   5.9% 10.1%
+ 7 | Olivia Lombardini              46   5.9%  7.6% | Maia Harriman                  49   5.0% 14.3%
+ 8 | Mia Kastlunger                 50   4.2% 18.5% | Ninna Kankkunen                48   5.0%  8.4%
+ 9 | Camden Bakker                  46   4.2%  7.6% | Emily Milne                    49   4.2% 16.8%
+10 | Camilla Milani                 50   3.4%  8.4% | Kaia Perraton                  47   4.2%  9.2%
+
+--- ENL W SG | Courses: 4 | Completed M=140 W=140 | Top OVR in field: Mariya Shkabarova (51) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Amber Fennell                  48  10.7% 17.1% | Tiffany Gorman                 49   9.3% 17.1%
+ 2 | Tiffany Gorman                 49  10.0% 22.1% | Mariya Shkabarova              51   8.6% 17.9%
+ 3 | Katherine Boyle                47   7.9% 15.7% | Nea Lindberg                   49   8.6% 16.4%
+ 4 | Yua Takaseki                   50   7.1% 20.0% | Katherine Boyle                47   7.9% 12.1%
+ 5 | Mariya Shkabarova              51   7.1% 17.9% | Yua Takaseki                   50   7.1% 18.6%
+ 6 | Barbora Vankova                49   5.7%  7.9% | Pika Pepevnik                  49   5.7% 13.6%
+ 7 | Frida Salnikova                46   4.3% 18.6% | Mia Chorogwicka                46   4.3%  9.3%
+ 8 | Nea Lindberg                   49   4.3% 15.7% | Signe Backman                  47   4.3%  7.1%
+ 9 | Nathalie Oestnes Dynna         48   4.3%  6.4% | Miku Morimura                  49   3.6%  8.6%
+10 | Agnes Friskopp                 49   3.6% 15.0% | Frida Salnikova                46   2.9% 12.9%
+
+--- ENL W GS | Courses: 19 | Completed M=136 W=136 | Top OVR in field: Yua Takaseki (56) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | Miku Morimura                  55  14.7% 32.4% | Miku Morimura                  55  21.3% 30.1%
+ 2 | Olivia Lombardini              50   8.8% 16.2% | Emelia Berg                    53   8.8% 22.8%
+ 3 | Julie Christine Oldervik Amun  52   7.4% 16.9% | Yua Takaseki                   56   5.1% 12.5%
+ 4 | Elsa Svanberg                  53   6.6% 14.7% | Sophie Kallas                  50   4.4% 11.8%
+ 5 | Yua Takaseki                   56   5.1% 17.6% | Narel Victoria Moreno Martin   50   4.4%  9.6%
+ 6 | Siena Colasante                52   4.4%  9.6% | Henriette Resen                51   4.4%  8.8%
+ 7 | Henriette Resen                51   4.4%  8.8% | Olivia Lombardini              50   3.7% 12.5%
+ 8 | GIADA Linzi                    49   4.4%  7.4% | Madeline Doiron                54   3.7%  8.8%
+ 9 | Emelia Berg                    53   3.7% 19.1% | Siena Colasante                52   2.9%  8.1%
+10 | Amelie Charmot                 52   3.7% 11.0% | Helaina Rivers                 51   2.9%  8.1%
+
+--- ENL W SL | Courses: 17 | Completed M=146 W=146 | Top OVR in field: Misaki Setoyama (56) ---
+Rk | QUICK MACRO TOP 10                 OVR  Win%  Pod% | RACE WEEKEND TOP 10                OVR  Win%  Pod%
+---+---------------------------------------------------+--------------------------------------------------
+ 1 | SAAYA Ishii                    55  12.3% 24.0% | Brynn Tredinnick               53  10.3% 19.2%
+ 2 | Mia Chorogwicka                54   8.2% 19.9% | SAAYA Ishii                    55   8.9% 15.8%
+ 3 | Brynn Tredinnick               53   4.8% 15.1% | Mia Chorogwicka                54   8.2% 17.8%
+ 4 | Alexia Gooding                 56   4.8%  8.9% | Tereza Reznickova              52   6.2% 11.0%
+ 5 | Julie Rastad                   52   4.8%  8.2% | Leni Vetter                    53   4.8%  9.6%
+ 6 | Ellie Mathe                    53   3.4%  6.8% | Juliette Sors                  54   4.1%  8.9%
+ 7 | Narel Victoria Moreno Martin   55   3.4%  6.8% | Julie Rastad                   52   3.4%  6.8%
+ 8 | Tereza Reznickova              52   2.7%  8.9% | Saga Martinsson                53   3.4%  5.5%
+ 9 | Leonie Bachl-Staudinger        55   2.7%  6.8% | Alexia Gooding                 56   2.7% 11.6%
+10 | Georgia Dix                    54   2.7%  6.8% | Maria Longsdorf                54   2.7%  9.6%
+
+=============================================================================================================
+  FINAL AUDIT SUMMARY
+=============================================================================================================
+Total Races Run         : 10000 (5000 Quick Macro + 5000 Race Weekend)
+Unique Courses Exercised: 246 / 246 (strict tier isolation violations: 0)
+Avg Speed per Race      : Quick Macro 5.02 ms | Race Weekend 25.86 ms
+Total Hard Anomalies    : 0
+
+Button Parity Flags (0):
+  NONE — Quick Macro and Race Weekend match tightly across all 32 strata.
+
+Potential Hidden Formula Bias Flags (9):
+  [BIAS]   COC_M_DH: #1 Macro winner Eric Wyler (OVR 74, 12.0%) out-wins top-OVR Broderick Thompson (OVR 77, 8.8%)
+  [BIAS]   COC_W_DH: #1 Macro winner Celine Reichenbach (OVR 71, 9.8%) out-wins top-OVR Karen Clement (OVR 74, 3.8%)
+  [BIAS]   COC_W_GS: OVR-residual win% correlates with fiberBias (r=-0.56)
+  [BIAS]   FIS_M_SG: #1 Macro winner Cormac Comerford (OVR 62, 8.9%) out-wins top-OVR Peyton Wells (OVR 65, 2.7%)
+  [BIAS]   FIS_M_GS: OVR-residual win% correlates with massKg (r=0.51)
+  [BIAS]   FIS_M_SL: OVR-residual win% correlates with riskAppetite (r=0.51)
+  [BIAS]   FIS_W_SG: #1 Macro winner Ema Bankova (OVR 59, 11.0%) out-wins top-OVR Ruby Smith (OVR 62, 5.5%)
+  [BIAS]   ENL_M_GS: #1 Macro winner Jason Alessandro Ruhe (OVR 58, 6.2%) out-wins top-OVR Ulrich Rossi (OVR 61, 4.1%)
+  [BIAS]   ENL_W_SG: #1 Macro winner Amber Fennell (OVR 48, 10.7%) out-wins top-OVR Mariya Shkabarova (OVR 51, 7.1%)

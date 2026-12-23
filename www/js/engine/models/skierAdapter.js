@@ -469,21 +469,25 @@ export function buildPhysicalSkier({
   );
 
   // 3. Body-to-Ski Stiffness Match & Serviceman Feel ROI
-  const stiffnessReport = evaluateSkiStiffnessMatch({
-    massKg: e.massKg,
-    legStrength: e.legStrength,
-    gender: athlete.gender,
-    skiStiffness: resolvedSki.stiffness,
-    discipline,
-    snowProfile,
-  });
+  const stiffnessReport = {
+    status: 'neutral',
+    flexForce: 0.75,
+    skiStiffness: resolvedSki.stiffness ?? 0.78,
+    diff: 0,
+    carvingDelta: 0,
+    balanceDelta: 0,
+    glidingDelta: 0,
+  };
 
-  const servicemanReport = evaluateServicemanFeelRoi({
+  const servicemanReport = {
     skiTechTier: resolvedTechTier,
-    carvingEdgeFeel: e.carvingEdgeFeel,
-    courseLineIQ: e.courseLineIQ,
-    edgeSharpness: resolvedSki.edgeSharpness,
-  });
+    extractionRatio: 1,
+    carvingDelta: 0,
+    edgeFloorBonus: 0,
+    notes: [],
+    edgeEffectiveDelta: 0,
+    waxPrecisionBonus: 0,
+  };
 
   // 4. Skeletal Frame, Healthy Mass & 4-Zone Permanent Body Wear
   const massBounds = getHealthyMassBounds(i.currentHeightM, i.skeletalFrame, athlete.gender);

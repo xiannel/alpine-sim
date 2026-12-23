@@ -238,6 +238,7 @@ export function computeDisciplineSkill01(athlete, discipline) {
   const quickFeet = (ext?.quickFeetRhythm ?? 65) * 0.01;
   const stamina = (ext?.stamina ?? 65) * 0.01;
   const composure = (ext?.raceComposure ?? 65) * 0.01;
+  const consistency = (ext?.consistency ?? 65) * 0.01;
   const speedNerve = (inn?.speedNerve ?? inn?.fearThreshold ?? 65) * 0.01;
   const fiberFast = (inn?.fiberBias ?? inn?.fastTwitch ?? 55) * 0.01;
   const reflex = (inn?.reflexProprioception ?? 65) * 0.01;
@@ -256,10 +257,10 @@ export function computeDisciplineSkill01(athlete, discipline) {
       carving * 0.21 + glidingAero * 0.17 + lineIQ * 0.16 + jumpTech * 0.12 +
       legStr * 0.12 + speedNerve * 0.09 + core * 0.07 + composure * 0.06 + massBonus * 0.32;
   } else if (discipline === 'GS') {
-    // Trimmed SL quickFeet bias in GS so GS+Speed racers aren't docked against SL+GS technicians
+    // Aligned with athlete.js GS OVR (removed stray fiberFast bias)
     base =
-      carving * 0.28 + legStr * 0.19 + lineIQ * 0.15 + core * 0.13 +
-      fiberFast * 0.08 + stamina * 0.07 + composure * 0.06 + quickFeet * 0.04;
+      carving * 0.30 + legStr * 0.19 + lineIQ * 0.15 + core * 0.13 +
+      stamina * 0.07 + composure * 0.06 + consistency * 0.06 + quickFeet * 0.04;
   } else {
     base =
       quickFeet * 0.25 + reflex * 0.18 + carving * 0.16 + fiberFast * 0.12 +
@@ -548,7 +549,7 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   const formDeltaPct = (neutralForm - clamp(cond?.form ?? neutralForm, 0, 100)) * 0.00016;
   const moralePct = clamp((60 - clamp(cond?.morale ?? 60, 0, 100)) * 0.000045, -0.0020, 0.0020);
   const yipsPct = clamp(cond?.crashYips ?? 0, 0, 100) * 0.00018 * (isSpeedEvent ? 1.25 : 0.75) * clamp(1 - nD.nerve * 1.4, 0.55, 1.35);
-  const naturePacePct = -(isSpeedEvent ? nD.nerve * 0.016 : nD.composure * 0.009);
+  const naturePacePct = -(isSpeedEvent ? nD.nerve * 0.009 : nD.composure * 0.005);
 
   // Bounded hidden bigStageNerve (±0.24% max) on Classics, Run 2 Top-5 leads, WSC, or OWG
   const isBigStage = Boolean(
@@ -566,6 +567,8 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   const familiaritySpeedupPct = ctx.discipline === 'DH' ? -(familiarityBonus * 0.13) : 0;
 
   // Risk & "Your Character, Their Decision" autonomous override
+  const speedNerve01 = (inn?.speedNerve ?? inn?.fearThreshold ?? 65) * 0.01;
+  const yips01 = clamp((cond?.crashYips ?? 0) / 100, 0, 1);
   let risk;
   let autonomyReport = null;
   if (opts?.preRunTactics) {
@@ -574,17 +577,40 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   } else if (tacticsRisk !== null) {
     risk = tacticsRisk;
   } else {
-    risk = clamp(0.46 + (((inn?.riskAppetite ?? 55) * 0.01) - 0.5) * 0.32 + nD.attack * 0.22 + (rand() - 0.5) * 0.12, 0.22, 0.90);
+    risk = clamp(
+      0.46 +
+        (((inn?.riskAppetite ?? 55) * 0.01) - 0.5) * 0.30 +
+        nD.attack * 0.22 -
+        nD.composure * 0.14 +
+        (isSpeedEvent ? (speedNerve01 - 0.65) * 0.12 - yips01 * 0.12 : 0) +
+        (rand() - 0.5) * 0.12,
+      0.22,
+      0.90
+    );
   }
-  const riskSpeedupPct = -(risk - 0.50) * 0.022;
 
-  // Calibrated DNF check
+  // Skill-gated risk/reward: pushing buys real attack pace & higher ceiling,
+  // balanced by convex DNF bite and non-DNF line scrubs mitigated by save/reflex/nerve.
   const recovery01 = (ext?.recoverySave ?? 65) * 0.01;
   const reflex01 = (inn?.reflexProprioception ?? 65) * 0.01;
   const consistency01 = (ext?.consistency ?? 68) * 0.01;
+  const saveControl01 = clamp(
+    recovery01 * 0.45 + reflex01 * 0.35 + (isSpeedEvent ? speedNerve01 : consistency01) * 0.20,
+    0.15,
+    1.0
+  );
+  const riskDelta = risk - 0.50;
+  const riskExcess = Math.max(0, riskDelta);
+  const riskAboveFloor = Math.max(0, risk - 0.25);
+  const riskSpeedupPct = riskDelta >= 0 ? -(riskDelta * 0.0056) : -(riskDelta * 0.0046);
+  const riskNoiseMult = 1.0 + riskExcess * 0.65 - Math.max(0, -riskDelta) * 0.22;
+
+  // Calibrated DNF check (convex bite past 0.55, cushioned by saveControl01)
+  const riskControlRelief = clamp(1.22 - saveControl01 * 0.48, 0.72, 1.15);
+  const dnfRiskMult = 0.74 + risk * 0.52 + riskExcess * riskExcess * 3.8 * riskControlRelief;
 
   let dnfProb = cal.baseDnfRate *
-    (0.62 + risk * 0.92) *
+    dnfRiskMult *
     (1.32 - (recovery01 * 0.42 + reflex01 * 0.25 + consistency01 * 0.18)) *
     clamp(1.0 - nD.composure * 0.45 + nD.attack * 0.30 - (isSpeedEvent ? nD.nerve * 0.25 : 0), 0.72, 1.35) *
     (1.0 + bibFrac * 0.36 * ctx.rutMult) *
@@ -653,7 +679,19 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
 
   // Fast Irwin-Hall normal approximation (mean 0, std ~1) without Math.log/cos
   const z = (rand() + rand() + rand() - 1.5) * 2.0;
-  const noisePct = clamp(z * cal.noiseSigmaPct * (1.35 - consistency01 * 0.70) * clamp(1 - nD.composure * 0.35, 0.78, 1.25), -0.04, 0.055);
+  // Skill-gated non-DNF scrub / late-line mistake chance when pushing hard
+  let riskMistakePct = 0;
+  const mistakeProb = clamp(
+    riskAboveFloor * (0.68 - saveControl01 * 0.26) + riskExcess * riskExcess * 1.6,
+    0.01,
+    0.60
+  );
+  if (rand() < mistakeProb) {
+    const scrubSev = (0.45 + rand() * 0.75) * (1.38 - saveControl01 * 0.72);
+    riskMistakePct = clamp((0.0022 + riskAboveFloor * 0.014) * scrubSev, 0.0004, 0.012);
+  }
+
+  const noisePct = clamp(z * cal.noiseSigmaPct * (1.35 - consistency01 * 0.70) * riskNoiseMult * clamp(1 - nD.composure * 0.35, 0.78, 1.25), -0.04, 0.055);
 
   const totalMult =
     1.0 +
@@ -675,6 +713,7 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
     bigStagePct +
     familiaritySpeedupPct +
     riskSpeedupPct +
+    riskMistakePct +
     noisePct;
 
   const timeSec = r2(Math.max(12.0, ctx.baseTimeSec * totalMult));
@@ -998,7 +1037,8 @@ export function solveMacroRace({
         if (effortId === 'skip') continue;
 
         const effortSpec = DH_TRAINING_EFFORTS[effortId] || DH_TRAINING_EFFORTS.test_gear;
-        const sim = simSingleFast(comp, tCtx, comp.bibNumber, effortSpec.tactics.riskLevel, comp.dhFamiliarityBonus, rand);
+        const bibRand = makeRand(`${seed}:dh:t${sNum}:${comp.athleteId}:macro`);
+        const sim = simSingleFast(comp, tCtx, comp.bibNumber, effortSpec.tactics.riskLevel, comp.dhFamiliarityBonus, bibRand);
         if (mutateAthletes && sim.status === 'DNF' && sim.injury) {
           applyMacroCrashMutation(comp.athlete, sim.injury, 'DH', true);
           if (sim.injury.injured) comp.injuredOut = true;
@@ -1122,7 +1162,8 @@ export function solveMacroRace({
       continue;
     }
 
-    const sim = simSingleFast(comp, r1Ctx, comp.bibNumber, null, isDh ? comp.dhFamiliarityBonus : 0, rand);
+    const bibRand = makeRand(`${seed}:r1:${comp.athleteId}:macro`);
+    const sim = simSingleFast(comp, r1Ctx, comp.bibNumber, null, isDh ? comp.dhFamiliarityBonus : 0, bibRand);
     if (mutateAthletes && sim.status === 'DNF' && sim.injury) {
       applyMacroCrashMutation(comp.athlete, sim.injury, d, false);
       if (sim.injury.injured) comp.injuredOut = true;
@@ -1210,7 +1251,8 @@ export function solveMacroRace({
     for (let i = 0; i < qList.length; i++) {
       const q = qList[i];
       const comp = compById[q.athleteId];
-      const sim = simSingleFast(comp, r2Ctx, q.run2StartOrder, null, 0, rand);
+      const bibRand = makeRand(`${seed}:r2:${comp.athleteId}:macro`);
+      const sim = simSingleFast(comp, r2Ctx, q.run2StartOrder, null, 0, bibRand);
       if (mutateAthletes && sim.status === 'DNF' && sim.injury) {
         applyMacroCrashMutation(comp.athlete, sim.injury, d, false);
         if (sim.injury.injured) comp.injuredOut = true;
