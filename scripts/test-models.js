@@ -32,6 +32,8 @@ import {
   evolveWeatherToRun2,
   formatNatureLabel,
   generateAiAthlete,
+  generateRookie,
+  generateRookieClass,
   generateRaceWeather,
   getAgingCurvePhase,
   getNatureModifiers,
@@ -601,5 +603,32 @@ console.table([
     delta: `${(glassDays / Math.max(1, ironDays)).toFixed(1)}x rehab burden`,
   },
 ]);
+
+// 6. Dedicated Junior Intake Generator (generateRookie / generateRookieClass)
+{
+  const r1 = generateRookie({ seed: 'test-rookie-det', gender: 'W', seasonYear: 2027 });
+  const r2 = generateRookie({ seed: 'test-rookie-det', gender: 'W', seasonYear: 2027 });
+  assert.deepEqual(r1, r2, 'generateRookie must be deterministic');
+  assert.equal(r1.tier, 'entry');
+  assert.equal(r1.bioSource, 'generated_rookie');
+  assert.ok(r1.age >= 15 && r1.age <= 18);
+  assert.ok(r1.intrinsic.currentHeightM < r1.intrinsic.adultHeightM, 'teen rookie must still be growing');
+
+  const batch = generateRookieClass({ seed: 'test-rookie-batch', count: 40, seasonYear: 2027 });
+  assert.equal(batch.length, 40);
+  for (const r of batch) {
+    const chk = validateAthlete(r);
+    assert.equal(chk.valid, true, `Rookie ${r.id} invalid: ${chk.errors.join('; ')}`);
+    const ceils = computeExtrinsicCeilings(r.intrinsic, r.gender);
+    for (const [k, v] of Object.entries(r.extrinsic)) {
+      if (k === 'massKg' || k === 'disciplineCraft') continue;
+      assert.ok(v <= ceils[k], `Rookie ceiling violation on ${k}: ${v} > ${ceils[k]}`);
+    }
+    for (const [ck, cv] of Object.entries(r.extrinsic.disciplineCraft)) {
+      assert.ok(cv <= ceils.disciplineCraft[ck], `Rookie craft ceiling violation on ${ck}`);
+    }
+  }
+  console.log('[PASS] generateRookie() & generateRookieClass() determinism, growth & AI ceilings verified.');
+}
 
 console.log('\nALL ATHLETE v2.0 + PHYSICS INTEGRATION CHECKS PASSED.');

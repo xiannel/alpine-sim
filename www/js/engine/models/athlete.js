@@ -1248,6 +1248,517 @@ export function generateAiAthlete({
   };
 }
 
+// --- Dedicated Junior Intake Generator (Step 4B / Step 5-Ready) ---
+
+const ROOKIE_NATION_WEIGHTS = Object.freeze([
+  ['AUT', 14], ['SUI', 13], ['ITA', 12], ['FRA', 11], ['USA', 10],
+  ['NOR', 8],  ['GER', 7],  ['CAN', 6],  ['SWE', 5],  ['SLO', 4],
+  ['JPN', 3],  ['FIN', 2],  ['CZE', 2],  ['CRO', 2],  ['POL', 2],
+  ['GBR', 1.5], ['SVK', 1.5], ['ESP', 1], ['AND', 1], ['NZL', 1],
+  ['AUS', 1],  ['BUL', 1],
+]);
+
+const ROOKIE_NATION_TOTAL_W = ROOKIE_NATION_WEIGHTS.reduce((acc, [, w]) => acc + w, 0);
+const ROOKIE_BIG_NATIONS = new Set(['AUT', 'SUI', 'NOR', 'ITA', 'FRA', 'USA', 'GER', 'SWE', 'CAN']);
+
+const ROOKIE_NAME_POOLS = Object.freeze({
+  dach: Object.freeze({
+    M: ['Lukas', 'Fabian', 'Tobias', 'Florian', 'Moritz', 'Simon', 'Jonas', 'Kilian', 'Valentin', 'Jakob', 'Philipp', 'Maximilian', 'Niklas', 'Elias', 'Paul', 'Matthias', 'Sebastian', 'David', 'Christoph', 'Stefan'],
+    W: ['Lena', 'Lara', 'Katharina', 'Hannah', 'Anna', 'Leonie', 'Elena', 'Sophia', 'Sarah', 'Laura', 'Marie', 'Lisa', 'Julia', 'Nina', 'Celine', 'Alina', 'Theresa', 'Magdalena', 'Selina', 'Viktoria'],
+    L: ['Gruber', 'Hofer', 'Steiner', 'Bauer', 'Moser', 'Wagner', 'Pichler', 'Mayer', 'Huber', 'Winkler', 'Brunner', 'Keller', 'Suter', 'Vogt', 'Baumann', 'Frei', 'Schmid', 'Weber', 'Egger', 'Berger', 'Zeller', 'Gasser', 'Kaufmann', 'Auer', 'Hauser'],
+  }),
+  nordic: Object.freeze({
+    M: ['Henrik', 'Atle', 'Sander', 'Kasper', 'Oskar', 'Emil', 'Filip', 'Mikkel', 'Tobias', 'Aksel', 'Isak', 'Noah', 'Viktor', 'Eirik', 'Hakon', 'Ludvig', 'Gustav', 'Elias', 'Anton', 'Marius'],
+    W: ['Astrid', 'Maja', 'Ingrid', 'Nora', 'Thea', 'Linnea', 'Freja', 'Alma', 'Ebba', 'Klara', 'Hanna', 'Sara', 'Kajsa', 'Emilie', 'Sofie', 'Ella', 'Aino', 'Venla', 'Ida', 'Moa'],
+    L: ['Solberg', 'Haugan', 'Bakken', 'Dahl', 'Lund', 'Berg', 'Lindholm', 'Nystrom', 'Holm', 'Svensson', 'Johansson', 'Karlsen', 'Eriksen', 'Nilsen', 'Olsen', 'Korhonen', 'Makinen', 'Virtanen', 'Laine', 'Sandvik'],
+  }),
+  italian: Object.freeze({
+    M: ['Matteo', 'Lorenzo', 'Alessandro', 'Luca', 'Federico', 'Davide', 'Andrea', 'Marco', 'Tommaso', 'Nicolo', 'Pietro', 'Filippo', 'Edoardo', 'Giacomo', 'Simone', 'Riccardo'],
+    W: ['Sofia', 'Giulia', 'Chiara', 'Martina', 'Giorgia', 'Elena', 'Federica', 'Beatrice', 'Alessia', 'Camilla', 'Vittoria', 'Carlotta', 'Marta', 'Francesca', 'Emma', 'Greta'],
+    L: ['Rossi', 'Ferrari', 'Bianchi', 'Conti', 'Moretti', 'De Luca', 'Rinaldi', 'Lombardi', 'Fontana', 'Galli', 'Marchetti', 'Cattaneo', 'Bernardi', 'Riva', 'Bellini', 'Colombo'],
+  }),
+  french: Object.freeze({
+    M: ['Clement', 'Lucas', 'Hugo', 'Leo', 'Gabriel', 'Raphael', 'Arthur', 'Louis', 'Jules', 'Nathan', 'Theo', 'Baptiste', 'Maxime', 'Romain', 'Adrien', 'Bastien'],
+    W: ['Camille', 'Chloe', 'Manon', 'Ines', 'Lea', 'Clara', 'Jade', 'Louise', 'Alice', 'Juliette', 'Margaux', 'Pauline', 'Oceane', 'Romane', 'Lucie', 'Zoe'],
+    L: ['Moreau', 'Laurent', 'Lefevre', 'Roux', 'Fournier', 'Girard', 'Mercier', 'Blanc', 'Garnier', 'Faure', 'Chevalier', 'Perrin', 'Marchand', 'Gauthier', 'Dumont', 'Vidal'],
+  }),
+  anglo: Object.freeze({
+    M: ['Liam', 'Noah', 'Ethan', 'Owen', 'Caleb', 'Wyatt', 'Jack', 'Henry', 'Cole', 'Sawyer', 'Bode', 'River', 'Hunter', 'Cameron', 'Dylan', 'Logan'],
+    W: ['Emma', 'Olivia', 'Avery', 'Harper', 'Riley', 'Mackenzie', 'Chloe', 'Madison', 'Lauren', 'Hannah', 'Grace', 'Peyton', 'Claire', 'Sydney', 'Zoe', 'Paige'],
+    L: ['Miller', 'Anderson', 'Taylor', 'Bennett', 'Campbell', 'Walker', 'Morgan', 'Brooks', 'Hayes', 'Foster', 'Sullivan', 'Cooper', 'Reed', 'Parker', 'Kelly', 'Fraser'],
+  }),
+  slavic: Object.freeze({
+    M: ['Luka', 'Jan', 'Filip', 'Jakub', 'Matej', 'Zan', 'Rok', 'Matic', 'Tomas', 'Adam', 'Kacper', 'Piotr', 'Ivan', 'Marko', 'Martin', 'Dominik'],
+    W: ['Nika', 'Ema', 'Lana', 'Zala', 'Eva', 'Klara', 'Tereza', 'Adela', 'Petra', 'Zuzana', 'Maja', 'Zofia', 'Hanna', 'Nina', 'Ana', 'Sara'],
+    L: ['Novak', 'Kovac', 'Horvat', 'Kralj', 'Vidmar', 'Zupan', 'Dvorak', 'Svoboda', 'Prochazka', 'Kowalski', 'Wisniewski', 'Babic', 'Vukovic', 'Kolar', 'Marek', 'Polak'],
+  }),
+  japanese: Object.freeze({
+    M: ['Haruto', 'Ren', 'Yuto', 'Sota', 'Riku', 'Kaito', 'Yuki', 'Takumi', 'Daiki', 'Shota', 'Kenta', 'Ryota'],
+    W: ['Yui', 'Hina', 'Aoi', 'Sakura', 'Mei', 'Rin', 'Mio', 'Yuna', 'Haruka', 'Kana', 'Saki', 'Ayaka'],
+    L: ['Sato', 'Suzuki', 'Takahashi', 'Tanaka', 'Watanabe', 'Ito', 'Yamamoto', 'Nakamura', 'Kobayashi', 'Kato', 'Yoshida', 'Sasaki'],
+  }),
+  iberian: Object.freeze({
+    M: ['Marc', 'Alex', 'Pol', 'Hugo', 'Daniel', 'Mateo', 'Lucas', 'Adrian', 'Iker', 'Joan'],
+    W: ['Lucia', 'Sofia', 'Martina', 'Paula', 'Julia', 'Carla', 'Alba', 'Laia', 'Noa', 'Emma'],
+    L: ['Garcia', 'Martinez', 'Lopez', 'Sanchez', 'Torres', 'Vidal', 'Serra', 'Soler', 'Roca', 'Navarro'],
+  }),
+});
+
+const NATION_TO_POOL = Object.freeze({
+  AUT: 'dach', SUI: 'dach', GER: 'dach',
+  NOR: 'nordic', SWE: 'nordic', FIN: 'nordic',
+  ITA: 'italian',
+  FRA: 'french',
+  USA: 'anglo', CAN: 'anglo', GBR: 'anglo', NZL: 'anglo', AUS: 'anglo',
+  SLO: 'slavic', CRO: 'slavic', CZE: 'slavic', SVK: 'slavic', POL: 'slavic', BUL: 'slavic',
+  JPN: 'japanese',
+  ESP: 'iberian', AND: 'iberian',
+});
+
+const ROOKIE_BIAS_WEIGHTS = Object.freeze([
+  ['tech', 0.26],
+  ['gs', 0.20],
+  ['sl', 0.18],
+  ['all_round', 0.18],
+  ['sg', 0.07],
+  ['speed', 0.07],
+  ['dh', 0.04],
+]);
+
+export const ROOKIE_POTENTIAL_TIERS = Object.freeze([
+  'ordinary',
+  'solid',
+  'blue_chip',
+  'generational',
+]);
+
+const ROOKIE_POTENTIAL_SPECS = Object.freeze({
+  ordinary: Object.freeze({
+    weight: 0.68,
+    genMin: 56,
+    genMax: 68,
+    paceMean: 55.2,
+    paceSd: 3.1,
+    trainBonus: 0,
+    dnaBonus: 0,
+    t3Rate: 0.008,
+  }),
+  solid: Object.freeze({
+    weight: 0.22,
+    genMin: 68,
+    genMax: 79,
+    paceMean: 58.2,
+    paceSd: 2.8,
+    trainBonus: 3,
+    dnaBonus: 3,
+    t3Rate: 0.018,
+  }),
+  blue_chip: Object.freeze({
+    weight: 0.085,
+    genMin: 79,
+    genMax: 88,
+    paceMean: 60.8,
+    paceSd: 2.4,
+    trainBonus: 6,
+    dnaBonus: 6,
+    t3Rate: 0.04,
+  }),
+  generational: Object.freeze({
+    weight: 0.015,
+    genMin: 88,
+    genMax: 96,
+    paceMean: 63.0,
+    paceSd: 2.0,
+    trainBonus: 9,
+    dnaBonus: 9,
+    t3Rate: 0.08,
+  }),
+});
+
+function pickWeighted(entries, rng) {
+  let total = 0;
+  for (let i = 0; i < entries.length; i += 1) total += entries[i][1];
+  let r = rng.next() * total;
+  for (let i = 0; i < entries.length; i += 1) {
+    r -= entries[i][1];
+    if (r <= 0) return entries[i][0];
+  }
+  return entries[entries.length - 1][0];
+}
+
+/**
+ * Generates a single 15–17yo junior intake rookie tuned to match the real Oct 1, 2026
+ * Entry League cohort (~57.6 OVR, 45–66 range), with build-roster.js non-WC body/BMI
+ * guardrails, teen growth curve via computeCurrentHeight(), rare natureTier: 3, and
+ * a realistic hidden genetic upside tail (~1.5% generational phenoms).
+ *
+ * Pure "HOW" generator (no dependency on season loops or retirement calendars).
+ * Leaves legacy generateAiAthlete() untouched.
+ */
+export function generateRookie({
+  seed = 'rookie-seed-1',
+  gender = null,
+  nationality = null,
+  age = null,
+  birthYear = null,
+  seasonYear = 2027,
+  disciplineBias = null,
+  potentialTier = null,
+  name = null,
+  id = null,
+} = {}) {
+  const rng = makeRng(seed);
+  const g = gender === 'W' || gender === 'M' ? gender : rng.next() < 0.5 ? 'M' : 'W';
+
+  // 1. Age (15–17 fresh FIS intake) & Birth Date
+  let resolvedAge;
+  if (age != null) {
+    resolvedAge = clamp(Math.round(age), 15, 18);
+  } else if (birthYear != null) {
+    resolvedAge = clamp(Math.round(seasonYear - birthYear), 15, 18);
+  } else {
+    const aRoll = rng.next();
+    resolvedAge = aRoll < 0.50 ? 15 : aRoll < 0.85 ? 16 : 17;
+  }
+  const resolvedBirthYear = birthYear != null ? Math.round(birthYear) : seasonYear - resolvedAge;
+  const birthMonth = String(rng.int(1, 12)).padStart(2, '0');
+  const birthDay = String(rng.int(1, 28)).padStart(2, '0');
+  const birthDate = `${resolvedBirthYear}-${birthMonth}-${birthDay}`;
+
+  // 2. Nationality, Name & Discipline Bias
+  let resolvedNation = nationality;
+  if (!resolvedNation) {
+    let r = rng.next() * ROOKIE_NATION_TOTAL_W;
+    resolvedNation = 'AUT';
+    for (let i = 0; i < ROOKIE_NATION_WEIGHTS.length; i += 1) {
+      r -= ROOKIE_NATION_WEIGHTS[i][1];
+      if (r <= 0) {
+        resolvedNation = ROOKIE_NATION_WEIGHTS[i][0];
+        break;
+      }
+    }
+  }
+  const poolKey = NATION_TO_POOL[resolvedNation] || 'dach';
+  const namePool = ROOKIE_NAME_POOLS[poolKey];
+  const resolvedName = name || `${rng.pick(namePool[g])} ${rng.pick(namePool.L)}`;
+
+  const resolvedBias =
+    disciplineBias && DISCIPLINE_BIASES.includes(disciplineBias)
+      ? disciplineBias
+      : pickWeighted(ROOKIE_BIAS_WEIGHTS, rng);
+  const resolvedArchetype = BIAS_TO_ARCHETYPE[resolvedBias] || 'all_rounder';
+  const isSpeed = resolvedBias === 'dh' || resolvedBias === 'sg' || resolvedBias === 'speed';
+  const isTech = resolvedBias === 'sl' || resolvedBias === 'gs' || resolvedBias === 'tech';
+
+  // 3. Hidden Genetic Potential Tier (ordinary / solid / blue_chip / generational)
+  const resolvedPot =
+    potentialTier && ROOKIE_POTENTIAL_SPECS[potentialTier]
+      ? potentialTier
+      : pickWeighted(
+          ROOKIE_POTENTIAL_TIERS.map((k) => [k, ROOKIE_POTENTIAL_SPECS[k].weight]),
+          rng
+        );
+  const potSpec = ROOKIE_POTENTIAL_SPECS[resolvedPot];
+
+  // Starting current pace calibrated to Oct 1 Entry cohort (~57.6 avg, ~45–66 range)
+  const agePaceLift = (resolvedAge - 15) * 1.35;
+  const targetPace = clamp(
+    rng.gaussian(potSpec.paceMean + agePaceLift, potSpec.paceSd),
+    45,
+    66
+  );
+
+  // Genetic base sits strictly above targetPace so upside headroom is preserved
+  const geneticBase = clamp(
+    Math.max(targetPace + 7.5, rng.range(potSpec.genMin, potSpec.genMax)),
+    56,
+    97
+  );
+
+  // 4. Body, Frame & Mass (mirrors build-roster.js non-WC guardrails + teen growth curve)
+  const baseH = g === 'W' ? 1.69 : 1.81;
+  const hShift =
+    resolvedBias === 'dh'
+      ? +0.036
+      : resolvedBias === 'speed' || resolvedBias === 'sg'
+        ? +0.022
+        : resolvedBias === 'sl'
+          ? -0.020
+          : 0;
+  const adultHeightM = roundTo(
+    clamp(
+      rng.gaussian(baseH + hShift, 0.036),
+      g === 'W' ? 1.58 : 1.70,
+      g === 'W' ? 1.80 : 1.93
+    ),
+    3
+  );
+  const currentHeightM = computeCurrentHeight(adultHeightM, resolvedAge, g);
+
+  const fRaw = rng.next();
+  let skeletalFrame;
+  if (isTech) {
+    const compactCut = resolvedBias === 'sl' ? 0.48 : 0.34;
+    const heavyCut = g === 'W' ? 1.01 : 0.98;
+    skeletalFrame = fRaw < compactCut ? 'compact' : fRaw >= heavyCut ? 'heavy' : 'medium';
+  } else if (isSpeed) {
+    const compactCut = g === 'W' ? 0.16 : 0.10;
+    const heavyCut = g === 'W' ? 0.88 : 0.72;
+    skeletalFrame = fRaw < compactCut ? 'compact' : fRaw >= heavyCut ? 'heavy' : 'medium';
+  } else {
+    const heavyCut = g === 'W' ? 0.94 : 0.85;
+    skeletalFrame = fRaw < 0.28 ? 'compact' : fRaw >= heavyCut ? 'heavy' : 'medium';
+  }
+
+  const massBounds = getHealthyMassBounds(currentHeightM, skeletalFrame, g);
+  const massBias =
+    resolvedBias === 'dh'
+      ? 0.66
+      : resolvedBias === 'speed' || resolvedBias === 'sg'
+        ? 0.58
+        : resolvedBias === 'sl'
+          ? 0.42
+          : resolvedBias === 'tech'
+            ? 0.46
+            : 0.50;
+  const massFactor = clamp(
+    massBias + rng.gaussian(0, 0.10),
+    0.24,
+    skeletalFrame === 'heavy' ? (g === 'W' ? 0.42 : 0.54) : 0.78
+  );
+  const massKg = roundTo(
+    clamp(
+      massBounds.minKg + (massBounds.maxKg - massBounds.minKg) * massFactor,
+      massBounds.minKg,
+      massBounds.maxKg
+    ),
+    1
+  );
+
+  // 5. Alpine Nature + Tier & Aging Curve
+  const nature = rng.next() < 0.14 ? 'composed' : rng.pick(ALPINE_NATURES);
+  const tRoll = rng.next();
+  const natureTier =
+    nature === 'composed'
+      ? 1
+      : tRoll < 0.62
+        ? 1
+        : tRoll < 1.0 - potSpec.t3Rate
+          ? 2
+          : 3;
+  const nMods = getNatureModifiers(nature, natureTier);
+
+  const curveRoll = rng.next();
+  const agingCurve =
+    curveRoll < 0.18 ? 'early_bloomer' : curveRoll < 0.88 ? 'normal' : 'late_bloomer';
+
+  // 6. Intrinsic Genetics & Career DNA
+  const fiberCenter =
+    resolvedBias === 'sl'
+      ? 74
+      : resolvedBias === 'gs' || resolvedBias === 'tech'
+        ? 63
+        : resolvedBias === 'sg'
+          ? 54
+          : resolvedBias === 'dh' || resolvedBias === 'speed'
+            ? 49
+            : 58;
+  const fiberBias = clampPct(clamp(rng.gaussian(fiberCenter + 2, 7.5), 32, 90));
+
+  const speedBonus = isSpeed ? +6 : isTech ? -4 : 0;
+  const techBonus = isTech ? +6 : isSpeed ? -3 : 0;
+  const multiBonus = resolvedBias === 'all_round' ? +3.5 : 0;
+  const dnaCap = resolvedPot === 'generational' ? 98 : resolvedPot === 'blue_chip' ? 95 : 90;
+  const dnaFloor = 50;
+  const persBase = geneticBase * 0.45 + 68 * 0.55 + potSpec.dnaBonus * 0.4;
+
+  const intrinsic = {
+    adultHeightM,
+    currentHeightM,
+    skeletalFrame,
+    fiberBias,
+    aerobicCeiling: clampRating(geneticBase + (isSpeed || resolvedBias === 'all_round' ? +3 : 0) + nMods.deltas.drive * 28 + rng.gaussian(0, 4.2)),
+    reflexProprioception: clampRating(geneticBase + techBonus * 0.7 + multiBonus * 0.5 + rng.gaussian(0, 4.0)),
+    structuralResilience: clampRating(clamp(68 + (targetPace - 50) * 0.25 + (isSpeed ? +3 : 0) + potSpec.dnaBonus * 0.4 + rng.gaussian(0, 6.5), 54, dnaCap)),
+    speedNerve: clampRating(geneticBase + speedBonus + nMods.deltas.nerve * 45 + rng.gaussian(0, 5.2)),
+    riskAppetite: clampRating(clamp(58 + (isSpeed ? +5 : 0) + nMods.deltas.attack * 55 - nMods.deltas.composure * 15 + rng.gaussian(0, 7.5), 44, 88)),
+    trainability: clampRating(geneticBase + potSpec.trainBonus + multiBonus + nMods.deltas.drive * 20 + rng.gaussian(0, 4.5)),
+    nature,
+    natureTier,
+    careerDna: {
+      workEthic: clampRating(clamp(persBase + nMods.deltas.drive * 42 + rng.gaussian(0, 6.0), dnaFloor, dnaCap)),
+      bigStageNerve: clampRating(clamp(persBase - 2 + (nMods.deltas.nerve + nMods.deltas.composure) * 28 + rng.gaussian(0, 6.5), dnaFloor, dnaCap)),
+      mentalResilience: clampRating(clamp(persBase + nMods.deltas.composure * 34 + rng.gaussian(0, 6.0), dnaFloor, dnaCap)),
+      ambition: clampRating(clamp(persBase + 4 + rng.gaussian(0, 6.5), dnaFloor, dnaCap)),
+    },
+    agingCurve,
+  };
+
+  // 7. Extrinsic Skills (bounded strictly below genetic ceilings; raw racecraft, lively quickness)
+  const ceilings = computeExtrinsicCeilings(intrinsic, g);
+  const shiftMap = BIAS_EXTRINSIC_SHIFT[resolvedBias] || {};
+
+  // Zero-sum paired flavor so rookies with the same OVR ski distinctly on snow
+  const zIceVsSlush = clamp(rng.gaussian(0, 5.0), -8, 8);
+  const zCarveVsGlide = clamp(rng.gaussian(0, 3.8), -6.5, 6.5);
+  const zIqVsQuick = clamp(rng.gaussian(0, 3.6), -6, 6);
+  const zRutFlavor = clamp(rng.gaussian(0, 4.2), -7, 7);
+
+  const bounded = (key, rawVal) => clampRating(Math.min(ceilings[key], Math.max(18, rawVal)));
+
+  const extrinsic = {
+    massKg,
+    legStrength: bounded('legStrength', targetPace * 0.96 + (shiftMap.legStrength || 0) * 0.45 + rng.gaussian(0, 2.6)),
+    coreStability: bounded('coreStability', targetPace * 0.96 + (shiftMap.coreStability || 0) * 0.45 + rng.gaussian(0, 2.5)),
+    stamina: bounded('stamina', targetPace * 0.95 + (shiftMap.stamina || 0) * 0.45 + rng.gaussian(0, 2.6)),
+
+    carvingEdgeFeel: bounded('carvingEdgeFeel', targetPace * 1.00 + (shiftMap.carvingEdgeFeel || 0) * 0.55 + zCarveVsGlide * 0.5 + rng.gaussian(0, 2.4)),
+    glidingAero: bounded('glidingAero', targetPace * 0.96 + (shiftMap.glidingAero || 0) * 0.55 - zCarveVsGlide * 0.5 + rng.gaussian(0, 2.4)),
+    quickFeetRhythm: bounded('quickFeetRhythm', targetPace * 1.01 + (shiftMap.quickFeetRhythm || 0) * 0.55 - zIqVsQuick * 0.5 + rng.gaussian(0, 2.5)),
+    jumpTerrainTech: bounded('jumpTerrainTech', targetPace * 0.94 + (shiftMap.jumpTerrainTech || 0) * 0.55 + rng.gaussian(0, 2.6)),
+    recoverySave: bounded('recoverySave', targetPace * 0.99 + (shiftMap.recoverySave || 0) * 0.50 + rng.gaussian(0, 2.6)),
+
+    iceGrip: bounded('iceGrip', targetPace * 0.96 + (shiftMap.iceGrip || 0) * 0.45 + zIceVsSlush * 0.65 + rng.gaussian(0, 2.4)),
+    softSlushFeel: bounded('softSlushFeel', targetPace * 0.96 + (shiftMap.softSlushFeel || 0) * 0.45 - zIceVsSlush * 0.65 + rng.gaussian(0, 2.4)),
+    rutRoughHandling: bounded('rutRoughHandling', targetPace * 0.95 + (shiftMap.rutRoughHandling || 0) * 0.45 + zRutFlavor * 0.5 + rng.gaussian(0, 2.5)),
+
+    // Teens start slightly rawer in racecraft/consistency than vets
+    courseLineIQ: bounded('courseLineIQ', targetPace * 0.92 + (shiftMap.courseLineIQ || 0) * 0.40 + zIqVsQuick * 0.5 + rng.gaussian(0, 2.5)),
+    raceComposure: bounded('raceComposure', targetPace * 0.91 + nMods.deltas.composure * 24 + rng.gaussian(0, 2.7)),
+    consistency: bounded('consistency', targetPace * 0.90 + nMods.deltas.composure * 18 - nMods.deltas.attack * 10 + rng.gaussian(0, 2.8)),
+    disciplineCraft: {},
+  };
+
+  const craftMults = BIAS_CRAFT_TARGET[resolvedBias] || BIAS_CRAFT_TARGET.all_round;
+  for (const ck of DISCIPLINE_CRAFT_KEYS) {
+    const cCeil = ceilings.disciplineCraft[ck];
+    const mult = craftMults[ck] ?? 0.4;
+    // Primary/secondary disciplines track targetPace; unraced disciplines get 18–26 floor
+    const rawCraft =
+      mult >= 0.72
+        ? targetPace * (0.92 + (mult - 0.72) * 0.35) + rng.gaussian(0, 2.2)
+        : mult >= 0.45
+          ? targetPace * (0.68 + (mult - 0.45) * 0.75) + rng.gaussian(0, 2.6)
+          : rng.range(18, 26);
+    extrinsic.disciplineCraft[ck] = clampCraft(Math.min(cCeil, Math.max(18, rawCraft)));
+  }
+
+  // 8. FIS Entry Points, Finances & Fresh Health
+  const makeRookieFisPts = (disc) => {
+    const mult = craftMults[disc.toLowerCase()] ?? 0.4;
+    if (mult < 0.42) return 990.0;
+    const basePts = clamp(188 - (targetPace - 45) * 3.6 + rng.gaussian(0, 14), 88, 245);
+    const penalty = mult >= 0.85 ? 0 : (1.0 - mult) * rng.range(45, 115);
+    return roundTo(clamp(basePts + penalty, 85, 990), 2);
+  };
+
+  const isBigNat = ROOKIE_BIG_NATIONS.has(resolvedNation);
+  const hasClubBacking = isBigNat && (resolvedPot === 'blue_chip' || resolvedPot === 'generational');
+  const fundingTier = hasClubBacking ? 'club_support' : 'self_funded';
+  const skiTechTier = hasClubBacking ? 'club_tech' : 'self_tuned';
+
+  const hashNum = Math.floor(stableUnitHash(`rookie:${seasonYear}:${seed}:${resolvedName}`) * 1e7);
+  const resolvedId = id || `rookie_${seasonYear}_${String(hashNum).padStart(7, '0')}`;
+  const fisCode = `9${String(100000 + (hashNum % 899999))}`;
+
+  return {
+    schemaVersion: ATHLETE_SCHEMA_VERSION,
+    id: resolvedId,
+    name: resolvedName,
+    gender: g,
+    nationality: resolvedNation,
+    club: null,
+    birthDate,
+    age: resolvedAge,
+    isPlayer: false,
+    tier: 'entry',
+    disciplineBias: resolvedBias,
+    archetype: resolvedArchetype,
+    bioSource: 'generated_rookie',
+    intrinsic,
+    extrinsic,
+    condition: {
+      acuteFatigue: roundTo(rng.range(3, 10), 1),
+      chronicLoad: roundTo(rng.range(12, 28), 1),
+      sharpness: roundTo(rng.range(52, 70), 1),
+      form: roundTo(rng.range(46, 58), 1),
+      morale: roundTo(rng.range(58, 78), 1),
+      crashYips: 0,
+    },
+    health: {
+      wear: {
+        knees: clampPct(100 - rng.range(0, 3.0)),
+        back: clampPct(100 - rng.range(0, 2.5)),
+        upperBody: clampPct(100 - rng.range(0, 2.0)),
+        head: clampPct(100 - rng.range(0, 1.0)),
+      },
+      injury: {
+        active: null,
+        bodyPart: null,
+        severity: null,
+        recoveryDays: 0,
+        history: [],
+      },
+      retired: false,
+      retirementReason: null,
+    },
+    finances: {
+      balanceEur: Math.round(hasClubBacking ? rng.range(4500, 14000) : rng.range(2200, 11000)),
+      monthlyExpenseEur: 1700,
+      fundingTier,
+      sponsors: [],
+    },
+    fis: {
+      fisCode,
+      points: {
+        DH: makeRookieFisPts('DH'),
+        SG: makeRookieFisPts('SG'),
+        GS: makeRookieFisPts('GS'),
+        SL: makeRookieFisPts('SL'),
+      },
+      wcslPoints: { DH: 0, SG: 0, GS: 0, SL: 0 },
+      wcPoints: { DH: 0, SG: 0, GS: 0, SL: 0, overall: 0 },
+      cocPoints: { DH: 0, SG: 0, GS: 0, SL: 0, overall: 0 },
+      careerStarts: rng.int(0, resolvedAge === 15 ? 3 : 10),
+      careerWins: 0,
+      careerPodiums: 0,
+      careerDnfs: rng.int(0, 3),
+    },
+    equipmentSlots: {
+      quiverIds: [],
+      activeByDiscipline: { DH: null, SG: null, GS: null, SL: null },
+      skiTechTier,
+    },
+    scoutingIntel: createInitialScoutingIntel({ isPlayer: false, tier: 'entry' }),
+  };
+}
+
+/**
+ * Convenience batch helper: generates a deterministic cohort of junior intake rookies.
+ * Pure headless helper ready for Step 5's off-season intake loop.
+ */
+export function generateRookieClass({
+  seed = 'rookie-class-2027',
+  count = 60,
+  seasonYear = 2027,
+  gender = null,
+  nationality = null,
+} = {}) {
+  const out = [];
+  for (let i = 0; i < count; i += 1) {
+    const g = gender || (i % 2 === 0 ? 'M' : 'W');
+    out.push(
+      generateRookie({
+        seed: `${seed}:idx_${i}`,
+        gender: g,
+        nationality,
+        seasonYear,
+      })
+    );
+  }
+  return out;
+}
+
 // --- Unrestricted Player Builder ---
 
 /**
