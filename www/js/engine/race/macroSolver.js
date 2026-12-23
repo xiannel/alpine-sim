@@ -8,10 +8,14 @@
 import { createRng } from '../physics/prng.js';
 import { getNatureModifiers } from '../models/athlete.js';
 import { evaluatePostRunInjury } from '../models/skierAdapter.js';
+import { SETTER_PROFILES } from '../physics/courseGenerator.js';
 import {
   GEAR_TIER_SPECS,
   FLUORO_FREE_WAX_CATALOG,
   computeWaxMatch,
+  createStarterQuiver,
+  applyRunWear,
+  tuneSki,
 } from '../models/equipment.js';
 import {
   generateRaceWeather,
@@ -106,7 +110,7 @@ const GEAR_TIME_PENALTY = Object.freeze({
   used_club: 0.034,
 });
 
-const SETTER_KEYS = ['classic', 'fast', 'turny', 'rhythmic_trap'];
+const SETTER_KEYS = Object.keys(SETTER_PROFILES);
 const WAX_BY_ID = new Map(FLUORO_FREE_WAX_CATALOG.map((w) => [w.id, w]));
 const courseGeometryCache = new Map();
 
@@ -128,8 +132,8 @@ function makeRand(seed) {
 }
 
 function getCourseGeometry(venueJson, courseId, reserveStartS = 0) {
-  const cut = reserveStartS > 0 ? Math.round(reserveStartS) : 0;
-  const key = `${venueJson?.id || 'v'}:${courseId}:${cut}`;
+  const rawCut = Number.isFinite(reserveStartS) && reserveStartS > 10 ? Math.round(reserveStartS) : 0;
+  const key = `${venueJson?.id || 'v'}:${courseId}:${rawCut}`;
   const cached = courseGeometryCache.get(key);
   if (cached) return cached;
 
@@ -138,7 +142,8 @@ function getCourseGeometry(venueJson, courseId, reserveStartS = 0) {
 
   const wps = course.waypoints || [];
   const totalS = wps.length > 0 ? wps[wps.length - 1].s : 1500;
-  const effectiveCut = Math.min(cut, Math.floor(totalS * 0.45));
+  const clampedCut = Math.min(rawCut, Math.floor(totalS * 0.45));
+  const effectiveCut = clampedCut > 10 ? clampedCut : 0;
 
   let startElev = wps[0]?.elevationM ?? 1600;
   if (effectiveCut > 0 && wps.length >= 2) {
@@ -147,11 +152,13 @@ function getCourseGeometry(venueJson, courseId, reserveStartS = 0) {
     const w0 = wps[idx];
     const w1 = wps[idx + 1];
     const t = clamp((effectiveCut - w0.s) / Math.max(1e-6, w1.s - w0.s), 0, 1);
-    startElev = w0.elevationM + (w1.elevationM - w0.elevationM) * t;
+    startElev = r2(w0.elevationM + (w1.elevationM - w0.elevationM) * t);
+  } else {
+    startElev = r2(startElev);
   }
-  const finishElev = wps[wps.length - 1]?.elevationM ?? (startElev - 400);
-  const lengthM = Math.max(250, totalS - effectiveCut);
-  const dropM = Math.max(40, startElev - finishElev);
+  const finishElev = r2(wps[wps.length - 1]?.elevationM ?? (startElev - 400));
+  const lengthM = Math.max(250, r2(totalS - effectiveCut));
+  const dropM = Math.max(40, r2(startElev - finishElev));
   const avgGrade = clamp(dropM / lengthM, 0.12, 0.55);
 
   const sectors = (course.sectors || [])
@@ -173,10 +180,32 @@ function getCourseGeometry(venueJson, courseId, reserveStartS = 0) {
     defaultSurface: course.defaultSurface || 'hard_packed',
     sectors,
     terrainStub: {
-      venue: { id: venueJson.id, name: venueJson.name, baseAltitudeM: venueJson.baseAltitudeM ?? finishElev },
-      course: { id: course.id, name: course.name, defaultSurface: course.defaultSurface || 'hard_packed', disciplines: course.disciplines },
+      venue: {
+        id: venueJson.id,
+        name: venueJson.name,
+        country: venueJson.country,
+        climate: venueJson.climate,
+        baseAltitudeM: venueJson.baseAltitudeM ?? finishElev,
+      },
+      course: {
+        id: course.id,
+        name: course.name,
+        disciplines: course.disciplines,
+        gender: course.gender,
+        homologationTier: course.homologationTier,
+        lengthM,
+        startAltitudeM: startElev,
+        finishAltitudeM: finishElev,
+        verticalDropM: dropM,
+        defaultSurface: course.defaultSurface || 'hard_packed',
+        sectors: course.sectors || [],
+        features: course.features || [],
+      },
       totalLengthM: lengthM,
-      stations: [{ s: 0, elevationM: startElev }, { s: lengthM, elevationM: finishElev }],
+      stations: [
+        { s: 0, z: startElev, elevationM: startElev },
+        { s: lengthM, z: finishElev, elevationM: finishElev },
+      ],
     },
   };
   courseGeometryCache.set(key, geom);
@@ -185,15 +214,15 @@ function getCourseGeometry(venueJson, courseId, reserveStartS = 0) {
 
 function getGeometryFromTerrain(terrain, coursePlan) {
   const stations = terrain?.stations || [];
-  const lengthM = Math.max(
-    250,
-    coursePlan?.finishS ?? terrain?.totalLengthM ?? (stations.length ? stations[stations.length - 1].s : 1500)
+  const rawLen = terrain?.course?.lengthM ?? terrain?.totalLengthM ?? (stations.length ? stations[stations.length - 1].s : 1500);
+  const lengthM = Math.max(250, r2(rawLen));
+  const startElev = r2(stations.length ? (stations[0].elevationM ?? stations[0].z ?? 1600) : 1600);
+  const finishElev = r2(
+    stations.length
+      ? (stations[stations.length - 1].elevationM ?? stations[stations.length - 1].z ?? (startElev - 400))
+      : (startElev - 400)
   );
-  const startElev = stations.length ? (stations[0].elevationM ?? stations[0].z ?? 1600) : 1600;
-  const finishElev = stations.length
-    ? (stations[stations.length - 1].elevationM ?? stations[stations.length - 1].z ?? (startElev - 400))
-    : (startElev - 400);
-  const dropM = Math.max(40, startElev - finishElev);
+  const dropM = Math.max(40, r2(startElev - finishElev));
   const avgGrade = clamp(dropM / lengthM, 0.12, 0.55);
   const rawSectors = coursePlan?.sectors || terrain?.course?.sectors || [];
   const sectors = rawSectors
@@ -760,30 +789,82 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   };
 }
 
+function refreshCompEdge(comp) {
+  const edgeSharpness = comp.ski?.edgeSharpness ?? (GEAR_TIER_SPECS[comp.gearTier]?.edgeSharpnessCap ?? 0.92);
+  comp.edgeDeficit = Math.max(0, 0.92 - edgeSharpness);
+  comp.edgeDnfMult = 1.0 + Math.max(0, 0.85 - edgeSharpness) * 0.45;
+}
+
+function applyMacroPostRunState(comp, discipline, surface, isTraining, effortSpec, mutateAthletes) {
+  if (!mutateAthletes) return;
+  const athlete = comp.athlete;
+  const ski = comp.ski;
+
+  if (ski) {
+    const wearRuns = isTraining && effortSpec && effortSpec.wearMultiplier >= 1.1 ? 2 : 1;
+    for (let i = 0; i < wearRuns; i++) {
+      const updated = applyRunWear(ski, { surface, discipline });
+      if (updated && updated !== ski) Object.assign(ski, updated);
+    }
+    refreshCompEdge(comp);
+  }
+
+  const baseFatigue = isTraining
+    ? (effortSpec?.fatigueGain ?? 7.5)
+    : discipline === 'DH'
+      ? 12.0
+      : discipline === 'SG'
+        ? 9.5
+        : discipline === 'GS'
+          ? 8.5
+          : 7.5;
+  const staminaFactor = 1.15 - ((athlete?.extrinsic?.stamina ?? 65) / 100) * 0.35;
+  const fatigueDelta = r2(baseFatigue * staminaFactor);
+  if (athlete?.condition && typeof (athlete.condition.acuteFatigue ?? athlete.condition.fatigue) === 'number') {
+    const fk = typeof athlete.condition.acuteFatigue === 'number' ? 'acuteFatigue' : 'fatigue';
+    athlete.condition[fk] = r2(clamp(athlete.condition[fk] + fatigueDelta, 0, 100));
+    if (typeof athlete.condition.chronicLoad === 'number') {
+      athlete.condition.chronicLoad = r2(clamp(athlete.condition.chronicLoad + fatigueDelta * 0.35, 0, 100));
+    }
+  }
+}
+
 function inferMacroComp(entry, discipline, isPlayer, isDh) {
   const athlete = entry.athlete;
   const raw = entry.rawEntry;
-  const existingSki = raw?.ski || athlete?.equipmentSlots?.skis?.[discipline] || athlete?.quiver?.skis?.[discipline] || null;
-  const existingTech = raw?.skiTechTier || athlete?.equipmentSlots?.skiTechTier || athlete?.quiver?.skiTechTier || null;
-  const funding = athlete?.finances?.fundingTier;
+  let quiver = raw?.quiver || athlete?.quiver || null;
+  let existingSki = raw?.ski || quiver?.skis?.[discipline] || null;
+  let existingTech = raw?.skiTechTier || quiver?.skiTechTier || null;
+  if (!existingSki && athlete) {
+    quiver = createStarterQuiver(athlete);
+    existingSki = quiver?.skis?.[discipline] || null;
+    if (!existingTech) existingTech = quiver?.skiTechTier || null;
+  }
 
+  const funding = athlete?.finances?.fundingTier;
   let gearTier = existingSki?.tier;
   if (!gearTier) {
-    // Check athlete tier first so mid-nation WC stars (NZL/CRO/SVK) get wc_service_course skis
-    if (athlete?.tier === 'wc' || funding === 'national_a_team') {
-      gearTier = 'wc_service_course';
-    } else if (athlete?.tier === 'ec' || funding === 'national_b_team' || funding === 'national_c_team') {
-      gearTier = 'fis_race_stock';
-    } else if (athlete?.tier === 'fis' || funding === 'regional_squad') {
-      gearTier = 'retail_race';
-    } else {
-      gearTier = entry.fisPoints <= 12 ? 'wc_service_course' : entry.fisPoints <= 35 ? 'fis_race_stock' : 'retail_race';
-    }
+    gearTier =
+      funding === 'national_a_team'
+        ? 'wc_service_course'
+        : funding === 'national_b_team'
+          ? 'fis_race_stock'
+          : funding === 'regional_squad'
+            ? 'retail_race'
+            : entry.fisPoints <= 12
+              ? 'wc_service_course'
+              : entry.fisPoints <= 35
+                ? 'fis_race_stock'
+                : 'retail_race';
   }
   const skiTechTier = existingTech || (
-    gearTier === 'wc_service_course' ? 'dedicated_wc_serviceman' :
-    gearTier === 'fis_race_stock' ? 'national_pool_tech' :
-    gearTier === 'retail_race' ? 'club_tech' : 'self_tuned'
+    gearTier === 'wc_service_course'
+      ? 'dedicated_wc_serviceman'
+      : gearTier === 'fis_race_stock'
+        ? 'national_pool_tech'
+        : gearTier === 'retail_race'
+          ? 'club_tech'
+          : 'self_tuned'
   );
   const edgeSharpness = existingSki?.edgeSharpness ?? (GEAR_TIER_SPECS[gearTier]?.edgeSharpnessCap ?? 0.92);
 
@@ -795,6 +876,7 @@ function inferMacroComp(entry, discipline, isPlayer, isDh) {
     seedGroup: entry.seedGroup,
     fisPoints: entry.fisPoints,
     athlete,
+    ski: existingSki,
     isPlayer,
     skill01: computeDisciplineSkill01(athlete, discipline),
     natureDeltas: athlete?.intrinsic?.nature
@@ -809,7 +891,7 @@ function inferMacroComp(entry, discipline, isPlayer, isDh) {
     dhFamiliarityBonus: 0,
     dhEligible: !isDh,
     waxSpentEur: 0,
-    injuredOut: Boolean((athlete?.health?.injury?.active ?? athlete?.injury?.active)),
+    injuredOut: Boolean(athlete?.health?.injury?.active ?? athlete?.injury?.active),
   };
 }
 
@@ -830,6 +912,7 @@ export function evaluateMacroBibRun({
   waxId = null,
   skiTechTier = null,
   preRunTactics = null,
+  tacticsRisk = null,
   familiarityBonus = 0,
   raceConditions = null,
   raceContext = null,
@@ -860,7 +943,7 @@ export function evaluateMacroBibRun({
 
   const rand = makeRand(`${seed}:macro`);
   const effectiveStartOrder = runNumber === 2 ? runStartOrder : bibNumber;
-  const res = simSingleFast(comp, ctx, effectiveStartOrder, null, familiarityBonus, rand, {
+  const res = simSingleFast(comp, ctx, effectiveStartOrder, tacticsRisk, familiarityBonus, rand, {
     waxId,
     preRunTactics,
     runNumber,
@@ -874,6 +957,10 @@ export function evaluateMacroBibRun({
     timeSec: res.timeSec,
     splits: res.splits || [],
     dnf: res.dnf || null,
+    injury: res.injury || null,
+    waxId: res.waxId,
+    waxMatch: res.waxMatch,
+    waxCostEur: res.waxCostEur,
     telemetrySummary: res.telemetrySummary,
     weatherWindow: res.weatherWindow,
   };
@@ -968,6 +1055,14 @@ export function solveMacroRace({
   const isDh = d === 'DH';
   const rand = makeRand(`${seed}:macro:${tierId}:${d}`);
 
+  const pickSetter = (explicit, salt) => {
+    if (explicit) return explicit;
+    const r = makeRand(`${seed}:setter:${salt}`);
+    return SETTER_KEYS[Math.floor(r() * SETTER_KEYS.length)] || 'classic';
+  };
+  const r1Setter = pickSetter(setterProfileRun1, 'r1');
+  const r2Setter = isTwoRun ? pickSetter(setterProfileRun2, 'r2') : null;
+
   const baseGeom = getCourseGeometry(venueJson, courseId, 0);
   const effectivePrizeMult = prizeMultiplier ??
     (venueJson?.id === 'kitzbuehel' && tierId === 'WC' ? 2.0 : 1.0);
@@ -1025,23 +1120,39 @@ export function solveMacroRace({
       }
 
       const trainGeom = trainJury.reserveStartS > 0 ? getCourseGeometry(venueJson, courseId, trainJury.reserveStartS) : baseGeom;
-      const tCtx = buildRunContext(trainGeom, 'DH', trainJury.effectiveWeather, setterProfileRun1 || 'classic', false);
+      const tCtx = buildRunContext(trainGeom, 'DH', trainJury.effectiveWeather, r1Setter, false);
+      const effortKeys = Object.keys(DH_TRAINING_EFFORTS);
       let fastest = Infinity;
 
       for (let i = 0; i < n; i++) {
         const comp = comps[i];
         if (comp.injuredOut) continue;
-        const effortId = comp.isPlayer
-          ? (Array.isArray(playerDhTrainingEffort) ? (playerDhTrainingEffort[sNum - 1] ?? 'test_gear') : playerDhTrainingEffort)
-          : (sNum === 1 ? (rand() < 0.35 ? 'cruise_learn' : rand() < 0.8 ? 'test_gear' : 'push_lines') : (rand() < 0.25 ? 'skip' : 'test_gear'));
+        let effortId;
+        if (comp.isPlayer) {
+          effortId = Array.isArray(playerDhTrainingEffort) ? (playerDhTrainingEffort[sNum - 1] ?? 'test_gear') : playerDhTrainingEffort;
+        } else {
+          const effRand = makeRand(`${seed}:dh_train_${sNum}:effort:${comp.athleteId}`);
+          effortId = sNum === 1
+            ? (effRand() < 0.35 ? 'cruise_learn' : effRand() < 0.80 ? 'test_gear' : 'push_lines')
+            : (effRand() < 0.25 ? 'skip' : effortKeys[Math.floor(effRand() * effortKeys.length)]);
+        }
         if (effortId === 'skip') continue;
 
         const effortSpec = DH_TRAINING_EFFORTS[effortId] || DH_TRAINING_EFFORTS.test_gear;
-        const bibRand = makeRand(`${seed}:dh:t${sNum}:${comp.athleteId}:macro`);
-        const sim = simSingleFast(comp, tCtx, comp.bibNumber, effortSpec.tactics.riskLevel, comp.dhFamiliarityBonus, bibRand);
-        if (mutateAthletes && sim.status === 'DNF' && sim.injury) {
-          applyMacroCrashMutation(comp.athlete, sim.injury, 'DH', true);
-          if (sim.injury.injured) comp.injuredOut = true;
+        const bibRand = makeRand(`${seed}:dh_train_${sNum}:run:${comp.athleteId}:macro`);
+        const sim = simSingleFast(comp, tCtx, comp.bibNumber, effortSpec.tactics.riskLevel, comp.dhFamiliarityBonus, bibRand, {
+          runNumber: 1,
+          tier: tierId,
+        });
+        applyMacroPostRunState(comp, 'DH', trainJury.effectiveWeather.dominantSurface || 'hard_packed', true, effortSpec, mutateAthletes);
+        if (mutateAthletes && comp.ski) {
+          const tuned = tuneSki(comp.ski, comp.skiTechTier);
+          if (tuned && tuned !== comp.ski) Object.assign(comp.ski, tuned);
+          refreshCompEdge(comp);
+        }
+        if (sim.status === 'DNF' && sim.injury) {
+          if (mutateAthletes) applyMacroCrashMutation(comp.athlete, sim.injury, 'DH', true);
+          if (sim.injury.injured || (sim.injury.recoveryDays ?? 0) > 0) comp.injuredOut = true;
         }
         if (sim.status === 'FINISHED') {
           comp.dhTrainingCompleted += 1;
@@ -1135,7 +1246,7 @@ export function solveMacroRace({
     };
   }
 
-  const r1Setter = setterProfileRun1 || SETTER_KEYS[Math.floor(rand() * SETTER_KEYS.length)];
+  // r1Setter already resolved deterministically via pickSetter
   const r1Geom = juryRun1.reserveStartS > 0 ? getCourseGeometry(venueJson, courseId, juryRun1.reserveStartS) : baseGeom;
   const r1Ctx = buildRunContext(r1Geom, d, juryRun1.effectiveWeather, r1Setter, includeSplits);
   const run1Results = new Array(n);
@@ -1162,11 +1273,15 @@ export function solveMacroRace({
       continue;
     }
 
-    const bibRand = makeRand(`${seed}:r1:${comp.athleteId}:macro`);
-    const sim = simSingleFast(comp, r1Ctx, comp.bibNumber, null, isDh ? comp.dhFamiliarityBonus : 0, bibRand);
-    if (mutateAthletes && sim.status === 'DNF' && sim.injury) {
-      applyMacroCrashMutation(comp.athlete, sim.injury, d, false);
-      if (sim.injury.injured) comp.injuredOut = true;
+    const bibRand = makeRand(`${seed}:r1:run:${comp.athleteId}:macro`);
+    const sim = simSingleFast(comp, r1Ctx, comp.bibNumber, null, isDh ? comp.dhFamiliarityBonus : 0, bibRand, {
+      runNumber: 1,
+      tier: tierId,
+    });
+    applyMacroPostRunState(comp, d, juryRun1.effectiveWeather.dominantSurface || 'hard_packed', false, null, mutateAthletes);
+    if (sim.status === 'DNF' && sim.injury) {
+      if (mutateAthletes) applyMacroCrashMutation(comp.athlete, sim.injury, d, false);
+      if (sim.injury.injured || (sim.injury.recoveryDays ?? 0) > 0) comp.injuredOut = true;
     }
     comp.waxSpentEur += sim.waxCostEur;
     run1Results[i] = {
@@ -1243,7 +1358,7 @@ export function solveMacroRace({
 
     reserveStartRun2S = Math.max(juryRun1.reserveStartS, juryRun2.reserveStartS);
     const r2Geom = reserveStartRun2S > 0 ? getCourseGeometry(venueJson, courseId, reserveStartRun2S) : baseGeom;
-    const r2Setter = setterProfileRun2 || SETTER_KEYS[Math.floor(rand() * SETTER_KEYS.length)];
+    // r2Setter already resolved deterministically via pickSetter
     const r2Ctx = buildRunContext(r2Geom, d, juryRun2.effectiveWeather, r2Setter, includeSplits);
 
     const r2ById = Object.create(null);
@@ -1251,11 +1366,21 @@ export function solveMacroRace({
     for (let i = 0; i < qList.length; i++) {
       const q = qList[i];
       const comp = compById[q.athleteId];
-      const bibRand = makeRand(`${seed}:r2:${comp.athleteId}:macro`);
-      const sim = simSingleFast(comp, r2Ctx, q.run2StartOrder, null, 0, bibRand);
-      if (mutateAthletes && sim.status === 'DNF' && sim.injury) {
-        applyMacroCrashMutation(comp.athlete, sim.injury, d, false);
-        if (sim.injury.injured) comp.injuredOut = true;
+      if (mutateAthletes && comp.ski && comp.skiTechTier !== 'self_tuned') {
+        const tuned = tuneSki(comp.ski, comp.skiTechTier);
+        if (tuned && tuned !== comp.ski) Object.assign(comp.ski, tuned);
+        refreshCompEdge(comp);
+      }
+      const bibRand = makeRand(`${seed}:r2:run:${comp.athleteId}:macro`);
+      const sim = simSingleFast(comp, r2Ctx, q.run2StartOrder, null, 0, bibRand, {
+        runNumber: 2,
+        run1Rank: q.run1Rank,
+        tier: tierId,
+      });
+      applyMacroPostRunState(comp, d, juryRun2.effectiveWeather.dominantSurface || 'hard_packed', false, null, mutateAthletes);
+      if (sim.status === 'DNF' && sim.injury) {
+        if (mutateAthletes) applyMacroCrashMutation(comp.athlete, sim.injury, d, false);
+        if (sim.injury.injured || (sim.injury.recoveryDays ?? 0) > 0) comp.injuredOut = true;
       }
       comp.waxSpentEur += sim.waxCostEur;
       r2ById[q.athleteId] = {

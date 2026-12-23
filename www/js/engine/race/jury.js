@@ -149,12 +149,15 @@ export function extractWeatherMetrics(weatherBundle) {
  */
 function resolveReserveStartDistance(terrain, venue, profile, rand) {
   const totalLen =
+    terrain?.course?.lengthM ??
     terrain?.totalLengthM ??
     terrain?.lengthM ??
     terrain?.courseLengthM ??
-    (Array.isArray(terrain?.points) && terrain.points.length > 0
-      ? terrain.points[terrain.points.length - 1].s
-      : 2000);
+    (Array.isArray(terrain?.stations) && terrain.stations.length > 0
+      ? terrain.stations[terrain.stations.length - 1].s
+      : Array.isArray(terrain?.points) && terrain.points.length > 0
+        ? terrain.points[terrain.points.length - 1].s
+        : 2000);
 
   const configured =
     terrain?.reserveStartS ??

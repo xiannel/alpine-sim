@@ -326,17 +326,21 @@ function applyPostRunEffects({
     const fk=typeof athlete.condition.acuteFatigue==="number"?"acuteFatigue":"fatigue";athlete.condition[fk]=round2(clamp(athlete.condition[fk]+fatigueDelta,0,100));if(typeof athlete.condition.chronicLoad==="number")athlete.condition.chronicLoad=round2(clamp(athlete.condition.chronicLoad+fatigueDelta*0.35,0,100));
   }
 
-  // 3. Post-crash injury evaluation
+  // 3. Post-crash injury evaluation (reuse macroSolver crash injury for 1:1 twin parity)
   let injuryReport = null;
   if (simResult?.status === 'DNF' && simResult?.dnf) {
-    try {
-      injuryReport = evaluatePostRunInjury(simResult, athlete, {
-        ski,
-        discipline,
-        seed: `${seed}:inj:${athlete.id}`,
-      });
-    } catch {
-      injuryReport = null;
+    if (simResult.injury !== undefined || simResult.dnf.injury !== undefined) {
+      injuryReport = simResult.injury ?? simResult.dnf.injury ?? null;
+    } else if (simResult.dnf.reason === 'CRASH') {
+      try {
+        injuryReport = evaluatePostRunInjury(simResult, athlete, {
+          ski,
+          discipline,
+          seed: `${seed}:inj:${athlete.id}`,
+        });
+      } catch {
+        injuryReport = null;
+      }
     }
 
     const sufferedInjury = Boolean(
@@ -379,7 +383,9 @@ function executeDeterministicBibRun({
   waxId,
   skiTechTier,
   preRunTactics,
+  tacticsRisk = null,
   familiarityBonus = 0,
+  raceContext = null,
   skiSnapshot = null,
   conditionSnapshot = null,
   seed,
@@ -414,7 +420,9 @@ function executeDeterministicBibRun({
     waxId,
     skiTechTier,
     preRunTactics,
+    tacticsRisk,
     familiarityBonus,
+    raceContext,
     raceConditions,
     raceContext: {
       runNumber,
@@ -720,18 +728,11 @@ export function runDhTrainingSession(state, {
     }
 
     const effortSpec = DH_TRAINING_EFFORTS[chosenEffortId] || DH_TRAINING_EFFORTS.test_gear;
-    const aiSetup = pickAiSetup({
-      competitor: comp,
-      discipline: 'DH',
-      weatherBundle: jury.effectiveWeather,
-      runNumber: 1,
-      seed: sessionSeed,
-      defaultTactics: effortSpec.tactics,
-    });
-    const waxId = comp.isPlayer && playerWaxId ? playerWaxId : aiSetup.waxId;
+    const explicitWaxId = (comp.isPlayer && playerWaxId) || comp.waxId || null;
+    const raceContext = { tier: state.tier, runNumber: 1 };
     const skiSnapshot = cloneJson(comp.ski);
     const conditionSnapshot = cloneJson(comp.athlete?.condition || null);
-    const runSeed = `${sessionSeed}:bib_${comp.bibNumber}`;
+    const runSeed = `${sessionSeed}:run:${comp.athleteId}`;
 
     const { sim, built } = executeDeterministicBibRun({
       terrain: trainTerrain,
@@ -742,15 +743,18 @@ export function runDhTrainingSession(state, {
       bibNumber: comp.bibNumber,
       runStartOrder: comp.bibNumber,
       runNumber: 1,
-      waxId,
+      waxId: explicitWaxId,
       skiTechTier: comp.skiTechTier,
-      preRunTactics: effortSpec.tactics,
+      preRunTactics: null,
+      tacticsRisk: effortSpec.tactics.riskLevel,
       familiarityBonus: comp.dhFamiliarityBonus,
+      raceContext,
       skiSnapshot,
       conditionSnapshot,
       seed: runSeed,
       recordTrace: false,
     });
+    const waxId = explicitWaxId || built.waxReport?.waxId || sim.waxId || 'nf_universal';
 
     const post = applyPostRunEffects({
       competitor: comp,
@@ -809,9 +813,11 @@ export function runDhTrainingSession(state, {
         bibNumber: comp.bibNumber,
         runStartOrder: comp.bibNumber,
         runNumber: 1,
-        waxId,
+        waxId: explicitWaxId,
         skiTechTier: comp.skiTechTier,
-        preRunTactics: effortSpec.tactics,
+        preRunTactics: null,
+        tacticsRisk: effortSpec.tactics.riskLevel,
+        raceContext,
         familiarityBonus: round2(comp.dhFamiliarityBonus - familiarityGained),
         skiSnapshot,
         conditionSnapshot,
@@ -996,23 +1002,14 @@ export function stepRun1Next(state, {
       continue;
     }
 
-    const aiSetup = pickAiSetup({
-      competitor: comp,
-      discipline: state.discipline,
-      weatherBundle: state.run1.weather,
-      runNumber: 1,
-      seed: state.seed,
-    });
-    const waxId = (comp.isPlayer && playerConfig?.waxId) || aiSetup.waxId;
-    const preRunTactics = (comp.isPlayer && playerConfig?.preRunTactics) || aiSetup.preRunTactics;
+    const explicitWaxId = (comp.isPlayer && playerConfig?.waxId) || comp.waxId || null;
+    const explicitTactics = (comp.isPlayer && playerConfig?.preRunTactics) || comp.preRunTactics || null;
     const skiTechTier = (comp.isPlayer && playerConfig?.skiTechTier) || comp.skiTechTier;
-
-    const waxObj = getWaxById(waxId);
-    comp.waxSpentEur += waxObj?.costPerRunEur ?? waxObj?.priceEur ?? 15;
+    const raceContext = { tier: state.tier, runNumber: 1 };
 
     const skiSnapshot = cloneJson(comp.ski);
     const conditionSnapshot = cloneJson(comp.athlete?.condition || null);
-    const runSeed = `${state.seed}:r1:bib_${entry.bibNumber}`;
+    const runSeed = `${state.seed}:r1:run:${comp.athleteId}`;
 
     const { sim, built } = executeDeterministicBibRun({
       terrain: state.run1.terrain,
@@ -1023,15 +1020,20 @@ export function stepRun1Next(state, {
       bibNumber: entry.bibNumber,
       runStartOrder: entry.bibNumber,
       runNumber: 1,
-      waxId,
+      waxId: explicitWaxId,
       skiTechTier,
-      preRunTactics,
+      preRunTactics: explicitTactics,
+      tacticsRisk: null,
       familiarityBonus: state.isDh ? comp.dhFamiliarityBonus : 0,
+      raceContext,
       skiSnapshot,
       conditionSnapshot,
       seed: runSeed,
       recordTrace: false,
     });
+    const waxId = explicitWaxId || built.waxReport?.waxId || sim.waxId || 'nf_universal';
+    const waxCost = built.waxReport?.costEur ?? sim.waxCostEur ?? (getWaxById(waxId)?.costPerRunEur ?? 15);
+    comp.waxSpentEur += waxCost;
 
     const post = applyPostRunEffects({
       competitor: comp,
@@ -1070,9 +1072,11 @@ export function stepRun1Next(state, {
         seed: runSeed,
         bibNumber: entry.bibNumber,
         runStartOrder: entry.bibNumber,
-        waxId,
+        waxId: explicitWaxId,
         skiTechTier,
-        preRunTactics,
+        preRunTactics: explicitTactics,
+        tacticsRisk: null,
+        raceContext,
         familiarityBonus: state.isDh ? comp.dhFamiliarityBonus : 0,
         skiSnapshot,
         conditionSnapshot,
@@ -1240,23 +1244,14 @@ export function stepRun2Next(state, {
       if (tuned && tuned !== comp.ski) Object.assign(comp.ski, tuned);
     }
 
-    const aiSetup = pickAiSetup({
-      competitor: comp,
-      discipline: state.discipline,
-      weatherBundle: state.run2.weather,
-      runNumber: 2,
-      seed: state.seed,
-    });
-    const waxId = (comp.isPlayer && playerConfig?.waxId) || aiSetup.waxId;
-    const preRunTactics = (comp.isPlayer && playerConfig?.preRunTactics) || aiSetup.preRunTactics;
+    const explicitWaxId = (comp.isPlayer && playerConfig?.waxId) || comp.waxId || null;
+    const explicitTactics = (comp.isPlayer && playerConfig?.preRunTactics) || comp.preRunTactics || null;
     const skiTechTier = (comp.isPlayer && playerConfig?.skiTechTier) || comp.skiTechTier;
-
-    const waxObj = getWaxById(waxId);
-    comp.waxSpentEur += waxObj?.costPerRunEur ?? waxObj?.priceEur ?? 15;
+    const raceContext = { tier: state.tier, runNumber: 2, run1Rank: r1Entry.run1Rank };
 
     const skiSnapshot = cloneJson(comp.ski);
     const conditionSnapshot = cloneJson(comp.athlete?.condition || null);
-    const runSeed = `${state.seed}:r2:order_${r1Entry.run2StartOrder}_bib_${r1Entry.bibNumber}`;
+    const runSeed = `${state.seed}:r2:run:${comp.athleteId}`;
 
     const { sim, built } = executeDeterministicBibRun({
       terrain: state.run2.terrain,
@@ -1267,15 +1262,20 @@ export function stepRun2Next(state, {
       bibNumber: r1Entry.bibNumber,
       runStartOrder: r1Entry.run2StartOrder,
       runNumber: 2,
-      waxId,
+      waxId: explicitWaxId,
       skiTechTier,
-      preRunTactics,
+      preRunTactics: explicitTactics,
+      tacticsRisk: null,
       familiarityBonus: 0,
+      raceContext,
       skiSnapshot,
       conditionSnapshot,
       seed: runSeed,
       recordTrace: false,
     });
+    const waxId = explicitWaxId || built.waxReport?.waxId || sim.waxId || 'nf_universal';
+    const waxCost = built.waxReport?.costEur ?? sim.waxCostEur ?? (getWaxById(waxId)?.costPerRunEur ?? 15);
+    comp.waxSpentEur += waxCost;
 
     const post = applyPostRunEffects({
       competitor: comp,
@@ -1318,9 +1318,11 @@ export function stepRun2Next(state, {
         seed: runSeed,
         bibNumber: r1Entry.bibNumber,
         runStartOrder: r1Entry.run2StartOrder,
-        waxId,
+        waxId: explicitWaxId,
         skiTechTier,
-        preRunTactics,
+        preRunTactics: explicitTactics,
+        tacticsRisk: null,
+        raceContext,
         familiarityBonus: 0,
         skiSnapshot,
         conditionSnapshot,
@@ -1559,6 +1561,8 @@ export function replayRunFromState(state, {
     waxId: spec.waxId,
     skiTechTier: spec.skiTechTier,
     preRunTactics: spec.preRunTactics,
+    tacticsRisk: spec.tacticsRisk ?? null,
+    raceContext: spec.raceContext ?? null,
     familiarityBonus: spec.familiarityBonus,
     skiSnapshot: spec.skiSnapshot,
     conditionSnapshot: spec.conditionSnapshot || null,
