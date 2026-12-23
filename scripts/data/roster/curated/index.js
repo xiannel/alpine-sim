@@ -4,10 +4,14 @@
  */
 import * as g01 from './01-wc-m-dh.js';
 import * as g02 from './02-wc-m-sg.js';
+import * as g03 from './03-wc-m-gs.js';
+import * as g04 from './04-wc-m-sl.js';
 
 export const CURATED_GROUPS = [
   g01,
   g02,
+  g03,
+  g04,
 ];
 
 export const CURATED_RETIRED = [];

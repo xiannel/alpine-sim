@@ -9,6 +9,7 @@ export const GROUP_RETIRED = [
   'GOLDBERG JARED',
   'WINTERS LUKE',
   'SEGER RILEY',
+  'MAPLE WILEY',
 ];
 
 export const GROUP_OVERRIDES = {
@@ -159,9 +160,6 @@ export const GROUP_OVERRIDES = {
   },
   'PLOIER ANDREAS': {
     heightM: 1.84, massKg: 86.0, frame: 'medium',
-  },
-  'MAPLE WILEY': {
-    wear: { back: 64 },
   },
   'KILDE ALEKSANDER AAMODT': {
     nature: 'fierce', natureTier: 2,

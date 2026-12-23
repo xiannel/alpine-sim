@@ -23,11 +23,11 @@
     }
   },
   "bioSources": {
-    "override": 72,
-    "wikidata": 121,
-    "inferred": 4807
+    "override": 88,
+    "wikidata": 114,
+    "inferred": 4798
   },
   "uniqueNations": 87,
-  "excludedRetirees": 12,
-  "builtAt": "2026-12-23T08:26:39.853Z"
+  "excludedRetirees": 16,
+  "builtAt": "2026-12-23T08:51:40.694Z"
 }
