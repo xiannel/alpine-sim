@@ -1,3 +1,5 @@
+import { CURATED_GROUPS, CURATED_RETIRED } from './curated/index.js';
+
 /**
  * alpine-sim — Step 4B.3: Oct 1, 2026 Roster Exclusions & Sparse Marquee Overrides
  *
@@ -16,7 +18,7 @@ export function normalizeSkierName(name) {
 }
 
 // Pre-Oct 1, 2026 retirees / non-starters still listed on List 466
-export const RETIRED_OR_EXCLUDED_NAMES = new Set([
+export const BASE_RETIRED_OR_EXCLUDED_NAMES = new Set([
   'PINTURAULT ALEXIS',
   'HINTERMANN NIELS',
   'BRIGNONE FEDERICA',
@@ -193,3 +195,52 @@ export const MARQUEE_OVERRIDES = Object.freeze({
     nature: 'fearless', natureTier: 2, agingCurve: 'normal',
   },
 });
+
+
+function deepMergeOverride(base, patch) {
+  if (!base) return patch;
+  if (!patch) return base;
+  return {
+    ...base,
+    ...patch,
+    intrinsic: (base.intrinsic || patch.intrinsic)
+      ? { ...(base.intrinsic || {}), ...(patch.intrinsic || {}) }
+      : undefined,
+    careerDna: (base.careerDna || patch.careerDna)
+      ? { ...(base.careerDna || {}), ...(patch.careerDna || {}) }
+      : undefined,
+    extrinsic: (base.extrinsic || patch.extrinsic)
+      ? { ...(base.extrinsic || {}), ...(patch.extrinsic || {}) }
+      : undefined,
+    disciplineCraft: (base.disciplineCraft || patch.disciplineCraft)
+      ? { ...(base.disciplineCraft || {}), ...(patch.disciplineCraft || {}) }
+      : undefined,
+    wear: (base.wear || patch.wear)
+      ? { ...(base.wear || {}), ...(patch.wear || {}) }
+      : undefined,
+  };
+}
+
+export const RETIRED_OR_EXCLUDED_NAMES = new Set([
+  ...BASE_RETIRED_OR_EXCLUDED_NAMES,
+  ...CURATED_RETIRED.map(normalizeSkierName),
+]);
+
+const merged = {};
+for (const [k, v] of Object.entries(MARQUEE_OVERRIDES)) {
+  merged[normalizeSkierName(k)] = v;
+}
+export const CURATED_NAMES = new Set();
+for (const grp of CURATED_GROUPS) {
+  const entries = grp?.GROUP_OVERRIDES || grp || {};
+  for (const [k, v] of Object.entries(entries)) {
+    const nk = normalizeSkierName(k);
+    CURATED_NAMES.add(nk);
+    merged[nk] = deepMergeOverride(merged[nk], v);
+  }
+  if (grp?.GROUP_RETIRED) {
+    for (const r of grp.GROUP_RETIRED) RETIRED_OR_EXCLUDED_NAMES.add(normalizeSkierName(r));
+  }
+}
+
+export const ALL_OVERRIDES = Object.freeze(merged);

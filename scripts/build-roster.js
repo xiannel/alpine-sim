@@ -30,10 +30,14 @@ import {
   validateAthlete,
 } from '../www/js/engine/models/athlete.js';
 import {
+  ALL_OVERRIDES,
   MARQUEE_OVERRIDES,
   RETIRED_OR_EXCLUDED_NAMES,
   normalizeSkierName,
 } from './data/roster/overrides.js';
+
+const _overrideClipWarnings = [];
+const _matchedOverrideKeys = new Set();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CSV_PATH = path.join(__dirname, 'data', 'raw', 'fis-2026-10-01.csv');
@@ -362,10 +366,11 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
     3
   );
   if (wikiBio?.heightM) adultHeightM = wikiBio.heightM;
-  if (override?.heightM) adultHeightM = override.heightM;
+  const ovHeight = override?.heightM ?? override?.adultHeightM;
+  if (ovHeight != null) adultHeightM = ovHeight;
   const currentHeightM = computeCurrentHeight(adultHeightM, age, g);
 
-  let skeletalFrame = override?.frame || null;
+  let skeletalFrame = null;
   if (!skeletalFrame) {
     if (wikiBio?.massKg && currentHeightM) {
       const bmi = wikiBio.massKg / (currentHeightM * currentHeightM);
@@ -378,6 +383,8 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
       skeletalFrame = fRoll < 0.28 ? 'compact' : fRoll > 0.72 ? 'heavy' : 'medium';
     }
   }
+  const ovFrame = override?.frame ?? override?.skeletalFrame ?? null;
+  if (ovFrame != null) skeletalFrame = ovFrame;
 
   const massBounds = getHealthyMassBounds(currentHeightM, skeletalFrame, g);
   const massBias = bias === 'dh' ? 0.78 : bias === 'speed' || bias === 'sg' ? 0.66 : bias === 'sl' ? 0.26 : bias === 'tech' ? 0.38 : 0.50;
@@ -390,10 +397,11 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
     1
   );
   if (wikiBio?.massKg) massKg = roundTo(clamp(wikiBio.massKg, massBounds.minKg - 3, massBounds.maxKg + 3), 1);
-  if (override?.massKg) massKg = override.massKg;
+  if (override?.massKg != null) massKg = override.massKg;
 
   // 2. Alpine Nature + Tier & Aging Curve
-  const nature = override?.nature || (rng.next() < 0.14 ? 'composed' : rng.pick(ALPINE_NATURES));
+  const defaultNature = rng.next() < 0.14 ? 'composed' : rng.pick(ALPINE_NATURES);
+  const nature = override?.nature || defaultNature;
   const tierRoll = rng.next();
   const natureTier =
     override?.natureTier ??
@@ -419,7 +427,9 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
   const fiberCenter =
     bestDisc === 'SL' ? 78 : bestDisc === 'GS' ? 63 : bestDisc === 'SG' ? 54 : bestDisc === 'DH' ? 50 : 58;
   const ageFiberShift = bestWcsl >= 150 ? 0 : (age <= 21 ? +3 : age >= 30 ? -3 : 0);
-  const fiberBias = clampPct(rng.gaussian(fiberCenter + ageFiberShift, 11 * Math.max(0.35, noiseScale)));
+  const ovI = override?.intrinsic || {};
+  const fiberBiasRaw = clampPct(rng.gaussian(fiberCenter + ageFiberShift, 11 * Math.max(0.35, noiseScale)));
+  const fiberBias = ovI.fiberBias != null ? clampPct(ovI.fiberBias) : fiberBiasRaw;
 
   const isTopSpeed = bestDisc === 'DH' || bestDisc === 'SG';
   const isTopTech = bestDisc === 'SL' || bestDisc === 'GS';
@@ -428,24 +438,36 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
   const multiDiscBonus = racedCount >= 3 ? +3.5 : 0;
   const trYouth = bestWcsl >= 100 ? Math.max(0, youthPotentialLift) : youthPotentialLift;
 
+  const rawAerobic = clampRating(geneticBase + (isSpeed || bias === 'all_round' ? +3 : 0) + nMods.deltas.drive * 28 + rng.gaussian(0, 4.5 * Math.max(0.45, noiseScale)));
+  const rawReflex = clampRating(geneticBase + techBonus * 0.7 + multiDiscBonus * 0.5 + rng.gaussian(0, 4.0 * Math.max(0.35, noiseScale)));
+  const rawStruct = clampRating(64 + (bestPace - 45) * 0.56 + (isSpeed || isTopSpeed ? +3 : 0) + smallNatGrit + rng.gaussian(0, 10 * Math.max(0.35, noiseScale)));
+  const rawNerve = clampRating(geneticBase + speedBonus + nMods.deltas.nerve * 45 + rng.gaussian(0, 5.5 * Math.max(0.45, noiseScale)));
+  const rawRisk = clampRating(54 + (isSpeed ? +6 : 0) + nMods.deltas.attack * 75 - nMods.deltas.composure * 35 + rng.gaussian(0, 12));
+  const rawTrain = clampRating(geneticBase + trYouth * 0.8 + multiDiscBonus + nMods.deltas.drive * 20 + rng.gaussian(0, 5.0 * Math.max(0.4, noiseScale)));
+  const rawWorkEthic = geneticBase - 4 + smallNatGrit + nMods.deltas.drive * 65 + rng.gaussian(0, 9);
+  const rawBigStage = geneticBase - 5 + (nMods.deltas.nerve + nMods.deltas.composure) * 40 + rng.gaussian(0, 10);
+  const rawMentalRes = geneticBase - 4 + smallNatGrit + nMods.deltas.composure * 50 + rng.gaussian(0, 9);
+  const rawAmbition = geneticBase - 2 + (age <= 22 ? +5 : 0) + rng.gaussian(0, 10);
+  const ovDna = override?.careerDna || ovI.careerDna || {};
+
   const intrinsic = {
     adultHeightM,
     currentHeightM,
     skeletalFrame,
     fiberBias,
-    aerobicCeiling: clampRating(geneticBase + (isSpeed || bias === 'all_round' ? +3 : 0) + nMods.deltas.drive * 28 + rng.gaussian(0, 4.5 * Math.max(0.45, noiseScale))),
-    reflexProprioception: clampRating(geneticBase + techBonus * 0.7 + multiDiscBonus * 0.5 + rng.gaussian(0, 4.0 * Math.max(0.35, noiseScale))),
-    structuralResilience: clampRating(64 + (bestPace - 45) * 0.56 + (isSpeed || isTopSpeed ? +3 : 0) + smallNatGrit + rng.gaussian(0, 10 * Math.max(0.35, noiseScale))),
-    speedNerve: clampRating(geneticBase + speedBonus + nMods.deltas.nerve * 45 + rng.gaussian(0, 5.5 * Math.max(0.45, noiseScale))),
-    riskAppetite: clampRating(54 + (isSpeed ? +6 : 0) + nMods.deltas.attack * 75 - nMods.deltas.composure * 35 + rng.gaussian(0, 12)),
-    trainability: clampRating(geneticBase + trYouth * 0.8 + multiDiscBonus + nMods.deltas.drive * 20 + rng.gaussian(0, 5.0 * Math.max(0.4, noiseScale))),
+    aerobicCeiling: ovI.aerobicCeiling != null ? clampRating(ovI.aerobicCeiling) : rawAerobic,
+    reflexProprioception: ovI.reflexProprioception != null ? clampRating(ovI.reflexProprioception) : rawReflex,
+    structuralResilience: ovI.structuralResilience != null ? clampRating(ovI.structuralResilience) : rawStruct,
+    speedNerve: ovI.speedNerve != null ? clampRating(ovI.speedNerve) : rawNerve,
+    riskAppetite: ovI.riskAppetite != null ? clampRating(ovI.riskAppetite) : rawRisk,
+    trainability: ovI.trainability != null ? clampRating(ovI.trainability) : rawTrain,
     nature,
     natureTier,
     careerDna: {
-      workEthic: clampRating(override?.careerDna?.workEthic ?? (geneticBase - 4 + smallNatGrit + nMods.deltas.drive * 65 + rng.gaussian(0, 9))),
-      bigStageNerve: clampRating(override?.careerDna?.bigStageNerve ?? (geneticBase - 5 + (nMods.deltas.nerve + nMods.deltas.composure) * 40 + rng.gaussian(0, 10))),
-      mentalResilience: clampRating(override?.careerDna?.mentalResilience ?? (geneticBase - 4 + smallNatGrit + nMods.deltas.composure * 50 + rng.gaussian(0, 9))),
-      ambition: clampRating(override?.careerDna?.ambition ?? (geneticBase - 2 + (age <= 22 ? +5 : 0) + rng.gaussian(0, 10))),
+      workEthic: clampRating(ovDna.workEthic ?? rawWorkEthic),
+      bigStageNerve: clampRating(ovDna.bigStageNerve ?? rawBigStage),
+      mentalResilience: clampRating(ovDna.mentalResilience ?? rawMentalRes),
+      ambition: clampRating(ovDna.ambition ?? rawAmbition),
     },
     agingCurve,
   };
@@ -473,7 +495,24 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
   const effStrShift = bestWcsl >= 120 ? Math.max(0, (clock.strength - 0.92) * 10) : (clock.strength - 0.92) * 14;
   const extNoise = Math.max(0.4, noiseScale);
 
-  const bounded = (key, rawVal) => clampRating(Math.min(ceilings[key], Math.max(14, rawVal)));
+  const ovE = override?.extrinsic || {};
+  const ovCraft = override?.disciplineCraft || ovE.disciplineCraft || {};
+  const bounded = (key, rawVal) => {
+    const val = ovE[key] != null ? ovE[key] : rawVal;
+    const out = clampRating(Math.min(ceilings[key], Math.max(14, val)));
+    if (ovE[key] != null && out < clampRating(ovE[key])) {
+      _overrideClipWarnings.push(`${row.displayName}.extrinsic.${key}: req ${ovE[key]} -> ceil ${out}`);
+    }
+    return out;
+  };
+  const boundedCraft = (discKey, rawVal) => {
+    const val = ovCraft[discKey] != null ? ovCraft[discKey] : rawVal;
+    const out = clampCraft(Math.min(ceilings.disciplineCraft[discKey], val));
+    if (ovCraft[discKey] != null && out < clampCraft(ovCraft[discKey])) {
+      _overrideClipWarnings.push(`${row.displayName}.craft.${discKey}: req ${ovCraft[discKey]} -> ceil ${out}`);
+    }
+    return out;
+  };
 
   const extrinsic = {
     massKg,
@@ -501,30 +540,10 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
 
     // Discipline Craft: raced disciplines track exact FIS pace; unraced get 18–25 floor
     disciplineCraft: {
-      sl: clampCraft(
-        Math.min(
-          ceilings.disciplineCraft.sl,
-          paceSL != null ? paceSL * 0.99 + rng.gaussian(0, 1.4 * noiseScale) : rng.range(18, 25)
-        )
-      ),
-      gs: clampCraft(
-        Math.min(
-          ceilings.disciplineCraft.gs,
-          paceGS != null ? paceGS * 0.99 + rng.gaussian(0, 1.4 * noiseScale) : rng.range(18, 25)
-        )
-      ),
-      sg: clampCraft(
-        Math.min(
-          ceilings.disciplineCraft.sg,
-          paceSG != null ? paceSG * 0.99 + rng.gaussian(0, 1.4 * noiseScale) : rng.range(18, 25)
-        )
-      ),
-      dh: clampCraft(
-        Math.min(
-          ceilings.disciplineCraft.dh,
-          paceDH != null ? paceDH * 0.99 + rng.gaussian(0, 1.4 * noiseScale) : rng.range(18, 25)
-        )
-      ),
+      sl: boundedCraft('sl', paceSL != null ? paceSL * 0.99 + rng.gaussian(0, 1.4 * noiseScale) : rng.range(18, 25)),
+      gs: boundedCraft('gs', paceGS != null ? paceGS * 0.99 + rng.gaussian(0, 1.4 * noiseScale) : rng.range(18, 25)),
+      sg: boundedCraft('sg', paceSG != null ? paceSG * 0.99 + rng.gaussian(0, 1.4 * noiseScale) : rng.range(18, 25)),
+      dh: boundedCraft('dh', paceDH != null ? paceDH * 0.99 + rng.gaussian(0, 1.4 * noiseScale) : rng.range(18, 25)),
     },
   };
 
@@ -560,9 +579,9 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
     age,
     isPlayer: false,
     tier,
-    disciplineBias: bias,
-    archetype,
-    bioSource: override ? 'override' : wikiBio ? 'wikidata' : 'inferred',
+    disciplineBias: override?.disciplineBias || bias,
+    archetype: override?.archetype || archetype,
+    bioSource: (override?.heightM != null || override?.adultHeightM != null || override?.massKg != null || override?.frame || override?.skeletalFrame) ? 'override' : wikiBio ? 'wikidata' : 'inferred',
     intrinsic,
     extrinsic,
     condition: {
@@ -574,12 +593,19 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
       crashYips: 0,
     },
     health: {
-      wear: {
-        knees: calcWear(1.05, 72),
-        back: calcWear(0.80, 76),
-        upperBody: calcWear(0.55, 82),
-        head: calcWear(0.32, 88),
-      },
+      wear: (() => {
+        const ovW = override?.wear || override?.health?.wear || {};
+        const dKnees = calcWear(1.05, 72);
+        const dBack = calcWear(0.80, 76);
+        const dUpper = calcWear(0.55, 82);
+        const dHead = calcWear(0.32, 88);
+        return {
+          knees: ovW.knees != null ? clampPct(ovW.knees) : dKnees,
+          back: ovW.back != null ? clampPct(ovW.back) : dBack,
+          upperBody: ovW.upperBody != null ? clampPct(ovW.upperBody) : dUpper,
+          head: ovW.head != null ? clampPct(ovW.head) : dHead,
+        };
+      })(),
       injury: {
         active: null,
         bodyPart: null,
@@ -664,7 +690,8 @@ function selectAndCompileSex(candidates, wikiBios, wcslByFisCode = null) {
             : 'entry';
 
     const wikiBio = wikiBios[row.fisCode] || null;
-    const override = MARQUEE_OVERRIDES[row.normName] || null;
+    const override = ALL_OVERRIDES[row.normName] || null;
+    if (override) _matchedOverrideKeys.add(row.normName);
     const wcslEntry = hasRealWcsl ? (wcslByFisCode[row.fisCode] || null) : null;
     const athlete = compileSkier(row, tier, wikiBio, override, wcslEntry, hasRealWcsl);
 
@@ -829,6 +856,9 @@ function main() {
   console.log(`  men.json      : ${sizeMb('men.json')} MB (${men.length} skiers)`);
   console.log(`  women.json    : ${sizeMb('women.json')} MB (${women.length} skiers)`);
   console.log(`  Nations       : ${nations.size} | Bio sources: ${JSON.stringify(manifest.bioSources)}`);
+  const unmatched = Object.keys(ALL_OVERRIDES).filter((k) => !_matchedOverrideKeys.has(k));
+  if (unmatched.length) console.warn(`  [WARN] Unmatched override keys (${unmatched.length}): ${unmatched.join(", ")}`);
+  if (_overrideClipWarnings.length) console.warn(`  [WARN] Ceiling-clipped overrides (${_overrideClipWarnings.length}):\n    - ${_overrideClipWarnings.join("\n    - ")}`);
   console.log(`  Top 5 Men     : ${men.slice(0, 5).map((a) => `${a.name} (${a.nationality})`).join(', ')}`);
   console.log(`  Top 5 Women   : ${women.slice(0, 5).map((a) => `${a.name} (${a.nationality})`).join(', ')}`);
 }
