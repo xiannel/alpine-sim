@@ -31,6 +31,8 @@ export const BASE_RETIRED_OR_EXCLUDED_NAMES = new Set([
 
 // Sparse marquee headliner overrides keyed by normalized "LASTNAME FIRSTNAME"
 export const MARQUEE_OVERRIDES = Object.freeze({
+  // Non-WC Step 2 bio trim (active SUI speed skier; Wikidata height-only rolled heavy)
+  'JENAL STEPHANIE': { heightM: 1.68, massKg: 64.5, frame: 'medium' },
   // --- MEN ---
   'ODERMATT MARCO': {
     heightM: 1.83, massKg: 83.0, frame: 'medium',
@@ -219,6 +221,31 @@ function deepMergeOverride(base, patch) {
 export const RETIRED_OR_EXCLUDED_NAMES = new Set([
   ...BASE_RETIRED_OR_EXCLUDED_NAMES,
   ...CURATED_RETIRED.map(normalizeSkierName),
+  // Non-WC Step 2 surgical scan pre-Oct 1, 2026 retirees (12 EC + 4 Entry + 8 FIS)
+  'WINDINGSTAD RASMUS',
+  'ST GERMAIN WILLIAM',
+  'MOWINCKEL RAGNHILD',
+  'TVIBERG MARIA THERESE',
+  'FOSS SOLEVAAG SEBASTIAN',
+  'LAIDLAW HARRY',
+  'SETTE DANIELE',
+  'CHABLOZ YANNICK',
+  'KOLLY NOEMIE',
+  'HROVAT META',
+  'SCHMIDHOFER NICOLE',
+  'ELLENBERGER ANDREA',
+  'HAVER LOESETH NINA',
+  'NORDBOTTEN JONATHAN',
+  'ROBNIK TINA',
+  'MUKOGAWA SAKURAKO',
+  'KLINE BOSTJAN',
+  'NOGER CEDRIC',
+  'FAIVRE MATHIEU',
+  'NESTVOLD HAUGEN LEIF KRISTIAN',
+  'SCHILD BERNADETTE',
+  'FERK SAIONI MARUSA',
+  'TORSTI SAMU',
+  'ROEA HENRIK',
 ]);
 
 const merged = {};

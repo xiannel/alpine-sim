@@ -359,10 +359,15 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
   const vetCraftShift = clamp((age - 24) * 0.65, -4.5, 5.5);
 
   // 1. Body & Frame (Wikidata / Override -> Discipline-Constrained Roll)
+  // Non-WC guardrails strictly gated behind isNonWc so curated WC groups (01-08) stay bit-for-bit frozen
+  const isNonWc = tier !== 'wc';
   const baseH = g === 'W' ? 1.69 : 1.81;
   const hShift = bias === 'dh' ? +0.036 : bias === 'speed' || bias === 'sg' ? +0.022 : bias === 'sl' ? -0.020 : 0;
+  const hSd = isNonWc ? 0.036 : 0.048;
+  const hMin = isNonWc ? (g === 'W' ? 1.58 : 1.70) : (g === 'W' ? 1.54 : 1.66);
+  const hMax = isNonWc ? (g === 'W' ? 1.80 : 1.93) : (g === 'W' ? 1.86 : 1.98);
   let adultHeightM = roundTo(
-    clamp(rng.gaussian(baseH + hShift, 0.048), g === 'W' ? 1.54 : 1.66, g === 'W' ? 1.86 : 1.98),
+    clamp(rng.gaussian(baseH + hShift, hSd), hMin, hMax),
     3
   );
   if (wikiBio?.heightM) adultHeightM = wikiBio.heightM;
@@ -370,14 +375,35 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
   if (ovHeight != null) adultHeightM = ovHeight;
   const currentHeightM = computeCurrentHeight(adultHeightM, age, g);
 
+  let safeWikiMassKg = wikiBio?.massKg ?? null;
+  if (isNonWc && safeWikiMassKg && currentHeightM) {
+    const wBmi = safeWikiMassKg / (currentHeightM * currentHeightM);
+    const okWikiBmi = g === 'W' ? (wBmi >= 19.8 && wBmi <= 24.4) : (wBmi >= 21.8 && wBmi <= 27.4);
+    if (!okWikiBmi) safeWikiMassKg = null;
+  }
+
   let skeletalFrame = null;
   if (!skeletalFrame) {
-    if (wikiBio?.massKg && currentHeightM) {
-      const bmi = wikiBio.massKg / (currentHeightM * currentHeightM);
+    if (safeWikiMassKg && currentHeightM) {
+      const bmi = safeWikiMassKg / (currentHeightM * currentHeightM);
       skeletalFrame =
         g === 'W'
           ? bmi < 21.8 ? 'compact' : bmi > 24.4 ? 'heavy' : 'medium'
           : bmi < 24.0 ? 'compact' : bmi > 26.8 ? 'heavy' : 'medium';
+    } else if (isNonWc) {
+      const fRaw = rng.next();
+      if (isTech) {
+        const compactCut = bias === 'sl' ? 0.48 : 0.34;
+        const heavyCut = g === 'W' ? 1.01 : 0.98;
+        skeletalFrame = fRaw < compactCut ? 'compact' : fRaw >= heavyCut ? 'heavy' : 'medium';
+      } else if (isSpeed) {
+        const compactCut = g === 'W' ? 0.16 : 0.10;
+        const heavyCut = g === 'W' ? 0.88 : 0.72;
+        skeletalFrame = fRaw < compactCut ? 'compact' : fRaw >= heavyCut ? 'heavy' : 'medium';
+      } else {
+        const heavyCut = g === 'W' ? 0.94 : 0.85;
+        skeletalFrame = fRaw < 0.28 ? 'compact' : fRaw >= heavyCut ? 'heavy' : 'medium';
+      }
     } else {
       const fRoll = rng.next() + (isSpeed ? 0.18 : isTech ? -0.14 : 0);
       skeletalFrame = fRoll < 0.28 ? 'compact' : fRoll > 0.72 ? 'heavy' : 'medium';
@@ -387,30 +413,48 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
   if (ovFrame != null) skeletalFrame = ovFrame;
 
   const massBounds = getHealthyMassBounds(currentHeightM, skeletalFrame, g);
-  const massBias = bias === 'dh' ? 0.78 : bias === 'speed' || bias === 'sg' ? 0.66 : bias === 'sl' ? 0.26 : bias === 'tech' ? 0.38 : 0.50;
+  const massBias = isNonWc
+    ? (bias === 'dh' ? 0.66 : bias === 'speed' || bias === 'sg' ? 0.58 : bias === 'sl' ? 0.42 : bias === 'tech' ? 0.46 : 0.50)
+    : (bias === 'dh' ? 0.78 : bias === 'speed' || bias === 'sg' ? 0.66 : bias === 'sl' ? 0.26 : bias === 'tech' ? 0.38 : 0.50);
+  const massFactor = isNonWc
+    ? clamp(massBias + rng.gaussian(0, 0.10), 0.24, skeletalFrame === 'heavy' ? (g === 'W' ? 0.42 : 0.54) : 0.78)
+    : clamp(massBias + rng.gaussian(0, 0.12), 0.08, 0.92);
   let massKg = roundTo(
     clamp(
-      massBounds.minKg + (massBounds.maxKg - massBounds.minKg) * clamp(massBias + rng.gaussian(0, 0.12), 0.08, 0.92),
+      massBounds.minKg + (massBounds.maxKg - massBounds.minKg) * massFactor,
       massBounds.minKg,
       massBounds.maxKg
     ),
     1
   );
-  if (wikiBio?.massKg) massKg = roundTo(clamp(wikiBio.massKg, massBounds.minKg - 3, massBounds.maxKg + 3), 1);
+  if (safeWikiMassKg) massKg = roundTo(clamp(safeWikiMassKg, massBounds.minKg - 3, massBounds.maxKg + 3), 1);
   if (override?.massKg != null) massKg = override.massKg;
 
   // 2. Alpine Nature + Tier & Aging Curve
   const defaultNature = rng.next() < 0.14 ? 'composed' : rng.pick(ALPINE_NATURES);
   const nature = override?.nature || defaultNature;
   const tierRoll = rng.next();
+  const t3Cut = tier === 'ec' ? 0.97 : tier === 'fis' ? 0.985 : 0.99;
   const natureTier =
     override?.natureTier ??
-    (nature === 'composed' ? 1 : tierRoll < 0.50 ? 1 : tierRoll < 0.85 ? 2 : 3);
+    (nature === 'composed'
+      ? 1
+      : isNonWc
+        ? (tierRoll < 0.62 ? 1 : tierRoll < t3Cut ? 2 : 3)
+        : (tierRoll < 0.50 ? 1 : tierRoll < 0.85 ? 2 : 3));
   const nMods = getNatureModifiers(nature, natureTier);
 
   const curveRoll = rng.next();
-  const agingCurve =
-    override?.agingCurve || (curveRoll < 0.22 ? 'early_bloomer' : curveRoll > 0.78 ? 'late_bloomer' : 'normal');
+  const defaultAgingCurve = isNonWc
+    ? (age >= 27
+        ? (curveRoll < 0.70 ? 'normal' : 'late_bloomer')
+        : age <= 20
+          ? (tier === 'ec'
+              ? (curveRoll < 0.28 ? 'early_bloomer' : curveRoll < 0.95 ? 'normal' : 'late_bloomer')
+              : (curveRoll < 0.18 ? 'early_bloomer' : curveRoll < 0.90 ? 'normal' : 'late_bloomer'))
+          : (curveRoll < 0.20 ? 'early_bloomer' : curveRoll > 0.80 ? 'late_bloomer' : 'normal'))
+    : (curveRoll < 0.22 ? 'early_bloomer' : curveRoll > 0.78 ? 'late_bloomer' : 'normal');
+  const agingCurve = override?.agingCurve || defaultAgingCurve;
 
   // 3. Intrinsic Genetics anchored ABOVE bestPace so ceilings never crush real FIS rankings
   // Zero double-penalty for small nations: small-fed racers with strong FIS pts get a slight resilience/grit lift
@@ -424,11 +468,14 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
     ['DH', paceDH ?? -1],
   ].sort((a, b) => b[1] - a[1])[0][0];
 
-  const fiberCenter =
-    bestDisc === 'SL' ? 78 : bestDisc === 'GS' ? 63 : bestDisc === 'SG' ? 54 : bestDisc === 'DH' ? 50 : 58;
+  const fiberCenter = isNonWc
+    ? (bestDisc === 'SL' ? 74 : bestDisc === 'GS' ? 62 : bestDisc === 'SG' ? 54 : bestDisc === 'DH' ? 48 : 58)
+    : (bestDisc === 'SL' ? 78 : bestDisc === 'GS' ? 63 : bestDisc === 'SG' ? 54 : bestDisc === 'DH' ? 50 : 58);
   const ageFiberShift = bestWcsl >= 150 ? 0 : (age <= 21 ? +3 : age >= 30 ? -3 : 0);
   const ovI = override?.intrinsic || {};
-  const fiberBiasRaw = clampPct(rng.gaussian(fiberCenter + ageFiberShift, 11 * Math.max(0.35, noiseScale)));
+  const fiberBiasRaw = isNonWc
+    ? clampPct(clamp(rng.gaussian(fiberCenter + ageFiberShift, 7.5), 32, 90))
+    : clampPct(rng.gaussian(fiberCenter + ageFiberShift, 11 * Math.max(0.35, noiseScale)));
   const fiberBias = ovI.fiberBias != null ? clampPct(ovI.fiberBias) : fiberBiasRaw;
 
   const isTopSpeed = bestDisc === 'DH' || bestDisc === 'SG';
@@ -438,16 +485,32 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
   const multiDiscBonus = racedCount >= 3 ? +3.5 : 0;
   const trYouth = bestWcsl >= 100 ? Math.max(0, youthPotentialLift) : youthPotentialLift;
 
+  const dnaCap = tier === 'ec' ? 94 : tier === 'fis' ? 92 : 90;
+  const dnaFloor = tier === 'ec' ? 56 : tier === 'fis' ? 52 : 50;
+  const persBase = geneticBase * 0.45 + 70 * 0.55;
+
   const rawAerobic = clampRating(geneticBase + (isSpeed || bias === 'all_round' ? +3 : 0) + nMods.deltas.drive * 28 + rng.gaussian(0, 4.5 * Math.max(0.45, noiseScale)));
   const rawReflex = clampRating(geneticBase + techBonus * 0.7 + multiDiscBonus * 0.5 + rng.gaussian(0, 4.0 * Math.max(0.35, noiseScale)));
-  const rawStruct = clampRating(64 + (bestPace - 45) * 0.56 + (isSpeed || isTopSpeed ? +3 : 0) + smallNatGrit + rng.gaussian(0, 10 * Math.max(0.35, noiseScale)));
+  const rawStruct = isNonWc
+    ? clampRating(clamp(68 + (bestPace - 50) * 0.25 + (isSpeed || isTopSpeed ? +3 : 0) + smallNatGrit * 0.6 + rng.gaussian(0, 6.5), 54, dnaCap))
+    : clampRating(64 + (bestPace - 45) * 0.56 + (isSpeed || isTopSpeed ? +3 : 0) + smallNatGrit + rng.gaussian(0, 10 * Math.max(0.35, noiseScale)));
   const rawNerve = clampRating(geneticBase + speedBonus + nMods.deltas.nerve * 45 + rng.gaussian(0, 5.5 * Math.max(0.45, noiseScale)));
-  const rawRisk = clampRating(54 + (isSpeed ? +6 : 0) + nMods.deltas.attack * 75 - nMods.deltas.composure * 35 + rng.gaussian(0, 12));
+  const rawRisk = isNonWc
+    ? clampRating(clamp((tier === 'entry' ? 58 : 60) + (isSpeed ? +5 : 0) + nMods.deltas.attack * 55 - nMods.deltas.composure * 15 + rng.gaussian(0, 7.5), tier === 'entry' ? 44 : 46, 88))
+    : clampRating(54 + (isSpeed ? +6 : 0) + nMods.deltas.attack * 75 - nMods.deltas.composure * 35 + rng.gaussian(0, 12));
   const rawTrain = clampRating(geneticBase + trYouth * 0.8 + multiDiscBonus + nMods.deltas.drive * 20 + rng.gaussian(0, 5.0 * Math.max(0.4, noiseScale)));
-  const rawWorkEthic = geneticBase - 4 + smallNatGrit + nMods.deltas.drive * 65 + rng.gaussian(0, 9);
-  const rawBigStage = geneticBase - 5 + (nMods.deltas.nerve + nMods.deltas.composure) * 40 + rng.gaussian(0, 10);
-  const rawMentalRes = geneticBase - 4 + smallNatGrit + nMods.deltas.composure * 50 + rng.gaussian(0, 9);
-  const rawAmbition = geneticBase - 2 + (age <= 22 ? +5 : 0) + rng.gaussian(0, 10);
+  const rawWorkEthic = isNonWc
+    ? clamp(persBase + smallNatGrit * 0.8 + nMods.deltas.drive * 42 + rng.gaussian(0, 6.0), dnaFloor, dnaCap)
+    : geneticBase - 4 + smallNatGrit + nMods.deltas.drive * 65 + rng.gaussian(0, 9);
+  const rawBigStage = isNonWc
+    ? clamp(persBase - 2 + (nMods.deltas.nerve + nMods.deltas.composure) * 28 + rng.gaussian(0, 6.5), dnaFloor, dnaCap)
+    : geneticBase - 5 + (nMods.deltas.nerve + nMods.deltas.composure) * 40 + rng.gaussian(0, 10);
+  const rawMentalRes = isNonWc
+    ? clamp(persBase + smallNatGrit * 0.8 + nMods.deltas.composure * 34 + rng.gaussian(0, 6.0), dnaFloor, dnaCap)
+    : geneticBase - 4 + smallNatGrit + nMods.deltas.composure * 50 + rng.gaussian(0, 9);
+  const rawAmbition = isNonWc
+    ? clamp(persBase + 1 + (age <= 22 ? +4 : 0) + rng.gaussian(0, 6.5), dnaFloor, dnaCap)
+    : geneticBase - 2 + (age <= 22 ? +5 : 0) + rng.gaussian(0, 10);
   const ovDna = override?.careerDna || ovI.careerDna || {};
 
   const intrinsic = {
@@ -571,7 +634,7 @@ function compileSkier(row, tier, wikiBio, override, wcslEntry = null, hasRealWcs
   const athlete = {
     schemaVersion: ATHLETE_SCHEMA_VERSION,
     id: `fis_${row.fisCode}`,
-    name: row.displayName,
+    name: isNonWc ? row.displayName.replace(/\b([A-Z]{2,})\b/g, (w) => (/^(II|III|IV|VI|VII|VIII)$/.test(w) ? w : w[0] + w.slice(1).toLowerCase())) : row.displayName,
     gender: g,
     nationality: row.nation,
     club: row.club || null,
