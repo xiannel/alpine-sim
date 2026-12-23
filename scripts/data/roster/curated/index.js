@@ -6,12 +6,16 @@ import * as g01 from './01-wc-m-dh.js';
 import * as g02 from './02-wc-m-sg.js';
 import * as g03 from './03-wc-m-gs.js';
 import * as g04 from './04-wc-m-sl.js';
+import * as g05 from './05-wc-w-dh.js';
+import * as g06 from './06-wc-w-sg.js';
 
 export const CURATED_GROUPS = [
   g01,
   g02,
   g03,
   g04,
+  g05,
+  g06,
 ];
 
 export const CURATED_RETIRED = [];

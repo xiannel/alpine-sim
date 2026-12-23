@@ -128,11 +128,6 @@ export const MARQUEE_OVERRIDES = Object.freeze({
     nature: 'fearless', natureTier: 3, agingCurve: 'normal',
     careerDna: { workEthic: 88, bigStageNerve: 93, mentalResilience: 90, ambition: 94 },
   },
-  'GUT BEHRAMI LARA': {
-    heightM: 1.60, massKg: 60.0, frame: 'compact',
-    nature: 'calculated', natureTier: 3, agingCurve: 'normal',
-    careerDna: { workEthic: 91, bigStageNerve: 94, mentalResilience: 91, ambition: 93 },
-  },
   'RAST CAMILLE': {
     heightM: 1.72, massKg: 65.0, frame: 'medium',
     nature: 'fierce', natureTier: 2, agingCurve: 'normal',
@@ -190,7 +185,7 @@ export const MARQUEE_OVERRIDES = Object.freeze({
     heightM: 1.65, massKg: 62.0, frame: 'compact',
     nature: 'relentless', natureTier: 2, agingCurve: 'late_bloomer',
   },
-  'VICKHOFF LIE KAJSA': {
+  'LIE KAJSA VICKHOFF': {
     heightM: 1.72, massKg: 68.0, frame: 'medium',
     nature: 'fearless', natureTier: 2, agingCurve: 'normal',
   },
