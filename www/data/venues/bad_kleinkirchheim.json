@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "id": "bad_kleinkirchheim",
+  "name": "Bad Kleinkirchheim",
+  "country": "AUT",
+  "region": "Carinthia",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1070,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "franz_klammer_dh",
+      "name": "Franz Klammer — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 644,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Kaiserburg Start",
+          "startS": 0,
+          "endS": 806,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Rossalm Traverse",
+          "startS": 806,
+          "endS": 1611,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Klammer Stich",
+          "startS": 1611,
+          "endS": 2417,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Bach Arena Finish",
+          "startS": 2417,
+          "endS": 3222,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "franz_klammer_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 872,
+          "lengthM": 40,
+          "heightM": 1.09
+        },
+        {
+          "id": "franz_klammer_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1598,
+          "lengthM": 35,
+          "heightM": 1.07
+        },
+        {
+          "id": "franz_klammer_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1921,
+          "lengthM": 40,
+          "heightM": 0.76
+        },
+        {
+          "id": "franz_klammer_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2364,
+          "lengthM": 44,
+          "heightM": 1.13
+        },
+        {
+          "id": "franz_klammer_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2598,
+          "lengthM": 37,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1160,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1160,
+          "endS": 2320,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2320,
+          "endS": 3222,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1875,
+          "headingDeg": 52,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 222,
+          "elevationM": 1814,
+          "headingDeg": 58,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 6
+        },
+        {
+          "s": 522,
+          "elevationM": 1726,
+          "headingDeg": 49,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 731,
+          "elevationM": 1665,
+          "headingDeg": 72,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 1001,
+          "elevationM": 1589,
+          "headingDeg": 54,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 1233,
+          "elevationM": 1523,
+          "headingDeg": 35,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 1473,
+          "elevationM": 1465,
+          "headingDeg": 15,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 1734,
+          "elevationM": 1421,
+          "headingDeg": 41,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 2010,
+          "elevationM": 1377,
+          "headingDeg": 50,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 2256,
+          "elevationM": 1302,
+          "headingDeg": 33,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 2506,
+          "elevationM": 1232,
+          "headingDeg": 26,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 2758,
+          "elevationM": 1162,
+          "headingDeg": 43,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 2947,
+          "elevationM": 1120,
+          "headingDeg": 49,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 3222,
+          "elevationM": 1070,
+          "headingDeg": 30,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "franz_klammer_sg",
+      "name": "Franz Klammer — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 402,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 558,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 558,
+          "endS": 1116,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1116,
+          "endS": 1673,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1673,
+          "endS": 2231,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "franz_klammer_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 722,
+          "lengthM": 45,
+          "heightM": 1.05
+        },
+        {
+          "id": "franz_klammer_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1045,
+          "lengthM": 41,
+          "heightM": 0.69
+        },
+        {
+          "id": "franz_klammer_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1237,
+          "lengthM": 36,
+          "heightM": 0.69
+        },
+        {
+          "id": "franz_klammer_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1453,
+          "lengthM": 35,
+          "heightM": 0.8
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 939,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 939,
+          "endS": 2231,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1620,
+          "headingDeg": 252,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 264,
+          "elevationM": 1551,
+          "headingDeg": 227,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 505,
+          "elevationM": 1486,
+          "headingDeg": 251,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -7
+        },
+        {
+          "s": 752,
+          "elevationM": 1414,
+          "headingDeg": 272,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 1023,
+          "elevationM": 1351,
+          "headingDeg": 280,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -5
+        },
+        {
+          "s": 1263,
+          "elevationM": 1293,
+          "headingDeg": 293,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 1505,
+          "elevationM": 1222,
+          "headingDeg": 281,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 1716,
+          "elevationM": 1162,
+          "headingDeg": 272,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 7
+        },
+        {
+          "s": 2003,
+          "elevationM": 1112,
+          "headingDeg": 247,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 2231,
+          "elevationM": 1070,
+          "headingDeg": 235,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

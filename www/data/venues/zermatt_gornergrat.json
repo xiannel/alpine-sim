@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "id": "zermatt_gornergrat",
+  "name": "Zermatt — Gornergrat",
+  "country": "SUI",
+  "region": "Valais",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 2220,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -9,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.58,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "gornergrat_dh",
+      "name": "Gornergrat — High-Alpine Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 690,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Gornergrat Glacier Start",
+          "startS": 0,
+          "endS": 862,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Rotenboden Gliding Traverse",
+          "startS": 862,
+          "endS": 1725,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Riffelberg Speed Sweeps",
+          "startS": 1725,
+          "endS": 2587,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Riffelalp Finish Schuss",
+          "startS": 2587,
+          "endS": 3449,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "gornergrat_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 832,
+          "lengthM": 40,
+          "heightM": 1.26
+        },
+        {
+          "id": "gornergrat_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1678,
+          "lengthM": 44,
+          "heightM": 1.05
+        },
+        {
+          "id": "gornergrat_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1885,
+          "lengthM": 30,
+          "heightM": 0.67
+        },
+        {
+          "id": "gornergrat_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 2419,
+          "lengthM": 30,
+          "heightM": 0.49
+        },
+        {
+          "id": "gornergrat_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2774,
+          "lengthM": 45,
+          "heightM": 0.95
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1242,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1242,
+          "endS": 2483,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2483,
+          "endS": 3449,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3090,
+          "headingDeg": 20,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 253,
+          "elevationM": 3018,
+          "headingDeg": 32,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 506,
+          "elevationM": 2936,
+          "headingDeg": 38,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -5
+        },
+        {
+          "s": 809,
+          "elevationM": 2854,
+          "headingDeg": 26,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 1067,
+          "elevationM": 2801,
+          "headingDeg": 14,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 1302,
+          "elevationM": 2756,
+          "headingDeg": 22,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 1591,
+          "elevationM": 2693,
+          "headingDeg": 40,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 1860,
+          "elevationM": 2642,
+          "headingDeg": 57,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 2112,
+          "elevationM": 2589,
+          "headingDeg": 45,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 2354,
+          "elevationM": 2512,
+          "headingDeg": 35,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 2636,
+          "elevationM": 2430,
+          "headingDeg": 51,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 2924,
+          "elevationM": 2341,
+          "headingDeg": 35,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 3205,
+          "elevationM": 2281,
+          "headingDeg": 53,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 3449,
+          "elevationM": 2220,
+          "headingDeg": 60,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "gornergrat_sg",
+      "name": "Gornergrat — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 430,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Glacier Start Flats",
+          "startS": 0,
+          "endS": 797,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "sg2",
+          "name": "Sustained Glacier Wall",
+          "startS": 797,
+          "endS": 1593,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Arena Run-Out",
+          "startS": 1593,
+          "endS": 2390,
+          "character": "flowing_camber"
+        }
+      ],
+      "features": [
+        {
+          "id": "gornergrat_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 725,
+          "lengthM": 38,
+          "heightM": 1.04
+        },
+        {
+          "id": "gornergrat_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 933,
+          "lengthM": 30,
+          "heightM": 0.6
+        },
+        {
+          "id": "gornergrat_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1285,
+          "lengthM": 30,
+          "heightM": 0.67
+        },
+        {
+          "id": "gornergrat_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1583,
+          "lengthM": 35,
+          "heightM": 1.23
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1071,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1071,
+          "endS": 2390,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2810,
+          "headingDeg": 38,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 256,
+          "elevationM": 2759,
+          "headingDeg": 43,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 557,
+          "elevationM": 2701,
+          "headingDeg": 29,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 760,
+          "elevationM": 2657,
+          "headingDeg": 37,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 6
+        },
+        {
+          "s": 1043,
+          "elevationM": 2571,
+          "headingDeg": 49,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 1357,
+          "elevationM": 2469,
+          "headingDeg": 66,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": -5
+        },
+        {
+          "s": 1595,
+          "elevationM": 2397,
+          "headingDeg": 53,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 1835,
+          "elevationM": 2331,
+          "headingDeg": 65,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 2127,
+          "elevationM": 2272,
+          "headingDeg": 78,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 2390,
+          "elevationM": 2220,
+          "headingDeg": 64,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

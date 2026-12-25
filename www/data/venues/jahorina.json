@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "id": "jahorina",
+  "name": "Jahorina",
+  "country": "BIH",
+  "region": "Sarajevo",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1310,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1984
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.42,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "olimpijski_dh",
+      "name": "Olimpijski Spust — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 464,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 464,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 464,
+          "endS": 928,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 928,
+          "endS": 1393,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1393,
+          "endS": 1857,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 1857,
+          "endS": 2321,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "olimpijski_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 626,
+          "lengthM": 42,
+          "heightM": 1.04
+        },
+        {
+          "id": "olimpijski_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 857,
+          "lengthM": 40,
+          "heightM": 0.73
+        },
+        {
+          "id": "olimpijski_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1225,
+          "lengthM": 37,
+          "heightM": 0.87
+        },
+        {
+          "id": "olimpijski_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1519,
+          "lengthM": 34,
+          "heightM": 0.66
+        },
+        {
+          "id": "olimpijski_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1784,
+          "lengthM": 44,
+          "heightM": 1.16
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 836,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 836,
+          "endS": 1671,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1671,
+          "endS": 2321,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1890,
+          "headingDeg": 65,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 162,
+          "elevationM": 1844,
+          "headingDeg": 80,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 376,
+          "elevationM": 1784,
+          "headingDeg": 63,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 555,
+          "elevationM": 1731,
+          "headingDeg": 58,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 714,
+          "elevationM": 1688,
+          "headingDeg": 75,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -8
+        },
+        {
+          "s": 891,
+          "elevationM": 1643,
+          "headingDeg": 58,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 1049,
+          "elevationM": 1601,
+          "headingDeg": 78,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 1257,
+          "elevationM": 1563,
+          "headingDeg": 59,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -7
+        },
+        {
+          "s": 1452,
+          "elevationM": 1528,
+          "headingDeg": 72,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -2
+        },
+        {
+          "s": 1627,
+          "elevationM": 1475,
+          "headingDeg": 85,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -3
+        },
+        {
+          "s": 1798,
+          "elevationM": 1424,
+          "headingDeg": 71,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 1986,
+          "elevationM": 1376,
+          "headingDeg": 95,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 8
+        },
+        {
+          "s": 2155,
+          "elevationM": 1345,
+          "headingDeg": 103,
+          "widthLeftM": 15,
+          "widthRightM": 17,
+          "camberDeg": 2
+        },
+        {
+          "s": 2321,
+          "elevationM": 1310,
+          "headingDeg": 125,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "olimpijski_sg",
+      "name": "Olimpijski — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 312,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 434,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 434,
+          "endS": 867,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 867,
+          "endS": 1301,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1301,
+          "endS": 1734,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "olimpijski_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 543,
+          "lengthM": 37,
+          "heightM": 1.06
+        },
+        {
+          "id": "olimpijski_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 822,
+          "lengthM": 40,
+          "heightM": 0.57
+        },
+        {
+          "id": "olimpijski_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1200,
+          "lengthM": 44,
+          "heightM": 0.82
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 784,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 784,
+          "endS": 1734,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1750,
+          "headingDeg": 243,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 210,
+          "elevationM": 1685,
+          "headingDeg": 239,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 5
+        },
+        {
+          "s": 412,
+          "elevationM": 1620,
+          "headingDeg": 258,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 8
+        },
+        {
+          "s": 551,
+          "elevationM": 1581,
+          "headingDeg": 288,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 7
+        },
+        {
+          "s": 791,
+          "elevationM": 1528,
+          "headingDeg": 278,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 8
+        },
+        {
+          "s": 956,
+          "elevationM": 1494,
+          "headingDeg": 253,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 1152,
+          "elevationM": 1438,
+          "headingDeg": 263,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -7
+        },
+        {
+          "s": 1348,
+          "elevationM": 1379,
+          "headingDeg": 252,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 1531,
+          "elevationM": 1349,
+          "headingDeg": 227,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 1734,
+          "elevationM": 1310,
+          "headingDeg": 247,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "praca_gs",
+      "name": "Prača — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 170,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 377,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 377,
+          "endS": 754,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 754,
+          "endS": 1131,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "praca_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 260,
+          "lengthM": 32,
+          "heightM": 0.72
+        },
+        {
+          "id": "praca_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 733,
+          "lengthM": 28,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 508,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 508,
+          "endS": 1131,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1650,
+          "headingDeg": 319,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 165,
+          "elevationM": 1598,
+          "headingDeg": 332,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 304,
+          "elevationM": 1563,
+          "headingDeg": 343,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 484,
+          "elevationM": 1498,
+          "headingDeg": 331,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 657,
+          "elevationM": 1432,
+          "headingDeg": 318,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 788,
+          "elevationM": 1383,
+          "headingDeg": 323,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 978,
+          "elevationM": 1344,
+          "headingDeg": 331,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 1131,
+          "elevationM": 1310,
+          "headingDeg": 321,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "praca_sl",
+      "name": "Prača — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 180,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 180,
+          "endS": 361,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 361,
+          "endS": 541,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "praca_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 305,
+          "lengthM": 33,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 291,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 291,
+          "endS": 541,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1495,
+          "headingDeg": 237,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 117,
+          "elevationM": 1449,
+          "headingDeg": 231,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 209,
+          "elevationM": 1421,
+          "headingDeg": 220,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 326,
+          "elevationM": 1394,
+          "headingDeg": 231,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 424,
+          "elevationM": 1353,
+          "headingDeg": 222,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 541,
+          "elevationM": 1310,
+          "headingDeg": 226,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

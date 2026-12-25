@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "sinaia",
+  "name": "Sinaia",
+  "country": "ROU",
+  "region": "Prahova",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1410,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.4,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "carp_gs",
+      "name": "Valea Dorului — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 165,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 366,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 366,
+          "endS": 733,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 733,
+          "endS": 1099,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "carp_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 665,
+          "lengthM": 39,
+          "heightM": 0.47
+        },
+        {
+          "id": "carp_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 889,
+          "lengthM": 41,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 491,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 491,
+          "endS": 1099,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1745,
+          "headingDeg": 147,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 165,
+          "elevationM": 1693,
+          "headingDeg": 139,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 336,
+          "elevationM": 1645,
+          "headingDeg": 147,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 481,
+          "elevationM": 1594,
+          "headingDeg": 138,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 609,
+          "elevationM": 1545,
+          "headingDeg": 149,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 6
+        },
+        {
+          "s": 794,
+          "elevationM": 1480,
+          "headingDeg": 142,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 934,
+          "elevationM": 1447,
+          "headingDeg": 131,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 1099,
+          "elevationM": 1410,
+          "headingDeg": 143,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "carp_sl",
+      "name": "Valea Dorului — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 171,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 171,
+          "endS": 342,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 342,
+          "endS": 513,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "carp_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 204,
+          "lengthM": 40,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 245,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 245,
+          "endS": 513,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1590,
+          "headingDeg": 63,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 113,
+          "elevationM": 1543,
+          "headingDeg": 75,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 218,
+          "elevationM": 1514,
+          "headingDeg": 84,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 299,
+          "elevationM": 1495,
+          "headingDeg": 95,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 420,
+          "elevationM": 1445,
+          "headingDeg": 87,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 513,
+          "elevationM": 1410,
+          "headingDeg": 100,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

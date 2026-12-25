@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "parnassos",
+  "name": "Parnassos",
+  "country": "GRE",
+  "region": "Central Greece",
+  "macroRegion": "SOUTHERN_EUROPE",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1750,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.44,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "kellaria_gs",
+      "name": "Kellaria — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 155,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 345,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 345,
+          "endS": 690,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 690,
+          "endS": 1035,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "kellaria_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 302,
+          "lengthM": 29,
+          "heightM": 0.49
+        },
+        {
+          "id": "kellaria_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 526,
+          "lengthM": 28,
+          "heightM": 0.66
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 616,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 616,
+          "endS": 1035,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2070,
+          "headingDeg": 286,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 151,
+          "elevationM": 2021,
+          "headingDeg": 276,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 5
+        },
+        {
+          "s": 279,
+          "elevationM": 1974,
+          "headingDeg": 285,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -1
+        },
+        {
+          "s": 443,
+          "elevationM": 1931,
+          "headingDeg": 296,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 580,
+          "elevationM": 1902,
+          "headingDeg": 278,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 5
+        },
+        {
+          "s": 735,
+          "elevationM": 1857,
+          "headingDeg": 266,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 5
+        },
+        {
+          "s": 878,
+          "elevationM": 1799,
+          "headingDeg": 261,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 1035,
+          "elevationM": 1750,
+          "headingDeg": 256,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kellaria_sl",
+      "name": "Kellaria — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 167,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 167,
+          "endS": 333,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 333,
+          "endS": 500,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "kellaria_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 193,
+          "lengthM": 29,
+          "heightM": 0.66
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 288,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 288,
+          "endS": 500,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1925,
+          "headingDeg": 137,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 87,
+          "elevationM": 1890,
+          "headingDeg": 132,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 189,
+          "elevationM": 1859,
+          "headingDeg": 137,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": -4
+        },
+        {
+          "s": 293,
+          "elevationM": 1830,
+          "headingDeg": 125,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 411,
+          "elevationM": 1781,
+          "headingDeg": 137,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 500,
+          "elevationM": 1750,
+          "headingDeg": 142,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

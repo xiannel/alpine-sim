@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "loon_mountain",
+  "name": "Loon Mountain",
+  "country": "USA",
+  "region": "New Hampshire",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 295,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.32,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "flume_gs",
+      "name": "Triple Trouble — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 127,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 281,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 281,
+          "endS": 563,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 563,
+          "endS": 844,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "flume_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 420,
+          "lengthM": 34,
+          "heightM": 0.71
+        },
+        {
+          "id": "flume_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 612,
+          "lengthM": 38,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 367,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 367,
+          "endS": 844,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 545,
+          "headingDeg": 348,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 136,
+          "elevationM": 498,
+          "headingDeg": 353,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 254,
+          "elevationM": 456,
+          "headingDeg": 3,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 359,
+          "elevationM": 429,
+          "headingDeg": 357,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -4
+        },
+        {
+          "s": 490,
+          "elevationM": 394,
+          "headingDeg": 4,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 618,
+          "elevationM": 359,
+          "headingDeg": 355,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 713,
+          "elevationM": 330,
+          "headingDeg": 3,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 844,
+          "elevationM": 295,
+          "headingDeg": 349,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "flume_sl",
+      "name": "Triple Trouble — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 142,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 142,
+          "endS": 285,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 285,
+          "endS": 427,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "flume_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 123,
+          "lengthM": 33,
+          "heightM": 0.69
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 187,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 187,
+          "endS": 427,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 440,
+          "headingDeg": 60,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 80,
+          "elevationM": 411,
+          "headingDeg": 48,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 174,
+          "elevationM": 381,
+          "headingDeg": 61,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 261,
+          "elevationM": 352,
+          "headingDeg": 74,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 345,
+          "elevationM": 323,
+          "headingDeg": 67,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 427,
+          "elevationM": 295,
+          "headingDeg": 54,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "funasdalen",
+  "name": "Funäsdalen",
+  "country": "SWE",
+  "region": "Härjedalen",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 590,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -10,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "nol_i_valla_gs",
+      "name": "Nol i Valla — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 159,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 354,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 354,
+          "endS": 709,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 709,
+          "endS": 1063,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "nol_i_valla_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 328,
+          "lengthM": 28,
+          "heightM": 0.68
+        },
+        {
+          "id": "nol_i_valla_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 574,
+          "lengthM": 30,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 485,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 485,
+          "endS": 1063,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 910,
+          "headingDeg": 249,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 166,
+          "elevationM": 863,
+          "headingDeg": 237,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 6
+        },
+        {
+          "s": 311,
+          "elevationM": 825,
+          "headingDeg": 247,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 476,
+          "elevationM": 757,
+          "headingDeg": 242,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 594,
+          "elevationM": 715,
+          "headingDeg": 229,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 746,
+          "elevationM": 665,
+          "headingDeg": 235,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 927,
+          "elevationM": 622,
+          "headingDeg": 247,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 1063,
+          "elevationM": 590,
+          "headingDeg": 259,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "nol_i_valla_sl",
+      "name": "Nol i Valla — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 168,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 168,
+          "endS": 337,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 337,
+          "endS": 505,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "nol_i_valla_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 352,
+          "lengthM": 30,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 221,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 221,
+          "endS": 505,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 765,
+          "headingDeg": 94,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 90,
+          "elevationM": 730,
+          "headingDeg": 89,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -1
+        },
+        {
+          "s": 211,
+          "elevationM": 690,
+          "headingDeg": 76,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 292,
+          "elevationM": 670,
+          "headingDeg": 89,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 393,
+          "elevationM": 632,
+          "headingDeg": 79,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 505,
+          "elevationM": 590,
+          "headingDeg": 92,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

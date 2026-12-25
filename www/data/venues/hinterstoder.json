@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "id": "hinterstoder",
+  "name": "Hinterstoder",
+  "country": "AUT",
+  "region": "Upper Austria",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 610,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "hannes_trinkl_sg",
+      "name": "Hannes Trinkl — Men's Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 421,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Höss Upper Steep",
+          "startS": 0,
+          "endS": 780,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Inferno Wall",
+          "startS": 780,
+          "endS": 1560,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Stoder Arena Sprint",
+          "startS": 1560,
+          "endS": 2340,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "hannes_trinkl_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 664,
+          "lengthM": 46,
+          "heightM": 1.26
+        },
+        {
+          "id": "hannes_trinkl_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1136,
+          "lengthM": 38,
+          "heightM": 0.65
+        },
+        {
+          "id": "hannes_trinkl_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1371,
+          "lengthM": 32,
+          "heightM": 0.66
+        },
+        {
+          "id": "hannes_trinkl_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1778,
+          "lengthM": 38,
+          "heightM": 1.25
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1254,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1254,
+          "endS": 2340,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1185,
+          "headingDeg": 105,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 245,
+          "elevationM": 1123,
+          "headingDeg": 116,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 493,
+          "elevationM": 1054,
+          "headingDeg": 99,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 799,
+          "elevationM": 963,
+          "headingDeg": 109,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 8
+        },
+        {
+          "s": 1037,
+          "elevationM": 914,
+          "headingDeg": 113,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 5
+        },
+        {
+          "s": 1275,
+          "elevationM": 860,
+          "headingDeg": 142,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 1561,
+          "elevationM": 777,
+          "headingDeg": 123,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 8
+        },
+        {
+          "s": 1838,
+          "elevationM": 701,
+          "headingDeg": 115,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 7
+        },
+        {
+          "s": 2070,
+          "elevationM": 661,
+          "headingDeg": 142,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 2340,
+          "elevationM": 610,
+          "headingDeg": 131,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "hannes_trinkl_gs",
+      "name": "Hannes Trinkl — Men's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 197,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 437,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 437,
+          "endS": 874,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 874,
+          "endS": 1311,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "hannes_trinkl_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 525,
+          "lengthM": 40,
+          "heightM": 0.49
+        },
+        {
+          "id": "hannes_trinkl_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1032,
+          "lengthM": 29,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 661,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 661,
+          "endS": 1311,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1010,
+          "headingDeg": 168,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 168,
+          "elevationM": 961,
+          "headingDeg": 152,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 388,
+          "elevationM": 892,
+          "headingDeg": 168,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -5
+        },
+        {
+          "s": 574,
+          "elevationM": 825,
+          "headingDeg": 180,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 6
+        },
+        {
+          "s": 758,
+          "elevationM": 760,
+          "headingDeg": 165,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 939,
+          "elevationM": 700,
+          "headingDeg": 158,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 1145,
+          "elevationM": 650,
+          "headingDeg": 164,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": -5
+        },
+        {
+          "s": 1311,
+          "elevationM": 610,
+          "headingDeg": 150,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

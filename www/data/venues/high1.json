@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "id": "high1",
+  "name": "High1 Resort",
+  "country": "KOR",
+  "region": "Gangwon",
+  "macroRegion": "ASIA",
+  "tier": "COC",
+  "circuit": "FEC",
+  "baseAltitudeM": 745,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.38,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "victoria_sg",
+      "name": "Victoria — FEC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 364,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 506,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 506,
+          "endS": 1012,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1012,
+          "endS": 1517,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1517,
+          "endS": 2023,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "victoria_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 499,
+          "lengthM": 36,
+          "heightM": 0.53
+        },
+        {
+          "id": "victoria_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 795,
+          "lengthM": 37,
+          "heightM": 1.2
+        },
+        {
+          "id": "victoria_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1055,
+          "lengthM": 36,
+          "heightM": 0.58
+        },
+        {
+          "id": "victoria_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1405,
+          "lengthM": 36,
+          "heightM": 1.25
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 864,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 864,
+          "endS": 2023,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1255,
+          "headingDeg": 359,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 216,
+          "elevationM": 1194,
+          "headingDeg": 330,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 447,
+          "elevationM": 1126,
+          "headingDeg": 354,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 699,
+          "elevationM": 1047,
+          "headingDeg": 21,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 923,
+          "elevationM": 999,
+          "headingDeg": 11,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 1106,
+          "elevationM": 961,
+          "headingDeg": 4,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -4
+        },
+        {
+          "s": 1377,
+          "elevationM": 879,
+          "headingDeg": 354,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 1580,
+          "elevationM": 825,
+          "headingDeg": 331,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 1791,
+          "elevationM": 784,
+          "headingDeg": 341,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 6
+        },
+        {
+          "s": 2023,
+          "elevationM": 745,
+          "headingDeg": 3,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "victoria_gs",
+      "name": "Victoria — FEC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 174,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 386,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 386,
+          "endS": 771,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 771,
+          "endS": 1157,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "victoria_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 332,
+          "lengthM": 37,
+          "heightM": 0.48
+        },
+        {
+          "id": "victoria_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 923,
+          "lengthM": 35,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 619,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 619,
+          "endS": 1157,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1100,
+          "headingDeg": 359,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 169,
+          "elevationM": 1051,
+          "headingDeg": 352,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 349,
+          "elevationM": 1004,
+          "headingDeg": 342,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 484,
+          "elevationM": 955,
+          "headingDeg": 357,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 643,
+          "elevationM": 896,
+          "headingDeg": 343,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 843,
+          "elevationM": 819,
+          "headingDeg": 351,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 6
+        },
+        {
+          "s": 986,
+          "elevationM": 784,
+          "headingDeg": 0,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 1157,
+          "elevationM": 745,
+          "headingDeg": 12,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "victoria_sl",
+      "name": "Victoria — FEC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 180,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 180,
+          "endS": 361,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 361,
+          "endS": 541,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "victoria_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 436,
+          "lengthM": 31,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 324,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 324,
+          "endS": 541,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 930,
+          "headingDeg": 260,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 119,
+          "elevationM": 884,
+          "headingDeg": 251,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 214,
+          "elevationM": 856,
+          "headingDeg": 262,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 323,
+          "elevationM": 825,
+          "headingDeg": 269,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 447,
+          "elevationM": 779,
+          "headingDeg": 276,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 541,
+          "elevationM": 745,
+          "headingDeg": 286,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

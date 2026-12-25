@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "bjorli",
+  "name": "Bjorli",
+  "country": "NOR",
+  "region": "Innlandet",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 580,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -8,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.38,
+    "flatLightRisk": 0.4
+  },
+  "courses": [
+    {
+      "id": "bjorli_gs",
+      "name": "Bjorli Arena — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 165,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 366,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 366,
+          "endS": 733,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 733,
+          "endS": 1099,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "bjorli_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 398,
+          "lengthM": 34,
+          "heightM": 0.51
+        },
+        {
+          "id": "bjorli_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 890,
+          "lengthM": 32,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 580,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 580,
+          "endS": 1099,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 915,
+          "headingDeg": 180,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 162,
+          "elevationM": 863,
+          "headingDeg": 173,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 310,
+          "elevationM": 812,
+          "headingDeg": 162,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 486,
+          "elevationM": 766,
+          "headingDeg": 179,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 629,
+          "elevationM": 732,
+          "headingDeg": 196,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 801,
+          "elevationM": 674,
+          "headingDeg": 187,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 927,
+          "elevationM": 629,
+          "headingDeg": 180,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 2
+        },
+        {
+          "s": 1099,
+          "elevationM": 580,
+          "headingDeg": 164,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "bjorli_sl",
+      "name": "Bjorli Arena — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 172,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 172,
+          "endS": 345,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 345,
+          "endS": 517,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "bjorli_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 198,
+          "lengthM": 37,
+          "heightM": 0.52
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 273,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 273,
+          "endS": 517,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 760,
+          "headingDeg": 348,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 98,
+          "elevationM": 721,
+          "headingDeg": 354,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 195,
+          "elevationM": 686,
+          "headingDeg": 343,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 320,
+          "elevationM": 655,
+          "headingDeg": 331,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 412,
+          "elevationM": 621,
+          "headingDeg": 342,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 517,
+          "elevationM": 580,
+          "headingDeg": 352,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

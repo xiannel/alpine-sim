@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "naeba",
+  "name": "Naeba / Yuzawa",
+  "country": "JPN",
+  "region": "Niigata",
+  "macroRegion": "ASIA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 900,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "packed_powder",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.44
+  },
+  "courses": [
+    {
+      "id": "takenokoyama_gs",
+      "name": "Takenokoyama — Men's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 196,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Naeba Pitch",
+          "startS": 0,
+          "endS": 436,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Steep Wall",
+          "startS": 436,
+          "endS": 873,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Prince Hotel Arena",
+          "startS": 873,
+          "endS": 1309,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "takenokoyama_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 795,
+          "lengthM": 37,
+          "heightM": 0.76
+        },
+        {
+          "id": "takenokoyama_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1017,
+          "lengthM": 30,
+          "heightM": 0.7
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 647,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 647,
+          "endS": 1309,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1295,
+          "headingDeg": 174,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 179,
+          "elevationM": 1251,
+          "headingDeg": 186,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 397,
+          "elevationM": 1190,
+          "headingDeg": 198,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 569,
+          "elevationM": 1124,
+          "headingDeg": 186,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 756,
+          "elevationM": 1058,
+          "headingDeg": 174,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 2
+        },
+        {
+          "s": 952,
+          "elevationM": 983,
+          "headingDeg": 168,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 1148,
+          "elevationM": 938,
+          "headingDeg": 173,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 4
+        },
+        {
+          "s": 1309,
+          "elevationM": 900,
+          "headingDeg": 166,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "takenokoyama_sl",
+      "name": "Takenokoyama — Men's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 189,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 189,
+          "endS": 377,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 377,
+          "endS": 566,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "takenokoyama_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 359,
+          "lengthM": 40,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 264,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 264,
+          "endS": 566,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1095,
+          "headingDeg": 145,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 123,
+          "elevationM": 1044,
+          "headingDeg": 136,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 211,
+          "elevationM": 1018,
+          "headingDeg": 148,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 348,
+          "elevationM": 986,
+          "headingDeg": 137,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 464,
+          "elevationM": 939,
+          "headingDeg": 146,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 566,
+          "elevationM": 900,
+          "headingDeg": 158,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

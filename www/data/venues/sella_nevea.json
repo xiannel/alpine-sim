@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "id": "sella_nevea",
+  "name": "Sella Nevea",
+  "country": "ITA",
+  "region": "Friuli-Venezia Giulia",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1190,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "canin_dh",
+      "name": "Canin — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 497,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 497,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 497,
+          "endS": 993,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 993,
+          "endS": 1490,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1490,
+          "endS": 1986,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 1986,
+          "endS": 2483,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "canin_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 649,
+          "lengthM": 41,
+          "heightM": 1.2
+        },
+        {
+          "id": "canin_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 850,
+          "lengthM": 38,
+          "heightM": 0.72
+        },
+        {
+          "id": "canin_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1245,
+          "lengthM": 36,
+          "heightM": 0.84
+        },
+        {
+          "id": "canin_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1457,
+          "lengthM": 31,
+          "heightM": 0.75
+        },
+        {
+          "id": "canin_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1968,
+          "lengthM": 37,
+          "heightM": 0.93
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 894,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 894,
+          "endS": 1788,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1788,
+          "endS": 2483,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1810,
+          "headingDeg": 88,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 215,
+          "elevationM": 1748,
+          "headingDeg": 100,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 401,
+          "elevationM": 1693,
+          "headingDeg": 91,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 561,
+          "elevationM": 1645,
+          "headingDeg": 115,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 765,
+          "elevationM": 1588,
+          "headingDeg": 105,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 5
+        },
+        {
+          "s": 965,
+          "elevationM": 1538,
+          "headingDeg": 88,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 1158,
+          "elevationM": 1485,
+          "headingDeg": 93,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1339,
+          "elevationM": 1453,
+          "headingDeg": 104,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -8
+        },
+        {
+          "s": 1541,
+          "elevationM": 1417,
+          "headingDeg": 92,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 1740,
+          "elevationM": 1357,
+          "headingDeg": 73,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -9
+        },
+        {
+          "s": 1927,
+          "elevationM": 1311,
+          "headingDeg": 52,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 8
+        },
+        {
+          "s": 2103,
+          "elevationM": 1267,
+          "headingDeg": 36,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 2282,
+          "elevationM": 1235,
+          "headingDeg": 17,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 2483,
+          "elevationM": 1190,
+          "headingDeg": 1,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "canin_sg",
+      "name": "Canin — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 340,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 473,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 473,
+          "endS": 946,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 946,
+          "endS": 1418,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1418,
+          "endS": 1891,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "canin_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 437,
+          "lengthM": 34,
+          "heightM": 0.49
+        },
+        {
+          "id": "canin_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 675,
+          "lengthM": 38,
+          "heightM": 0.84
+        },
+        {
+          "id": "canin_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 989,
+          "lengthM": 36,
+          "heightM": 0.73
+        },
+        {
+          "id": "canin_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1245,
+          "lengthM": 45,
+          "heightM": 0.84
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1092,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1092,
+          "endS": 1891,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1655,
+          "headingDeg": 299,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 217,
+          "elevationM": 1593,
+          "headingDeg": 324,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 441,
+          "elevationM": 1532,
+          "headingDeg": 306,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 8
+        },
+        {
+          "s": 634,
+          "elevationM": 1471,
+          "headingDeg": 334,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": -8
+        },
+        {
+          "s": 844,
+          "elevationM": 1430,
+          "headingDeg": 329,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -3
+        },
+        {
+          "s": 1044,
+          "elevationM": 1391,
+          "headingDeg": 313,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 1289,
+          "elevationM": 1323,
+          "headingDeg": 291,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 1446,
+          "elevationM": 1274,
+          "headingDeg": 314,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 1668,
+          "elevationM": 1235,
+          "headingDeg": 300,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 1891,
+          "elevationM": 1190,
+          "headingDeg": 285,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "canin_gs",
+      "name": "Canin — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 171,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 381,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 381,
+          "endS": 762,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 762,
+          "endS": 1143,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "canin_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 418,
+          "lengthM": 35,
+          "heightM": 0.6
+        },
+        {
+          "id": "canin_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 829,
+          "lengthM": 36,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 572,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 572,
+          "endS": 1143,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1530,
+          "headingDeg": 100,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 141,
+          "elevationM": 1488,
+          "headingDeg": 94,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 335,
+          "elevationM": 1439,
+          "headingDeg": 110,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 6
+        },
+        {
+          "s": 491,
+          "elevationM": 1383,
+          "headingDeg": 114,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -6
+        },
+        {
+          "s": 655,
+          "elevationM": 1322,
+          "headingDeg": 107,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 824,
+          "elevationM": 1255,
+          "headingDeg": 96,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 979,
+          "elevationM": 1224,
+          "headingDeg": 110,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 1143,
+          "elevationM": 1190,
+          "headingDeg": 120,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

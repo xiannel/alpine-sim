@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "id": "hemsedal",
+  "name": "Hemsedal",
+  "country": "NOR",
+  "region": "Buskerud",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 640,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -8,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.44,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "totten_dh",
+      "name": "Totten — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 503,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 503,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 503,
+          "endS": 1006,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1006,
+          "endS": 1508,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1508,
+          "endS": 2011,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2011,
+          "endS": 2514,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "totten_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 784,
+          "lengthM": 40,
+          "heightM": 0.82
+        },
+        {
+          "id": "totten_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1205,
+          "lengthM": 35,
+          "heightM": 0.96
+        },
+        {
+          "id": "totten_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1540,
+          "lengthM": 36,
+          "heightM": 0.74
+        },
+        {
+          "id": "totten_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1835,
+          "lengthM": 46,
+          "heightM": 0.89
+        },
+        {
+          "id": "totten_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 2053,
+          "lengthM": 32,
+          "heightM": 0.7
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 905,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 905,
+          "endS": 1810,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1810,
+          "endS": 2514,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1260,
+          "headingDeg": 327,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 187,
+          "elevationM": 1205,
+          "headingDeg": 315,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 5
+        },
+        {
+          "s": 408,
+          "elevationM": 1136,
+          "headingDeg": 341,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 556,
+          "elevationM": 1087,
+          "headingDeg": 316,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 775,
+          "elevationM": 1034,
+          "headingDeg": 321,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 974,
+          "elevationM": 983,
+          "headingDeg": 331,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 7
+        },
+        {
+          "s": 1158,
+          "elevationM": 935,
+          "headingDeg": 358,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 1344,
+          "elevationM": 906,
+          "headingDeg": 351,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 1551,
+          "elevationM": 871,
+          "headingDeg": 328,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 9
+        },
+        {
+          "s": 1763,
+          "elevationM": 815,
+          "headingDeg": 351,
+          "widthLeftM": 15,
+          "widthRightM": 15,
+          "camberDeg": 2
+        },
+        {
+          "s": 1959,
+          "elevationM": 766,
+          "headingDeg": 336,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 2152,
+          "elevationM": 713,
+          "headingDeg": 328,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 2338,
+          "elevationM": 679,
+          "headingDeg": 354,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 2514,
+          "elevationM": 640,
+          "headingDeg": 339,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "totten_sg",
+      "name": "Totten — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 341,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 473,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 473,
+          "endS": 947,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 947,
+          "endS": 1420,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1420,
+          "endS": 1893,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "totten_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 436,
+          "lengthM": 39,
+          "heightM": 0.76
+        },
+        {
+          "id": "totten_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 645,
+          "lengthM": 34,
+          "heightM": 1.04
+        },
+        {
+          "id": "totten_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1072,
+          "lengthM": 40,
+          "heightM": 0.49
+        },
+        {
+          "id": "totten_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1441,
+          "lengthM": 40,
+          "heightM": 1.11
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 950,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 950,
+          "endS": 1893,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1105,
+          "headingDeg": 91,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 229,
+          "elevationM": 1041,
+          "headingDeg": 62,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 430,
+          "elevationM": 976,
+          "headingDeg": 85,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 624,
+          "elevationM": 919,
+          "headingDeg": 75,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 822,
+          "elevationM": 876,
+          "headingDeg": 61,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 8
+        },
+        {
+          "s": 1044,
+          "elevationM": 826,
+          "headingDeg": 45,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 8
+        },
+        {
+          "s": 1249,
+          "elevationM": 772,
+          "headingDeg": 62,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 1455,
+          "elevationM": 720,
+          "headingDeg": 40,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -9
+        },
+        {
+          "s": 1667,
+          "elevationM": 683,
+          "headingDeg": 35,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 1893,
+          "elevationM": 640,
+          "headingDeg": 49,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "totten_gs",
+      "name": "Totten — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 171,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 379,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 379,
+          "endS": 758,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 758,
+          "endS": 1137,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "totten_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 525,
+          "lengthM": 35,
+          "heightM": 0.47
+        },
+        {
+          "id": "totten_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 926,
+          "lengthM": 37,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 679,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 679,
+          "endS": 1137,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 985,
+          "headingDeg": 281,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 146,
+          "elevationM": 945,
+          "headingDeg": 271,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 323,
+          "elevationM": 892,
+          "headingDeg": 260,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 478,
+          "elevationM": 834,
+          "headingDeg": 248,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 650,
+          "elevationM": 769,
+          "headingDeg": 256,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 814,
+          "elevationM": 712,
+          "headingDeg": 240,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 970,
+          "elevationM": 679,
+          "headingDeg": 226,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 1137,
+          "elevationM": 640,
+          "headingDeg": 213,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "totten_sl",
+      "name": "Totten — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 182,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 182,
+          "endS": 364,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 364,
+          "endS": 546,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "totten_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 251,
+          "lengthM": 33,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 236,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 236,
+          "endS": 546,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 825,
+          "headingDeg": 8,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 94,
+          "elevationM": 788,
+          "headingDeg": 14,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 207,
+          "elevationM": 752,
+          "headingDeg": 9,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 338,
+          "elevationM": 723,
+          "headingDeg": 356,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 436,
+          "elevationM": 683,
+          "headingDeg": 344,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 546,
+          "elevationM": 640,
+          "headingDeg": 340,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

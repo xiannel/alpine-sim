@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "id": "jeongseon",
+  "name": "Jeongseon",
+  "country": "KOR",
+  "region": "Gangwon",
+  "macroRegion": "ASIA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 545,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    2018
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -9,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.48,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "gariwangsan_dh",
+      "name": "Gariwangsan — Olympic Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 649,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Gariwangsan Start Chute",
+          "startS": 0,
+          "endS": 812,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Upper Rhythm Sweeps",
+          "startS": 812,
+          "endS": 1624,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Ridge Glider",
+          "startS": 1624,
+          "endS": 2435,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Olympic Finish Jump",
+          "startS": 2435,
+          "endS": 3247,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "jeongseon_upper_jump",
+          "name": "Ridge Jump",
+          "type": "jump",
+          "centerS": 1104,
+          "lengthM": 40,
+          "heightM": 1.15
+        },
+        {
+          "id": "gariwangsan_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1648,
+          "lengthM": 42,
+          "heightM": 0.67
+        },
+        {
+          "id": "gariwangsan_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2194,
+          "lengthM": 42,
+          "heightM": 0.58
+        },
+        {
+          "id": "gariwangsan_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2406,
+          "lengthM": 42,
+          "heightM": 0.98
+        },
+        {
+          "id": "jeongseon_finish_jump",
+          "name": "Jeongseon Finish Jump",
+          "type": "jump",
+          "centerS": 2760,
+          "lengthM": 42,
+          "heightM": 1.2
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1169,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1169,
+          "endS": 2338,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2338,
+          "endS": 3247,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1370,
+          "headingDeg": 51,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 217,
+          "elevationM": 1300,
+          "headingDeg": 77,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 480,
+          "elevationM": 1227,
+          "headingDeg": 69,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 761,
+          "elevationM": 1136,
+          "headingDeg": 51,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 3
+        },
+        {
+          "s": 1007,
+          "elevationM": 1066,
+          "headingDeg": 65,
+          "widthLeftM": 16,
+          "widthRightM": 15,
+          "camberDeg": -8
+        },
+        {
+          "s": 1235,
+          "elevationM": 1003,
+          "headingDeg": 44,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": 7
+        },
+        {
+          "s": 1506,
+          "elevationM": 930,
+          "headingDeg": 17,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 1748,
+          "elevationM": 887,
+          "headingDeg": 28,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 2
+        },
+        {
+          "s": 2012,
+          "elevationM": 845,
+          "headingDeg": 53,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 2255,
+          "elevationM": 782,
+          "headingDeg": 34,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 2523,
+          "elevationM": 708,
+          "headingDeg": 47,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 2716,
+          "elevationM": 656,
+          "headingDeg": 42,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 3022,
+          "elevationM": 596,
+          "headingDeg": 64,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -7
+        },
+        {
+          "s": 3247,
+          "elevationM": 545,
+          "headingDeg": 88,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "gariwangsan_sg",
+      "name": "Gariwangsan — Olympic Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 412,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 572,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 572,
+          "endS": 1144,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1144,
+          "endS": 1716,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1716,
+          "endS": 2288,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "gariwangsan_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 617,
+          "lengthM": 31,
+          "heightM": 0.66
+        },
+        {
+          "id": "gariwangsan_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 899,
+          "lengthM": 46,
+          "heightM": 0.86
+        },
+        {
+          "id": "gariwangsan_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1183,
+          "lengthM": 35,
+          "heightM": 0.59
+        },
+        {
+          "id": "gariwangsan_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1597,
+          "lengthM": 41,
+          "heightM": 0.95
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1261,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1261,
+          "endS": 2288,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1125,
+          "headingDeg": 255,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 269,
+          "elevationM": 1052,
+          "headingDeg": 274,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -9
+        },
+        {
+          "s": 491,
+          "elevationM": 984,
+          "headingDeg": 251,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 783,
+          "elevationM": 900,
+          "headingDeg": 238,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -3
+        },
+        {
+          "s": 1024,
+          "elevationM": 845,
+          "headingDeg": 216,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1287,
+          "elevationM": 794,
+          "headingDeg": 186,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -7
+        },
+        {
+          "s": 1553,
+          "elevationM": 727,
+          "headingDeg": 197,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 2
+        },
+        {
+          "s": 1745,
+          "elevationM": 668,
+          "headingDeg": 182,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 2006,
+          "elevationM": 593,
+          "headingDeg": 187,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 9
+        },
+        {
+          "s": 2288,
+          "elevationM": 545,
+          "headingDeg": 172,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

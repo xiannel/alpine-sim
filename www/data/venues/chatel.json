@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 1,
+  "id": "chatel",
+  "name": "Châtel",
+  "country": "FRA",
+  "region": "Haute-Savoie",
+  "macroRegion": "ALPS",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 1200,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.32,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "linga_dh",
+      "name": "Linga — EC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 591,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 591,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 591,
+          "endS": 1181,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1181,
+          "endS": 1772,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1772,
+          "endS": 2362,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2362,
+          "endS": 2953,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "linga_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 710,
+          "lengthM": 36,
+          "heightM": 0.82
+        },
+        {
+          "id": "linga_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1508,
+          "lengthM": 39,
+          "heightM": 1.04
+        },
+        {
+          "id": "linga_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1836,
+          "lengthM": 39,
+          "heightM": 0.68
+        },
+        {
+          "id": "linga_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2123,
+          "lengthM": 29,
+          "heightM": 0.73
+        },
+        {
+          "id": "linga_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2321,
+          "lengthM": 38,
+          "heightM": 1.26
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1063,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1063,
+          "endS": 2126,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2126,
+          "endS": 2953,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1930,
+          "headingDeg": 303,
+          "widthLeftM": 16,
+          "widthRightM": 15,
+          "camberDeg": 0
+        },
+        {
+          "s": 234,
+          "elevationM": 1853,
+          "headingDeg": 316,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 475,
+          "elevationM": 1775,
+          "headingDeg": 308,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 657,
+          "elevationM": 1720,
+          "headingDeg": 295,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 923,
+          "elevationM": 1650,
+          "headingDeg": 318,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 1129,
+          "elevationM": 1592,
+          "headingDeg": 294,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 7
+        },
+        {
+          "s": 1341,
+          "elevationM": 1536,
+          "headingDeg": 314,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 1615,
+          "elevationM": 1497,
+          "headingDeg": 334,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 5
+        },
+        {
+          "s": 1806,
+          "elevationM": 1467,
+          "headingDeg": 340,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 2025,
+          "elevationM": 1436,
+          "headingDeg": 316,
+          "widthLeftM": 17,
+          "widthRightM": 15,
+          "camberDeg": -3
+        },
+        {
+          "s": 2288,
+          "elevationM": 1358,
+          "headingDeg": 321,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 2482,
+          "elevationM": 1303,
+          "headingDeg": 303,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 2743,
+          "elevationM": 1246,
+          "headingDeg": 321,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 2953,
+          "elevationM": 1200,
+          "headingDeg": 308,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "linga_sg",
+      "name": "Linga — EC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 367,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 510,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 510,
+          "endS": 1020,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1020,
+          "endS": 1530,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1530,
+          "endS": 2040,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "linga_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 715,
+          "lengthM": 42,
+          "heightM": 0.93
+        },
+        {
+          "id": "linga_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1054,
+          "lengthM": 35,
+          "heightM": 0.48
+        },
+        {
+          "id": "linga_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1352,
+          "lengthM": 41,
+          "heightM": 0.98
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 964,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 964,
+          "endS": 2040,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1715,
+          "headingDeg": 303,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 208,
+          "elevationM": 1650,
+          "headingDeg": 331,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 446,
+          "elevationM": 1576,
+          "headingDeg": 301,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -9
+        },
+        {
+          "s": 711,
+          "elevationM": 1500,
+          "headingDeg": 308,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 923,
+          "elevationM": 1451,
+          "headingDeg": 288,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 1161,
+          "elevationM": 1399,
+          "headingDeg": 317,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 1355,
+          "elevationM": 1346,
+          "headingDeg": 301,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 8
+        },
+        {
+          "s": 1584,
+          "elevationM": 1287,
+          "headingDeg": 284,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 1834,
+          "elevationM": 1241,
+          "headingDeg": 299,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 2040,
+          "elevationM": 1200,
+          "headingDeg": 284,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "linga_gs",
+      "name": "Linga — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 174,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 386,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 386,
+          "endS": 772,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 772,
+          "endS": 1158,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "linga_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 447,
+          "lengthM": 32,
+          "heightM": 0.73
+        },
+        {
+          "id": "linga_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 656,
+          "lengthM": 38,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 643,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 643,
+          "endS": 1158,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1555,
+          "headingDeg": 108,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 153,
+          "elevationM": 1515,
+          "headingDeg": 98,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 339,
+          "elevationM": 1458,
+          "headingDeg": 86,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 513,
+          "elevationM": 1396,
+          "headingDeg": 100,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 647,
+          "elevationM": 1342,
+          "headingDeg": 116,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 828,
+          "elevationM": 1275,
+          "headingDeg": 132,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 1007,
+          "elevationM": 1237,
+          "headingDeg": 116,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 1158,
+          "elevationM": 1200,
+          "headingDeg": 130,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

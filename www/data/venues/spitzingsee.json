@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "spitzingsee",
+  "name": "Spitzingsee — Tegernsee",
+  "country": "GER",
+  "region": "Bavaria",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1120,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "rosskopf_gs",
+      "name": "Rosskopf — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 123,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 273,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 273,
+          "endS": 546,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 546,
+          "endS": 819,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "rosskopf_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 295,
+          "lengthM": 39,
+          "heightM": 0.75
+        },
+        {
+          "id": "rosskopf_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 497,
+          "lengthM": 34,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 474,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 474,
+          "endS": 819,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1365,
+          "headingDeg": 258,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 105,
+          "elevationM": 1330,
+          "headingDeg": 244,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 240,
+          "elevationM": 1285,
+          "headingDeg": 248,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 344,
+          "elevationM": 1253,
+          "headingDeg": 257,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 479,
+          "elevationM": 1217,
+          "headingDeg": 266,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 599,
+          "elevationM": 1184,
+          "headingDeg": 278,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 712,
+          "elevationM": 1149,
+          "headingDeg": 293,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 819,
+          "elevationM": 1120,
+          "headingDeg": 302,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "rosskopf_sl",
+      "name": "Rosskopf — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 136,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 136,
+          "endS": 272,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 272,
+          "endS": 408,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "rosskopf_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 145,
+          "lengthM": 33,
+          "heightM": 0.49
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 224,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 224,
+          "endS": 408,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1260,
+          "headingDeg": 100,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 85,
+          "elevationM": 1229,
+          "headingDeg": 94,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 161,
+          "elevationM": 1201,
+          "headingDeg": 107,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 239,
+          "elevationM": 1178,
+          "headingDeg": 117,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 334,
+          "elevationM": 1147,
+          "headingDeg": 107,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 408,
+          "elevationM": 1120,
+          "headingDeg": 118,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

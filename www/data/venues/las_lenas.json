@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "id": "las_lenas",
+  "name": "Las Leñas",
+  "country": "ARG",
+  "region": "Mendoza",
+  "macroRegion": "SOUTH_AMERICA",
+  "tier": "COC",
+  "circuit": "SAC",
+  "baseAltitudeM": 2240,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.52,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "marte_dh",
+      "name": "Minerva — SAC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 615,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 615,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 615,
+          "endS": 1230,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1230,
+          "endS": 1846,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1846,
+          "endS": 2461,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2461,
+          "endS": 3076,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "marte_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 726,
+          "lengthM": 41,
+          "heightM": 1.09
+        },
+        {
+          "id": "marte_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1166,
+          "lengthM": 31,
+          "heightM": 0.65
+        },
+        {
+          "id": "marte_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1483,
+          "lengthM": 43,
+          "heightM": 1.15
+        },
+        {
+          "id": "marte_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2014,
+          "lengthM": 41,
+          "heightM": 0.67
+        },
+        {
+          "id": "marte_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2336,
+          "lengthM": 42,
+          "heightM": 0.88
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1107,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1107,
+          "endS": 2215,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2215,
+          "endS": 3076,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3010,
+          "headingDeg": 107,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 242,
+          "elevationM": 2939,
+          "headingDeg": 102,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 450,
+          "elevationM": 2882,
+          "headingDeg": 93,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 8
+        },
+        {
+          "s": 679,
+          "elevationM": 2812,
+          "headingDeg": 104,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 949,
+          "elevationM": 2743,
+          "headingDeg": 114,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 1209,
+          "elevationM": 2679,
+          "headingDeg": 141,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 1450,
+          "elevationM": 2610,
+          "headingDeg": 146,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 1672,
+          "elevationM": 2573,
+          "headingDeg": 137,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1885,
+          "elevationM": 2542,
+          "headingDeg": 110,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 2162,
+          "elevationM": 2462,
+          "headingDeg": 115,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 7
+        },
+        {
+          "s": 2360,
+          "elevationM": 2413,
+          "headingDeg": 103,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 2603,
+          "elevationM": 2339,
+          "headingDeg": 115,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 2825,
+          "elevationM": 2290,
+          "headingDeg": 108,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 3076,
+          "elevationM": 2240,
+          "headingDeg": 132,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "marte_sg",
+      "name": "Minerva — SAC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 375,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 521,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 521,
+          "endS": 1043,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1043,
+          "endS": 1564,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1564,
+          "endS": 2085,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "marte_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 594,
+          "lengthM": 43,
+          "heightM": 0.88
+        },
+        {
+          "id": "marte_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1041,
+          "lengthM": 36,
+          "heightM": 0.76
+        },
+        {
+          "id": "marte_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1367,
+          "lengthM": 31,
+          "heightM": 0.71
+        },
+        {
+          "id": "marte_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1589,
+          "lengthM": 36,
+          "heightM": 1.11
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 914,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 914,
+          "endS": 2085,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2770,
+          "headingDeg": 181,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 243,
+          "elevationM": 2693,
+          "headingDeg": 198,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 472,
+          "elevationM": 2622,
+          "headingDeg": 185,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 698,
+          "elevationM": 2559,
+          "headingDeg": 171,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 922,
+          "elevationM": 2512,
+          "headingDeg": 181,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 1167,
+          "elevationM": 2464,
+          "headingDeg": 162,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 1390,
+          "elevationM": 2394,
+          "headingDeg": 167,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -8
+        },
+        {
+          "s": 1597,
+          "elevationM": 2330,
+          "headingDeg": 182,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 8
+        },
+        {
+          "s": 1836,
+          "elevationM": 2282,
+          "headingDeg": 163,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 2085,
+          "elevationM": 2240,
+          "headingDeg": 189,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "marte_gs",
+      "name": "Vulcano — SAC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 185,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 411,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 411,
+          "endS": 822,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 822,
+          "endS": 1233,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "marte_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 287,
+          "lengthM": 37,
+          "heightM": 0.74
+        },
+        {
+          "id": "marte_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 540,
+          "lengthM": 39,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 552,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 552,
+          "endS": 1233,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2605,
+          "headingDeg": 86,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 192,
+          "elevationM": 2553,
+          "headingDeg": 95,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 333,
+          "elevationM": 2512,
+          "headingDeg": 91,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 532,
+          "elevationM": 2445,
+          "headingDeg": 102,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 689,
+          "elevationM": 2385,
+          "headingDeg": 98,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 891,
+          "elevationM": 2312,
+          "headingDeg": 86,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 6
+        },
+        {
+          "s": 1051,
+          "elevationM": 2278,
+          "headingDeg": 92,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 1233,
+          "elevationM": 2240,
+          "headingDeg": 109,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

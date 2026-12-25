@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "yabuli",
+  "name": "Yabuli",
+  "country": "CHN",
+  "region": "Heilongjiang",
+  "macroRegion": "ASIA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 470,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -15,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.38,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "daguokui_sg",
+      "name": "Daguokui — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 255,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 471,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 471,
+          "endS": 943,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 943,
+          "endS": 1414,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "daguokui_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 428,
+          "lengthM": 35,
+          "heightM": 0.47
+        },
+        {
+          "id": "daguokui_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 769,
+          "lengthM": 37,
+          "heightM": 0.84
+        },
+        {
+          "id": "daguokui_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1037,
+          "lengthM": 32,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 794,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 794,
+          "endS": 1414,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 820,
+          "headingDeg": 330,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 177,
+          "elevationM": 772,
+          "headingDeg": 335,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 326,
+          "elevationM": 733,
+          "headingDeg": 342,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 472,
+          "elevationM": 694,
+          "headingDeg": 2,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 626,
+          "elevationM": 659,
+          "headingDeg": 354,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 806,
+          "elevationM": 615,
+          "headingDeg": 2,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 936,
+          "elevationM": 587,
+          "headingDeg": 21,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 1100,
+          "elevationM": 548,
+          "headingDeg": 41,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 1274,
+          "elevationM": 506,
+          "headingDeg": 28,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1414,
+          "elevationM": 470,
+          "headingDeg": 44,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "daguokui_gs",
+      "name": "Daguokui — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 128,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 285,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 285,
+          "endS": 570,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 570,
+          "endS": 855,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "daguokui_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 390,
+          "lengthM": 39,
+          "heightM": 0.56
+        },
+        {
+          "id": "daguokui_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 653,
+          "lengthM": 38,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 455,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 455,
+          "endS": 855,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 730,
+          "headingDeg": 1,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 123,
+          "elevationM": 684,
+          "headingDeg": 6,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 229,
+          "elevationM": 652,
+          "headingDeg": 352,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 379,
+          "elevationM": 611,
+          "headingDeg": 3,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 475,
+          "elevationM": 583,
+          "headingDeg": 14,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 617,
+          "elevationM": 542,
+          "headingDeg": 0,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 747,
+          "elevationM": 500,
+          "headingDeg": 6,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 855,
+          "elevationM": 470,
+          "headingDeg": 353,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "daguokui_sl",
+      "name": "Daguokui — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 141,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 141,
+          "endS": 283,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 283,
+          "endS": 424,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "daguokui_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 170,
+          "lengthM": 41,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 203,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 203,
+          "endS": 424,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 615,
+          "headingDeg": 333,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 94,
+          "elevationM": 580,
+          "headingDeg": 324,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 170,
+          "elevationM": 557,
+          "headingDeg": 333,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 265,
+          "elevationM": 524,
+          "headingDeg": 344,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 344,
+          "elevationM": 498,
+          "headingDeg": 340,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 424,
+          "elevationM": 470,
+          "headingDeg": 347,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

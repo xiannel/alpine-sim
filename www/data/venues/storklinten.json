@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "storklinten",
+  "name": "Storklinten",
+  "country": "SWE",
+  "region": "Norrbotten",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 120,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -12,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.46
+  },
+  "courses": [
+    {
+      "id": "storklinten_gs",
+      "name": "Storklinten — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "reserveStartS": 150,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 332,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 332,
+          "endS": 665,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 665,
+          "endS": 997,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "storklinten_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 446,
+          "lengthM": 28,
+          "heightM": 0.61
+        },
+        {
+          "id": "storklinten_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 762,
+          "lengthM": 33,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 461,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 461,
+          "endS": 997,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 425,
+          "headingDeg": 37,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 156,
+          "elevationM": 370,
+          "headingDeg": 47,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 303,
+          "elevationM": 322,
+          "headingDeg": 34,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 436,
+          "elevationM": 288,
+          "headingDeg": 19,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 585,
+          "elevationM": 254,
+          "headingDeg": 28,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 724,
+          "elevationM": 207,
+          "headingDeg": 11,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 858,
+          "elevationM": 159,
+          "headingDeg": 24,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": -1
+        },
+        {
+          "s": 997,
+          "elevationM": 120,
+          "headingDeg": 40,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "storklinten_sl",
+      "name": "Storklinten — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 165,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 165,
+          "endS": 329,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 329,
+          "endS": 494,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "storklinten_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 330,
+          "lengthM": 37,
+          "heightM": 0.73
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 270,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 270,
+          "endS": 494,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 295,
+          "headingDeg": 127,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 102,
+          "elevationM": 260,
+          "headingDeg": 136,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 196,
+          "elevationM": 233,
+          "headingDeg": 148,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 292,
+          "elevationM": 209,
+          "headingDeg": 138,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 395,
+          "elevationM": 166,
+          "headingDeg": 129,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 494,
+          "elevationM": 120,
+          "headingDeg": 123,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

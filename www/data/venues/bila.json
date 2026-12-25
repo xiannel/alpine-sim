@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "bila",
+  "name": "Bílá — Beskydy",
+  "country": "CZE",
+  "region": "Moravia-Silesia",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 525,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "zbojnicka_gs",
+      "name": "Zbojnická — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 110,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 245,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 245,
+          "endS": 490,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 490,
+          "endS": 735,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "zbojnicka_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 196,
+          "lengthM": 40,
+          "heightM": 0.52
+        },
+        {
+          "id": "zbojnicka_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 394,
+          "lengthM": 32,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 430,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 430,
+          "endS": 735,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 750,
+          "headingDeg": 21,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 106,
+          "elevationM": 719,
+          "headingDeg": 37,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 210,
+          "elevationM": 684,
+          "headingDeg": 23,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 321,
+          "elevationM": 648,
+          "headingDeg": 36,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 421,
+          "elevationM": 622,
+          "headingDeg": 48,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 525,
+          "elevationM": 589,
+          "headingDeg": 32,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 620,
+          "elevationM": 558,
+          "headingDeg": 36,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 735,
+          "elevationM": 525,
+          "headingDeg": 20,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "zbojnicka_sl",
+      "name": "Zbojnická — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 126,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 126,
+          "endS": 253,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 253,
+          "endS": 379,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "zbojnicka_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 215,
+          "lengthM": 29,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 214,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 214,
+          "endS": 379,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 660,
+          "headingDeg": 187,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 86,
+          "elevationM": 629,
+          "headingDeg": 198,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -1
+        },
+        {
+          "s": 153,
+          "elevationM": 607,
+          "headingDeg": 209,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 230,
+          "elevationM": 581,
+          "headingDeg": 200,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 308,
+          "elevationM": 553,
+          "headingDeg": 188,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 379,
+          "elevationM": 525,
+          "headingDeg": 179,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

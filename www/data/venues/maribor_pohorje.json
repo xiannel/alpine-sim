@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "maribor_pohorje",
+  "name": "Maribor — Pohorje",
+  "country": "SLO",
+  "region": "Styria",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 335,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -1,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "pohorje_gs",
+      "name": "Pohorje — Golden Fox Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "granular_salted",
+      "nightRace": true,
+      "reserveStartS": 171,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 380,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 380,
+          "endS": 760,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 760,
+          "endS": 1140,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pohorje_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 265,
+          "lengthM": 37,
+          "heightM": 0.53
+        },
+        {
+          "id": "pohorje_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 930,
+          "lengthM": 31,
+          "heightM": 0.67
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 623,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 623,
+          "endS": 1140,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 685,
+          "headingDeg": 223,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 162,
+          "elevationM": 622,
+          "headingDeg": 205,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 326,
+          "elevationM": 569,
+          "headingDeg": 222,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 498,
+          "elevationM": 530,
+          "headingDeg": 239,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 672,
+          "elevationM": 491,
+          "headingDeg": 257,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 827,
+          "elevationM": 444,
+          "headingDeg": 248,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 988,
+          "elevationM": 378,
+          "headingDeg": 230,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1140,
+          "elevationM": 335,
+          "headingDeg": 241,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "pohorje_sl",
+      "name": "Pohorje — Golden Fox Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 181,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 181,
+          "endS": 361,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 361,
+          "endS": 542,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pohorje_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 254,
+          "lengthM": 34,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 304,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 304,
+          "endS": 542,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 525,
+          "headingDeg": 127,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 96,
+          "elevationM": 488,
+          "headingDeg": 121,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 229,
+          "elevationM": 454,
+          "headingDeg": 133,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 336,
+          "elevationM": 423,
+          "headingDeg": 128,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 424,
+          "elevationM": 386,
+          "headingDeg": 122,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 542,
+          "elevationM": 335,
+          "headingDeg": 131,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

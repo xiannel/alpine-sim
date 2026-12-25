@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "kongsberg",
+  "name": "Kongsberg Skisenter",
+  "country": "NOR",
+  "region": "Buskerud",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 225,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "ormen_lange_gs",
+      "name": "Ormen Lange — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "reserveStartS": 119,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 265,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 265,
+          "endS": 530,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 530,
+          "endS": 795,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ormen_lange_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 199,
+          "lengthM": 29,
+          "heightM": 0.49
+        },
+        {
+          "id": "ormen_lange_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 622,
+          "lengthM": 41,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 403,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 403,
+          "endS": 795,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 465,
+          "headingDeg": 36,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 125,
+          "elevationM": 423,
+          "headingDeg": 51,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 219,
+          "elevationM": 394,
+          "headingDeg": 36,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 326,
+          "elevationM": 365,
+          "headingDeg": 42,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 466,
+          "elevationM": 322,
+          "headingDeg": 52,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 558,
+          "elevationM": 294,
+          "headingDeg": 39,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 684,
+          "elevationM": 261,
+          "headingDeg": 25,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 795,
+          "elevationM": 225,
+          "headingDeg": 41,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "ormen_lange_sl",
+      "name": "Ormen Lange — ENL Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 131,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 131,
+          "endS": 263,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 263,
+          "endS": 394,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ormen_lange_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 140,
+          "lengthM": 30,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 224,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 224,
+          "endS": 394,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 365,
+          "headingDeg": 31,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 69,
+          "elevationM": 340,
+          "headingDeg": 42,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 155,
+          "elevationM": 316,
+          "headingDeg": 30,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 1
+        },
+        {
+          "s": 226,
+          "elevationM": 297,
+          "headingDeg": 39,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 312,
+          "elevationM": 260,
+          "headingDeg": 29,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 394,
+          "elevationM": 225,
+          "headingDeg": 17,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

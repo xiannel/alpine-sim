@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "zieleniec",
+  "name": "Zieleniec",
+  "country": "POL",
+  "region": "Lower Silesia",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 800,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "grygloka_gs",
+      "name": "Gryglówka — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 111,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 246,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 246,
+          "endS": 491,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 491,
+          "endS": 737,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "grygloka_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 317,
+          "lengthM": 38,
+          "heightM": 0.56
+        },
+        {
+          "id": "grygloka_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 587,
+          "lengthM": 41,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 373,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 373,
+          "endS": 737,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1020,
+          "headingDeg": 170,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 114,
+          "elevationM": 981,
+          "headingDeg": 158,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 210,
+          "elevationM": 948,
+          "headingDeg": 169,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 321,
+          "elevationM": 918,
+          "headingDeg": 153,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 413,
+          "elevationM": 891,
+          "headingDeg": 163,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 526,
+          "elevationM": 862,
+          "headingDeg": 148,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 640,
+          "elevationM": 827,
+          "headingDeg": 140,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 737,
+          "elevationM": 800,
+          "headingDeg": 151,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "grygloka_sl",
+      "name": "Gryglówka — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 130,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 130,
+          "endS": 261,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 261,
+          "endS": 391,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "grygloka_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 170,
+          "lengthM": 36,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 213,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 213,
+          "endS": 391,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 935,
+          "headingDeg": 42,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 73,
+          "elevationM": 910,
+          "headingDeg": 46,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 152,
+          "elevationM": 879,
+          "headingDeg": 53,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 241,
+          "elevationM": 853,
+          "headingDeg": 42,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 307,
+          "elevationM": 829,
+          "headingDeg": 51,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 391,
+          "elevationM": 800,
+          "headingDeg": 57,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

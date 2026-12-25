@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "kope",
+  "name": "Kope — Pohorje",
+  "country": "SLO",
+  "region": "Carinthia",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1210,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "pungart_gs",
+      "name": "Pungart — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 119,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 264,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 264,
+          "endS": 527,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 527,
+          "endS": 791,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pungart_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 209,
+          "lengthM": 39,
+          "heightM": 0.58
+        },
+        {
+          "id": "pungart_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 501,
+          "lengthM": 39,
+          "heightM": 0.52
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 461,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 461,
+          "endS": 791,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1455,
+          "headingDeg": 313,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 126,
+          "elevationM": 1415,
+          "headingDeg": 302,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 215,
+          "elevationM": 1382,
+          "headingDeg": 308,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 2
+        },
+        {
+          "s": 335,
+          "elevationM": 1350,
+          "headingDeg": 300,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 461,
+          "elevationM": 1313,
+          "headingDeg": 304,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 559,
+          "elevationM": 1285,
+          "headingDeg": 318,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 666,
+          "elevationM": 1249,
+          "headingDeg": 303,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 791,
+          "elevationM": 1210,
+          "headingDeg": 309,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "pungart_sl",
+      "name": "Pungart — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 133,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 133,
+          "endS": 267,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 267,
+          "endS": 400,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pungart_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 197,
+          "lengthM": 31,
+          "heightM": 0.71
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 232,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 232,
+          "endS": 400,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1350,
+          "headingDeg": 309,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 84,
+          "elevationM": 1321,
+          "headingDeg": 297,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 166,
+          "elevationM": 1294,
+          "headingDeg": 286,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 237,
+          "elevationM": 1269,
+          "headingDeg": 296,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 324,
+          "elevationM": 1239,
+          "headingDeg": 291,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 400,
+          "elevationM": 1210,
+          "headingDeg": 281,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

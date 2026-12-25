@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "st_johann_tirol",
+  "name": "St. Johann in Tirol",
+  "country": "AUT",
+  "region": "Tyrol",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 675,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.24,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "harschbichl_gs",
+      "name": "Harschbichl — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 162,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 360,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 360,
+          "endS": 721,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 721,
+          "endS": 1081,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "harschbichl_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 410,
+          "lengthM": 33,
+          "heightM": 0.77
+        },
+        {
+          "id": "harschbichl_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 679,
+          "lengthM": 38,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 509,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 509,
+          "endS": 1081,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1005,
+          "headingDeg": 139,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 137,
+          "elevationM": 957,
+          "headingDeg": 156,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 4
+        },
+        {
+          "s": 325,
+          "elevationM": 896,
+          "headingDeg": 150,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 475,
+          "elevationM": 857,
+          "headingDeg": 136,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 630,
+          "elevationM": 820,
+          "headingDeg": 150,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 785,
+          "elevationM": 772,
+          "headingDeg": 136,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 913,
+          "elevationM": 725,
+          "headingDeg": 128,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 1081,
+          "elevationM": 675,
+          "headingDeg": 114,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "harschbichl_sl",
+      "name": "Harschbichl — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 173,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 173,
+          "endS": 346,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 346,
+          "endS": 519,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "harschbichl_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 268,
+          "lengthM": 30,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 288,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 288,
+          "endS": 519,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 855,
+          "headingDeg": 211,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 115,
+          "elevationM": 805,
+          "headingDeg": 217,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 220,
+          "elevationM": 774,
+          "headingDeg": 207,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 301,
+          "elevationM": 753,
+          "headingDeg": 193,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 421,
+          "elevationM": 710,
+          "headingDeg": 187,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 519,
+          "elevationM": 675,
+          "headingDeg": 200,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "id": "gudauri",
+  "name": "Gudauri",
+  "country": "GEO",
+  "region": "Greater Caucasus",
+  "macroRegion": "ASIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 2020,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "packed_powder",
+    "windRisk": 0.44,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "kudebi_sg",
+      "name": "Kudebi — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 323,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 449,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 449,
+          "endS": 898,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 898,
+          "endS": 1347,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1347,
+          "endS": 1796,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "kudebi_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 427,
+          "lengthM": 39,
+          "heightM": 0.67
+        },
+        {
+          "id": "kudebi_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 701,
+          "lengthM": 44,
+          "heightM": 1.21
+        },
+        {
+          "id": "kudebi_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 945,
+          "lengthM": 35,
+          "heightM": 0.64
+        },
+        {
+          "id": "kudebi_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1191,
+          "lengthM": 38,
+          "heightM": 0.95
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 850,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 850,
+          "endS": 1796,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2475,
+          "headingDeg": 51,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 205,
+          "elevationM": 2411,
+          "headingDeg": 39,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 384,
+          "elevationM": 2360,
+          "headingDeg": 52,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 574,
+          "elevationM": 2304,
+          "headingDeg": 73,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 822,
+          "elevationM": 2253,
+          "headingDeg": 91,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1010,
+          "elevationM": 2209,
+          "headingDeg": 100,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 1172,
+          "elevationM": 2163,
+          "headingDeg": 118,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -6
+        },
+        {
+          "s": 1413,
+          "elevationM": 2095,
+          "headingDeg": 145,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 1614,
+          "elevationM": 2055,
+          "headingDeg": 124,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 1796,
+          "elevationM": 2020,
+          "headingDeg": 143,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kudebi_gs",
+      "name": "Kudebi — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 174,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 387,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 387,
+          "endS": 773,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 773,
+          "endS": 1160,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "kudebi_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 267,
+          "lengthM": 36,
+          "heightM": 0.62
+        },
+        {
+          "id": "kudebi_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 611,
+          "lengthM": 29,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 668,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 668,
+          "endS": 1160,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2365,
+          "headingDeg": 105,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 175,
+          "elevationM": 2306,
+          "headingDeg": 114,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 327,
+          "elevationM": 2254,
+          "headingDeg": 101,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 6
+        },
+        {
+          "s": 513,
+          "elevationM": 2211,
+          "headingDeg": 109,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 682,
+          "elevationM": 2171,
+          "headingDeg": 95,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 836,
+          "elevationM": 2124,
+          "headingDeg": 112,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 977,
+          "elevationM": 2079,
+          "headingDeg": 105,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 1160,
+          "elevationM": 2020,
+          "headingDeg": 112,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kudebi_sl",
+      "name": "Kudebi — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 171,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 171,
+          "endS": 341,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 341,
+          "endS": 512,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "kudebi_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 146,
+          "lengthM": 41,
+          "heightM": 0.65
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 234,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 234,
+          "endS": 512,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2200,
+          "headingDeg": 277,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 90,
+          "elevationM": 2160,
+          "headingDeg": 270,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 215,
+          "elevationM": 2119,
+          "headingDeg": 262,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 309,
+          "elevationM": 2096,
+          "headingDeg": 257,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 422,
+          "elevationM": 2056,
+          "headingDeg": 261,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 512,
+          "elevationM": 2020,
+          "headingDeg": 257,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

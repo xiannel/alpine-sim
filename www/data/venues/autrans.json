@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "autrans",
+  "name": "Autrans — Vercors",
+  "country": "FRA",
+  "region": "Isère",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1350,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1968
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "sure_gs",
+      "name": "La Sure — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 117,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 259,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 259,
+          "endS": 518,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 518,
+          "endS": 777,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sure_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 222,
+          "lengthM": 32,
+          "heightM": 0.51
+        },
+        {
+          "id": "sure_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 524,
+          "lengthM": 39,
+          "heightM": 0.67
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 371,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 371,
+          "endS": 777,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1590,
+          "headingDeg": 311,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 117,
+          "elevationM": 1552,
+          "headingDeg": 326,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 211,
+          "elevationM": 1521,
+          "headingDeg": 336,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 340,
+          "elevationM": 1478,
+          "headingDeg": 345,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 454,
+          "elevationM": 1443,
+          "headingDeg": 333,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 556,
+          "elevationM": 1415,
+          "headingDeg": 340,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 676,
+          "elevationM": 1379,
+          "headingDeg": 332,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 777,
+          "elevationM": 1350,
+          "headingDeg": 349,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "sure_sl",
+      "name": "La Sure — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 138,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 138,
+          "endS": 276,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 276,
+          "endS": 414,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sure_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 111,
+          "lengthM": 40,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 244,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 244,
+          "endS": 414,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1490,
+          "headingDeg": 132,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 89,
+          "elevationM": 1460,
+          "headingDeg": 143,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 166,
+          "elevationM": 1434,
+          "headingDeg": 136,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 242,
+          "elevationM": 1407,
+          "headingDeg": 143,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 325,
+          "elevationM": 1377,
+          "headingDeg": 133,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 414,
+          "elevationM": 1350,
+          "headingDeg": 145,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

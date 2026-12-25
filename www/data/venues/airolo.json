@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "airolo",
+  "name": "Airolo — Pesciüm",
+  "country": "SUI",
+  "region": "Ticino",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1175,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "pescium_gs",
+      "name": "Pesciüm — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 128,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 284,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 284,
+          "endS": 567,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 567,
+          "endS": 851,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pescium_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 431,
+          "lengthM": 32,
+          "heightM": 0.56
+        },
+        {
+          "id": "pescium_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 698,
+          "lengthM": 36,
+          "heightM": 0.49
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 481,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 481,
+          "endS": 851,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1435,
+          "headingDeg": 190,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 123,
+          "elevationM": 1393,
+          "headingDeg": 179,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 228,
+          "elevationM": 1361,
+          "headingDeg": 170,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 363,
+          "elevationM": 1324,
+          "headingDeg": 181,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 500,
+          "elevationM": 1286,
+          "headingDeg": 170,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 600,
+          "elevationM": 1253,
+          "headingDeg": 154,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 739,
+          "elevationM": 1209,
+          "headingDeg": 162,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 851,
+          "elevationM": 1175,
+          "headingDeg": 170,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "pescium_sl",
+      "name": "Pesciüm — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 135,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 135,
+          "endS": 271,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 271,
+          "endS": 406,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pescium_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 235,
+          "lengthM": 34,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 201,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 201,
+          "endS": 406,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1320,
+          "headingDeg": 30,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 70,
+          "elevationM": 1291,
+          "headingDeg": 43,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 155,
+          "elevationM": 1262,
+          "headingDeg": 55,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 236,
+          "elevationM": 1232,
+          "headingDeg": 59,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 319,
+          "elevationM": 1206,
+          "headingDeg": 70,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 406,
+          "elevationM": 1175,
+          "headingDeg": 76,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "blue_mountain_on",
+  "name": "Blue Mountain",
+  "country": "CAN",
+  "region": "Ontario",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 230,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "smart_aleck_gs",
+      "name": "Smart Aleck — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "reserveStartS": 109,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 242,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 242,
+          "endS": 484,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 484,
+          "endS": 726,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "smart_aleck_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 188,
+          "lengthM": 37,
+          "heightM": 0.51
+        },
+        {
+          "id": "smart_aleck_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 505,
+          "lengthM": 30,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 394,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 394,
+          "endS": 726,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 445,
+          "headingDeg": 309,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 98,
+          "elevationM": 409,
+          "headingDeg": 298,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 221,
+          "elevationM": 368,
+          "headingDeg": 313,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 314,
+          "elevationM": 343,
+          "headingDeg": 317,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 402,
+          "elevationM": 319,
+          "headingDeg": 331,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 508,
+          "elevationM": 290,
+          "headingDeg": 317,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 630,
+          "elevationM": 257,
+          "headingDeg": 330,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 726,
+          "elevationM": 230,
+          "headingDeg": 347,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "smart_aleck_sl",
+      "name": "Smart Aleck — ENL Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 131,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 131,
+          "endS": 262,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 262,
+          "endS": 393,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "smart_aleck_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 253,
+          "lengthM": 36,
+          "heightM": 0.67
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 230,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 230,
+          "endS": 393,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 370,
+          "headingDeg": 344,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 81,
+          "elevationM": 342,
+          "headingDeg": 356,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": -1
+        },
+        {
+          "s": 147,
+          "elevationM": 321,
+          "headingDeg": 0,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 233,
+          "elevationM": 294,
+          "headingDeg": 349,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 320,
+          "elevationM": 258,
+          "headingDeg": 339,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 3
+        },
+        {
+          "s": 393,
+          "elevationM": 230,
+          "headingDeg": 350,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

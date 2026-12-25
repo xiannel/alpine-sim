@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "strbske_pleso",
+  "name": "Štrbské Pleso",
+  "country": "SVK",
+  "region": "Prešov",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1370,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.38,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "solisko_gs",
+      "name": "Solisko — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 162,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 360,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 360,
+          "endS": 720,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 720,
+          "endS": 1080,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "solisko_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 388,
+          "lengthM": 33,
+          "heightM": 0.53
+        },
+        {
+          "id": "solisko_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 584,
+          "lengthM": 35,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 483,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 483,
+          "endS": 1080,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1705,
+          "headingDeg": 34,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 167,
+          "elevationM": 1646,
+          "headingDeg": 27,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 328,
+          "elevationM": 1593,
+          "headingDeg": 15,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 442,
+          "elevationM": 1566,
+          "headingDeg": 33,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -4
+        },
+        {
+          "s": 619,
+          "elevationM": 1529,
+          "headingDeg": 41,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 762,
+          "elevationM": 1484,
+          "headingDeg": 33,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 944,
+          "elevationM": 1413,
+          "headingDeg": 45,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 1080,
+          "elevationM": 1370,
+          "headingDeg": 29,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "solisko_sl",
+      "name": "Solisko — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 168,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 168,
+          "endS": 336,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 336,
+          "endS": 504,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "solisko_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 390,
+          "lengthM": 39,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 250,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 250,
+          "endS": 504,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1550,
+          "headingDeg": 199,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 97,
+          "elevationM": 1510,
+          "headingDeg": 209,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 190,
+          "elevationM": 1478,
+          "headingDeg": 199,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 306,
+          "elevationM": 1447,
+          "headingDeg": 204,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 414,
+          "elevationM": 1404,
+          "headingDeg": 196,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 504,
+          "elevationM": 1370,
+          "headingDeg": 205,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

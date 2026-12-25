@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "stratton",
+  "name": "Stratton Mountain",
+  "country": "USA",
+  "region": "Vermont",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 585,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "spruce_gs",
+      "name": "Upper Spruce — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 167,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 372,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 372,
+          "endS": 743,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 743,
+          "endS": 1115,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "spruce_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 681,
+          "lengthM": 33,
+          "heightM": 0.63
+        },
+        {
+          "id": "spruce_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 883,
+          "lengthM": 33,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 536,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 536,
+          "endS": 1115,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 925,
+          "headingDeg": 75,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 144,
+          "elevationM": 876,
+          "headingDeg": 58,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 334,
+          "elevationM": 815,
+          "headingDeg": 52,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 4
+        },
+        {
+          "s": 495,
+          "elevationM": 771,
+          "headingDeg": 69,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 646,
+          "elevationM": 734,
+          "headingDeg": 59,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 803,
+          "elevationM": 681,
+          "headingDeg": 73,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -5
+        },
+        {
+          "s": 945,
+          "elevationM": 634,
+          "headingDeg": 82,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 1115,
+          "elevationM": 585,
+          "headingDeg": 96,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "spruce_sl",
+      "name": "Upper Spruce — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 175,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 175,
+          "endS": 349,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 349,
+          "endS": 524,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "spruce_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 282,
+          "lengthM": 42,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 313,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 313,
+          "endS": 524,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 765,
+          "headingDeg": 288,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 98,
+          "elevationM": 727,
+          "headingDeg": 284,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": -4
+        },
+        {
+          "s": 209,
+          "elevationM": 692,
+          "headingDeg": 294,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 320,
+          "elevationM": 663,
+          "headingDeg": 287,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 432,
+          "elevationM": 619,
+          "headingDeg": 294,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 524,
+          "elevationM": 585,
+          "headingDeg": 304,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

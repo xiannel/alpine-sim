@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "suomu",
+  "name": "Suomu",
+  "country": "FIN",
+  "region": "Lapland",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 165,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -12,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.48
+  },
+  "courses": [
+    {
+      "id": "suomu_gs",
+      "name": "Suomutunturi — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "reserveStartS": 150,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 334,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 334,
+          "endS": 668,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 668,
+          "endS": 1002,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "suomu_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 359,
+          "lengthM": 30,
+          "heightM": 0.53
+        },
+        {
+          "id": "suomu_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 793,
+          "lengthM": 41,
+          "heightM": 0.5
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 462,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 462,
+          "endS": 1002,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 470,
+          "headingDeg": 134,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 158,
+          "elevationM": 420,
+          "headingDeg": 118,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 283,
+          "elevationM": 374,
+          "headingDeg": 107,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 411,
+          "elevationM": 342,
+          "headingDeg": 117,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 556,
+          "elevationM": 309,
+          "headingDeg": 125,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 6
+        },
+        {
+          "s": 725,
+          "elevationM": 261,
+          "headingDeg": 117,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 860,
+          "elevationM": 208,
+          "headingDeg": 134,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 1002,
+          "elevationM": 165,
+          "headingDeg": 151,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "suomu_sl",
+      "name": "Suomutunturi — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 170,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 170,
+          "endS": 339,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 339,
+          "endS": 509,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "suomu_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 279,
+          "lengthM": 38,
+          "heightM": 0.77
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 284,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 284,
+          "endS": 509,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 345,
+          "headingDeg": 158,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 105,
+          "elevationM": 307,
+          "headingDeg": 153,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 199,
+          "elevationM": 282,
+          "headingDeg": 160,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 316,
+          "elevationM": 250,
+          "headingDeg": 153,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 398,
+          "elevationM": 214,
+          "headingDeg": 148,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 509,
+          "elevationM": 165,
+          "headingDeg": 158,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

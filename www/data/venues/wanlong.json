@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "wanlong",
+  "name": "Wanlong / Chongli",
+  "country": "CHN",
+  "region": "Hebei",
+  "macroRegion": "ASIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1580,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -12,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.46,
+    "flatLightRisk": 0.2
+  },
+  "courses": [
+    {
+      "id": "jinlong_gs",
+      "name": "Jinlong — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 172,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 382,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 382,
+          "endS": 763,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 763,
+          "endS": 1145,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "jinlong_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 505,
+          "lengthM": 32,
+          "heightM": 0.46
+        },
+        {
+          "id": "jinlong_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 714,
+          "lengthM": 31,
+          "heightM": 0.66
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 572,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 572,
+          "endS": 1145,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1930,
+          "headingDeg": 157,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 150,
+          "elevationM": 1887,
+          "headingDeg": 143,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 310,
+          "elevationM": 1843,
+          "headingDeg": 135,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 502,
+          "elevationM": 1772,
+          "headingDeg": 131,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 657,
+          "elevationM": 1715,
+          "headingDeg": 142,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 809,
+          "elevationM": 1660,
+          "headingDeg": 131,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 1001,
+          "elevationM": 1615,
+          "headingDeg": 148,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -4
+        },
+        {
+          "s": 1145,
+          "elevationM": 1580,
+          "headingDeg": 136,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "jinlong_sl",
+      "name": "Jinlong — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 173,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 173,
+          "endS": 347,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 347,
+          "endS": 520,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "jinlong_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 409,
+          "lengthM": 31,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 305,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 305,
+          "endS": 520,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1765,
+          "headingDeg": 179,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 97,
+          "elevationM": 1727,
+          "headingDeg": 173,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 195,
+          "elevationM": 1689,
+          "headingDeg": 161,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 312,
+          "elevationM": 1655,
+          "headingDeg": 150,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 421,
+          "elevationM": 1617,
+          "headingDeg": 140,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": -1
+        },
+        {
+          "s": 520,
+          "elevationM": 1580,
+          "headingDeg": 133,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

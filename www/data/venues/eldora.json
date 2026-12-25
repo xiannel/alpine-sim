@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "eldora",
+  "name": "Eldora Mountain",
+  "country": "USA",
+  "region": "Colorado",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 2805,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.46,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "la_belle_dame_gs",
+      "name": "La Belle Dame — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 123,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 274,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 274,
+          "endS": 549,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 549,
+          "endS": 823,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "la_belle_dame_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 302,
+          "lengthM": 28,
+          "heightM": 0.68
+        },
+        {
+          "id": "la_belle_dame_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 497,
+          "lengthM": 37,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 368,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 368,
+          "endS": 823,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3060,
+          "headingDeg": 173,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 129,
+          "elevationM": 3020,
+          "headingDeg": 180,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 251,
+          "elevationM": 2975,
+          "headingDeg": 169,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 359,
+          "elevationM": 2943,
+          "headingDeg": 173,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 478,
+          "elevationM": 2906,
+          "headingDeg": 159,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 599,
+          "elevationM": 2867,
+          "headingDeg": 171,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 694,
+          "elevationM": 2841,
+          "headingDeg": 176,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 823,
+          "elevationM": 2805,
+          "headingDeg": 182,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "la_belle_dame_sl",
+      "name": "La Belle Dame — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 139,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 139,
+          "endS": 277,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 277,
+          "endS": 416,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "la_belle_dame_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 116,
+          "lengthM": 31,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 219,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 219,
+          "endS": 416,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2950,
+          "headingDeg": 136,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 72,
+          "elevationM": 2923,
+          "headingDeg": 127,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 178,
+          "elevationM": 2888,
+          "headingDeg": 137,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 258,
+          "elevationM": 2861,
+          "headingDeg": 143,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 323,
+          "elevationM": 2839,
+          "headingDeg": 137,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 416,
+          "elevationM": 2805,
+          "headingDeg": 131,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

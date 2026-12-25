@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "id": "shymbulak",
+  "name": "Shymbulak / Almaty",
+  "country": "KAZ",
+  "region": "Trans-Ili Alatau",
+  "macroRegion": "ASIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 2260,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "talgar_dh",
+      "name": "Talgar Pass — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 547,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 547,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 547,
+          "endS": 1095,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1095,
+          "endS": 1642,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1642,
+          "endS": 2190,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2190,
+          "endS": 2737,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "talgar_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 689,
+          "lengthM": 40,
+          "heightM": 0.91
+        },
+        {
+          "id": "talgar_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1110,
+          "lengthM": 35,
+          "heightM": 0.47
+        },
+        {
+          "id": "talgar_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1520,
+          "lengthM": 39,
+          "heightM": 1.09
+        },
+        {
+          "id": "talgar_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1803,
+          "lengthM": 41,
+          "heightM": 0.49
+        },
+        {
+          "id": "talgar_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2005,
+          "lengthM": 45,
+          "heightM": 0.83
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 985,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 985,
+          "endS": 1971,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1971,
+          "endS": 2737,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2940,
+          "headingDeg": 114,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 200,
+          "elevationM": 2878,
+          "headingDeg": 133,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 2
+        },
+        {
+          "s": 441,
+          "elevationM": 2796,
+          "headingDeg": 149,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 647,
+          "elevationM": 2739,
+          "headingDeg": 176,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 8
+        },
+        {
+          "s": 842,
+          "elevationM": 2691,
+          "headingDeg": 182,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 4
+        },
+        {
+          "s": 1063,
+          "elevationM": 2631,
+          "headingDeg": 164,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 1250,
+          "elevationM": 2583,
+          "headingDeg": 181,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 1449,
+          "elevationM": 2548,
+          "headingDeg": 202,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -7
+        },
+        {
+          "s": 1674,
+          "elevationM": 2513,
+          "headingDeg": 218,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 1867,
+          "elevationM": 2484,
+          "headingDeg": 238,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 2092,
+          "elevationM": 2418,
+          "headingDeg": 258,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 2315,
+          "elevationM": 2355,
+          "headingDeg": 231,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 2499,
+          "elevationM": 2305,
+          "headingDeg": 258,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 4
+        },
+        {
+          "s": 2737,
+          "elevationM": 2260,
+          "headingDeg": 239,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "talgar_sg",
+      "name": "Talgar Pass — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 346,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 481,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 481,
+          "endS": 962,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 962,
+          "endS": 1443,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1443,
+          "endS": 1924,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "talgar_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 526,
+          "lengthM": 45,
+          "heightM": 1.11
+        },
+        {
+          "id": "talgar_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1035,
+          "lengthM": 30,
+          "heightM": 0.54
+        },
+        {
+          "id": "talgar_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1294,
+          "lengthM": 37,
+          "heightM": 1.14
+        },
+        {
+          "id": "talgar_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1494,
+          "lengthM": 35,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1131,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1131,
+          "endS": 1924,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2740,
+          "headingDeg": 119,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 237,
+          "elevationM": 2677,
+          "headingDeg": 97,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 415,
+          "elevationM": 2631,
+          "headingDeg": 106,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 661,
+          "elevationM": 2553,
+          "headingDeg": 81,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -9
+        },
+        {
+          "s": 859,
+          "elevationM": 2511,
+          "headingDeg": 68,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 1063,
+          "elevationM": 2461,
+          "headingDeg": 81,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 3
+        },
+        {
+          "s": 1263,
+          "elevationM": 2400,
+          "headingDeg": 91,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -5
+        },
+        {
+          "s": 1495,
+          "elevationM": 2333,
+          "headingDeg": 96,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -2
+        },
+        {
+          "s": 1691,
+          "elevationM": 2300,
+          "headingDeg": 76,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 1924,
+          "elevationM": 2260,
+          "headingDeg": 55,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "talgar_gs",
+      "name": "Talgar Pass — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 174,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 387,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 387,
+          "endS": 774,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 774,
+          "endS": 1161,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "talgar_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 530,
+          "lengthM": 38,
+          "heightM": 0.54
+        },
+        {
+          "id": "talgar_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 818,
+          "lengthM": 29,
+          "heightM": 0.66
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 613,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 613,
+          "endS": 1161,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2610,
+          "headingDeg": 275,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 170,
+          "elevationM": 2560,
+          "headingDeg": 283,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 6
+        },
+        {
+          "s": 321,
+          "elevationM": 2514,
+          "headingDeg": 273,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 481,
+          "elevationM": 2453,
+          "headingDeg": 261,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 661,
+          "elevationM": 2389,
+          "headingDeg": 249,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 816,
+          "elevationM": 2331,
+          "headingDeg": 257,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 1005,
+          "elevationM": 2291,
+          "headingDeg": 266,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 1161,
+          "elevationM": 2260,
+          "headingDeg": 274,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "talgar_sl",
+      "name": "Talgar Pass — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 180,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 180,
+          "endS": 360,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 360,
+          "endS": 540,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "talgar_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 285,
+          "lengthM": 28,
+          "heightM": 0.74
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 289,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 289,
+          "endS": 540,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2445,
+          "headingDeg": 289,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 106,
+          "elevationM": 2407,
+          "headingDeg": 295,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 201,
+          "elevationM": 2374,
+          "headingDeg": 282,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 311,
+          "elevationM": 2344,
+          "headingDeg": 291,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 422,
+          "elevationM": 2299,
+          "headingDeg": 287,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 540,
+          "elevationM": 2260,
+          "headingDeg": 294,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

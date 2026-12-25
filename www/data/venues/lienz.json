@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "lienz",
+  "name": "Lienz",
+  "country": "AUT",
+  "region": "East Tyrol",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 680,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.25,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "schlossberg_gs",
+      "name": "Schlossberg — Women's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 184,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Hochstein Upper Forest",
+          "startS": 0,
+          "endS": 408,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Schlossberg Pitch",
+          "startS": 408,
+          "endS": 817,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Valley Run-Out",
+          "startS": 817,
+          "endS": 1225,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "schlossberg_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 274,
+          "lengthM": 28,
+          "heightM": 0.53
+        },
+        {
+          "id": "schlossberg_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 604,
+          "lengthM": 37,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 582,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 582,
+          "endS": 1225,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1055,
+          "headingDeg": 76,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 192,
+          "elevationM": 998,
+          "headingDeg": 86,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 374,
+          "elevationM": 945,
+          "headingDeg": 77,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 548,
+          "elevationM": 881,
+          "headingDeg": 69,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 688,
+          "elevationM": 826,
+          "headingDeg": 84,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 893,
+          "elevationM": 753,
+          "headingDeg": 71,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1055,
+          "elevationM": 715,
+          "headingDeg": 59,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 1225,
+          "elevationM": 680,
+          "headingDeg": 65,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "schlossberg_sl",
+      "name": "Schlossberg — Women's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 187,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 187,
+          "endS": 374,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 374,
+          "endS": 561,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "schlossberg_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 308,
+          "lengthM": 32,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 328,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 328,
+          "endS": 561,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 870,
+          "headingDeg": 176,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 112,
+          "elevationM": 827,
+          "headingDeg": 167,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 232,
+          "elevationM": 787,
+          "headingDeg": 176,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 352,
+          "elevationM": 755,
+          "headingDeg": 185,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 448,
+          "elevationM": 720,
+          "headingDeg": 181,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 561,
+          "elevationM": 680,
+          "headingDeg": 172,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

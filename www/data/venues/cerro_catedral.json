@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "id": "cerro_catedral",
+  "name": "Cerro Catedral / Bariloche",
+  "country": "ARG",
+  "region": "Río Negro",
+  "macroRegion": "SOUTH_AMERICA",
+  "tier": "COC",
+  "circuit": "SAC",
+  "baseAltitudeM": 1030,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.46,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "amancay_sg",
+      "name": "Pista Seccional — SAC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 369,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 513,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 513,
+          "endS": 1026,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1026,
+          "endS": 1538,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1538,
+          "endS": 2051,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "amancay_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 644,
+          "lengthM": 36,
+          "heightM": 0.97
+        },
+        {
+          "id": "amancay_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1260,
+          "lengthM": 38,
+          "heightM": 0.59
+        },
+        {
+          "id": "amancay_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1465,
+          "lengthM": 35,
+          "heightM": 1.22
+        },
+        {
+          "id": "amancay_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1670,
+          "lengthM": 28,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1052,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1052,
+          "endS": 2051,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1545,
+          "headingDeg": 41,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 198,
+          "elevationM": 1488,
+          "headingDeg": 18,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 426,
+          "elevationM": 1415,
+          "headingDeg": 47,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 660,
+          "elevationM": 1349,
+          "headingDeg": 33,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 934,
+          "elevationM": 1294,
+          "headingDeg": 55,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -9
+        },
+        {
+          "s": 1123,
+          "elevationM": 1252,
+          "headingDeg": 41,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 1352,
+          "elevationM": 1184,
+          "headingDeg": 19,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 1589,
+          "elevationM": 1113,
+          "headingDeg": 26,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 5
+        },
+        {
+          "s": 1848,
+          "elevationM": 1068,
+          "headingDeg": 0,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": -8
+        },
+        {
+          "s": 2051,
+          "elevationM": 1030,
+          "headingDeg": 341,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "amancay_gs",
+      "name": "Pista Seccional — SAC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 176,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 390,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 390,
+          "endS": 781,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 781,
+          "endS": 1171,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "amancay_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 525,
+          "lengthM": 28,
+          "heightM": 0.57
+        },
+        {
+          "id": "amancay_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 890,
+          "lengthM": 35,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 694,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 694,
+          "endS": 1171,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1390,
+          "headingDeg": 34,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 177,
+          "elevationM": 1343,
+          "headingDeg": 20,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 331,
+          "elevationM": 1303,
+          "headingDeg": 33,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 522,
+          "elevationM": 1228,
+          "headingDeg": 21,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 663,
+          "elevationM": 1180,
+          "headingDeg": 5,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 842,
+          "elevationM": 1116,
+          "headingDeg": 20,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 983,
+          "elevationM": 1070,
+          "headingDeg": 25,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 1171,
+          "elevationM": 1030,
+          "headingDeg": 10,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "amancay_sl",
+      "name": "Pista Seccional — SAC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 179,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 179,
+          "endS": 358,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 358,
+          "endS": 537,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "amancay_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 290,
+          "lengthM": 30,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 258,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 258,
+          "endS": 537,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1215,
+          "headingDeg": 306,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 115,
+          "elevationM": 1172,
+          "headingDeg": 296,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 201,
+          "elevationM": 1141,
+          "headingDeg": 306,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 318,
+          "elevationM": 1111,
+          "headingDeg": 301,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 438,
+          "elevationM": 1070,
+          "headingDeg": 307,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 537,
+          "elevationM": 1030,
+          "headingDeg": 321,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

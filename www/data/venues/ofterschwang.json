@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "ofterschwang",
+  "name": "Ofterschwang",
+  "country": "GER",
+  "region": "Bavaria",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 905,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "ofterschwanger_horn_gs",
+      "name": "Ofterschwanger Horn — Women's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 183,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 408,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 408,
+          "endS": 815,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 815,
+          "endS": 1223,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ofterschwanger_horn_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 709,
+          "lengthM": 38,
+          "heightM": 0.53
+        },
+        {
+          "id": "ofterschwanger_horn_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 988,
+          "lengthM": 37,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 628,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 628,
+          "endS": 1223,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1275,
+          "headingDeg": 168,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 194,
+          "elevationM": 1207,
+          "headingDeg": 174,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 337,
+          "elevationM": 1162,
+          "headingDeg": 181,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 537,
+          "elevationM": 1113,
+          "headingDeg": 169,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 1
+        },
+        {
+          "s": 695,
+          "elevationM": 1076,
+          "headingDeg": 184,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 852,
+          "elevationM": 1031,
+          "headingDeg": 167,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 1048,
+          "elevationM": 954,
+          "headingDeg": 176,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 1223,
+          "elevationM": 905,
+          "headingDeg": 162,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "ofterschwanger_horn_sl",
+      "name": "Ofterschwanger Horn — Women's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 186,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 186,
+          "endS": 371,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 371,
+          "endS": 557,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ofterschwanger_horn_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 269,
+          "lengthM": 35,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 242,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 242,
+          "endS": 557,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1095,
+          "headingDeg": 69,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 109,
+          "elevationM": 1053,
+          "headingDeg": 74,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 224,
+          "elevationM": 1014,
+          "headingDeg": 82,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 341,
+          "elevationM": 986,
+          "headingDeg": 86,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 456,
+          "elevationM": 940,
+          "headingDeg": 82,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 557,
+          "elevationM": 905,
+          "headingDeg": 95,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

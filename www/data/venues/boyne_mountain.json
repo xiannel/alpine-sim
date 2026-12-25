@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "id": "boyne_mountain",
+  "name": "Boyne Mountain",
+  "country": "USA",
+  "region": "Michigan",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 230,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "superbowl_gs",
+      "name": "Superbowl — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 211,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 211,
+          "endS": 423,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 423,
+          "endS": 634,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "superbowl_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 286,
+          "lengthM": 35,
+          "heightM": 0.53
+        },
+        {
+          "id": "superbowl_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 491,
+          "lengthM": 38,
+          "heightM": 0.49
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 303,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 303,
+          "endS": 634,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 425,
+          "headingDeg": 285,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 80,
+          "elevationM": 398,
+          "headingDeg": 297,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 179,
+          "elevationM": 369,
+          "headingDeg": 281,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 282,
+          "elevationM": 337,
+          "headingDeg": 297,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 362,
+          "elevationM": 310,
+          "headingDeg": 283,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 464,
+          "elevationM": 281,
+          "headingDeg": 294,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 549,
+          "elevationM": 257,
+          "headingDeg": 288,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 634,
+          "elevationM": 230,
+          "headingDeg": 281,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "superbowl_sl",
+      "name": "Superbowl — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 123,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 123,
+          "endS": 245,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 245,
+          "endS": 368,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "superbowl_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 184,
+          "lengthM": 33,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 195,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 195,
+          "endS": 368,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 355,
+          "headingDeg": 20,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 76,
+          "elevationM": 328,
+          "headingDeg": 15,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 147,
+          "elevationM": 305,
+          "headingDeg": 28,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 214,
+          "elevationM": 281,
+          "headingDeg": 23,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 302,
+          "elevationM": 251,
+          "headingDeg": 32,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 368,
+          "elevationM": 230,
+          "headingDeg": 23,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

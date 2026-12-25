@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "zagreb_sljeme",
+  "name": "Zagreb — Sljeme",
+  "country": "CRO",
+  "region": "Medvednica",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 768,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -1,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.35,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "crveni_spust_sl",
+      "name": "Crveni Spust — Snow Queen Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Sljeme Start Pitch",
+          "startS": 0,
+          "endS": 196,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Filter Flat & Rhythm",
+          "startS": 196,
+          "endS": 391,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Crveni Spust Finish Wall",
+          "startS": 391,
+          "endS": 587,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "crveni_spust_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 251,
+          "lengthM": 32,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 321,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 321,
+          "endS": 587,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 970,
+          "headingDeg": 328,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 108,
+          "elevationM": 930,
+          "headingDeg": 321,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 241,
+          "elevationM": 896,
+          "headingDeg": 309,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 4
+        },
+        {
+          "s": 351,
+          "elevationM": 865,
+          "headingDeg": 320,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 473,
+          "elevationM": 813,
+          "headingDeg": 330,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 587,
+          "elevationM": 768,
+          "headingDeg": 322,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

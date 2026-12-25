@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "anzere",
+  "name": "Anzère",
+  "country": "SUI",
+  "region": "Valais",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1540,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "pas_de_maimbre_gs",
+      "name": "Pas de Maimbré — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 174,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 387,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 387,
+          "endS": 774,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 774,
+          "endS": 1161,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pas_de_maimbre_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 606,
+          "lengthM": 40,
+          "heightM": 0.73
+        },
+        {
+          "id": "pas_de_maimbre_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 806,
+          "lengthM": 36,
+          "heightM": 0.7
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 675,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 675,
+          "endS": 1161,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1885,
+          "headingDeg": 185,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 149,
+          "elevationM": 1845,
+          "headingDeg": 179,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 315,
+          "elevationM": 1802,
+          "headingDeg": 185,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 478,
+          "elevationM": 1739,
+          "headingDeg": 196,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 659,
+          "elevationM": 1677,
+          "headingDeg": 190,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 838,
+          "elevationM": 1610,
+          "headingDeg": 200,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 2
+        },
+        {
+          "s": 978,
+          "elevationM": 1578,
+          "headingDeg": 185,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 1161,
+          "elevationM": 1540,
+          "headingDeg": 175,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "pas_de_maimbre_sl",
+      "name": "Pas de Maimbré — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 170,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 170,
+          "endS": 339,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 339,
+          "endS": 509,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pas_de_maimbre_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 163,
+          "lengthM": 38,
+          "heightM": 0.73
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 253,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 253,
+          "endS": 509,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1720,
+          "headingDeg": 83,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 107,
+          "elevationM": 1679,
+          "headingDeg": 78,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 191,
+          "elevationM": 1650,
+          "headingDeg": 88,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 318,
+          "elevationM": 1619,
+          "headingDeg": 94,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 396,
+          "elevationM": 1585,
+          "headingDeg": 102,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 509,
+          "elevationM": 1540,
+          "headingDeg": 89,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

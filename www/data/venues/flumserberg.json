@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "flumserberg",
+  "name": "Flumserberg",
+  "country": "SUI",
+  "region": "St. Gallen",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1390,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.32,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "maschgenkamm_sg",
+      "name": "Maschgenkamm — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 244,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 452,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 452,
+          "endS": 904,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 904,
+          "endS": 1356,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "maschgenkamm_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 460,
+          "lengthM": 39,
+          "heightM": 0.64
+        },
+        {
+          "id": "maschgenkamm_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 800,
+          "lengthM": 46,
+          "heightM": 1.11
+        },
+        {
+          "id": "maschgenkamm_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1059,
+          "lengthM": 39,
+          "heightM": 0.71
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 650,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 650,
+          "endS": 1356,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1730,
+          "headingDeg": 191,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 150,
+          "elevationM": 1691,
+          "headingDeg": 173,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 313,
+          "elevationM": 1646,
+          "headingDeg": 154,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 471,
+          "elevationM": 1601,
+          "headingDeg": 167,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 619,
+          "elevationM": 1570,
+          "headingDeg": 148,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 742,
+          "elevationM": 1538,
+          "headingDeg": 134,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 908,
+          "elevationM": 1499,
+          "headingDeg": 154,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 1047,
+          "elevationM": 1469,
+          "headingDeg": 168,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 1185,
+          "elevationM": 1434,
+          "headingDeg": 152,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 1356,
+          "elevationM": 1390,
+          "headingDeg": 147,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "maschgenkamm_gs",
+      "name": "Maschgenkamm — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 124,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 275,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 275,
+          "endS": 549,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 549,
+          "endS": 824,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "maschgenkamm_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 269,
+          "lengthM": 40,
+          "heightM": 0.47
+        },
+        {
+          "id": "maschgenkamm_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 592,
+          "lengthM": 36,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 483,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 483,
+          "endS": 824,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1645,
+          "headingDeg": 279,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 132,
+          "elevationM": 1601,
+          "headingDeg": 290,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 247,
+          "elevationM": 1566,
+          "headingDeg": 299,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 366,
+          "elevationM": 1530,
+          "headingDeg": 289,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 464,
+          "elevationM": 1501,
+          "headingDeg": 303,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 593,
+          "elevationM": 1462,
+          "headingDeg": 288,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 690,
+          "elevationM": 1430,
+          "headingDeg": 305,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 824,
+          "elevationM": 1390,
+          "headingDeg": 321,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "maschgenkamm_sl",
+      "name": "Tannenboden — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 143,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 143,
+          "endS": 285,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 285,
+          "endS": 428,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "maschgenkamm_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 113,
+          "lengthM": 32,
+          "heightM": 0.71
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 218,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 218,
+          "endS": 428,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1535,
+          "headingDeg": 199,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 95,
+          "elevationM": 1502,
+          "headingDeg": 188,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -1
+        },
+        {
+          "s": 173,
+          "elevationM": 1475,
+          "headingDeg": 192,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 262,
+          "elevationM": 1447,
+          "headingDeg": 185,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 346,
+          "elevationM": 1417,
+          "headingDeg": 189,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 428,
+          "elevationM": 1390,
+          "headingDeg": 199,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

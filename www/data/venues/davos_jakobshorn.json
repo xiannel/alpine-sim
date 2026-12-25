@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "id": "davos_jakobshorn",
+  "name": "Davos — Jakobshorn",
+  "country": "SUI",
+  "region": "Graubünden",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1560,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.26
+  },
+  "courses": [
+    {
+      "id": "jakobshorn_dh",
+      "name": "Usser Isch — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 505,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 505,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 505,
+          "endS": 1010,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1010,
+          "endS": 1516,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1516,
+          "endS": 2021,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2021,
+          "endS": 2526,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "jakobshorn_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 560,
+          "lengthM": 30,
+          "heightM": 0.47
+        },
+        {
+          "id": "jakobshorn_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 759,
+          "lengthM": 42,
+          "heightM": 1.18
+        },
+        {
+          "id": "jakobshorn_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1201,
+          "lengthM": 46,
+          "heightM": 1.16
+        },
+        {
+          "id": "jakobshorn_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1703,
+          "lengthM": 32,
+          "heightM": 0.6
+        },
+        {
+          "id": "jakobshorn_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1972,
+          "lengthM": 37,
+          "heightM": 0.86
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 909,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 909,
+          "endS": 1819,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1819,
+          "endS": 2526,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2180,
+          "headingDeg": 161,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 217,
+          "elevationM": 2119,
+          "headingDeg": 148,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 376,
+          "elevationM": 2067,
+          "headingDeg": 161,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 565,
+          "elevationM": 2015,
+          "headingDeg": 145,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -6
+        },
+        {
+          "s": 790,
+          "elevationM": 1951,
+          "headingDeg": 151,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": -1
+        },
+        {
+          "s": 994,
+          "elevationM": 1894,
+          "headingDeg": 160,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 1174,
+          "elevationM": 1852,
+          "headingDeg": 184,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 6
+        },
+        {
+          "s": 1350,
+          "elevationM": 1826,
+          "headingDeg": 170,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 1557,
+          "elevationM": 1792,
+          "headingDeg": 149,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 1769,
+          "elevationM": 1739,
+          "headingDeg": 132,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 8
+        },
+        {
+          "s": 1967,
+          "elevationM": 1688,
+          "headingDeg": 152,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 2146,
+          "elevationM": 1635,
+          "headingDeg": 139,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 7
+        },
+        {
+          "s": 2309,
+          "elevationM": 1601,
+          "headingDeg": 124,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 2526,
+          "elevationM": 1560,
+          "headingDeg": 101,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "jakobshorn_sg",
+      "name": "Usser Isch — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 334,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 464,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 464,
+          "endS": 928,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 928,
+          "endS": 1392,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1392,
+          "endS": 1856,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "jakobshorn_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 542,
+          "lengthM": 40,
+          "heightM": 1.13
+        },
+        {
+          "id": "jakobshorn_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1053,
+          "lengthM": 36,
+          "heightM": 0.76
+        },
+        {
+          "id": "jakobshorn_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1245,
+          "lengthM": 43,
+          "heightM": 1.12
+        },
+        {
+          "id": "jakobshorn_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1459,
+          "lengthM": 38,
+          "heightM": 0.7
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1035,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1035,
+          "endS": 1856,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2020,
+          "headingDeg": 354,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 223,
+          "elevationM": 1959,
+          "headingDeg": 333,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -4
+        },
+        {
+          "s": 421,
+          "elevationM": 1906,
+          "headingDeg": 339,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 8
+        },
+        {
+          "s": 593,
+          "elevationM": 1857,
+          "headingDeg": 326,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 829,
+          "elevationM": 1800,
+          "headingDeg": 340,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 1
+        },
+        {
+          "s": 1026,
+          "elevationM": 1759,
+          "headingDeg": 329,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -7
+        },
+        {
+          "s": 1260,
+          "elevationM": 1690,
+          "headingDeg": 338,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 7
+        },
+        {
+          "s": 1444,
+          "elevationM": 1635,
+          "headingDeg": 0,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 1632,
+          "elevationM": 1605,
+          "headingDeg": 10,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 1856,
+          "elevationM": 1560,
+          "headingDeg": 355,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "jakobshorn_gs",
+      "name": "Brämabüel — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 165,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 366,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 366,
+          "endS": 731,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 731,
+          "endS": 1097,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "jakobshorn_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 542,
+          "lengthM": 28,
+          "heightM": 0.57
+        },
+        {
+          "id": "jakobshorn_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 792,
+          "lengthM": 32,
+          "heightM": 0.62
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 549,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 549,
+          "endS": 1097,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1900,
+          "headingDeg": 222,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 153,
+          "elevationM": 1863,
+          "headingDeg": 209,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 324,
+          "elevationM": 1815,
+          "headingDeg": 222,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 476,
+          "elevationM": 1762,
+          "headingDeg": 231,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 647,
+          "elevationM": 1705,
+          "headingDeg": 242,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -5
+        },
+        {
+          "s": 768,
+          "elevationM": 1657,
+          "headingDeg": 236,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 927,
+          "elevationM": 1597,
+          "headingDeg": 241,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 1097,
+          "elevationM": 1560,
+          "headingDeg": 226,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

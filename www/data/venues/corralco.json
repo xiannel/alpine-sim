@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "id": "corralco",
+  "name": "Corralco",
+  "country": "CHI",
+  "region": "Araucanía",
+  "macroRegion": "SOUTH_AMERICA",
+  "tier": "COC",
+  "circuit": "SAC",
+  "baseAltitudeM": 1460,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.48,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "lonquimay_dh",
+      "name": "Volcán Lonquimay — SAC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 604,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 755,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 755,
+          "endS": 1511,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1511,
+          "endS": 2266,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 2266,
+          "endS": 3021,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "lonquimay_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 711,
+          "lengthM": 37,
+          "heightM": 1.09
+        },
+        {
+          "id": "lonquimay_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 904,
+          "lengthM": 37,
+          "heightM": 0.45
+        },
+        {
+          "id": "lonquimay_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1149,
+          "lengthM": 41,
+          "heightM": 0.53
+        },
+        {
+          "id": "lonquimay_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1549,
+          "lengthM": 35,
+          "heightM": 0.84
+        },
+        {
+          "id": "lonquimay_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2331,
+          "lengthM": 39,
+          "heightM": 1.16
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1088,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1088,
+          "endS": 2175,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2175,
+          "endS": 3021,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2210,
+          "headingDeg": 347,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 239,
+          "elevationM": 2137,
+          "headingDeg": 358,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 453,
+          "elevationM": 2070,
+          "headingDeg": 5,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 1
+        },
+        {
+          "s": 722,
+          "elevationM": 1990,
+          "headingDeg": 349,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 6
+        },
+        {
+          "s": 910,
+          "elevationM": 1951,
+          "headingDeg": 4,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 1161,
+          "elevationM": 1895,
+          "headingDeg": 355,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 1386,
+          "elevationM": 1846,
+          "headingDeg": 349,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 1633,
+          "elevationM": 1798,
+          "headingDeg": 333,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 1829,
+          "elevationM": 1762,
+          "headingDeg": 341,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 2087,
+          "elevationM": 1698,
+          "headingDeg": 331,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 2308,
+          "elevationM": 1635,
+          "headingDeg": 315,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 2574,
+          "elevationM": 1560,
+          "headingDeg": 324,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 2770,
+          "elevationM": 1518,
+          "headingDeg": 342,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 3021,
+          "elevationM": 1460,
+          "headingDeg": 332,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "lonquimay_sg",
+      "name": "Volcán Lonquimay — SAC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 381,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 529,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 529,
+          "endS": 1058,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1058,
+          "endS": 1587,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1587,
+          "endS": 2116,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "lonquimay_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 673,
+          "lengthM": 41,
+          "heightM": 0.82
+        },
+        {
+          "id": "lonquimay_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1006,
+          "lengthM": 36,
+          "heightM": 0.63
+        },
+        {
+          "id": "lonquimay_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1408,
+          "lengthM": 39,
+          "heightM": 1.21
+        },
+        {
+          "id": "lonquimay_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1662,
+          "lengthM": 31,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 890,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 890,
+          "endS": 2116,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1980,
+          "headingDeg": 350,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 217,
+          "elevationM": 1914,
+          "headingDeg": 323,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -7
+        },
+        {
+          "s": 488,
+          "elevationM": 1847,
+          "headingDeg": 338,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -5
+        },
+        {
+          "s": 737,
+          "elevationM": 1770,
+          "headingDeg": 347,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 9
+        },
+        {
+          "s": 944,
+          "elevationM": 1727,
+          "headingDeg": 355,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 8
+        },
+        {
+          "s": 1154,
+          "elevationM": 1680,
+          "headingDeg": 0,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 1398,
+          "elevationM": 1619,
+          "headingDeg": 335,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -7
+        },
+        {
+          "s": 1641,
+          "elevationM": 1553,
+          "headingDeg": 350,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -9
+        },
+        {
+          "s": 1865,
+          "elevationM": 1509,
+          "headingDeg": 345,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 2116,
+          "elevationM": 1460,
+          "headingDeg": 0,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "lonquimay_gs",
+      "name": "Volcán Lonquimay — SAC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 172,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 382,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 382,
+          "endS": 765,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 765,
+          "endS": 1147,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "lonquimay_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 513,
+          "lengthM": 30,
+          "heightM": 0.63
+        },
+        {
+          "id": "lonquimay_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 804,
+          "lengthM": 31,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 525,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 525,
+          "endS": 1147,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1815,
+          "headingDeg": 98,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 182,
+          "elevationM": 1755,
+          "headingDeg": 105,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 314,
+          "elevationM": 1706,
+          "headingDeg": 98,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 505,
+          "elevationM": 1652,
+          "headingDeg": 89,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 670,
+          "elevationM": 1610,
+          "headingDeg": 96,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 5
+        },
+        {
+          "s": 830,
+          "elevationM": 1561,
+          "headingDeg": 91,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 1006,
+          "elevationM": 1498,
+          "headingDeg": 87,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 1147,
+          "elevationM": 1460,
+          "headingDeg": 80,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

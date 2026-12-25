@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "id": "les_contamines",
+  "name": "Les Contamines-Montjoie",
+  "country": "FRA",
+  "region": "Haute-Savoie",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1440,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "buel_dh",
+      "name": "Buel — ENL Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 353,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 589,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Mid Forest Corridor",
+          "startS": 589,
+          "endS": 1178,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "dh3",
+          "name": "Club Finish Slope",
+          "startS": 1178,
+          "endS": 1767,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "buel_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 785,
+          "lengthM": 33,
+          "heightM": 0.7
+        },
+        {
+          "id": "buel_dh_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1153,
+          "lengthM": 38,
+          "heightM": 1.23
+        },
+        {
+          "id": "buel_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1412,
+          "lengthM": 33,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 636,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 636,
+          "endS": 1272,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1272,
+          "endS": 1767,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1890,
+          "headingDeg": 130,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 152,
+          "elevationM": 1846,
+          "headingDeg": 110,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 273,
+          "elevationM": 1810,
+          "headingDeg": 89,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 6
+        },
+        {
+          "s": 407,
+          "elevationM": 1772,
+          "headingDeg": 96,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 541,
+          "elevationM": 1740,
+          "headingDeg": 120,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -6
+        },
+        {
+          "s": 680,
+          "elevationM": 1705,
+          "headingDeg": 99,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 828,
+          "elevationM": 1672,
+          "headingDeg": 122,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 5
+        },
+        {
+          "s": 960,
+          "elevationM": 1637,
+          "headingDeg": 99,
+          "widthLeftM": 16,
+          "widthRightM": 15,
+          "camberDeg": -1
+        },
+        {
+          "s": 1087,
+          "elevationM": 1609,
+          "headingDeg": 88,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 1230,
+          "elevationM": 1573,
+          "headingDeg": 97,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 1373,
+          "elevationM": 1535,
+          "headingDeg": 74,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -4
+        },
+        {
+          "s": 1491,
+          "elevationM": 1509,
+          "headingDeg": 53,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 1644,
+          "elevationM": 1472,
+          "headingDeg": 60,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 1767,
+          "elevationM": 1440,
+          "headingDeg": 75,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "buel_sg",
+      "name": "Buel — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 240,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 445,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 445,
+          "endS": 889,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 889,
+          "endS": 1334,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "buel_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 622,
+          "lengthM": 37,
+          "heightM": 0.46
+        },
+        {
+          "id": "buel_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 842,
+          "lengthM": 42,
+          "heightM": 1.25
+        },
+        {
+          "id": "buel_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1076,
+          "lengthM": 42,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 750,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 750,
+          "endS": 1334,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1780,
+          "headingDeg": 338,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 160,
+          "elevationM": 1741,
+          "headingDeg": 324,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 287,
+          "elevationM": 1710,
+          "headingDeg": 311,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 438,
+          "elevationM": 1672,
+          "headingDeg": 296,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 583,
+          "elevationM": 1638,
+          "headingDeg": 317,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 4
+        },
+        {
+          "s": 724,
+          "elevationM": 1602,
+          "headingDeg": 309,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 872,
+          "elevationM": 1562,
+          "headingDeg": 330,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 1021,
+          "elevationM": 1522,
+          "headingDeg": 310,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 1180,
+          "elevationM": 1480,
+          "headingDeg": 329,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 1334,
+          "elevationM": 1440,
+          "headingDeg": 348,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "buel_gs",
+      "name": "Tierces — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 125,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 277,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 277,
+          "endS": 553,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 553,
+          "endS": 830,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "buel_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 242,
+          "lengthM": 33,
+          "heightM": 0.7
+        },
+        {
+          "id": "buel_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 588,
+          "lengthM": 35,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 435,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 435,
+          "endS": 830,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1695,
+          "headingDeg": 223,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 104,
+          "elevationM": 1659,
+          "headingDeg": 229,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 244,
+          "elevationM": 1611,
+          "headingDeg": 241,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 347,
+          "elevationM": 1579,
+          "headingDeg": 256,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 482,
+          "elevationM": 1538,
+          "headingDeg": 241,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 606,
+          "elevationM": 1506,
+          "headingDeg": 256,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 709,
+          "elevationM": 1475,
+          "headingDeg": 250,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 830,
+          "elevationM": 1440,
+          "headingDeg": 264,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

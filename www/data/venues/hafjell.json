@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "hafjell",
+  "name": "Hafjell / Lillehammer",
+  "country": "NOR",
+  "region": "Innlandet",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 250,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1994
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "olympialoypa_gs",
+      "name": "Olympialøypa — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 200,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Mosetertoppen Start",
+          "startS": 0,
+          "endS": 444,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Olympic Mid Rollers",
+          "startS": 444,
+          "endS": 888,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Hafjell Finish Wall",
+          "startS": 888,
+          "endS": 1332,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "olympialoypa_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 494,
+          "lengthM": 40,
+          "heightM": 0.56
+        },
+        {
+          "id": "olympialoypa_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1055,
+          "lengthM": 28,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 707,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 707,
+          "endS": 1332,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 650,
+          "headingDeg": 301,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 212,
+          "elevationM": 570,
+          "headingDeg": 310,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 407,
+          "elevationM": 508,
+          "headingDeg": 298,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 574,
+          "elevationM": 472,
+          "headingDeg": 311,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 750,
+          "elevationM": 436,
+          "headingDeg": 327,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 968,
+          "elevationM": 371,
+          "headingDeg": 339,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 1133,
+          "elevationM": 307,
+          "headingDeg": 355,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 1332,
+          "elevationM": 250,
+          "headingDeg": 11,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "olympialoypa_sl",
+      "name": "Olympialøypa — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 197,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 197,
+          "endS": 394,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 394,
+          "endS": 591,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "olympialoypa_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 446,
+          "lengthM": 30,
+          "heightM": 0.66
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 251,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 251,
+          "endS": 591,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 455,
+          "headingDeg": 223,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 134,
+          "elevationM": 417,
+          "headingDeg": 231,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 224,
+          "elevationM": 383,
+          "headingDeg": 224,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -4
+        },
+        {
+          "s": 363,
+          "elevationM": 324,
+          "headingDeg": 216,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 475,
+          "elevationM": 278,
+          "headingDeg": 229,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 591,
+          "elevationM": 250,
+          "headingDeg": 223,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "pfelders",
+  "name": "Pfelders / Plan",
+  "country": "ITA",
+  "region": "South Tyrol",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1620,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.26
+  },
+  "courses": [
+    {
+      "id": "gruenboden_gs",
+      "name": "Grünboden — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 171,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 380,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 380,
+          "endS": 759,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 759,
+          "endS": 1139,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "gruenboden_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 489,
+          "lengthM": 39,
+          "heightM": 0.61
+        },
+        {
+          "id": "gruenboden_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 716,
+          "lengthM": 28,
+          "heightM": 0.6
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 623,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 623,
+          "endS": 1139,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1960,
+          "headingDeg": 110,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 148,
+          "elevationM": 1916,
+          "headingDeg": 127,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 313,
+          "elevationM": 1869,
+          "headingDeg": 115,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 475,
+          "elevationM": 1811,
+          "headingDeg": 123,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 648,
+          "elevationM": 1747,
+          "headingDeg": 115,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 820,
+          "elevationM": 1690,
+          "headingDeg": 121,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 959,
+          "elevationM": 1658,
+          "headingDeg": 114,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 1139,
+          "elevationM": 1620,
+          "headingDeg": 101,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "gruenboden_sl",
+      "name": "Grünboden — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 180,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 180,
+          "endS": 360,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 360,
+          "endS": 540,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "gruenboden_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 299,
+          "lengthM": 37,
+          "heightM": 0.52
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 241,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 241,
+          "endS": 540,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1805,
+          "headingDeg": 292,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 110,
+          "elevationM": 1760,
+          "headingDeg": 301,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 209,
+          "elevationM": 1728,
+          "headingDeg": 308,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 334,
+          "elevationM": 1694,
+          "headingDeg": 317,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 438,
+          "elevationM": 1657,
+          "headingDeg": 327,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 540,
+          "elevationM": 1620,
+          "headingDeg": 319,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

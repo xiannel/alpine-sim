@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "tarnaby",
+  "name": "Tärnaby",
+  "country": "SWE",
+  "region": "Västerbotten",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 455,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -9,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.42
+  },
+  "courses": [
+    {
+      "id": "ingemarbacken_gs",
+      "name": "Ingemarbacken — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "reserveStartS": 170,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 377,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 377,
+          "endS": 755,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 755,
+          "endS": 1132,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ingemarbacken_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 326,
+          "lengthM": 30,
+          "heightM": 0.73
+        },
+        {
+          "id": "ingemarbacken_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 628,
+          "lengthM": 36,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 578,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 578,
+          "endS": 1132,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 800,
+          "headingDeg": 134,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 156,
+          "elevationM": 760,
+          "headingDeg": 147,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 321,
+          "elevationM": 708,
+          "headingDeg": 132,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 474,
+          "elevationM": 645,
+          "headingDeg": 117,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 642,
+          "elevationM": 586,
+          "headingDeg": 130,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 819,
+          "elevationM": 523,
+          "headingDeg": 138,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 961,
+          "elevationM": 491,
+          "headingDeg": 145,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 1132,
+          "elevationM": 455,
+          "headingDeg": 152,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "ingemarbacken_sl",
+      "name": "Ingemarbacken — EC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 182,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 182,
+          "endS": 364,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 364,
+          "endS": 546,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ingemarbacken_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 295,
+          "lengthM": 34,
+          "heightM": 0.62
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 280,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 280,
+          "endS": 546,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 640,
+          "headingDeg": 358,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 122,
+          "elevationM": 598,
+          "headingDeg": 351,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 2
+        },
+        {
+          "s": 213,
+          "elevationM": 574,
+          "headingDeg": 2,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 316,
+          "elevationM": 546,
+          "headingDeg": 356,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": -1
+        },
+        {
+          "s": 429,
+          "elevationM": 499,
+          "headingDeg": 7,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 546,
+          "elevationM": 455,
+          "headingDeg": 356,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

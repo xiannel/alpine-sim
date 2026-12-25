@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "cairngorm",
+  "name": "Cairngorm Mountain",
+  "country": "GBR",
+  "region": "Scotland",
+  "macroRegion": "CENTRAL_EUROPE",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 650,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.62,
+    "flatLightRisk": 0.56
+  },
+  "courses": [
+    {
+      "id": "white_lady_gs",
+      "name": "White Lady — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 113,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 252,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 252,
+          "endS": 503,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 503,
+          "endS": 755,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "white_lady_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 228,
+          "lengthM": 31,
+          "heightM": 0.47
+        },
+        {
+          "id": "white_lady_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 442,
+          "lengthM": 33,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 356,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 356,
+          "endS": 755,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 880,
+          "headingDeg": 29,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 96,
+          "elevationM": 850,
+          "headingDeg": 24,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 204,
+          "elevationM": 818,
+          "headingDeg": 38,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 320,
+          "elevationM": 783,
+          "headingDeg": 53,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 446,
+          "elevationM": 747,
+          "headingDeg": 44,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 538,
+          "elevationM": 721,
+          "headingDeg": 55,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 658,
+          "elevationM": 682,
+          "headingDeg": 38,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 755,
+          "elevationM": 650,
+          "headingDeg": 42,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "white_lady_sl",
+      "name": "White Lady — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 137,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 137,
+          "endS": 274,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 274,
+          "endS": 411,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "white_lady_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 242,
+          "lengthM": 35,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 236,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 236,
+          "endS": 411,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 790,
+          "headingDeg": 9,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 78,
+          "elevationM": 762,
+          "headingDeg": 18,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 176,
+          "elevationM": 729,
+          "headingDeg": 5,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 238,
+          "elevationM": 709,
+          "headingDeg": 13,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 323,
+          "elevationM": 681,
+          "headingDeg": 23,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 411,
+          "elevationM": 650,
+          "headingDeg": 10,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

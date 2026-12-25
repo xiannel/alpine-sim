@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "akan",
+  "name": "Akan / Lake Akan",
+  "country": "JPN",
+  "region": "Hokkaido",
+  "macroRegion": "ASIA",
+  "tier": "COC",
+  "circuit": "FEC",
+  "baseAltitudeM": 445,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -9,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "kokusetsu_gs",
+      "name": "Kokusetsu — FEC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 167,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 372,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 372,
+          "endS": 744,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 744,
+          "endS": 1116,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "kokusetsu_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 424,
+          "lengthM": 30,
+          "heightM": 0.48
+        },
+        {
+          "id": "kokusetsu_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 751,
+          "lengthM": 30,
+          "heightM": 0.49
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 522,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 522,
+          "endS": 1116,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 790,
+          "headingDeg": 67,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 164,
+          "elevationM": 730,
+          "headingDeg": 71,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 338,
+          "elevationM": 673,
+          "headingDeg": 80,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 475,
+          "elevationM": 639,
+          "headingDeg": 69,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 635,
+          "elevationM": 600,
+          "headingDeg": 54,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 810,
+          "elevationM": 547,
+          "headingDeg": 71,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 978,
+          "elevationM": 488,
+          "headingDeg": 81,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 1116,
+          "elevationM": 445,
+          "headingDeg": 70,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kokusetsu_sl",
+      "name": "Kokusetsu — FEC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 174,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 174,
+          "endS": 349,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 349,
+          "endS": 523,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "kokusetsu_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 205,
+          "lengthM": 31,
+          "heightM": 0.73
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 253,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 253,
+          "endS": 523,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 625,
+          "headingDeg": 214,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 106,
+          "elevationM": 587,
+          "headingDeg": 225,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 221,
+          "elevationM": 549,
+          "headingDeg": 237,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 321,
+          "elevationM": 521,
+          "headingDeg": 225,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 426,
+          "elevationM": 478,
+          "headingDeg": 213,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 523,
+          "elevationM": 445,
+          "headingDeg": 224,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

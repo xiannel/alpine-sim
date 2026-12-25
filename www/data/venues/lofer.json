@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "lofer",
+  "name": "Almenwelt Lofer",
+  "country": "AUT",
+  "region": "Salzburg",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1350,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "schoenbuhel_sg",
+      "name": "Schönbühel — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 244,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 452,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 452,
+          "endS": 904,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 904,
+          "endS": 1356,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "schoenbuhel_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 345,
+          "lengthM": 39,
+          "heightM": 0.66
+        },
+        {
+          "id": "schoenbuhel_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 708,
+          "lengthM": 40,
+          "heightM": 0.91
+        },
+        {
+          "id": "schoenbuhel_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 969,
+          "lengthM": 41,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 787,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 787,
+          "endS": 1356,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1685,
+          "headingDeg": 246,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 139,
+          "elevationM": 1649,
+          "headingDeg": 258,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 292,
+          "elevationM": 1611,
+          "headingDeg": 236,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 444,
+          "elevationM": 1571,
+          "headingDeg": 230,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 596,
+          "elevationM": 1532,
+          "headingDeg": 243,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 751,
+          "elevationM": 1492,
+          "headingDeg": 225,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 886,
+          "elevationM": 1464,
+          "headingDeg": 242,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 1058,
+          "elevationM": 1422,
+          "headingDeg": 227,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 1196,
+          "elevationM": 1391,
+          "headingDeg": 208,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 1356,
+          "elevationM": 1350,
+          "headingDeg": 228,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "schoenbuhel_gs",
+      "name": "Schönbühel — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 123,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 272,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 272,
+          "endS": 545,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 545,
+          "endS": 817,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "schoenbuhel_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 272,
+          "lengthM": 39,
+          "heightM": 0.68
+        },
+        {
+          "id": "schoenbuhel_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 501,
+          "lengthM": 38,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 430,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 430,
+          "endS": 817,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1600,
+          "headingDeg": 12,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 106,
+          "elevationM": 1566,
+          "headingDeg": 25,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 227,
+          "elevationM": 1527,
+          "headingDeg": 21,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 338,
+          "elevationM": 1494,
+          "headingDeg": 14,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 452,
+          "elevationM": 1458,
+          "headingDeg": 30,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 573,
+          "elevationM": 1425,
+          "headingDeg": 16,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 694,
+          "elevationM": 1389,
+          "headingDeg": 25,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 817,
+          "elevationM": 1350,
+          "headingDeg": 21,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "schoenbuhel_sl",
+      "name": "Schönbühel — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 142,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 142,
+          "endS": 283,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 283,
+          "endS": 425,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "schoenbuhel_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 213,
+          "lengthM": 28,
+          "heightM": 0.6
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 213,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 213,
+          "endS": 425,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1495,
+          "headingDeg": 122,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 79,
+          "elevationM": 1467,
+          "headingDeg": 115,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 180,
+          "elevationM": 1436,
+          "headingDeg": 111,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 248,
+          "elevationM": 1411,
+          "headingDeg": 104,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 351,
+          "elevationM": 1375,
+          "headingDeg": 109,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 425,
+          "elevationM": 1350,
+          "headingDeg": 102,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

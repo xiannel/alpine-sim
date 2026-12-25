@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "id": "formigal",
+  "name": "Formigal",
+  "country": "ESP",
+  "region": "Aragon",
+  "macroRegion": "PYRENEES",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1510,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.4,
+    "flatLightRisk": 0.26
+  },
+  "courses": [
+    {
+      "id": "tres_hombres_sg",
+      "name": "Tres Hombres — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 320,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 445,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 445,
+          "endS": 890,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 890,
+          "endS": 1335,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1335,
+          "endS": 1780,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "tres_hombres_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 482,
+          "lengthM": 38,
+          "heightM": 1.09
+        },
+        {
+          "id": "tres_hombres_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 732,
+          "lengthM": 31,
+          "heightM": 0.49
+        },
+        {
+          "id": "tres_hombres_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 963,
+          "lengthM": 40,
+          "heightM": 0.52
+        },
+        {
+          "id": "tres_hombres_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1251,
+          "lengthM": 36,
+          "heightM": 1.21
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1021,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1021,
+          "endS": 1780,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1960,
+          "headingDeg": 307,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 222,
+          "elevationM": 1891,
+          "headingDeg": 330,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 378,
+          "elevationM": 1841,
+          "headingDeg": 312,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 601,
+          "elevationM": 1779,
+          "headingDeg": 340,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 815,
+          "elevationM": 1730,
+          "headingDeg": 351,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 9
+        },
+        {
+          "s": 986,
+          "elevationM": 1697,
+          "headingDeg": 342,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -8
+        },
+        {
+          "s": 1202,
+          "elevationM": 1637,
+          "headingDeg": 347,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 1369,
+          "elevationM": 1586,
+          "headingDeg": 330,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 1570,
+          "elevationM": 1552,
+          "headingDeg": 355,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 1780,
+          "elevationM": 1510,
+          "headingDeg": 19,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "tres_hombres_gs",
+      "name": "Tres Hombres — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 170,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 379,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 379,
+          "endS": 757,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 757,
+          "endS": 1136,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "tres_hombres_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 285,
+          "lengthM": 32,
+          "heightM": 0.73
+        },
+        {
+          "id": "tres_hombres_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 610,
+          "lengthM": 34,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 675,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 675,
+          "endS": 1136,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1850,
+          "headingDeg": 164,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 181,
+          "elevationM": 1804,
+          "headingDeg": 179,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 330,
+          "elevationM": 1758,
+          "headingDeg": 172,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 499,
+          "elevationM": 1702,
+          "headingDeg": 183,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 645,
+          "elevationM": 1643,
+          "headingDeg": 170,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 813,
+          "elevationM": 1580,
+          "headingDeg": 158,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 972,
+          "elevationM": 1549,
+          "headingDeg": 164,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 1136,
+          "elevationM": 1510,
+          "headingDeg": 150,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "tres_hombres_sl",
+      "name": "Tres Hombres — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 170,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 170,
+          "endS": 340,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 340,
+          "endS": 510,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "tres_hombres_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 323,
+          "lengthM": 30,
+          "heightM": 0.73
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 219,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 219,
+          "endS": 510,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1690,
+          "headingDeg": 61,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 94,
+          "elevationM": 1654,
+          "headingDeg": 51,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 200,
+          "elevationM": 1614,
+          "headingDeg": 59,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 317,
+          "elevationM": 1581,
+          "headingDeg": 53,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 418,
+          "elevationM": 1542,
+          "headingDeg": 47,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 510,
+          "elevationM": 1510,
+          "headingDeg": 39,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

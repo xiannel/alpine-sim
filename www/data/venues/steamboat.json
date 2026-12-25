@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "steamboat",
+  "name": "Steamboat",
+  "country": "USA",
+  "region": "Colorado",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 2105,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "packed_powder",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "bashor_gs",
+      "name": "All Out — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 173,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 383,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 383,
+          "endS": 767,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 767,
+          "endS": 1150,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "bashor_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 433,
+          "lengthM": 37,
+          "heightM": 0.62
+        },
+        {
+          "id": "bashor_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 667,
+          "lengthM": 37,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 591,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 591,
+          "endS": 1150,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2450,
+          "headingDeg": 257,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 158,
+          "elevationM": 2390,
+          "headingDeg": 261,
+          "widthLeftM": 27,
+          "widthRightM": 29,
+          "camberDeg": 0
+        },
+        {
+          "s": 320,
+          "elevationM": 2341,
+          "headingDeg": 271,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 484,
+          "elevationM": 2297,
+          "headingDeg": 264,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 665,
+          "elevationM": 2259,
+          "headingDeg": 268,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 821,
+          "elevationM": 2217,
+          "headingDeg": 276,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 993,
+          "elevationM": 2153,
+          "headingDeg": 286,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 1150,
+          "elevationM": 2105,
+          "headingDeg": 270,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "bashor_sl",
+      "name": "All Out — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 175,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 175,
+          "endS": 349,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 349,
+          "endS": 524,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "bashor_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 359,
+          "lengthM": 31,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 306,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 306,
+          "endS": 524,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2285,
+          "headingDeg": 30,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 114,
+          "elevationM": 2239,
+          "headingDeg": 38,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 215,
+          "elevationM": 2207,
+          "headingDeg": 29,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 315,
+          "elevationM": 2184,
+          "headingDeg": 42,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 433,
+          "elevationM": 2137,
+          "headingDeg": 37,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 524,
+          "elevationM": 2105,
+          "headingDeg": 49,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

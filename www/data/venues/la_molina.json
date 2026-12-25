@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "la_molina",
+  "name": "La Molina",
+  "country": "ESP",
+  "region": "Catalonia",
+  "macroRegion": "PYRENEES",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1660,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "estadi_gs",
+      "name": "Estadi Lluís Breitfuss — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 166,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 368,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 368,
+          "endS": 737,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 737,
+          "endS": 1105,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "estadi_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 343,
+          "lengthM": 38,
+          "heightM": 0.65
+        },
+        {
+          "id": "estadi_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 609,
+          "lengthM": 39,
+          "heightM": 0.61
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 541,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 541,
+          "endS": 1105,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1995,
+          "headingDeg": 354,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 167,
+          "elevationM": 1936,
+          "headingDeg": 5,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": -6
+        },
+        {
+          "s": 326,
+          "elevationM": 1886,
+          "headingDeg": 1,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 461,
+          "elevationM": 1853,
+          "headingDeg": 350,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 641,
+          "elevationM": 1807,
+          "headingDeg": 5,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 774,
+          "elevationM": 1765,
+          "headingDeg": 356,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 2
+        },
+        {
+          "s": 948,
+          "elevationM": 1707,
+          "headingDeg": 12,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 1105,
+          "elevationM": 1660,
+          "headingDeg": 22,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "estadi_sl",
+      "name": "Estadi Lluís Breitfuss — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 176,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 176,
+          "endS": 352,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 352,
+          "endS": 528,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "estadi_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 343,
+          "lengthM": 30,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 250,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 250,
+          "endS": 528,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1840,
+          "headingDeg": 278,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 94,
+          "elevationM": 1800,
+          "headingDeg": 273,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 225,
+          "elevationM": 1760,
+          "headingDeg": 279,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 318,
+          "elevationM": 1736,
+          "headingDeg": 290,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 432,
+          "elevationM": 1696,
+          "headingDeg": 279,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 528,
+          "elevationM": 1660,
+          "headingDeg": 272,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "id": "himos",
+  "name": "Himos",
+  "country": "FIN",
+  "region": "Central Finland",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 95,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.26,
+    "flatLightRisk": 0.42
+  },
+  "courses": [
+    {
+      "id": "pohjois_gs",
+      "name": "North Slope — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 215,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 215,
+          "endS": 431,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 431,
+          "endS": 646,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pohjois_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 272,
+          "lengthM": 36,
+          "heightM": 0.6
+        },
+        {
+          "id": "pohjois_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 473,
+          "lengthM": 36,
+          "heightM": 0.71
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 279,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 279,
+          "endS": 646,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 295,
+          "headingDeg": 98,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 91,
+          "elevationM": 266,
+          "headingDeg": 86,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 185,
+          "elevationM": 234,
+          "headingDeg": 101,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 289,
+          "elevationM": 204,
+          "headingDeg": 109,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 359,
+          "elevationM": 184,
+          "headingDeg": 122,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 451,
+          "elevationM": 156,
+          "headingDeg": 112,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 547,
+          "elevationM": 125,
+          "headingDeg": 98,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 646,
+          "elevationM": 95,
+          "headingDeg": 114,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "pohjois_sl",
+      "name": "North Slope — ENL Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 126,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 126,
+          "endS": 253,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 253,
+          "endS": 379,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pohjois_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 158,
+          "lengthM": 38,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 188,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 188,
+          "endS": 379,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 225,
+          "headingDeg": 46,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 74,
+          "elevationM": 199,
+          "headingDeg": 40,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 147,
+          "elevationM": 178,
+          "headingDeg": 50,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 235,
+          "elevationM": 154,
+          "headingDeg": 42,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 311,
+          "elevationM": 123,
+          "headingDeg": 48,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 379,
+          "elevationM": 95,
+          "headingDeg": 58,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

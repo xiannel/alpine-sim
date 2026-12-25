@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "bregenzerwald_mellau",
+  "name": "Mellau — Damüls",
+  "country": "AUT",
+  "region": "Vorarlberg",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1400,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "packed_powder",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "rossstelle_gs",
+      "name": "Rossstelle — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 128,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 285,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 285,
+          "endS": 569,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 569,
+          "endS": 854,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "rossstelle_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 410,
+          "lengthM": 41,
+          "heightM": 0.6
+        },
+        {
+          "id": "rossstelle_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 649,
+          "lengthM": 32,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 480,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 480,
+          "endS": 854,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1660,
+          "headingDeg": 353,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 124,
+          "elevationM": 1623,
+          "headingDeg": 359,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 241,
+          "elevationM": 1586,
+          "headingDeg": 9,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 351,
+          "elevationM": 1551,
+          "headingDeg": 17,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 480,
+          "elevationM": 1513,
+          "headingDeg": 3,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -4
+        },
+        {
+          "s": 609,
+          "elevationM": 1473,
+          "headingDeg": 7,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 720,
+          "elevationM": 1443,
+          "headingDeg": 358,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 854,
+          "elevationM": 1400,
+          "headingDeg": 354,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "rossstelle_sl",
+      "name": "Rossstelle — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 136,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 136,
+          "endS": 273,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 273,
+          "endS": 409,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "rossstelle_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 188,
+          "lengthM": 33,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 209,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 209,
+          "endS": 409,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1545,
+          "headingDeg": 53,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 83,
+          "elevationM": 1516,
+          "headingDeg": 60,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 166,
+          "elevationM": 1487,
+          "headingDeg": 65,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 247,
+          "elevationM": 1456,
+          "headingDeg": 54,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 330,
+          "elevationM": 1430,
+          "headingDeg": 49,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 409,
+          "elevationM": 1400,
+          "headingDeg": 42,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

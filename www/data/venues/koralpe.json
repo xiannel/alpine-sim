@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "koralpe",
+  "name": "Koralpe",
+  "country": "AUT",
+  "region": "Carinthia",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1550,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.26
+  },
+  "courses": [
+    {
+      "id": "burgstallofen_gs",
+      "name": "Burgstallofen — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 123,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 274,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 274,
+          "endS": 549,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 549,
+          "endS": 823,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "burgstallofen_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 254,
+          "lengthM": 35,
+          "heightM": 0.57
+        },
+        {
+          "id": "burgstallofen_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 480,
+          "lengthM": 39,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 390,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 390,
+          "endS": 823,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1805,
+          "headingDeg": 358,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 127,
+          "elevationM": 1759,
+          "headingDeg": 5,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 222,
+          "elevationM": 1729,
+          "headingDeg": 18,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 366,
+          "elevationM": 1684,
+          "headingDeg": 8,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 484,
+          "elevationM": 1652,
+          "headingDeg": 2,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 589,
+          "elevationM": 1616,
+          "headingDeg": 352,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 721,
+          "elevationM": 1578,
+          "headingDeg": 4,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 823,
+          "elevationM": 1550,
+          "headingDeg": 0,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "burgstallofen_sl",
+      "name": "Burgstallofen — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 135,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 135,
+          "endS": 269,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 269,
+          "endS": 404,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "burgstallofen_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 221,
+          "lengthM": 33,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 194,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 194,
+          "endS": 404,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1690,
+          "headingDeg": 335,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 79,
+          "elevationM": 1662,
+          "headingDeg": 343,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 160,
+          "elevationM": 1633,
+          "headingDeg": 331,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 233,
+          "elevationM": 1605,
+          "headingDeg": 319,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 326,
+          "elevationM": 1575,
+          "headingDeg": 331,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 404,
+          "elevationM": 1550,
+          "headingDeg": 336,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

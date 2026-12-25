@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "id": "lake_louise",
+  "name": "Lake Louise",
+  "country": "CAN",
+  "region": "Alberta",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1670,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -11,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.32,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "mens_olympic_dh",
+      "name": "East Summit — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 652,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Coaches Corner & Fishnet",
+          "startS": 0,
+          "endS": 815,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Fallaway & Coaches Flats",
+          "startS": 815,
+          "endS": 1630,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Sunset Terrace & Gun Barrel",
+          "startS": 1630,
+          "endS": 2445,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Tickle Trunk Finish",
+          "startS": 2445,
+          "endS": 3260,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "coaches_jump",
+          "name": "Coaches Corner Jump",
+          "type": "jump",
+          "centerS": 815,
+          "lengthM": 38,
+          "heightM": 1.05
+        },
+        {
+          "id": "mens_olympic_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1599,
+          "lengthM": 43,
+          "heightM": 1.08
+        },
+        {
+          "id": "mens_olympic_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1870,
+          "lengthM": 39,
+          "heightM": 0.54
+        },
+        {
+          "id": "gun_barrel_jump",
+          "name": "Gun Barrel Compression",
+          "type": "roller",
+          "centerS": 2347,
+          "lengthM": 36,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1174,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1174,
+          "endS": 2347,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2347,
+          "endS": 3260,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2495,
+          "headingDeg": 159,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 278,
+          "elevationM": 2411,
+          "headingDeg": 169,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 504,
+          "elevationM": 2338,
+          "headingDeg": 152,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 764,
+          "elevationM": 2267,
+          "headingDeg": 139,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 1020,
+          "elevationM": 2215,
+          "headingDeg": 123,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 1288,
+          "elevationM": 2161,
+          "headingDeg": 139,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 1507,
+          "elevationM": 2116,
+          "headingDeg": 125,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 1785,
+          "elevationM": 2058,
+          "headingDeg": 113,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 2027,
+          "elevationM": 1989,
+          "headingDeg": 131,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 2251,
+          "elevationM": 1927,
+          "headingDeg": 115,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 2534,
+          "elevationM": 1836,
+          "headingDeg": 124,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 2763,
+          "elevationM": 1773,
+          "headingDeg": 109,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 3007,
+          "elevationM": 1722,
+          "headingDeg": 123,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 3260,
+          "elevationM": 1670,
+          "headingDeg": 135,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "mens_olympic_sg",
+      "name": "East Summit — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 401,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 557,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 557,
+          "endS": 1115,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1115,
+          "endS": 1672,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1672,
+          "endS": 2229,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "mens_olympic_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 796,
+          "lengthM": 41,
+          "heightM": 1.09
+        },
+        {
+          "id": "mens_olympic_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1124,
+          "lengthM": 38,
+          "heightM": 0.75
+        },
+        {
+          "id": "mens_olympic_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1368,
+          "lengthM": 38,
+          "heightM": 0.56
+        },
+        {
+          "id": "mens_olympic_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1684,
+          "lengthM": 36,
+          "heightM": 0.84
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1167,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1167,
+          "endS": 2229,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2230,
+          "headingDeg": 135,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 261,
+          "elevationM": 2162,
+          "headingDeg": 144,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 495,
+          "elevationM": 2094,
+          "headingDeg": 156,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 719,
+          "elevationM": 2031,
+          "headingDeg": 162,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": 9
+        },
+        {
+          "s": 981,
+          "elevationM": 1967,
+          "headingDeg": 155,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 1261,
+          "elevationM": 1899,
+          "headingDeg": 125,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1484,
+          "elevationM": 1837,
+          "headingDeg": 121,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 1729,
+          "elevationM": 1767,
+          "headingDeg": 137,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 1974,
+          "elevationM": 1723,
+          "headingDeg": 109,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 8
+        },
+        {
+          "s": 2229,
+          "elevationM": 1670,
+          "headingDeg": 120,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

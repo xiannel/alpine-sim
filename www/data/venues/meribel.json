@@ -1,0 +1,659 @@
+{
+  "schemaVersion": 1,
+  "id": "meribel",
+  "name": "Méribel",
+  "country": "FRA",
+  "region": "Savoie",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1430,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1992
+  ],
+  "isWscHost": true,
+  "wscYears": [
+    2023
+  ],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "roc_de_fer_dh",
+      "name": "Roc de Fer — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 688,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Sommet Roc de Fer",
+          "startS": 0,
+          "endS": 860,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Goulet Technical S",
+          "startS": 860,
+          "endS": 1720,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Plateau Gliding Flats",
+          "startS": 1720,
+          "endS": 2580,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Chaudanne Finish Pitch",
+          "startS": 2580,
+          "endS": 3440,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "saut_du_goulet",
+          "name": "Saut du Goulet",
+          "type": "jump",
+          "centerS": 1032,
+          "lengthM": 40,
+          "heightM": 1.15
+        },
+        {
+          "id": "roc_de_fer_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1684,
+          "lengthM": 34,
+          "heightM": 0.58
+        },
+        {
+          "id": "roc_de_fer_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1917,
+          "lengthM": 36,
+          "heightM": 0.49
+        },
+        {
+          "id": "roc_de_fer_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2599,
+          "lengthM": 41,
+          "heightM": 1.04
+        },
+        {
+          "id": "saut_chaudanne",
+          "name": "Saut de la Chaudanne",
+          "type": "jump",
+          "centerS": 2890,
+          "lengthM": 38,
+          "heightM": 1.05
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1238,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1238,
+          "endS": 2477,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2477,
+          "endS": 3440,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2300,
+          "headingDeg": 57,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 251,
+          "elevationM": 2225,
+          "headingDeg": 64,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 541,
+          "elevationM": 2136,
+          "headingDeg": 70,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 6
+        },
+        {
+          "s": 781,
+          "elevationM": 2063,
+          "headingDeg": 77,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 5
+        },
+        {
+          "s": 1090,
+          "elevationM": 1973,
+          "headingDeg": 66,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 9
+        },
+        {
+          "s": 1295,
+          "elevationM": 1920,
+          "headingDeg": 81,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 1574,
+          "elevationM": 1842,
+          "headingDeg": 75,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": -1
+        },
+        {
+          "s": 1870,
+          "elevationM": 1796,
+          "headingDeg": 96,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": -3
+        },
+        {
+          "s": 2090,
+          "elevationM": 1761,
+          "headingDeg": 79,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 2
+        },
+        {
+          "s": 2360,
+          "elevationM": 1720,
+          "headingDeg": 94,
+          "widthLeftM": 17,
+          "widthRightM": 15,
+          "camberDeg": 2
+        },
+        {
+          "s": 2671,
+          "elevationM": 1629,
+          "headingDeg": 111,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 2883,
+          "elevationM": 1565,
+          "headingDeg": 123,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -7
+        },
+        {
+          "s": 3142,
+          "elevationM": 1493,
+          "headingDeg": 112,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 3440,
+          "elevationM": 1430,
+          "headingDeg": 118,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "roc_de_fer_sg",
+      "name": "Roc de Fer — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 412,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 572,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 572,
+          "endS": 1144,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1144,
+          "endS": 1715,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1715,
+          "endS": 2287,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "roc_de_fer_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 506,
+          "lengthM": 31,
+          "heightM": 0.73
+        },
+        {
+          "id": "roc_de_fer_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 844,
+          "lengthM": 44,
+          "heightM": 0.81
+        },
+        {
+          "id": "roc_de_fer_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1152,
+          "lengthM": 29,
+          "heightM": 0.67
+        },
+        {
+          "id": "roc_de_fer_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1522,
+          "lengthM": 45,
+          "heightM": 1.2
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1067,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1067,
+          "endS": 2287,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2010,
+          "headingDeg": 133,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 239,
+          "elevationM": 1937,
+          "headingDeg": 143,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 516,
+          "elevationM": 1853,
+          "headingDeg": 122,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 772,
+          "elevationM": 1782,
+          "headingDeg": 145,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 1014,
+          "elevationM": 1736,
+          "headingDeg": 125,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 1248,
+          "elevationM": 1683,
+          "headingDeg": 151,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 1526,
+          "elevationM": 1603,
+          "headingDeg": 177,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1783,
+          "elevationM": 1527,
+          "headingDeg": 153,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 2055,
+          "elevationM": 1475,
+          "headingDeg": 177,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 2287,
+          "elevationM": 1430,
+          "headingDeg": 148,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "roc_de_fer_gs",
+      "name": "Roc de Fer — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 197,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 438,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 438,
+          "endS": 877,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 877,
+          "endS": 1315,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "roc_de_fer_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 507,
+          "lengthM": 34,
+          "heightM": 0.53
+        },
+        {
+          "id": "roc_de_fer_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 941,
+          "lengthM": 28,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 741,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 741,
+          "endS": 1315,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1835,
+          "headingDeg": 66,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 193,
+          "elevationM": 1779,
+          "headingDeg": 52,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 359,
+          "elevationM": 1731,
+          "headingDeg": 48,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 582,
+          "elevationM": 1653,
+          "headingDeg": 35,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 749,
+          "elevationM": 1590,
+          "headingDeg": 30,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 4
+        },
+        {
+          "s": 936,
+          "elevationM": 1516,
+          "headingDeg": 19,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 1127,
+          "elevationM": 1468,
+          "headingDeg": 27,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 1315,
+          "elevationM": 1430,
+          "headingDeg": 12,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "roc_de_fer_sl",
+      "name": "Roc de Fer — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 194,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 194,
+          "endS": 387,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 387,
+          "endS": 581,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "roc_de_fer_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 308,
+          "lengthM": 33,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 342,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 342,
+          "endS": 581,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1635,
+          "headingDeg": 359,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 129,
+          "elevationM": 1580,
+          "headingDeg": 13,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 233,
+          "elevationM": 1545,
+          "headingDeg": 1,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 353,
+          "elevationM": 1514,
+          "headingDeg": 352,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 479,
+          "elevationM": 1467,
+          "headingDeg": 342,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 581,
+          "elevationM": 1430,
+          "headingDeg": 334,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "id": "beidahu",
+  "name": "Beidahu",
+  "country": "CHN",
+  "region": "Jilin",
+  "macroRegion": "ASIA",
+  "tier": "COC",
+  "circuit": "FEC",
+  "baseAltitudeM": 540,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -13,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "beidahu_dh",
+      "name": "Nangou — FEC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 582,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 582,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 582,
+          "endS": 1164,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1164,
+          "endS": 1745,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1745,
+          "endS": 2327,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2327,
+          "endS": 2909,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "beidahu_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 715,
+          "lengthM": 32,
+          "heightM": 0.57
+        },
+        {
+          "id": "beidahu_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 906,
+          "lengthM": 37,
+          "heightM": 1.09
+        },
+        {
+          "id": "beidahu_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1242,
+          "lengthM": 28,
+          "heightM": 0.71
+        },
+        {
+          "id": "beidahu_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1490,
+          "lengthM": 39,
+          "heightM": 0.93
+        },
+        {
+          "id": "beidahu_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2269,
+          "lengthM": 37,
+          "heightM": 0.96
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1047,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1047,
+          "endS": 2094,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2094,
+          "endS": 2909,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1280,
+          "headingDeg": 340,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 206,
+          "elevationM": 1223,
+          "headingDeg": 347,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 459,
+          "elevationM": 1146,
+          "headingDeg": 354,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 662,
+          "elevationM": 1084,
+          "headingDeg": 345,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 923,
+          "elevationM": 1010,
+          "headingDeg": 2,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 1112,
+          "elevationM": 957,
+          "headingDeg": 348,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": -1
+        },
+        {
+          "s": 1346,
+          "elevationM": 894,
+          "headingDeg": 341,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1536,
+          "elevationM": 864,
+          "headingDeg": 356,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 1795,
+          "elevationM": 822,
+          "headingDeg": 7,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 2027,
+          "elevationM": 749,
+          "headingDeg": 344,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 2264,
+          "elevationM": 685,
+          "headingDeg": 1,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 2460,
+          "elevationM": 633,
+          "headingDeg": 13,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 2672,
+          "elevationM": 588,
+          "headingDeg": 17,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 2909,
+          "elevationM": 540,
+          "headingDeg": 357,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beidahu_sg",
+      "name": "Nangou — FEC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 368,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 511,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 511,
+          "endS": 1022,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1022,
+          "endS": 1533,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1533,
+          "endS": 2044,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "beidahu_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 551,
+          "lengthM": 42,
+          "heightM": 1.23
+        },
+        {
+          "id": "beidahu_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1099,
+          "lengthM": 38,
+          "heightM": 0.5
+        },
+        {
+          "id": "beidahu_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1404,
+          "lengthM": 41,
+          "heightM": 1.16
+        },
+        {
+          "id": "beidahu_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1594,
+          "lengthM": 40,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 999,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 999,
+          "endS": 2044,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1060,
+          "headingDeg": 45,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 251,
+          "elevationM": 989,
+          "headingDeg": 24,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 435,
+          "elevationM": 939,
+          "headingDeg": 35,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 3
+        },
+        {
+          "s": 705,
+          "elevationM": 848,
+          "headingDeg": 8,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 880,
+          "elevationM": 808,
+          "headingDeg": 351,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 6
+        },
+        {
+          "s": 1163,
+          "elevationM": 748,
+          "headingDeg": 18,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 1338,
+          "elevationM": 698,
+          "headingDeg": 7,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": -1
+        },
+        {
+          "s": 1571,
+          "elevationM": 635,
+          "headingDeg": 19,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 1813,
+          "elevationM": 585,
+          "headingDeg": 0,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 2044,
+          "elevationM": 540,
+          "headingDeg": 332,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beidahu_gs",
+      "name": "Nangou — FEC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 178,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 395,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 395,
+          "endS": 789,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 789,
+          "endS": 1184,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "beidahu_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 527,
+          "lengthM": 39,
+          "heightM": 0.58
+        },
+        {
+          "id": "beidahu_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 935,
+          "lengthM": 37,
+          "heightM": 0.5
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 606,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 606,
+          "endS": 1184,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 900,
+          "headingDeg": 249,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 190,
+          "elevationM": 846,
+          "headingDeg": 256,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 318,
+          "elevationM": 811,
+          "headingDeg": 248,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 498,
+          "elevationM": 741,
+          "headingDeg": 256,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 692,
+          "elevationM": 674,
+          "headingDeg": 263,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 865,
+          "elevationM": 605,
+          "headingDeg": 276,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 1029,
+          "elevationM": 572,
+          "headingDeg": 271,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 1184,
+          "elevationM": 540,
+          "headingDeg": 256,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beidahu_sl",
+      "name": "Nangou — FEC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 178,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 178,
+          "endS": 355,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 355,
+          "endS": 533,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "beidahu_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 262,
+          "lengthM": 39,
+          "heightM": 0.69
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 313,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 313,
+          "endS": 533,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 725,
+          "headingDeg": 252,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 117,
+          "elevationM": 675,
+          "headingDeg": 259,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 207,
+          "elevationM": 645,
+          "headingDeg": 253,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 318,
+          "elevationM": 616,
+          "headingDeg": 243,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 412,
+          "elevationM": 583,
+          "headingDeg": 254,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 533,
+          "elevationM": 540,
+          "headingDeg": 249,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

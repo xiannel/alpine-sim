@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "valle_nevado",
+  "name": "Valle Nevado",
+  "country": "CHI",
+  "region": "Metropolitan",
+  "macroRegion": "SOUTH_AMERICA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 2860,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.42,
+    "flatLightRisk": 0.2
+  },
+  "courses": [
+    {
+      "id": "tres_puntas_sg",
+      "name": "Tres Puntas — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 247,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 458,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 458,
+          "endS": 916,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 916,
+          "endS": 1374,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "tres_puntas_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 563,
+          "lengthM": 32,
+          "heightM": 0.51
+        },
+        {
+          "id": "tres_puntas_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 868,
+          "lengthM": 41,
+          "heightM": 1.2
+        },
+        {
+          "id": "tres_puntas_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1119,
+          "lengthM": 41,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 721,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 721,
+          "endS": 1374,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3205,
+          "headingDeg": 55,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 136,
+          "elevationM": 3164,
+          "headingDeg": 60,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 326,
+          "elevationM": 3109,
+          "headingDeg": 56,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 453,
+          "elevationM": 3074,
+          "headingDeg": 75,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 598,
+          "elevationM": 3035,
+          "headingDeg": 65,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -5
+        },
+        {
+          "s": 765,
+          "elevationM": 2997,
+          "headingDeg": 54,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 906,
+          "elevationM": 2963,
+          "headingDeg": 63,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1053,
+          "elevationM": 2931,
+          "headingDeg": 85,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 1242,
+          "elevationM": 2889,
+          "headingDeg": 102,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 1374,
+          "elevationM": 2860,
+          "headingDeg": 120,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "tres_puntas_gs",
+      "name": "Tres Puntas — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 131,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 290,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 290,
+          "endS": 580,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 580,
+          "endS": 870,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "tres_puntas_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 246,
+          "lengthM": 30,
+          "heightM": 0.53
+        },
+        {
+          "id": "tres_puntas_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 512,
+          "lengthM": 42,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 408,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 408,
+          "endS": 870,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3120,
+          "headingDeg": 41,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 115,
+          "elevationM": 3084,
+          "headingDeg": 30,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 241,
+          "elevationM": 3047,
+          "headingDeg": 37,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 378,
+          "elevationM": 3004,
+          "headingDeg": 20,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 513,
+          "elevationM": 2966,
+          "headingDeg": 10,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 628,
+          "elevationM": 2933,
+          "headingDeg": 355,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 763,
+          "elevationM": 2890,
+          "headingDeg": 9,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 870,
+          "elevationM": 2860,
+          "headingDeg": 4,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "tres_puntas_sl",
+      "name": "Andes Express — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 139,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 139,
+          "endS": 279,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 279,
+          "endS": 418,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "tres_puntas_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 111,
+          "lengthM": 29,
+          "heightM": 0.6
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 221,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 221,
+          "endS": 418,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3005,
+          "headingDeg": 305,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 83,
+          "elevationM": 2976,
+          "headingDeg": 293,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 177,
+          "elevationM": 2944,
+          "headingDeg": 300,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 258,
+          "elevationM": 2916,
+          "headingDeg": 292,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 331,
+          "elevationM": 2890,
+          "headingDeg": 304,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 418,
+          "elevationM": 2860,
+          "headingDeg": 298,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "grosser_arber",
+  "name": "Großer Arber",
+  "country": "GER",
+  "region": "Bavaria",
+  "macroRegion": "CENTRAL_EUROPE",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1055,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "weltcuphang_gs",
+      "name": "Weltcuphang — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 130,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 290,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 290,
+          "endS": 579,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 579,
+          "endS": 869,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "weltcuphang_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 277,
+          "lengthM": 33,
+          "heightM": 0.65
+        },
+        {
+          "id": "weltcuphang_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 497,
+          "lengthM": 30,
+          "heightM": 0.45
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 449,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 449,
+          "endS": 869,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1315,
+          "headingDeg": 152,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 113,
+          "elevationM": 1275,
+          "headingDeg": 143,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 257,
+          "elevationM": 1233,
+          "headingDeg": 160,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 371,
+          "elevationM": 1200,
+          "headingDeg": 146,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 489,
+          "elevationM": 1162,
+          "headingDeg": 159,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 636,
+          "elevationM": 1124,
+          "headingDeg": 167,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 737,
+          "elevationM": 1095,
+          "headingDeg": 151,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 869,
+          "elevationM": 1055,
+          "headingDeg": 138,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "weltcuphang_sl",
+      "name": "Weltcuphang — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 136,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 136,
+          "endS": 271,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 271,
+          "endS": 407,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "weltcuphang_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 234,
+          "lengthM": 28,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 199,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 199,
+          "endS": 407,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1200,
+          "headingDeg": 48,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 87,
+          "elevationM": 1166,
+          "headingDeg": 37,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 163,
+          "elevationM": 1140,
+          "headingDeg": 46,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 249,
+          "elevationM": 1110,
+          "headingDeg": 42,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 332,
+          "elevationM": 1080,
+          "headingDeg": 34,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 407,
+          "elevationM": 1055,
+          "headingDeg": 40,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 1,
+  "id": "mt_hutt",
+  "name": "Mt Hutt",
+  "country": "NZL",
+  "region": "Canterbury",
+  "macroRegion": "OCEANIA",
+  "tier": "COC",
+  "circuit": "ANC",
+  "baseAltitudeM": 1415,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.54,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "race_arena_dh",
+      "name": "Summit Six — ANC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 548,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 685,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 685,
+          "endS": 1371,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1371,
+          "endS": 2056,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 2056,
+          "endS": 2741,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "race_arena_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 762,
+          "lengthM": 45,
+          "heightM": 1.03
+        },
+        {
+          "id": "race_arena_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1008,
+          "lengthM": 38,
+          "heightM": 0.66
+        },
+        {
+          "id": "race_arena_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1389,
+          "lengthM": 35,
+          "heightM": 1.08
+        },
+        {
+          "id": "race_arena_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1692,
+          "lengthM": 28,
+          "heightM": 0.54
+        },
+        {
+          "id": "race_arena_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2001,
+          "lengthM": 42,
+          "heightM": 0.86
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 987,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 987,
+          "endS": 1974,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1974,
+          "endS": 2741,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2095,
+          "headingDeg": 295,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 220,
+          "elevationM": 2030,
+          "headingDeg": 282,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 422,
+          "elevationM": 1978,
+          "headingDeg": 287,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -5
+        },
+        {
+          "s": 641,
+          "elevationM": 1909,
+          "headingDeg": 302,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 867,
+          "elevationM": 1863,
+          "headingDeg": 310,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 1066,
+          "elevationM": 1825,
+          "headingDeg": 293,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 1288,
+          "elevationM": 1776,
+          "headingDeg": 305,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 1486,
+          "elevationM": 1732,
+          "headingDeg": 291,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 1669,
+          "elevationM": 1699,
+          "headingDeg": 303,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 1882,
+          "elevationM": 1633,
+          "headingDeg": 288,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 2091,
+          "elevationM": 1575,
+          "headingDeg": 271,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 2345,
+          "elevationM": 1507,
+          "headingDeg": 281,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 2511,
+          "elevationM": 1466,
+          "headingDeg": 268,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 2741,
+          "elevationM": 1415,
+          "headingDeg": 283,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "race_arena_sg",
+      "name": "Summit Six — ANC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 367,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 510,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 510,
+          "endS": 1020,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1020,
+          "endS": 1529,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1529,
+          "endS": 2039,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "race_arena_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 666,
+          "lengthM": 36,
+          "heightM": 1.08
+        },
+        {
+          "id": "race_arena_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 869,
+          "lengthM": 38,
+          "heightM": 0.68
+        },
+        {
+          "id": "race_arena_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1198,
+          "lengthM": 34,
+          "heightM": 0.49
+        },
+        {
+          "id": "race_arena_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1541,
+          "lengthM": 38,
+          "heightM": 0.93
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1038,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1038,
+          "endS": 2039,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1925,
+          "headingDeg": 196,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 252,
+          "elevationM": 1852,
+          "headingDeg": 168,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 468,
+          "elevationM": 1785,
+          "headingDeg": 191,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 680,
+          "elevationM": 1726,
+          "headingDeg": 196,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 908,
+          "elevationM": 1671,
+          "headingDeg": 166,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 8
+        },
+        {
+          "s": 1164,
+          "elevationM": 1615,
+          "headingDeg": 143,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 1371,
+          "elevationM": 1556,
+          "headingDeg": 139,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 1600,
+          "elevationM": 1496,
+          "headingDeg": 169,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -7
+        },
+        {
+          "s": 1782,
+          "elevationM": 1461,
+          "headingDeg": 178,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 2039,
+          "elevationM": 1415,
+          "headingDeg": 173,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "race_arena_gs",
+      "name": "Race Arena — ANC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 173,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 383,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 383,
+          "endS": 767,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 767,
+          "endS": 1150,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "race_arena_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 421,
+          "lengthM": 37,
+          "heightM": 0.65
+        },
+        {
+          "id": "race_arena_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 631,
+          "lengthM": 38,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 649,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 649,
+          "endS": 1150,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1770,
+          "headingDeg": 54,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 166,
+          "elevationM": 1724,
+          "headingDeg": 59,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 346,
+          "elevationM": 1671,
+          "headingDeg": 67,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 495,
+          "elevationM": 1623,
+          "headingDeg": 59,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 666,
+          "elevationM": 1554,
+          "headingDeg": 43,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 823,
+          "elevationM": 1493,
+          "headingDeg": 54,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 994,
+          "elevationM": 1453,
+          "headingDeg": 62,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 1150,
+          "elevationM": 1415,
+          "headingDeg": 75,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "race_arena_sl",
+      "name": "Race Arena — ANC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 181,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 181,
+          "endS": 362,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 362,
+          "endS": 543,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "race_arena_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 417,
+          "lengthM": 42,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 296,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 296,
+          "endS": 543,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1600,
+          "headingDeg": 182,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 98,
+          "elevationM": 1562,
+          "headingDeg": 194,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 220,
+          "elevationM": 1521,
+          "headingDeg": 185,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 329,
+          "elevationM": 1495,
+          "headingDeg": 181,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 427,
+          "elevationM": 1458,
+          "headingDeg": 187,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 543,
+          "elevationM": 1415,
+          "headingDeg": 176,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

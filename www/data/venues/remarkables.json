@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "remarkables",
+  "name": "The Remarkables",
+  "country": "NZL",
+  "region": "Otago",
+  "macroRegion": "OCEANIA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1600,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.46,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "sugar_bowl_sg",
+      "name": "Sugar Bowl — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 236,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 436,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 436,
+          "endS": 873,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 873,
+          "endS": 1309,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sugar_bowl_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 584,
+          "lengthM": 30,
+          "heightM": 0.54
+        },
+        {
+          "id": "sugar_bowl_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 780,
+          "lengthM": 40,
+          "heightM": 1.25
+        },
+        {
+          "id": "sugar_bowl_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1006,
+          "lengthM": 33,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 574,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 574,
+          "endS": 1309,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1930,
+          "headingDeg": 307,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 148,
+          "elevationM": 1889,
+          "headingDeg": 293,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 273,
+          "elevationM": 1857,
+          "headingDeg": 285,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 429,
+          "elevationM": 1817,
+          "headingDeg": 294,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 567,
+          "elevationM": 1783,
+          "headingDeg": 272,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 733,
+          "elevationM": 1745,
+          "headingDeg": 284,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 890,
+          "elevationM": 1706,
+          "headingDeg": 266,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 1029,
+          "elevationM": 1673,
+          "headingDeg": 283,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1154,
+          "elevationM": 1642,
+          "headingDeg": 278,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 1309,
+          "elevationM": 1600,
+          "headingDeg": 287,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "sugar_bowl_gs",
+      "name": "Sugar Bowl — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 123,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 274,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 274,
+          "endS": 547,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 547,
+          "endS": 821,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sugar_bowl_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 188,
+          "lengthM": 32,
+          "heightM": 0.57
+        },
+        {
+          "id": "sugar_bowl_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 458,
+          "lengthM": 32,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 461,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 461,
+          "endS": 821,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1850,
+          "headingDeg": 189,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 133,
+          "elevationM": 1809,
+          "headingDeg": 174,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 222,
+          "elevationM": 1779,
+          "headingDeg": 182,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 359,
+          "elevationM": 1738,
+          "headingDeg": 191,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 480,
+          "elevationM": 1702,
+          "headingDeg": 183,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 591,
+          "elevationM": 1669,
+          "headingDeg": 194,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 708,
+          "elevationM": 1633,
+          "headingDeg": 179,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 821,
+          "elevationM": 1600,
+          "headingDeg": 192,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "sugar_bowl_sl",
+      "name": "Alta — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 138,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 138,
+          "endS": 275,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 275,
+          "endS": 413,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sugar_bowl_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 161,
+          "lengthM": 35,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 205,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 205,
+          "endS": 413,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1745,
+          "headingDeg": 186,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 85,
+          "elevationM": 1716,
+          "headingDeg": 196,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 157,
+          "elevationM": 1689,
+          "headingDeg": 190,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 257,
+          "elevationM": 1656,
+          "headingDeg": 194,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 320,
+          "elevationM": 1635,
+          "headingDeg": 199,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 413,
+          "elevationM": 1600,
+          "headingDeg": 187,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

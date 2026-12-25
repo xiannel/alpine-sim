@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "id": "tignes",
+  "name": "Tignes",
+  "country": "FRA",
+  "region": "Savoie",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 2100,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.46,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "grande_motte_dh",
+      "name": "Grande Motte — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 517,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 646,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 646,
+          "endS": 1292,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1292,
+          "endS": 1938,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 1938,
+          "endS": 2584,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "grande_motte_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 601,
+          "lengthM": 38,
+          "heightM": 1.18
+        },
+        {
+          "id": "grande_motte_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1128,
+          "lengthM": 30,
+          "heightM": 0.61
+        },
+        {
+          "id": "grande_motte_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1424,
+          "lengthM": 37,
+          "heightM": 1.27
+        },
+        {
+          "id": "grande_motte_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1821,
+          "lengthM": 30,
+          "heightM": 0.51
+        },
+        {
+          "id": "grande_motte_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2076,
+          "lengthM": 40,
+          "heightM": 1.22
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 930,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 930,
+          "endS": 1860,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1860,
+          "endS": 2584,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2740,
+          "headingDeg": 17,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 208,
+          "elevationM": 2678,
+          "headingDeg": 4,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -4
+        },
+        {
+          "s": 399,
+          "elevationM": 2620,
+          "headingDeg": 346,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 613,
+          "elevationM": 2561,
+          "headingDeg": 333,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 805,
+          "elevationM": 2519,
+          "headingDeg": 341,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 999,
+          "elevationM": 2481,
+          "headingDeg": 353,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 1209,
+          "elevationM": 2441,
+          "headingDeg": 5,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 1379,
+          "elevationM": 2404,
+          "headingDeg": 354,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 1617,
+          "elevationM": 2353,
+          "headingDeg": 0,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 1796,
+          "elevationM": 2304,
+          "headingDeg": 345,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -5
+        },
+        {
+          "s": 1984,
+          "elevationM": 2255,
+          "headingDeg": 3,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 2185,
+          "elevationM": 2193,
+          "headingDeg": 348,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 2368,
+          "elevationM": 2146,
+          "headingDeg": 2,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 2584,
+          "elevationM": 2100,
+          "headingDeg": 344,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "grande_motte_sg",
+      "name": "Grande Motte — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 332,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Glacier Start Flats",
+          "startS": 0,
+          "endS": 615,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "sg2",
+          "name": "Sustained Glacier Wall",
+          "startS": 615,
+          "endS": 1229,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Arena Run-Out",
+          "startS": 1229,
+          "endS": 1844,
+          "character": "flowing_camber"
+        }
+      ],
+      "features": [
+        {
+          "id": "grande_motte_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 503,
+          "lengthM": 37,
+          "heightM": 1.06
+        },
+        {
+          "id": "grande_motte_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 724,
+          "lengthM": 36,
+          "heightM": 0.5
+        },
+        {
+          "id": "grande_motte_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1196,
+          "lengthM": 38,
+          "heightM": 1.1
+        },
+        {
+          "id": "grande_motte_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1465,
+          "lengthM": 36,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 898,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 898,
+          "endS": 1844,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2570,
+          "headingDeg": 127,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 198,
+          "elevationM": 2528,
+          "headingDeg": 111,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 410,
+          "elevationM": 2480,
+          "headingDeg": 125,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 614,
+          "elevationM": 2439,
+          "headingDeg": 140,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 846,
+          "elevationM": 2367,
+          "headingDeg": 124,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -6
+        },
+        {
+          "s": 1027,
+          "elevationM": 2309,
+          "headingDeg": 141,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 4
+        },
+        {
+          "s": 1219,
+          "elevationM": 2251,
+          "headingDeg": 129,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 1446,
+          "elevationM": 2176,
+          "headingDeg": 123,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 1639,
+          "elevationM": 2139,
+          "headingDeg": 115,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 1844,
+          "elevationM": 2100,
+          "headingDeg": 131,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "lanches_gs",
+      "name": "Lanches — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 174,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 386,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 386,
+          "endS": 773,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 773,
+          "endS": 1159,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "lanches_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 359,
+          "lengthM": 40,
+          "heightM": 0.73
+        },
+        {
+          "id": "lanches_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 805,
+          "lengthM": 33,
+          "heightM": 0.71
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 615,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 615,
+          "endS": 1159,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2450,
+          "headingDeg": 299,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 165,
+          "elevationM": 2405,
+          "headingDeg": 285,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 345,
+          "elevationM": 2354,
+          "headingDeg": 300,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 499,
+          "elevationM": 2296,
+          "headingDeg": 317,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 6
+        },
+        {
+          "s": 656,
+          "elevationM": 2241,
+          "headingDeg": 306,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 850,
+          "elevationM": 2166,
+          "headingDeg": 297,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 987,
+          "elevationM": 2136,
+          "headingDeg": 303,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 1159,
+          "elevationM": 2100,
+          "headingDeg": 297,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

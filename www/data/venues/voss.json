@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "id": "voss",
+  "name": "Voss Resort",
+  "country": "NOR",
+  "region": "Vestland",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 310,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.44
+  },
+  "courses": [
+    {
+      "id": "hanguren_sg",
+      "name": "Hanguren — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 322,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 447,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 447,
+          "endS": 894,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 894,
+          "endS": 1340,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1340,
+          "endS": 1787,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "hanguren_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 562,
+          "lengthM": 46,
+          "heightM": 1.07
+        },
+        {
+          "id": "hanguren_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1069,
+          "lengthM": 37,
+          "heightM": 0.75
+        },
+        {
+          "id": "hanguren_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1282,
+          "lengthM": 36,
+          "heightM": 0.93
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 933,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 933,
+          "endS": 1787,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 760,
+          "headingDeg": 208,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 212,
+          "elevationM": 697,
+          "headingDeg": 230,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -9
+        },
+        {
+          "s": 422,
+          "elevationM": 637,
+          "headingDeg": 224,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 7
+        },
+        {
+          "s": 578,
+          "elevationM": 590,
+          "headingDeg": 232,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 798,
+          "elevationM": 537,
+          "headingDeg": 220,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -9
+        },
+        {
+          "s": 967,
+          "elevationM": 496,
+          "headingDeg": 208,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 1183,
+          "elevationM": 437,
+          "headingDeg": 183,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 1376,
+          "elevationM": 384,
+          "headingDeg": 177,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -7
+        },
+        {
+          "s": 1579,
+          "elevationM": 349,
+          "headingDeg": 186,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -8
+        },
+        {
+          "s": 1787,
+          "elevationM": 310,
+          "headingDeg": 195,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "hanguren_gs",
+      "name": "Hanguren — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 165,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 366,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 366,
+          "endS": 732,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 732,
+          "endS": 1098,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "hanguren_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 530,
+          "lengthM": 36,
+          "heightM": 0.58
+        },
+        {
+          "id": "hanguren_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 725,
+          "lengthM": 39,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 651,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 651,
+          "endS": 1098,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 650,
+          "headingDeg": 188,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 169,
+          "elevationM": 587,
+          "headingDeg": 175,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 327,
+          "elevationM": 540,
+          "headingDeg": 163,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": -4
+        },
+        {
+          "s": 464,
+          "elevationM": 503,
+          "headingDeg": 155,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -5
+        },
+        {
+          "s": 645,
+          "elevationM": 463,
+          "headingDeg": 166,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 801,
+          "elevationM": 410,
+          "headingDeg": 152,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 935,
+          "elevationM": 361,
+          "headingDeg": 146,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 1098,
+          "elevationM": 310,
+          "headingDeg": 131,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "hanguren_sl",
+      "name": "Hanguren — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 174,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 174,
+          "endS": 349,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 349,
+          "endS": 523,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "hanguren_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 176,
+          "lengthM": 38,
+          "heightM": 0.45
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 251,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 251,
+          "endS": 523,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 495,
+          "headingDeg": 185,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 91,
+          "elevationM": 456,
+          "headingDeg": 176,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 200,
+          "elevationM": 416,
+          "headingDeg": 190,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 322,
+          "elevationM": 388,
+          "headingDeg": 181,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 408,
+          "elevationM": 354,
+          "headingDeg": 191,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 523,
+          "elevationM": 310,
+          "headingDeg": 179,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

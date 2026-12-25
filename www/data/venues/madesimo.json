@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "madesimo",
+  "name": "Madesimo",
+  "country": "ITA",
+  "region": "Lombardy",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1550,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "vanoni_sg",
+      "name": "Vanoni — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 249,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 462,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 462,
+          "endS": 923,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 923,
+          "endS": 1385,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "vanoni_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 492,
+          "lengthM": 38,
+          "heightM": 0.71
+        },
+        {
+          "id": "vanoni_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 738,
+          "lengthM": 44,
+          "heightM": 1.23
+        },
+        {
+          "id": "vanoni_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1048,
+          "lengthM": 39,
+          "heightM": 0.69
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 661,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 661,
+          "endS": 1385,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1895,
+          "headingDeg": 126,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 150,
+          "elevationM": 1853,
+          "headingDeg": 147,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 312,
+          "elevationM": 1810,
+          "headingDeg": 137,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 447,
+          "elevationM": 1776,
+          "headingDeg": 142,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 619,
+          "elevationM": 1731,
+          "headingDeg": 138,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 763,
+          "elevationM": 1699,
+          "headingDeg": 124,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 906,
+          "elevationM": 1668,
+          "headingDeg": 130,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 1087,
+          "elevationM": 1620,
+          "headingDeg": 111,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1219,
+          "elevationM": 1589,
+          "headingDeg": 130,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 1385,
+          "elevationM": 1550,
+          "headingDeg": 124,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "vanoni_gs",
+      "name": "Vanoni — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 128,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 285,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 285,
+          "endS": 571,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 571,
+          "endS": 856,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "vanoni_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 194,
+          "lengthM": 39,
+          "heightM": 0.63
+        },
+        {
+          "id": "vanoni_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 663,
+          "lengthM": 39,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 426,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 426,
+          "endS": 856,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1810,
+          "headingDeg": 172,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 131,
+          "elevationM": 1770,
+          "headingDeg": 182,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 227,
+          "elevationM": 1739,
+          "headingDeg": 168,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 358,
+          "elevationM": 1700,
+          "headingDeg": 183,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 473,
+          "elevationM": 1664,
+          "headingDeg": 196,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 627,
+          "elevationM": 1617,
+          "headingDeg": 208,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 742,
+          "elevationM": 1580,
+          "headingDeg": 200,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 856,
+          "elevationM": 1550,
+          "headingDeg": 213,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "vanoni_sl",
+      "name": "Vanoni — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 136,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 136,
+          "endS": 271,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 271,
+          "endS": 407,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "vanoni_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 111,
+          "lengthM": 32,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 203,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 203,
+          "endS": 407,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1695,
+          "headingDeg": 157,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 91,
+          "elevationM": 1661,
+          "headingDeg": 162,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 174,
+          "elevationM": 1632,
+          "headingDeg": 155,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 234,
+          "elevationM": 1609,
+          "headingDeg": 145,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 322,
+          "elevationM": 1580,
+          "headingDeg": 137,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 407,
+          "elevationM": 1550,
+          "headingDeg": 130,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

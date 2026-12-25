@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "yllas",
+  "name": "Ylläs",
+  "country": "FIN",
+  "region": "Lapland",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 260,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -12,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.38,
+    "flatLightRisk": 0.46
+  },
+  "courses": [
+    {
+      "id": "sport_resort_sg",
+      "name": "Yllästunturi — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 238,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 441,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 441,
+          "endS": 881,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 881,
+          "endS": 1322,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sport_resort_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 354,
+          "lengthM": 34,
+          "heightM": 0.75
+        },
+        {
+          "id": "sport_resort_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 640,
+          "lengthM": 30,
+          "heightM": 0.51
+        },
+        {
+          "id": "sport_resort_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 839,
+          "lengthM": 45,
+          "heightM": 0.96
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 665,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 665,
+          "endS": 1322,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 590,
+          "headingDeg": 75,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 131,
+          "elevationM": 553,
+          "headingDeg": 83,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -4
+        },
+        {
+          "s": 277,
+          "elevationM": 511,
+          "headingDeg": 79,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 432,
+          "elevationM": 474,
+          "headingDeg": 87,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 579,
+          "elevationM": 438,
+          "headingDeg": 109,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 748,
+          "elevationM": 395,
+          "headingDeg": 118,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 883,
+          "elevationM": 362,
+          "headingDeg": 127,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 1014,
+          "elevationM": 329,
+          "headingDeg": 146,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 1192,
+          "elevationM": 290,
+          "headingDeg": 156,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 1322,
+          "elevationM": 260,
+          "headingDeg": 172,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "sport_resort_gs",
+      "name": "Yllästunturi — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 123,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 273,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 273,
+          "endS": 547,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 547,
+          "endS": 820,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sport_resort_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 194,
+          "lengthM": 39,
+          "heightM": 0.75
+        },
+        {
+          "id": "sport_resort_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 450,
+          "lengthM": 39,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 363,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 363,
+          "endS": 820,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 510,
+          "headingDeg": 341,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 119,
+          "elevationM": 471,
+          "headingDeg": 329,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 247,
+          "elevationM": 430,
+          "headingDeg": 313,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 345,
+          "elevationM": 401,
+          "headingDeg": 322,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 472,
+          "elevationM": 365,
+          "headingDeg": 315,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 577,
+          "elevationM": 335,
+          "headingDeg": 322,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 701,
+          "elevationM": 295,
+          "headingDeg": 337,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 820,
+          "elevationM": 260,
+          "headingDeg": 320,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "sport_resort_sl",
+      "name": "Yllästunturi — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 135,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 135,
+          "endS": 271,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 271,
+          "endS": 406,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sport_resort_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 177,
+          "lengthM": 34,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 222,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 222,
+          "endS": 406,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 405,
+          "headingDeg": 201,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 76,
+          "elevationM": 376,
+          "headingDeg": 197,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 162,
+          "elevationM": 347,
+          "headingDeg": 208,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 234,
+          "elevationM": 321,
+          "headingDeg": 219,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 320,
+          "elevationM": 292,
+          "headingDeg": 231,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 406,
+          "elevationM": 260,
+          "headingDeg": 242,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

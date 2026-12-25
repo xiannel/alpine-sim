@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "zao_onsen",
+  "name": "Zao Onsen",
+  "country": "JPN",
+  "region": "Yamagata",
+  "macroRegion": "ASIA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 855,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "packed_powder",
+    "windRisk": 0.42,
+    "flatLightRisk": 0.44
+  },
+  "courses": [
+    {
+      "id": "omori_sg",
+      "name": "Omori — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 249,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 460,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 460,
+          "endS": 921,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 921,
+          "endS": 1381,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "omori_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 559,
+          "lengthM": 34,
+          "heightM": 0.71
+        },
+        {
+          "id": "omori_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 859,
+          "lengthM": 36,
+          "heightM": 1.19
+        },
+        {
+          "id": "omori_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1078,
+          "lengthM": 31,
+          "heightM": 0.74
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 765,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 765,
+          "endS": 1381,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1195,
+          "headingDeg": 200,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 135,
+          "elevationM": 1163,
+          "headingDeg": 190,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 322,
+          "elevationM": 1112,
+          "headingDeg": 171,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 470,
+          "elevationM": 1071,
+          "headingDeg": 160,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 622,
+          "elevationM": 1033,
+          "headingDeg": 152,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 765,
+          "elevationM": 1000,
+          "headingDeg": 134,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 936,
+          "elevationM": 958,
+          "headingDeg": 129,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 6
+        },
+        {
+          "s": 1053,
+          "elevationM": 934,
+          "headingDeg": 108,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 1223,
+          "elevationM": 894,
+          "headingDeg": 125,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1381,
+          "elevationM": 855,
+          "headingDeg": 121,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "omori_gs",
+      "name": "Omori — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 128,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 284,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 284,
+          "endS": 568,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 568,
+          "endS": 852,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "omori_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 234,
+          "lengthM": 29,
+          "heightM": 0.48
+        },
+        {
+          "id": "omori_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 530,
+          "lengthM": 41,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 444,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 444,
+          "endS": 852,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1110,
+          "headingDeg": 29,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 107,
+          "elevationM": 1072,
+          "headingDeg": 37,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 252,
+          "elevationM": 1027,
+          "headingDeg": 28,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 378,
+          "elevationM": 988,
+          "headingDeg": 22,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 495,
+          "elevationM": 957,
+          "headingDeg": 31,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 608,
+          "elevationM": 926,
+          "headingDeg": 43,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 718,
+          "elevationM": 895,
+          "headingDeg": 59,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 852,
+          "elevationM": 855,
+          "headingDeg": 54,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "omori_sl",
+      "name": "Omori — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 142,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 142,
+          "endS": 285,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 285,
+          "endS": 427,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "omori_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 187,
+          "lengthM": 28,
+          "heightM": 0.74
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 191,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 191,
+          "endS": 427,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1000,
+          "headingDeg": 282,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 87,
+          "elevationM": 973,
+          "headingDeg": 291,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 167,
+          "elevationM": 942,
+          "headingDeg": 279,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 260,
+          "elevationM": 910,
+          "headingDeg": 286,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 353,
+          "elevationM": 881,
+          "headingDeg": 275,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 427,
+          "elevationM": 855,
+          "headingDeg": 282,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

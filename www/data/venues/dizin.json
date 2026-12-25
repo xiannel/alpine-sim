@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "dizin",
+  "name": "Dizin",
+  "country": "IRI",
+  "region": "Alborz",
+  "macroRegion": "ASIA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 2650,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.42,
+    "flatLightRisk": 0.2
+  },
+  "courses": [
+    {
+      "id": "chaman_gs",
+      "name": "Chaman — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 129,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 287,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 287,
+          "endS": 574,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 574,
+          "endS": 861,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "chaman_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 443,
+          "lengthM": 30,
+          "heightM": 0.55
+        },
+        {
+          "id": "chaman_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 639,
+          "lengthM": 30,
+          "heightM": 0.49
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 424,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 424,
+          "endS": 861,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2910,
+          "headingDeg": 326,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 119,
+          "elevationM": 2873,
+          "headingDeg": 313,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 261,
+          "elevationM": 2829,
+          "headingDeg": 306,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 386,
+          "elevationM": 2793,
+          "headingDeg": 323,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 480,
+          "elevationM": 2763,
+          "headingDeg": 316,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 608,
+          "elevationM": 2728,
+          "headingDeg": 331,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 723,
+          "elevationM": 2692,
+          "headingDeg": 345,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 861,
+          "elevationM": 2650,
+          "headingDeg": 328,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "chaman_sl",
+      "name": "Chaman — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 136,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 136,
+          "endS": 272,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 272,
+          "endS": 408,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "chaman_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 232,
+          "lengthM": 31,
+          "heightM": 0.69
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 214,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 214,
+          "endS": 408,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2795,
+          "headingDeg": 121,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 92,
+          "elevationM": 2760,
+          "headingDeg": 129,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 174,
+          "elevationM": 2732,
+          "headingDeg": 140,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 241,
+          "elevationM": 2707,
+          "headingDeg": 151,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 335,
+          "elevationM": 2676,
+          "headingDeg": 162,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 408,
+          "elevationM": 2650,
+          "headingDeg": 153,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

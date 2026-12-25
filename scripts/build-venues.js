@@ -12,7 +12,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const BLUEPRINT_DIR = path.join(__dirname, 'data', 'venues');
 const OUT_DIR = path.join(ROOT_DIR, 'www', 'data', 'venues');
 
-const BATCH_FILES = ['wc.js', 'coc.js', 'fis.js', 'enl.js'];
+const BATCH_FILES = ['wc.js', 'wcExtra.js', 'coc.js', 'cocExtra.js', 'fis.js', 'fisExtra1.js', 'fisExtra2.js', 'enl.js', 'enlExtra1.js', 'enlExtra2.js'];
 const VALID_SURFACES = new Set(Object.keys(SNOW_SURFACES));
 const SETTER_IDS = Object.keys(SETTER_PROFILES);
 

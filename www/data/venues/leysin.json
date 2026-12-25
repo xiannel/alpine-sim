@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "leysin",
+  "name": "Leysin",
+  "country": "SUI",
+  "region": "Vaud",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1350,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.26
+  },
+  "courses": [
+    {
+      "id": "berneuse_gs",
+      "name": "La Berneuse — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 125,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 277,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 277,
+          "endS": 555,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 555,
+          "endS": 832,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "berneuse_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 198,
+          "lengthM": 42,
+          "heightM": 0.47
+        },
+        {
+          "id": "berneuse_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 493,
+          "lengthM": 33,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 350,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 350,
+          "endS": 832,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1605,
+          "headingDeg": 201,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 131,
+          "elevationM": 1564,
+          "headingDeg": 193,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 226,
+          "elevationM": 1533,
+          "headingDeg": 209,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 365,
+          "elevationM": 1487,
+          "headingDeg": 195,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 479,
+          "elevationM": 1456,
+          "headingDeg": 205,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 580,
+          "elevationM": 1426,
+          "headingDeg": 199,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 711,
+          "elevationM": 1390,
+          "headingDeg": 213,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 832,
+          "elevationM": 1350,
+          "headingDeg": 228,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "berneuse_sl",
+      "name": "La Berneuse — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 136,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 136,
+          "endS": 271,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 271,
+          "endS": 407,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "berneuse_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 257,
+          "lengthM": 38,
+          "heightM": 0.6
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 225,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 225,
+          "endS": 407,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1495,
+          "headingDeg": 13,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 71,
+          "elevationM": 1470,
+          "headingDeg": 4,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 161,
+          "elevationM": 1434,
+          "headingDeg": 356,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 242,
+          "elevationM": 1410,
+          "headingDeg": 5,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 337,
+          "elevationM": 1375,
+          "headingDeg": 9,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 407,
+          "elevationM": 1350,
+          "headingDeg": 357,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

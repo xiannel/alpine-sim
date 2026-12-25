@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "predeal",
+  "name": "Predeal",
+  "country": "ROU",
+  "region": "Brașov",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1050,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "clabucet_gs",
+      "name": "Clăbucet — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 119,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 265,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 265,
+          "endS": 529,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 529,
+          "endS": 794,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "clabucet_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 283,
+          "lengthM": 32,
+          "heightM": 0.49
+        },
+        {
+          "id": "clabucet_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 546,
+          "lengthM": 39,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 361,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 361,
+          "endS": 794,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1295,
+          "headingDeg": 135,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 116,
+          "elevationM": 1254,
+          "headingDeg": 123,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 214,
+          "elevationM": 1222,
+          "headingDeg": 137,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 325,
+          "elevationM": 1190,
+          "headingDeg": 123,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 459,
+          "elevationM": 1148,
+          "headingDeg": 139,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 573,
+          "elevationM": 1116,
+          "headingDeg": 133,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 676,
+          "elevationM": 1086,
+          "headingDeg": 139,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 794,
+          "elevationM": 1050,
+          "headingDeg": 123,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "clabucet_sl",
+      "name": "Clăbucet — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 133,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 133,
+          "endS": 267,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 267,
+          "endS": 400,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "clabucet_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 198,
+          "lengthM": 33,
+          "heightM": 0.71
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 174,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 174,
+          "endS": 400,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1190,
+          "headingDeg": 130,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 75,
+          "elevationM": 1163,
+          "headingDeg": 119,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 165,
+          "elevationM": 1132,
+          "headingDeg": 130,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 236,
+          "elevationM": 1106,
+          "headingDeg": 135,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 310,
+          "elevationM": 1082,
+          "headingDeg": 126,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 400,
+          "elevationM": 1050,
+          "headingDeg": 139,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "id": "borovets",
+  "name": "Borovets",
+  "country": "BUL",
+  "region": "Sofia Province",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1340,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "yastrebets_sg",
+      "name": "Popangelov — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 321,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 446,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 446,
+          "endS": 891,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 891,
+          "endS": 1337,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1337,
+          "endS": 1782,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "yastrebets_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 427,
+          "lengthM": 41,
+          "heightM": 0.71
+        },
+        {
+          "id": "yastrebets_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 618,
+          "lengthM": 43,
+          "heightM": 0.85
+        },
+        {
+          "id": "yastrebets_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 899,
+          "lengthM": 41,
+          "heightM": 0.58
+        },
+        {
+          "id": "yastrebets_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1171,
+          "lengthM": 41,
+          "heightM": 0.83
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 864,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 864,
+          "endS": 1782,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1790,
+          "headingDeg": 228,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 197,
+          "elevationM": 1731,
+          "headingDeg": 239,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 411,
+          "elevationM": 1674,
+          "headingDeg": 233,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 592,
+          "elevationM": 1616,
+          "headingDeg": 253,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 767,
+          "elevationM": 1576,
+          "headingDeg": 223,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 1014,
+          "elevationM": 1516,
+          "headingDeg": 253,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 3
+        },
+        {
+          "s": 1213,
+          "elevationM": 1463,
+          "headingDeg": 282,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 1393,
+          "elevationM": 1416,
+          "headingDeg": 272,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 7
+        },
+        {
+          "s": 1587,
+          "elevationM": 1377,
+          "headingDeg": 278,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 1782,
+          "elevationM": 1340,
+          "headingDeg": 270,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "yastrebets_gs",
+      "name": "Popangelov — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": true,
+      "reserveStartS": 170,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 377,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 377,
+          "endS": 755,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 755,
+          "endS": 1132,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "yastrebets_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 358,
+          "lengthM": 35,
+          "heightM": 0.77
+        },
+        {
+          "id": "yastrebets_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 709,
+          "lengthM": 31,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 669,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 669,
+          "endS": 1132,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1685,
+          "headingDeg": 340,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 157,
+          "elevationM": 1645,
+          "headingDeg": 353,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 304,
+          "elevationM": 1598,
+          "headingDeg": 357,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 470,
+          "elevationM": 1539,
+          "headingDeg": 347,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 637,
+          "elevationM": 1479,
+          "headingDeg": 359,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 824,
+          "elevationM": 1409,
+          "headingDeg": 352,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 975,
+          "elevationM": 1378,
+          "headingDeg": 358,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 1132,
+          "elevationM": 1340,
+          "headingDeg": 7,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "yastrebets_sl",
+      "name": "Martinovi Baraki — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 180,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 180,
+          "endS": 361,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 361,
+          "endS": 541,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "yastrebets_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 328,
+          "lengthM": 38,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 283,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 283,
+          "endS": 541,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1525,
+          "headingDeg": 135,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 94,
+          "elevationM": 1488,
+          "headingDeg": 146,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 217,
+          "elevationM": 1456,
+          "headingDeg": 141,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 2
+        },
+        {
+          "s": 319,
+          "elevationM": 1429,
+          "headingDeg": 145,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 432,
+          "elevationM": 1384,
+          "headingDeg": 150,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 541,
+          "elevationM": 1340,
+          "headingDeg": 141,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

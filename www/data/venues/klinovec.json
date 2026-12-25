@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "klinovec",
+  "name": "Klínovec",
+  "country": "CZE",
+  "region": "Ústí nad Labem",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 860,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "parezovka_gs",
+      "name": "Pařezovka — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 122,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 272,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 272,
+          "endS": 544,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 544,
+          "endS": 816,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "parezovka_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 346,
+          "lengthM": 38,
+          "heightM": 0.52
+        },
+        {
+          "id": "parezovka_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 620,
+          "lengthM": 33,
+          "heightM": 0.65
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 355,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 355,
+          "endS": 816,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1110,
+          "headingDeg": 209,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 103,
+          "elevationM": 1079,
+          "headingDeg": 204,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 230,
+          "elevationM": 1039,
+          "headingDeg": 210,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 356,
+          "elevationM": 999,
+          "headingDeg": 199,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 469,
+          "elevationM": 963,
+          "headingDeg": 210,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 595,
+          "elevationM": 930,
+          "headingDeg": 202,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 709,
+          "elevationM": 893,
+          "headingDeg": 214,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 816,
+          "elevationM": 860,
+          "headingDeg": 200,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "parezovka_sl",
+      "name": "Pařezovka — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 139,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 139,
+          "endS": 277,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 277,
+          "endS": 416,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "parezovka_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 129,
+          "lengthM": 36,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 216,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 216,
+          "endS": 416,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1005,
+          "headingDeg": 209,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 90,
+          "elevationM": 971,
+          "headingDeg": 217,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 155,
+          "elevationM": 948,
+          "headingDeg": 225,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 242,
+          "elevationM": 917,
+          "headingDeg": 231,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 333,
+          "elevationM": 885,
+          "headingDeg": 241,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 416,
+          "elevationM": 860,
+          "headingDeg": 235,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

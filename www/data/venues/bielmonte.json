@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "bielmonte",
+  "name": "Bielmonte",
+  "country": "ITA",
+  "region": "Piedmont",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1310,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "monte_marca_gs",
+      "name": "Monte Marca — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 116,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 258,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 258,
+          "endS": 516,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 516,
+          "endS": 774,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "monte_marca_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 228,
+          "lengthM": 31,
+          "heightM": 0.68
+        },
+        {
+          "id": "monte_marca_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 422,
+          "lengthM": 32,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 387,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 387,
+          "endS": 774,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1550,
+          "headingDeg": 132,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 103,
+          "elevationM": 1519,
+          "headingDeg": 121,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -1
+        },
+        {
+          "s": 219,
+          "elevationM": 1476,
+          "headingDeg": 134,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 342,
+          "elevationM": 1441,
+          "headingDeg": 127,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 427,
+          "elevationM": 1413,
+          "headingDeg": 143,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 552,
+          "elevationM": 1378,
+          "headingDeg": 149,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 651,
+          "elevationM": 1347,
+          "headingDeg": 136,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 774,
+          "elevationM": 1310,
+          "headingDeg": 132,
+          "widthLeftM": 29,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "monte_marca_sl",
+      "name": "Monte Marca — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 137,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 137,
+          "endS": 275,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 275,
+          "endS": 412,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "monte_marca_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 130,
+          "lengthM": 35,
+          "heightM": 0.62
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 197,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 197,
+          "endS": 412,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1450,
+          "headingDeg": 116,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 84,
+          "elevationM": 1418,
+          "headingDeg": 108,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 162,
+          "elevationM": 1391,
+          "headingDeg": 119,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 255,
+          "elevationM": 1362,
+          "headingDeg": 106,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 337,
+          "elevationM": 1335,
+          "headingDeg": 95,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 412,
+          "elevationM": 1310,
+          "headingDeg": 106,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "akureyri_hlidarfjall",
+  "name": "Akureyri — Hlíðarfjall",
+  "country": "ISL",
+  "region": "North Iceland",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 500,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.56,
+    "flatLightRisk": 0.48
+  },
+  "courses": [
+    {
+      "id": "strompur_gs",
+      "name": "Strompur — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 160,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 355,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 355,
+          "endS": 709,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 709,
+          "endS": 1064,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "strompur_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 439,
+          "lengthM": 36,
+          "heightM": 0.55
+        },
+        {
+          "id": "strompur_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 755,
+          "lengthM": 39,
+          "heightM": 0.6
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 630,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 630,
+          "endS": 1064,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 815,
+          "headingDeg": 305,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 158,
+          "elevationM": 766,
+          "headingDeg": 319,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 296,
+          "elevationM": 722,
+          "headingDeg": 302,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 438,
+          "elevationM": 686,
+          "headingDeg": 285,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 616,
+          "elevationM": 643,
+          "headingDeg": 275,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 739,
+          "elevationM": 610,
+          "headingDeg": 258,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 924,
+          "elevationM": 540,
+          "headingDeg": 241,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 1064,
+          "elevationM": 500,
+          "headingDeg": 247,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "strompur_sl",
+      "name": "Strompur — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 171,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 171,
+          "endS": 343,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 343,
+          "endS": 514,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "strompur_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 133,
+          "lengthM": 33,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 241,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 241,
+          "endS": 514,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 675,
+          "headingDeg": 203,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 95,
+          "elevationM": 642,
+          "headingDeg": 212,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 211,
+          "elevationM": 605,
+          "headingDeg": 218,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 317,
+          "elevationM": 578,
+          "headingDeg": 208,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 3
+        },
+        {
+          "s": 399,
+          "elevationM": 546,
+          "headingDeg": 214,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 514,
+          "elevationM": 500,
+          "headingDeg": 208,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

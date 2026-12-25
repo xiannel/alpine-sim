@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "id": "duved",
+  "name": "Duved",
+  "country": "SWE",
+  "region": "Jämtland",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 390,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -8,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.4
+  },
+  "courses": [
+    {
+      "id": "mullfjallet_sg",
+      "name": "Mullfjället — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 308,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 428,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 428,
+          "endS": 855,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 855,
+          "endS": 1283,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1283,
+          "endS": 1710,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "mullfjallet_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 581,
+          "lengthM": 38,
+          "heightM": 0.85
+        },
+        {
+          "id": "mullfjallet_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 823,
+          "lengthM": 38,
+          "heightM": 0.72
+        },
+        {
+          "id": "mullfjallet_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1100,
+          "lengthM": 46,
+          "heightM": 0.93
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 827,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 827,
+          "endS": 1710,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 810,
+          "headingDeg": 130,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 164,
+          "elevationM": 765,
+          "headingDeg": 159,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -5
+        },
+        {
+          "s": 379,
+          "elevationM": 710,
+          "headingDeg": 187,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 9
+        },
+        {
+          "s": 550,
+          "elevationM": 661,
+          "headingDeg": 175,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -7
+        },
+        {
+          "s": 758,
+          "elevationM": 613,
+          "headingDeg": 185,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 966,
+          "elevationM": 564,
+          "headingDeg": 170,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 1118,
+          "elevationM": 522,
+          "headingDeg": 184,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 1318,
+          "elevationM": 465,
+          "headingDeg": 208,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 1511,
+          "elevationM": 426,
+          "headingDeg": 226,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 9
+        },
+        {
+          "s": 1710,
+          "elevationM": 390,
+          "headingDeg": 216,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "mullfjallet_gs",
+      "name": "Mullfjället — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 161,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 358,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 358,
+          "endS": 715,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 715,
+          "endS": 1073,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "mullfjallet_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 404,
+          "lengthM": 40,
+          "heightM": 0.62
+        },
+        {
+          "id": "mullfjallet_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 856,
+          "lengthM": 28,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 565,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 565,
+          "endS": 1073,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 720,
+          "headingDeg": 124,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 162,
+          "elevationM": 667,
+          "headingDeg": 140,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 316,
+          "elevationM": 619,
+          "headingDeg": 149,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 474,
+          "elevationM": 578,
+          "headingDeg": 160,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 5
+        },
+        {
+          "s": 621,
+          "elevationM": 545,
+          "headingDeg": 169,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 776,
+          "elevationM": 494,
+          "headingDeg": 179,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 906,
+          "elevationM": 445,
+          "headingDeg": 196,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1073,
+          "elevationM": 390,
+          "headingDeg": 184,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "mullfjallet_sl",
+      "name": "Mullfjället — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 168,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 168,
+          "endS": 336,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 336,
+          "endS": 504,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "mullfjallet_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 158,
+          "lengthM": 34,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 254,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 254,
+          "endS": 504,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 570,
+          "headingDeg": 104,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 96,
+          "elevationM": 528,
+          "headingDeg": 108,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 209,
+          "elevationM": 493,
+          "headingDeg": 96,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 314,
+          "elevationM": 462,
+          "headingDeg": 82,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 396,
+          "elevationM": 431,
+          "headingDeg": 95,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 504,
+          "elevationM": 390,
+          "headingDeg": 87,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

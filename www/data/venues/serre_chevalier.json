@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "id": "serre_chevalier",
+  "name": "Serre Chevalier",
+  "country": "FRA",
+  "region": "Hautes-Alpes",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1400,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "luc_alphand_dh",
+      "name": "Luc Alphand — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 515,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 515,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 515,
+          "endS": 1031,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1031,
+          "endS": 1546,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1546,
+          "endS": 2062,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2062,
+          "endS": 2577,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "luc_alphand_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 730,
+          "lengthM": 39,
+          "heightM": 1.14
+        },
+        {
+          "id": "luc_alphand_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1079,
+          "lengthM": 30,
+          "heightM": 0.59
+        },
+        {
+          "id": "luc_alphand_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1334,
+          "lengthM": 42,
+          "heightM": 1.17
+        },
+        {
+          "id": "luc_alphand_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1806,
+          "lengthM": 41,
+          "heightM": 0.55
+        },
+        {
+          "id": "luc_alphand_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2011,
+          "lengthM": 35,
+          "heightM": 0.93
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 928,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 928,
+          "endS": 1855,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1855,
+          "endS": 2577,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2050,
+          "headingDeg": 258,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 188,
+          "elevationM": 1994,
+          "headingDeg": 244,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 2
+        },
+        {
+          "s": 378,
+          "elevationM": 1937,
+          "headingDeg": 251,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 571,
+          "elevationM": 1883,
+          "headingDeg": 232,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 793,
+          "elevationM": 1824,
+          "headingDeg": 258,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 1004,
+          "elevationM": 1761,
+          "headingDeg": 249,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 1170,
+          "elevationM": 1719,
+          "headingDeg": 276,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 1
+        },
+        {
+          "s": 1384,
+          "elevationM": 1684,
+          "headingDeg": 261,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -7
+        },
+        {
+          "s": 1611,
+          "elevationM": 1647,
+          "headingDeg": 283,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 1793,
+          "elevationM": 1592,
+          "headingDeg": 258,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 1992,
+          "elevationM": 1540,
+          "headingDeg": 266,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 2181,
+          "elevationM": 1485,
+          "headingDeg": 241,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 3
+        },
+        {
+          "s": 2405,
+          "elevationM": 1434,
+          "headingDeg": 229,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 2577,
+          "elevationM": 1400,
+          "headingDeg": 239,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "luc_alphand_sg",
+      "name": "Luc Alphand — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 347,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 482,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 482,
+          "endS": 964,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 964,
+          "endS": 1445,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1445,
+          "endS": 1927,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "luc_alphand_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 534,
+          "lengthM": 30,
+          "heightM": 0.65
+        },
+        {
+          "id": "luc_alphand_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 756,
+          "lengthM": 36,
+          "heightM": 1.07
+        },
+        {
+          "id": "luc_alphand_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1066,
+          "lengthM": 34,
+          "heightM": 0.65
+        },
+        {
+          "id": "luc_alphand_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1278,
+          "lengthM": 46,
+          "heightM": 1.17
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 822,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 822,
+          "endS": 1927,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1875,
+          "headingDeg": 70,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 219,
+          "elevationM": 1816,
+          "headingDeg": 59,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 413,
+          "elevationM": 1757,
+          "headingDeg": 79,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 668,
+          "elevationM": 1686,
+          "headingDeg": 55,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": -1
+        },
+        {
+          "s": 833,
+          "elevationM": 1652,
+          "headingDeg": 77,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 9
+        },
+        {
+          "s": 1069,
+          "elevationM": 1597,
+          "headingDeg": 92,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 1264,
+          "elevationM": 1543,
+          "headingDeg": 113,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 1492,
+          "elevationM": 1480,
+          "headingDeg": 90,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 1695,
+          "elevationM": 1441,
+          "headingDeg": 110,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 3
+        },
+        {
+          "s": 1927,
+          "elevationM": 1400,
+          "headingDeg": 98,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "luc_alphand_gs",
+      "name": "Luc Alphand — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 176,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 390,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 390,
+          "endS": 780,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 780,
+          "endS": 1170,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "luc_alphand_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 291,
+          "lengthM": 35,
+          "heightM": 0.46
+        },
+        {
+          "id": "luc_alphand_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 651,
+          "lengthM": 35,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 606,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 606,
+          "endS": 1170,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1750,
+          "headingDeg": 194,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 160,
+          "elevationM": 1711,
+          "headingDeg": 180,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 312,
+          "elevationM": 1674,
+          "headingDeg": 195,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 480,
+          "elevationM": 1608,
+          "headingDeg": 185,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 691,
+          "elevationM": 1531,
+          "headingDeg": 200,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 844,
+          "elevationM": 1470,
+          "headingDeg": 207,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 1021,
+          "elevationM": 1429,
+          "headingDeg": 216,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -6
+        },
+        {
+          "s": 1170,
+          "elevationM": 1400,
+          "headingDeg": 220,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "luc_alphand_sl",
+      "name": "Luc Alphand — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 176,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 176,
+          "endS": 353,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 353,
+          "endS": 529,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "luc_alphand_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 163,
+          "lengthM": 36,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 244,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 244,
+          "endS": 529,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1585,
+          "headingDeg": 334,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 95,
+          "elevationM": 1546,
+          "headingDeg": 342,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 201,
+          "elevationM": 1513,
+          "headingDeg": 349,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 326,
+          "elevationM": 1477,
+          "headingDeg": 344,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 423,
+          "elevationM": 1442,
+          "headingDeg": 355,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 529,
+          "elevationM": 1400,
+          "headingDeg": 347,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

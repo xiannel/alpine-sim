@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "id": "thredbo",
+  "name": "Thredbo",
+  "country": "AUS",
+  "region": "New South Wales",
+  "macroRegion": "OCEANIA",
+  "tier": "COC",
+  "circuit": "ANC",
+  "baseAltitudeM": 1365,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.46,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "world_cup_sg",
+      "name": "World Cup Trail — ANC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 368,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 511,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 511,
+          "endS": 1022,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1022,
+          "endS": 1532,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1532,
+          "endS": 2043,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "world_cup_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 527,
+          "lengthM": 38,
+          "heightM": 0.7
+        },
+        {
+          "id": "world_cup_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 809,
+          "lengthM": 45,
+          "heightM": 1.13
+        },
+        {
+          "id": "world_cup_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1144,
+          "lengthM": 42,
+          "heightM": 0.48
+        },
+        {
+          "id": "world_cup_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1364,
+          "lengthM": 45,
+          "heightM": 0.96
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1137,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1137,
+          "endS": 2043,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1875,
+          "headingDeg": 252,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 243,
+          "elevationM": 1804,
+          "headingDeg": 274,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 484,
+          "elevationM": 1735,
+          "headingDeg": 246,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 9
+        },
+        {
+          "s": 672,
+          "elevationM": 1676,
+          "headingDeg": 276,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -8
+        },
+        {
+          "s": 935,
+          "elevationM": 1625,
+          "headingDeg": 257,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -7
+        },
+        {
+          "s": 1162,
+          "elevationM": 1578,
+          "headingDeg": 275,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 1352,
+          "elevationM": 1519,
+          "headingDeg": 304,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 1596,
+          "elevationM": 1445,
+          "headingDeg": 285,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 1837,
+          "elevationM": 1402,
+          "headingDeg": 280,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 2043,
+          "elevationM": 1365,
+          "headingDeg": 294,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "world_cup_gs",
+      "name": "World Cup Trail — ANC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 175,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 389,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 389,
+          "endS": 777,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 777,
+          "endS": 1166,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "world_cup_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 672,
+          "lengthM": 34,
+          "heightM": 0.52
+        },
+        {
+          "id": "world_cup_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 878,
+          "lengthM": 42,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 625,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 625,
+          "endS": 1166,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1720,
+          "headingDeg": 349,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 150,
+          "elevationM": 1662,
+          "headingDeg": 4,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 327,
+          "elevationM": 1597,
+          "headingDeg": 348,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": -1
+        },
+        {
+          "s": 489,
+          "elevationM": 1554,
+          "headingDeg": 331,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 5
+        },
+        {
+          "s": 661,
+          "elevationM": 1519,
+          "headingDeg": 324,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 817,
+          "elevationM": 1474,
+          "headingDeg": 312,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 2
+        },
+        {
+          "s": 1002,
+          "elevationM": 1414,
+          "headingDeg": 327,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 1166,
+          "elevationM": 1365,
+          "headingDeg": 320,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "world_cup_sl",
+      "name": "World Cup Trail — ANC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 180,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 180,
+          "endS": 361,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 361,
+          "endS": 541,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "world_cup_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 151,
+          "lengthM": 31,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 260,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 260,
+          "endS": 541,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1550,
+          "headingDeg": 95,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 106,
+          "elevationM": 1507,
+          "headingDeg": 88,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 226,
+          "elevationM": 1472,
+          "headingDeg": 79,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 318,
+          "elevationM": 1448,
+          "headingDeg": 83,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 438,
+          "elevationM": 1405,
+          "headingDeg": 96,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 541,
+          "elevationM": 1365,
+          "headingDeg": 88,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

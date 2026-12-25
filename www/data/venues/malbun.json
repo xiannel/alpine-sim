@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "malbun",
+  "name": "Malbun",
+  "country": "LIE",
+  "region": "Triesenberg",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1600,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "sareis_gs",
+      "name": "Sareis — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 165,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 367,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 367,
+          "endS": 734,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 734,
+          "endS": 1101,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sareis_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 545,
+          "lengthM": 29,
+          "heightM": 0.6
+        },
+        {
+          "id": "sareis_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 757,
+          "lengthM": 35,
+          "heightM": 0.49
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 609,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 609,
+          "endS": 1101,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1930,
+          "headingDeg": 133,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 140,
+          "elevationM": 1892,
+          "headingDeg": 140,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 319,
+          "elevationM": 1842,
+          "headingDeg": 131,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 475,
+          "elevationM": 1788,
+          "headingDeg": 116,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 624,
+          "elevationM": 1727,
+          "headingDeg": 127,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 802,
+          "elevationM": 1668,
+          "headingDeg": 137,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 965,
+          "elevationM": 1634,
+          "headingDeg": 128,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 6
+        },
+        {
+          "s": 1101,
+          "elevationM": 1600,
+          "headingDeg": 135,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "sareis_sl",
+      "name": "Sareis — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 174,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 174,
+          "endS": 348,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 348,
+          "endS": 522,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sareis_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 311,
+          "lengthM": 40,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 235,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 235,
+          "endS": 522,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1780,
+          "headingDeg": 283,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 106,
+          "elevationM": 1736,
+          "headingDeg": 289,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 198,
+          "elevationM": 1701,
+          "headingDeg": 284,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 318,
+          "elevationM": 1673,
+          "headingDeg": 277,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 423,
+          "elevationM": 1634,
+          "headingDeg": 273,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 522,
+          "elevationM": 1600,
+          "headingDeg": 279,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

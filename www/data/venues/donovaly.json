@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "donovaly",
+  "name": "Donovaly",
+  "country": "SVK",
+  "region": "Banská Bystrica",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 960,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "nova_hola_gs",
+      "name": "Nová Hoľa — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 126,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 280,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 280,
+          "endS": 560,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 560,
+          "endS": 840,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "nova_hola_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 204,
+          "lengthM": 32,
+          "heightM": 0.71
+        },
+        {
+          "id": "nova_hola_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 471,
+          "lengthM": 38,
+          "heightM": 0.67
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 488,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 488,
+          "endS": 840,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1220,
+          "headingDeg": 22,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 127,
+          "elevationM": 1180,
+          "headingDeg": 13,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 232,
+          "elevationM": 1147,
+          "headingDeg": 357,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 347,
+          "elevationM": 1109,
+          "headingDeg": 353,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 478,
+          "elevationM": 1071,
+          "headingDeg": 7,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 614,
+          "elevationM": 1029,
+          "headingDeg": 359,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 730,
+          "elevationM": 995,
+          "headingDeg": 352,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 840,
+          "elevationM": 960,
+          "headingDeg": 344,
+          "widthLeftM": 27,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "nova_hola_sl",
+      "name": "Nová Hoľa — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 139,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 139,
+          "endS": 279,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 279,
+          "endS": 418,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "nova_hola_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 206,
+          "lengthM": 38,
+          "heightM": 0.62
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 223,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 223,
+          "endS": 418,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1105,
+          "headingDeg": 277,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 84,
+          "elevationM": 1071,
+          "headingDeg": 270,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 173,
+          "elevationM": 1045,
+          "headingDeg": 280,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 246,
+          "elevationM": 1020,
+          "headingDeg": 284,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 335,
+          "elevationM": 989,
+          "headingDeg": 295,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 418,
+          "elevationM": 960,
+          "headingDeg": 289,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

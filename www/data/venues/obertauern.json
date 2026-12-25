@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "obertauern",
+  "name": "Obertauern",
+  "country": "AUT",
+  "region": "Salzburg",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1650,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "packed_powder",
+    "windRisk": 0.42,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "gamsleiten_gs",
+      "name": "Gamsleiten — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 171,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 380,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 380,
+          "endS": 760,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 760,
+          "endS": 1140,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "gamsleiten_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 335,
+          "lengthM": 36,
+          "heightM": 0.64
+        },
+        {
+          "id": "gamsleiten_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 555,
+          "lengthM": 42,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 550,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 550,
+          "endS": 1140,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1995,
+          "headingDeg": 23,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 178,
+          "elevationM": 1948,
+          "headingDeg": 7,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 342,
+          "elevationM": 1908,
+          "headingDeg": 21,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 495,
+          "elevationM": 1858,
+          "headingDeg": 13,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 639,
+          "elevationM": 1808,
+          "headingDeg": 6,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 808,
+          "elevationM": 1746,
+          "headingDeg": 2,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 958,
+          "elevationM": 1689,
+          "headingDeg": 10,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 1140,
+          "elevationM": 1650,
+          "headingDeg": 24,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "gamsleiten_sl",
+      "name": "Gamsleiten — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 182,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 182,
+          "endS": 365,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 365,
+          "endS": 547,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "gamsleiten_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 387,
+          "lengthM": 31,
+          "heightM": 0.67
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 290,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 290,
+          "endS": 547,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1835,
+          "headingDeg": 95,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 119,
+          "elevationM": 1787,
+          "headingDeg": 84,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 216,
+          "elevationM": 1758,
+          "headingDeg": 78,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 322,
+          "elevationM": 1733,
+          "headingDeg": 87,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 435,
+          "elevationM": 1694,
+          "headingDeg": 75,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 547,
+          "elevationM": 1650,
+          "headingDeg": 79,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

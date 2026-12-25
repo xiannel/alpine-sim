@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 1,
+  "id": "bjelasnica",
+  "name": "Bjelašnica",
+  "country": "BIH",
+  "region": "Sarajevo",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1270,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1984
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.46,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "babin_do_dh",
+      "name": "Babin Do — ENL Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 368,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 614,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Mid Forest Corridor",
+          "startS": 614,
+          "endS": 1228,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "dh3",
+          "name": "Club Finish Slope",
+          "startS": 1228,
+          "endS": 1842,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "babin_do_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 703,
+          "lengthM": 29,
+          "heightM": 0.72
+        },
+        {
+          "id": "babin_do_dh_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1120,
+          "lengthM": 45,
+          "heightM": 0.87
+        },
+        {
+          "id": "babin_do_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1375,
+          "lengthM": 29,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 663,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 663,
+          "endS": 1326,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1326,
+          "endS": 1842,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1730,
+          "headingDeg": 322,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 139,
+          "elevationM": 1689,
+          "headingDeg": 345,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 3
+        },
+        {
+          "s": 273,
+          "elevationM": 1658,
+          "headingDeg": 331,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 418,
+          "elevationM": 1616,
+          "headingDeg": 347,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 562,
+          "elevationM": 1578,
+          "headingDeg": 335,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 728,
+          "elevationM": 1538,
+          "headingDeg": 339,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 837,
+          "elevationM": 1512,
+          "headingDeg": 321,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 1005,
+          "elevationM": 1476,
+          "headingDeg": 298,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 1142,
+          "elevationM": 1443,
+          "headingDeg": 278,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 1268,
+          "elevationM": 1410,
+          "headingDeg": 264,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 1424,
+          "elevationM": 1376,
+          "headingDeg": 274,
+          "widthLeftM": 16,
+          "widthRightM": 15,
+          "camberDeg": -5
+        },
+        {
+          "s": 1565,
+          "elevationM": 1339,
+          "headingDeg": 251,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -3
+        },
+        {
+          "s": 1712,
+          "elevationM": 1302,
+          "headingDeg": 263,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 1842,
+          "elevationM": 1270,
+          "headingDeg": 244,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "babin_do_sg",
+      "name": "Babin Do — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 256,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 474,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 474,
+          "endS": 947,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 947,
+          "endS": 1421,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "babin_do_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 510,
+          "lengthM": 29,
+          "heightM": 0.6
+        },
+        {
+          "id": "babin_do_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 760,
+          "lengthM": 39,
+          "heightM": 0.84
+        },
+        {
+          "id": "babin_do_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 971,
+          "lengthM": 35,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 815,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 815,
+          "endS": 1421,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1620,
+          "headingDeg": 40,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 168,
+          "elevationM": 1576,
+          "headingDeg": 34,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 306,
+          "elevationM": 1543,
+          "headingDeg": 54,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 478,
+          "elevationM": 1501,
+          "headingDeg": 70,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 629,
+          "elevationM": 1463,
+          "headingDeg": 65,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -6
+        },
+        {
+          "s": 791,
+          "elevationM": 1422,
+          "headingDeg": 47,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 929,
+          "elevationM": 1390,
+          "headingDeg": 51,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 1125,
+          "elevationM": 1343,
+          "headingDeg": 35,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 1248,
+          "elevationM": 1315,
+          "headingDeg": 49,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 1421,
+          "elevationM": 1270,
+          "headingDeg": 70,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "babin_do_gs",
+      "name": "Babin Do — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 131,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 292,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 292,
+          "endS": 583,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 583,
+          "endS": 875,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "babin_do_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 206,
+          "lengthM": 30,
+          "heightM": 0.77
+        },
+        {
+          "id": "babin_do_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 522,
+          "lengthM": 40,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 455,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 455,
+          "endS": 875,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1530,
+          "headingDeg": 320,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 135,
+          "elevationM": 1490,
+          "headingDeg": 308,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 249,
+          "elevationM": 1452,
+          "headingDeg": 322,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 361,
+          "elevationM": 1418,
+          "headingDeg": 317,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 496,
+          "elevationM": 1378,
+          "headingDeg": 325,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 608,
+          "elevationM": 1346,
+          "headingDeg": 316,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 751,
+          "elevationM": 1305,
+          "headingDeg": 308,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 875,
+          "elevationM": 1270,
+          "headingDeg": 313,
+          "widthLeftM": 29,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

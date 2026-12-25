@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "sunday_river",
+  "name": "Sunday River",
+  "country": "USA",
+  "region": "Maine",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 325,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "monday_mourning_sg",
+      "name": "Monday Mourning — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 239,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 442,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 442,
+          "endS": 884,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 884,
+          "endS": 1326,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "monday_mourning_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 326,
+          "lengthM": 29,
+          "heightM": 0.47
+        },
+        {
+          "id": "monday_mourning_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 683,
+          "lengthM": 46,
+          "heightM": 0.88
+        },
+        {
+          "id": "monday_mourning_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 964,
+          "lengthM": 31,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 762,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 762,
+          "endS": 1326,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 660,
+          "headingDeg": 183,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 147,
+          "elevationM": 617,
+          "headingDeg": 171,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -5
+        },
+        {
+          "s": 288,
+          "elevationM": 583,
+          "headingDeg": 159,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -1
+        },
+        {
+          "s": 429,
+          "elevationM": 544,
+          "headingDeg": 169,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 583,
+          "elevationM": 504,
+          "headingDeg": 162,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 741,
+          "elevationM": 469,
+          "headingDeg": 172,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 871,
+          "elevationM": 437,
+          "headingDeg": 151,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 1051,
+          "elevationM": 395,
+          "headingDeg": 172,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 1162,
+          "elevationM": 369,
+          "headingDeg": 155,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1326,
+          "elevationM": 325,
+          "headingDeg": 137,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "monday_mourning_gs",
+      "name": "Monday Mourning — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 125,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 279,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 279,
+          "endS": 557,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 557,
+          "endS": 836,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "monday_mourning_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 312,
+          "lengthM": 29,
+          "heightM": 0.61
+        },
+        {
+          "id": "monday_mourning_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 506,
+          "lengthM": 31,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 445,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 445,
+          "endS": 836,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 580,
+          "headingDeg": 42,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 112,
+          "elevationM": 539,
+          "headingDeg": 47,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 243,
+          "elevationM": 499,
+          "headingDeg": 33,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 350,
+          "elevationM": 465,
+          "headingDeg": 47,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 484,
+          "elevationM": 429,
+          "headingDeg": 39,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 592,
+          "elevationM": 397,
+          "headingDeg": 28,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 731,
+          "elevationM": 356,
+          "headingDeg": 12,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 836,
+          "elevationM": 325,
+          "headingDeg": 357,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "monday_mourning_sl",
+      "name": "Monday Mourning — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 143,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 143,
+          "endS": 285,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 285,
+          "endS": 428,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "monday_mourning_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 267,
+          "lengthM": 31,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 208,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 208,
+          "endS": 428,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 470,
+          "headingDeg": 122,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 95,
+          "elevationM": 436,
+          "headingDeg": 111,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 178,
+          "elevationM": 408,
+          "headingDeg": 115,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 248,
+          "elevationM": 385,
+          "headingDeg": 125,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 345,
+          "elevationM": 352,
+          "headingDeg": 131,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 428,
+          "elevationM": 325,
+          "headingDeg": 118,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

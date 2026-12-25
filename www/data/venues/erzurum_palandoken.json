@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "id": "erzurum_palandoken",
+  "name": "Erzurum — Palandöken",
+  "country": "TUR",
+  "region": "Eastern Anatolia",
+  "macroRegion": "ASIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 2210,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -8,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.42,
+    "flatLightRisk": 0.22
+  },
+  "courses": [
+    {
+      "id": "ejder_sg",
+      "name": "Ejder — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 337,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 468,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 468,
+          "endS": 936,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 936,
+          "endS": 1403,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1403,
+          "endS": 1871,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "ejder_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 424,
+          "lengthM": 40,
+          "heightM": 0.6
+        },
+        {
+          "id": "ejder_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 704,
+          "lengthM": 36,
+          "heightM": 1
+        },
+        {
+          "id": "ejder_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 995,
+          "lengthM": 30,
+          "heightM": 0.72
+        },
+        {
+          "id": "ejder_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1219,
+          "lengthM": 40,
+          "heightM": 1.06
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1012,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1012,
+          "endS": 1871,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2670,
+          "headingDeg": 303,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 204,
+          "elevationM": 2615,
+          "headingDeg": 281,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -7
+        },
+        {
+          "s": 440,
+          "elevationM": 2545,
+          "headingDeg": 266,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 645,
+          "elevationM": 2484,
+          "headingDeg": 295,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 806,
+          "elevationM": 2449,
+          "headingDeg": 322,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 1060,
+          "elevationM": 2395,
+          "headingDeg": 318,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 1239,
+          "elevationM": 2344,
+          "headingDeg": 305,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 1452,
+          "elevationM": 2284,
+          "headingDeg": 300,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 1660,
+          "elevationM": 2244,
+          "headingDeg": 310,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -7
+        },
+        {
+          "s": 1871,
+          "elevationM": 2210,
+          "headingDeg": 283,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "ejder_gs",
+      "name": "Ejder — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": true,
+      "reserveStartS": 171,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 381,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 381,
+          "endS": 761,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 761,
+          "endS": 1142,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ejder_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 397,
+          "lengthM": 31,
+          "heightM": 0.55
+        },
+        {
+          "id": "ejder_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 734,
+          "lengthM": 42,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 529,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 529,
+          "endS": 1142,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2560,
+          "headingDeg": 154,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 174,
+          "elevationM": 2511,
+          "headingDeg": 143,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 346,
+          "elevationM": 2465,
+          "headingDeg": 150,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 471,
+          "elevationM": 2413,
+          "headingDeg": 143,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 631,
+          "elevationM": 2352,
+          "headingDeg": 147,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 814,
+          "elevationM": 2285,
+          "headingDeg": 131,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 990,
+          "elevationM": 2243,
+          "headingDeg": 123,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 1142,
+          "elevationM": 2210,
+          "headingDeg": 127,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "ejder_sl",
+      "name": "Ejder — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 173,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 173,
+          "endS": 347,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 347,
+          "endS": 520,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ejder_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 255,
+          "lengthM": 35,
+          "heightM": 0.52
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 221,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 221,
+          "endS": 520,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2395,
+          "headingDeg": 21,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 96,
+          "elevationM": 2357,
+          "headingDeg": 12,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": -2
+        },
+        {
+          "s": 217,
+          "elevationM": 2320,
+          "headingDeg": 6,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 313,
+          "elevationM": 2296,
+          "headingDeg": 10,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 408,
+          "elevationM": 2259,
+          "headingDeg": 3,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 520,
+          "elevationM": 2210,
+          "headingDeg": 9,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

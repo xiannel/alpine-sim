@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "phoenix_pyeongchang",
+  "name": "Phoenix Pyeongchang",
+  "country": "KOR",
+  "region": "Gangwon",
+  "macroRegion": "ASIA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 700,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    2018
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.24
+  },
+  "courses": [
+    {
+      "id": "mont_blanc_gs",
+      "name": "Panorama — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 119,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 264,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 264,
+          "endS": 528,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 528,
+          "endS": 792,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "mont_blanc_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 217,
+          "lengthM": 28,
+          "heightM": 0.68
+        },
+        {
+          "id": "mont_blanc_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 549,
+          "lengthM": 38,
+          "heightM": 0.66
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 347,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 347,
+          "endS": 792,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 945,
+          "headingDeg": 13,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 110,
+          "elevationM": 911,
+          "headingDeg": 1,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 212,
+          "elevationM": 877,
+          "headingDeg": 355,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 340,
+          "elevationM": 842,
+          "headingDeg": 6,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 439,
+          "elevationM": 809,
+          "headingDeg": 356,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 566,
+          "elevationM": 772,
+          "headingDeg": 344,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 671,
+          "elevationM": 738,
+          "headingDeg": 357,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 792,
+          "elevationM": 700,
+          "headingDeg": 11,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "mont_blanc_sl",
+      "name": "Champion — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 138,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 138,
+          "endS": 275,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 275,
+          "endS": 413,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "mont_blanc_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 212,
+          "lengthM": 32,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 223,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 223,
+          "endS": 413,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 840,
+          "headingDeg": 77,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 82,
+          "elevationM": 809,
+          "headingDeg": 81,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 173,
+          "elevationM": 780,
+          "headingDeg": 92,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 251,
+          "elevationM": 756,
+          "headingDeg": 103,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 329,
+          "elevationM": 731,
+          "headingDeg": 114,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 413,
+          "elevationM": 700,
+          "headingDeg": 121,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

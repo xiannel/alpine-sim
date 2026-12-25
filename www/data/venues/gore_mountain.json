@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "gore_mountain",
+  "name": "Gore Mountain",
+  "country": "USA",
+  "region": "New York",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 465,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "twister_gs",
+      "name": "Twister — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 124,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 275,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 275,
+          "endS": 550,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 550,
+          "endS": 825,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "twister_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 257,
+          "lengthM": 35,
+          "heightM": 0.56
+        },
+        {
+          "id": "twister_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 641,
+          "lengthM": 34,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 480,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 480,
+          "endS": 825,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 720,
+          "headingDeg": 338,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 128,
+          "elevationM": 678,
+          "headingDeg": 345,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 252,
+          "elevationM": 633,
+          "headingDeg": 336,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 348,
+          "elevationM": 608,
+          "headingDeg": 345,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 462,
+          "elevationM": 574,
+          "headingDeg": 336,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 584,
+          "elevationM": 537,
+          "headingDeg": 348,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 693,
+          "elevationM": 506,
+          "headingDeg": 335,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 825,
+          "elevationM": 465,
+          "headingDeg": 327,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "twister_sl",
+      "name": "Arena — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 142,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 142,
+          "endS": 285,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 285,
+          "endS": 427,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "twister_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 238,
+          "lengthM": 34,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 213,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 213,
+          "endS": 427,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 610,
+          "headingDeg": 106,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 89,
+          "elevationM": 579,
+          "headingDeg": 118,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 159,
+          "elevationM": 556,
+          "headingDeg": 110,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 258,
+          "elevationM": 523,
+          "headingDeg": 123,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 353,
+          "elevationM": 490,
+          "headingDeg": 116,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 427,
+          "elevationM": 465,
+          "headingDeg": 127,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

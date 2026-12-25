@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "la_clusaz",
+  "name": "La Clusaz",
+  "country": "FRA",
+  "region": "Haute-Savoie",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1100,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "beauregard_gs",
+      "name": "Beauregard — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 124,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 276,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 276,
+          "endS": 553,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 553,
+          "endS": 829,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "beauregard_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 278,
+          "lengthM": 36,
+          "heightM": 0.58
+        },
+        {
+          "id": "beauregard_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 489,
+          "lengthM": 30,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 441,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 441,
+          "endS": 829,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1355,
+          "headingDeg": 276,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 115,
+          "elevationM": 1320,
+          "headingDeg": 270,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 239,
+          "elevationM": 1276,
+          "headingDeg": 277,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 360,
+          "elevationM": 1238,
+          "headingDeg": 268,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 462,
+          "elevationM": 1207,
+          "headingDeg": 253,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 600,
+          "elevationM": 1171,
+          "headingDeg": 240,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 725,
+          "elevationM": 1130,
+          "headingDeg": 226,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 829,
+          "elevationM": 1100,
+          "headingDeg": 217,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beauregard_sl",
+      "name": "Beauregard — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 140,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 140,
+          "endS": 279,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 279,
+          "endS": 419,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "beauregard_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 173,
+          "lengthM": 32,
+          "heightM": 0.52
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 186,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 186,
+          "endS": 419,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1245,
+          "headingDeg": 216,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 92,
+          "elevationM": 1209,
+          "headingDeg": 209,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 170,
+          "elevationM": 1183,
+          "headingDeg": 205,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 250,
+          "elevationM": 1155,
+          "headingDeg": 217,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 344,
+          "elevationM": 1122,
+          "headingDeg": 205,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 419,
+          "elevationM": 1100,
+          "headingDeg": 195,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

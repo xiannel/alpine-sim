@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "id": "livigno",
+  "name": "Livigno",
+  "country": "ITA",
+  "region": "Lombardy",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1835,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    2026
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -8,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.38,
+    "flatLightRisk": 0.25
+  },
+  "courses": [
+    {
+      "id": "li_zeta_sg",
+      "name": "Li Zeta — Men's Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "M",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 397,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Tagliede High Start",
+          "startS": 0,
+          "endS": 735,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Pitch Rollers",
+          "startS": 735,
+          "endS": 1471,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Livigno Valley Finish",
+          "startS": 1471,
+          "endS": 2206,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "li_zeta_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 644,
+          "lengthM": 39,
+          "heightM": 0.85
+        },
+        {
+          "id": "li_zeta_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 909,
+          "lengthM": 33,
+          "heightM": 0.64
+        },
+        {
+          "id": "li_zeta_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1194,
+          "lengthM": 40,
+          "heightM": 0.51
+        },
+        {
+          "id": "li_zeta_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1437,
+          "lengthM": 44,
+          "heightM": 0.84
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1173,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1173,
+          "endS": 2206,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2385,
+          "headingDeg": 155,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 276,
+          "elevationM": 2298,
+          "headingDeg": 174,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 502,
+          "elevationM": 2230,
+          "headingDeg": 168,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 762,
+          "elevationM": 2161,
+          "headingDeg": 193,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 1005,
+          "elevationM": 2105,
+          "headingDeg": 188,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 1237,
+          "elevationM": 2057,
+          "headingDeg": 193,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 1491,
+          "elevationM": 1992,
+          "headingDeg": 180,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": -2
+        },
+        {
+          "s": 1702,
+          "elevationM": 1934,
+          "headingDeg": 186,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 1980,
+          "elevationM": 1877,
+          "headingDeg": 212,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 2206,
+          "elevationM": 1835,
+          "headingDeg": 222,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "li_zeta_gs",
+      "name": "Li Zeta — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 189,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 421,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 421,
+          "endS": 842,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 842,
+          "endS": 1263,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "li_zeta_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 532,
+          "lengthM": 37,
+          "heightM": 0.55
+        },
+        {
+          "id": "li_zeta_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 947,
+          "lengthM": 30,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 681,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 681,
+          "endS": 1263,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2210,
+          "headingDeg": 150,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 165,
+          "elevationM": 2151,
+          "headingDeg": 160,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 358,
+          "elevationM": 2091,
+          "headingDeg": 153,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 525,
+          "elevationM": 2053,
+          "headingDeg": 165,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 706,
+          "elevationM": 2013,
+          "headingDeg": 155,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 914,
+          "elevationM": 1953,
+          "headingDeg": 168,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 1099,
+          "elevationM": 1882,
+          "headingDeg": 151,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": -3
+        },
+        {
+          "s": 1263,
+          "elevationM": 1835,
+          "headingDeg": 159,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

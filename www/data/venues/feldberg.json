@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "feldberg",
+  "name": "Feldberg",
+  "country": "GER",
+  "region": "Baden-Württemberg",
+  "macroRegion": "CENTRAL_EUROPE",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1080,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.42,
+    "flatLightRisk": 0.4
+  },
+  "courses": [
+    {
+      "id": "fahler_loch_gs",
+      "name": "Fahler Loch — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 118,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 262,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 262,
+          "endS": 523,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 523,
+          "endS": 785,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "fahler_loch_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 273,
+          "lengthM": 36,
+          "heightM": 0.73
+        },
+        {
+          "id": "fahler_loch_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 586,
+          "lengthM": 38,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 391,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 391,
+          "endS": 785,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1320,
+          "headingDeg": 209,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 98,
+          "elevationM": 1288,
+          "headingDeg": 215,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 217,
+          "elevationM": 1250,
+          "headingDeg": 199,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 332,
+          "elevationM": 1219,
+          "headingDeg": 191,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 448,
+          "elevationM": 1182,
+          "headingDeg": 179,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 561,
+          "elevationM": 1146,
+          "headingDeg": 194,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 677,
+          "elevationM": 1114,
+          "headingDeg": 187,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 785,
+          "elevationM": 1080,
+          "headingDeg": 192,
+          "widthLeftM": 29,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "fahler_loch_sl",
+      "name": "Fahler Loch — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 133,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 133,
+          "endS": 265,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 265,
+          "endS": 398,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "fahler_loch_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 290,
+          "lengthM": 37,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 178,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 178,
+          "endS": 398,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1220,
+          "headingDeg": 319,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 69,
+          "elevationM": 1193,
+          "headingDeg": 312,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 154,
+          "elevationM": 1163,
+          "headingDeg": 322,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 237,
+          "elevationM": 1134,
+          "headingDeg": 313,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 318,
+          "elevationM": 1106,
+          "headingDeg": 321,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 398,
+          "elevationM": 1080,
+          "headingDeg": 325,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

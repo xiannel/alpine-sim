@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "id": "la_thuile",
+  "name": "La Thuile",
+  "country": "ITA",
+  "region": "Aosta Valley",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1440,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.4,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "franco_berthod_dh",
+      "name": "3-Franco Berthod — Women's Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 644,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Les Suches Upper Pitch",
+          "startS": 0,
+          "endS": 805,
+          "character": "steep_technical"
+        },
+        {
+          "id": "dh2",
+          "name": "Muro Berthod",
+          "startS": 805,
+          "endS": 1611,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Forest Speed Corridor",
+          "startS": 1611,
+          "endS": 2416,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh4",
+          "name": "La Thuile Finish Chute",
+          "startS": 2416,
+          "endS": 3221,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "franco_berthod_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 917,
+          "lengthM": 36,
+          "heightM": 0.83
+        },
+        {
+          "id": "franco_berthod_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1327,
+          "lengthM": 40,
+          "heightM": 0.77
+        },
+        {
+          "id": "franco_berthod_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1697,
+          "lengthM": 45,
+          "heightM": 0.83
+        },
+        {
+          "id": "franco_berthod_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2327,
+          "lengthM": 34,
+          "heightM": 1.09
+        },
+        {
+          "id": "franco_berthod_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2528,
+          "lengthM": 33,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1160,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1160,
+          "endS": 2319,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2319,
+          "endS": 3221,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2245,
+          "headingDeg": 232,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 220,
+          "elevationM": 2182,
+          "headingDeg": 241,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 6
+        },
+        {
+          "s": 470,
+          "elevationM": 2110,
+          "headingDeg": 220,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -8
+        },
+        {
+          "s": 714,
+          "elevationM": 2037,
+          "headingDeg": 248,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 1024,
+          "elevationM": 1959,
+          "headingDeg": 227,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -9
+        },
+        {
+          "s": 1227,
+          "elevationM": 1911,
+          "headingDeg": 194,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 1469,
+          "elevationM": 1864,
+          "headingDeg": 213,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -4
+        },
+        {
+          "s": 1721,
+          "elevationM": 1809,
+          "headingDeg": 184,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 2000,
+          "elevationM": 1739,
+          "headingDeg": 152,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 2221,
+          "elevationM": 1675,
+          "headingDeg": 131,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -4
+        },
+        {
+          "s": 2471,
+          "elevationM": 1602,
+          "headingDeg": 137,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 2720,
+          "elevationM": 1530,
+          "headingDeg": 123,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 1
+        },
+        {
+          "s": 2988,
+          "elevationM": 1477,
+          "headingDeg": 92,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 9
+        },
+        {
+          "s": 3221,
+          "elevationM": 1440,
+          "headingDeg": 61,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "franco_berthod_sg",
+      "name": "3-Franco Berthod — Women's Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 397,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 551,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 551,
+          "endS": 1102,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1102,
+          "endS": 1653,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1653,
+          "endS": 2204,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "franco_berthod_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 531,
+          "lengthM": 38,
+          "heightM": 0.55
+        },
+        {
+          "id": "franco_berthod_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 785,
+          "lengthM": 43,
+          "heightM": 0.84
+        },
+        {
+          "id": "franco_berthod_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1122,
+          "lengthM": 34,
+          "heightM": 0.55
+        },
+        {
+          "id": "franco_berthod_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1486,
+          "lengthM": 42,
+          "heightM": 1.15
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 982,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 982,
+          "endS": 2204,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1985,
+          "headingDeg": 230,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 252,
+          "elevationM": 1905,
+          "headingDeg": 253,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 463,
+          "elevationM": 1839,
+          "headingDeg": 228,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 724,
+          "elevationM": 1771,
+          "headingDeg": 249,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 969,
+          "elevationM": 1717,
+          "headingDeg": 263,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 1219,
+          "elevationM": 1666,
+          "headingDeg": 237,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 1479,
+          "elevationM": 1593,
+          "headingDeg": 255,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 3
+        },
+        {
+          "s": 1704,
+          "elevationM": 1528,
+          "headingDeg": 249,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 1939,
+          "elevationM": 1490,
+          "headingDeg": 271,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 2204,
+          "elevationM": 1440,
+          "headingDeg": 265,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

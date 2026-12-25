@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "kopaonik",
+  "name": "Kopaonik",
+  "country": "SRB",
+  "region": "Raška",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1660,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.38,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "duboka_gs",
+      "name": "Crna Duboka — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 158,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 352,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 352,
+          "endS": 703,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 703,
+          "endS": 1055,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "duboka_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 258,
+          "lengthM": 33,
+          "heightM": 0.61
+        },
+        {
+          "id": "duboka_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 729,
+          "lengthM": 29,
+          "heightM": 0.62
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 519,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 519,
+          "endS": 1055,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1980,
+          "headingDeg": 231,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 164,
+          "elevationM": 1937,
+          "headingDeg": 227,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 286,
+          "elevationM": 1900,
+          "headingDeg": 239,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 436,
+          "elevationM": 1846,
+          "headingDeg": 227,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -5
+        },
+        {
+          "s": 582,
+          "elevationM": 1793,
+          "headingDeg": 237,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 764,
+          "elevationM": 1720,
+          "headingDeg": 224,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 906,
+          "elevationM": 1690,
+          "headingDeg": 228,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 1055,
+          "elevationM": 1660,
+          "headingDeg": 220,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "duboka_sl",
+      "name": "Crna Duboka — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 166,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 166,
+          "endS": 332,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 332,
+          "endS": 498,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "duboka_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 289,
+          "lengthM": 37,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 269,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 269,
+          "endS": 498,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1835,
+          "headingDeg": 217,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 107,
+          "elevationM": 1794,
+          "headingDeg": 208,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 186,
+          "elevationM": 1768,
+          "headingDeg": 204,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 285,
+          "elevationM": 1745,
+          "headingDeg": 193,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 388,
+          "elevationM": 1702,
+          "headingDeg": 207,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 498,
+          "elevationM": 1660,
+          "headingDeg": 198,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

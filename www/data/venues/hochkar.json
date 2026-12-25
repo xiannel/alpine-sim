@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "hochkar",
+  "name": "Hochkar",
+  "country": "AUT",
+  "region": "Lower Austria",
+  "macroRegion": "ALPS",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 1480,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.4,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "karabfahrt_gs",
+      "name": "Karabfahrt — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 126,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 280,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 280,
+          "endS": 560,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 560,
+          "endS": 840,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "karabfahrt_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 411,
+          "lengthM": 31,
+          "heightM": 0.63
+        },
+        {
+          "id": "karabfahrt_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 625,
+          "lengthM": 37,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 414,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 414,
+          "endS": 840,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1735,
+          "headingDeg": 238,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 123,
+          "elevationM": 1695,
+          "headingDeg": 233,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 230,
+          "elevationM": 1661,
+          "headingDeg": 246,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 355,
+          "elevationM": 1623,
+          "headingDeg": 231,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 486,
+          "elevationM": 1584,
+          "headingDeg": 220,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 608,
+          "elevationM": 1546,
+          "headingDeg": 230,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 706,
+          "elevationM": 1520,
+          "headingDeg": 224,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 840,
+          "elevationM": 1480,
+          "headingDeg": 211,
+          "widthLeftM": 29,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "karabfahrt_sl",
+      "name": "Karabfahrt — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 139,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 139,
+          "endS": 277,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 277,
+          "endS": 416,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "karabfahrt_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 260,
+          "lengthM": 39,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 187,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 187,
+          "endS": 416,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1625,
+          "headingDeg": 172,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 83,
+          "elevationM": 1592,
+          "headingDeg": 183,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 166,
+          "elevationM": 1563,
+          "headingDeg": 188,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 238,
+          "elevationM": 1537,
+          "headingDeg": 177,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 339,
+          "elevationM": 1505,
+          "headingDeg": 164,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 416,
+          "elevationM": 1480,
+          "headingDeg": 175,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

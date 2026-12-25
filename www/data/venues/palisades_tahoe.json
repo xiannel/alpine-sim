@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "palisades_tahoe",
+  "name": "Palisades Tahoe",
+  "country": "USA",
+  "region": "California",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1890,
+  "nightRace": false,
+  "isOlympicHost": true,
+  "olympicYears": [
+    1960
+  ],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.44,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "red_dog_gs",
+      "name": "Red Dog — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 205,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Red Dog Ridge",
+          "startS": 0,
+          "endS": 455,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Dog Leg Fallaway",
+          "startS": 455,
+          "endS": 909,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Olympic Valley Finish",
+          "startS": 909,
+          "endS": 1364,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "red_dog_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 474,
+          "lengthM": 40,
+          "heightM": 0.49
+        },
+        {
+          "id": "red_dog_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1035,
+          "lengthM": 28,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 786,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 786,
+          "endS": 1364,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2295,
+          "headingDeg": 93,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 170,
+          "elevationM": 2247,
+          "headingDeg": 109,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 397,
+          "elevationM": 2181,
+          "headingDeg": 103,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -5
+        },
+        {
+          "s": 559,
+          "elevationM": 2126,
+          "headingDeg": 96,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 785,
+          "elevationM": 2039,
+          "headingDeg": 103,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 6
+        },
+        {
+          "s": 956,
+          "elevationM": 1980,
+          "headingDeg": 118,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -6
+        },
+        {
+          "s": 1176,
+          "elevationM": 1936,
+          "headingDeg": 112,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 1364,
+          "elevationM": 1890,
+          "headingDeg": 123,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "red_dog_sl",
+      "name": "Red Dog — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 192,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 192,
+          "endS": 385,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 385,
+          "endS": 577,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "red_dog_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 290,
+          "lengthM": 33,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 304,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 304,
+          "endS": 577,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2090,
+          "headingDeg": 139,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 109,
+          "elevationM": 2048,
+          "headingDeg": 129,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 233,
+          "elevationM": 2009,
+          "headingDeg": 141,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 335,
+          "elevationM": 1981,
+          "headingDeg": 152,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 449,
+          "elevationM": 1936,
+          "headingDeg": 139,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 577,
+          "elevationM": 1890,
+          "headingDeg": 131,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "sestriere",
+  "name": "Sestriere",
+  "country": "ITA",
+  "region": "Piedmont",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 2035,
+  "nightRace": true,
+  "isOlympicHost": true,
+  "olympicYears": [
+    2006
+  ],
+  "isWscHost": true,
+  "wscYears": [
+    1997
+  ],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.45,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "kandahar_agnelli_gs",
+      "name": "Kandahar G.A. Agnelli — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "reserveStartS": 193,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Sises Upper Pitch",
+          "startS": 0,
+          "endS": 429,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Agnelli Central Wall",
+          "startS": 429,
+          "endS": 859,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Colle Stadium Finish",
+          "startS": 859,
+          "endS": 1288,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "kandahar_agnelli_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 342,
+          "lengthM": 33,
+          "heightM": 0.68
+        },
+        {
+          "id": "kandahar_agnelli_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 874,
+          "lengthM": 28,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 588,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 588,
+          "endS": 1288,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2430,
+          "headingDeg": 135,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 178,
+          "elevationM": 2378,
+          "headingDeg": 152,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 385,
+          "elevationM": 2318,
+          "headingDeg": 143,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 569,
+          "elevationM": 2251,
+          "headingDeg": 155,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 744,
+          "elevationM": 2193,
+          "headingDeg": 171,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 931,
+          "elevationM": 2121,
+          "headingDeg": 164,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 1085,
+          "elevationM": 2084,
+          "headingDeg": 176,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 1288,
+          "elevationM": 2035,
+          "headingDeg": 170,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kandahar_agnelli_sl",
+      "name": "Kandahar G.A. Agnelli — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 189,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 189,
+          "endS": 379,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 379,
+          "endS": 568,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "kandahar_agnelli_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 225,
+          "lengthM": 32,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 318,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 318,
+          "endS": 568,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2235,
+          "headingDeg": 72,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 105,
+          "elevationM": 2194,
+          "headingDeg": 62,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 233,
+          "elevationM": 2157,
+          "headingDeg": 71,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 348,
+          "elevationM": 2127,
+          "headingDeg": 82,
+          "widthLeftM": 29,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 470,
+          "elevationM": 2075,
+          "headingDeg": 89,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 3
+        },
+        {
+          "s": 568,
+          "elevationM": 2035,
+          "headingDeg": 95,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

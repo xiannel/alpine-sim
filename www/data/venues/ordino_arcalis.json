@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "ordino_arcalis",
+  "name": "Ordino Arcalís",
+  "country": "AND",
+  "region": "Ordino",
+  "macroRegion": "PYRENEES",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1940,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.42,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "portella_gs",
+      "name": "La Coma — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 166,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 369,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 369,
+          "endS": 738,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 738,
+          "endS": 1107,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "portella_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 495,
+          "lengthM": 33,
+          "heightM": 0.57
+        },
+        {
+          "id": "portella_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 795,
+          "lengthM": 35,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 471,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 471,
+          "endS": 1107,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2280,
+          "headingDeg": 65,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 145,
+          "elevationM": 2245,
+          "headingDeg": 60,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 310,
+          "elevationM": 2206,
+          "headingDeg": 50,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 465,
+          "elevationM": 2149,
+          "headingDeg": 38,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 616,
+          "elevationM": 2099,
+          "headingDeg": 24,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 787,
+          "elevationM": 2033,
+          "headingDeg": 18,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 937,
+          "elevationM": 1974,
+          "headingDeg": 2,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1107,
+          "elevationM": 1940,
+          "headingDeg": 14,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "portella_sl",
+      "name": "La Coma — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 177,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 177,
+          "endS": 355,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 355,
+          "endS": 532,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "portella_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 360,
+          "lengthM": 32,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 282,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 282,
+          "endS": 532,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2120,
+          "headingDeg": 35,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 106,
+          "elevationM": 2077,
+          "headingDeg": 26,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 223,
+          "elevationM": 2037,
+          "headingDeg": 21,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 319,
+          "elevationM": 2015,
+          "headingDeg": 17,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 422,
+          "elevationM": 1979,
+          "headingDeg": 7,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 532,
+          "elevationM": 1940,
+          "headingDeg": 20,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

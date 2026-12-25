@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "hoch_ybrig",
+  "name": "Hoch-Ybrig",
+  "country": "SUI",
+  "region": "Schwyz",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1460,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "sternen_gs",
+      "name": "Sternen — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 167,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 370,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 370,
+          "endS": 740,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 740,
+          "endS": 1110,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sternen_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 378,
+          "lengthM": 28,
+          "heightM": 0.75
+        },
+        {
+          "id": "sternen_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 771,
+          "lengthM": 32,
+          "heightM": 0.66
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 639,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 639,
+          "endS": 1110,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1790,
+          "headingDeg": 315,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 181,
+          "elevationM": 1731,
+          "headingDeg": 299,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 333,
+          "elevationM": 1683,
+          "headingDeg": 307,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 460,
+          "elevationM": 1651,
+          "headingDeg": 294,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 619,
+          "elevationM": 1614,
+          "headingDeg": 285,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 779,
+          "elevationM": 1568,
+          "headingDeg": 280,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 939,
+          "elevationM": 1512,
+          "headingDeg": 269,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 1110,
+          "elevationM": 1460,
+          "headingDeg": 262,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "sternen_sl",
+      "name": "Sternen — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 168,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 168,
+          "endS": 336,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 336,
+          "endS": 504,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "sternen_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 266,
+          "lengthM": 34,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 298,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 298,
+          "endS": 504,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1635,
+          "headingDeg": 187,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 92,
+          "elevationM": 1598,
+          "headingDeg": 200,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 210,
+          "elevationM": 1556,
+          "headingDeg": 206,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 306,
+          "elevationM": 1533,
+          "headingDeg": 196,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 392,
+          "elevationM": 1499,
+          "headingDeg": 201,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 504,
+          "elevationM": 1460,
+          "headingDeg": 193,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

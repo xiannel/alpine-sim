@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "skeikampen",
+  "name": "Skeikampen",
+  "country": "NOR",
+  "region": "Innlandet",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "ENL",
+  "circuit": "ENL",
+  "baseAltitudeM": 775,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -8,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "skei_sg",
+      "name": "Skeikampen — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 238,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 440,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 440,
+          "endS": 881,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 881,
+          "endS": 1321,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "skei_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 293,
+          "lengthM": 40,
+          "heightM": 0.7
+        },
+        {
+          "id": "skei_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 801,
+          "lengthM": 40,
+          "heightM": 1.23
+        },
+        {
+          "id": "skei_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1023,
+          "lengthM": 29,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 605,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 605,
+          "endS": 1321,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1105,
+          "headingDeg": 286,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 131,
+          "elevationM": 1072,
+          "headingDeg": 267,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 290,
+          "elevationM": 1027,
+          "headingDeg": 246,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 443,
+          "elevationM": 990,
+          "headingDeg": 267,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 588,
+          "elevationM": 952,
+          "headingDeg": 272,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 737,
+          "elevationM": 914,
+          "headingDeg": 267,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 901,
+          "elevationM": 878,
+          "headingDeg": 286,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 1030,
+          "elevationM": 847,
+          "headingDeg": 275,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 1176,
+          "elevationM": 812,
+          "headingDeg": 258,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -6
+        },
+        {
+          "s": 1321,
+          "elevationM": 775,
+          "headingDeg": 265,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "skei_gs",
+      "name": "Skeikampen — ENL Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 122,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 272,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Forest Corridor",
+          "startS": 272,
+          "endS": 543,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "gs3",
+          "name": "Club Finish Slope",
+          "startS": 543,
+          "endS": 815,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "skei_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 312,
+          "lengthM": 34,
+          "heightM": 0.45
+        },
+        {
+          "id": "skei_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 503,
+          "lengthM": 39,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 462,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 462,
+          "endS": 815,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1025,
+          "headingDeg": 122,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 126,
+          "elevationM": 978,
+          "headingDeg": 128,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 230,
+          "elevationM": 948,
+          "headingDeg": 138,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 359,
+          "elevationM": 913,
+          "headingDeg": 153,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 476,
+          "elevationM": 880,
+          "headingDeg": 144,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 574,
+          "elevationM": 850,
+          "headingDeg": 138,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 701,
+          "elevationM": 810,
+          "headingDeg": 133,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 815,
+          "elevationM": 775,
+          "headingDeg": 140,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "skei_sl",
+      "name": "Skeikampen — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 138,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 138,
+          "endS": 277,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 277,
+          "endS": 415,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "skei_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 262,
+          "lengthM": 30,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 249,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 249,
+          "endS": 415,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 920,
+          "headingDeg": 49,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 88,
+          "elevationM": 887,
+          "headingDeg": 42,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 155,
+          "elevationM": 860,
+          "headingDeg": 54,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 255,
+          "elevationM": 830,
+          "headingDeg": 45,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 324,
+          "elevationM": 808,
+          "headingDeg": 51,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 415,
+          "elevationM": 775,
+          "headingDeg": 58,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "id": "sierra_nevada",
+  "name": "Sierra Nevada",
+  "country": "ESP",
+  "region": "Andalusia",
+  "macroRegion": "SOUTHERN_EUROPE",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 2150,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": true,
+  "wscYears": [
+    1996
+  ],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.48,
+    "flatLightRisk": 0.18
+  },
+  "courses": [
+    {
+      "id": "granados_dh",
+      "name": "Granados — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 531,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 664,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 664,
+          "endS": 1329,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1329,
+          "endS": 1993,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 1993,
+          "endS": 2657,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "granados_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 813,
+          "lengthM": 41,
+          "heightM": 1.28
+        },
+        {
+          "id": "granados_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1130,
+          "lengthM": 30,
+          "heightM": 0.5
+        },
+        {
+          "id": "granados_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1485,
+          "lengthM": 35,
+          "heightM": 0.92
+        },
+        {
+          "id": "granados_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1683,
+          "lengthM": 31,
+          "heightM": 0.69
+        },
+        {
+          "id": "granados_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1918,
+          "lengthM": 34,
+          "heightM": 0.82
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 957,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 957,
+          "endS": 1913,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1913,
+          "endS": 2657,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2820,
+          "headingDeg": 221,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 179,
+          "elevationM": 2766,
+          "headingDeg": 239,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 436,
+          "elevationM": 2696,
+          "headingDeg": 226,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 628,
+          "elevationM": 2652,
+          "headingDeg": 237,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 836,
+          "elevationM": 2606,
+          "headingDeg": 252,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 1005,
+          "elevationM": 2569,
+          "headingDeg": 245,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 1220,
+          "elevationM": 2523,
+          "headingDeg": 232,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 1430,
+          "elevationM": 2475,
+          "headingDeg": 244,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 1631,
+          "elevationM": 2430,
+          "headingDeg": 235,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 1839,
+          "elevationM": 2370,
+          "headingDeg": 225,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 2064,
+          "elevationM": 2300,
+          "headingDeg": 220,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 2222,
+          "elevationM": 2251,
+          "headingDeg": 204,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 2436,
+          "elevationM": 2199,
+          "headingDeg": 220,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 2657,
+          "elevationM": 2150,
+          "headingDeg": 211,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "granados_sg",
+      "name": "Granados — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 350,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 487,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 487,
+          "endS": 973,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 973,
+          "endS": 1460,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1460,
+          "endS": 1946,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "granados_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 651,
+          "lengthM": 42,
+          "heightM": 1.08
+        },
+        {
+          "id": "granados_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 881,
+          "lengthM": 36,
+          "heightM": 0.52
+        },
+        {
+          "id": "granados_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1092,
+          "lengthM": 42,
+          "heightM": 0.5
+        },
+        {
+          "id": "granados_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1386,
+          "lengthM": 36,
+          "heightM": 0.94
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 978,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 978,
+          "endS": 1946,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2630,
+          "headingDeg": 139,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 232,
+          "elevationM": 2557,
+          "headingDeg": 157,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 446,
+          "elevationM": 2496,
+          "headingDeg": 135,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 658,
+          "elevationM": 2433,
+          "headingDeg": 159,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 859,
+          "elevationM": 2389,
+          "headingDeg": 137,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1067,
+          "elevationM": 2347,
+          "headingDeg": 167,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 1302,
+          "elevationM": 2282,
+          "headingDeg": 190,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1489,
+          "elevationM": 2230,
+          "headingDeg": 182,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -6
+        },
+        {
+          "s": 1754,
+          "elevationM": 2183,
+          "headingDeg": 177,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 8
+        },
+        {
+          "s": 1946,
+          "elevationM": 2150,
+          "headingDeg": 164,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "universiada_gs",
+      "name": "Universiada — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 173,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 383,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 383,
+          "endS": 767,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 767,
+          "endS": 1150,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "universiada_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 262,
+          "lengthM": 34,
+          "heightM": 0.69
+        },
+        {
+          "id": "universiada_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 464,
+          "lengthM": 33,
+          "heightM": 0.73
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 565,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 565,
+          "endS": 1150,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2505,
+          "headingDeg": 241,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 180,
+          "elevationM": 2451,
+          "headingDeg": 229,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 332,
+          "elevationM": 2409,
+          "headingDeg": 245,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 500,
+          "elevationM": 2346,
+          "headingDeg": 253,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 650,
+          "elevationM": 2289,
+          "headingDeg": 239,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 809,
+          "elevationM": 2227,
+          "headingDeg": 246,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -5
+        },
+        {
+          "s": 1002,
+          "elevationM": 2180,
+          "headingDeg": 232,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 1150,
+          "elevationM": 2150,
+          "headingDeg": 241,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "universiada_sl",
+      "name": "Universiada — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 174,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 174,
+          "endS": 347,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 347,
+          "endS": 521,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "universiada_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 317,
+          "lengthM": 38,
+          "heightM": 0.52
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 287,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 287,
+          "endS": 521,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2335,
+          "headingDeg": 193,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 99,
+          "elevationM": 2291,
+          "headingDeg": 204,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 218,
+          "elevationM": 2255,
+          "headingDeg": 193,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 315,
+          "elevationM": 2229,
+          "headingDeg": 198,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 431,
+          "elevationM": 2180,
+          "headingDeg": 188,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 521,
+          "elevationM": 2150,
+          "headingDeg": 195,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

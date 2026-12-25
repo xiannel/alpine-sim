@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "id": "sarntal",
+  "name": "Sarntal / Reinswald",
+  "country": "ITA",
+  "region": "South Tyrol",
+  "macroRegion": "ALPS",
+  "tier": "COC",
+  "circuit": "EC",
+  "baseAltitudeM": 1570,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.25
+  },
+  "courses": [
+    {
+      "id": "schoeneben_dh",
+      "name": "Schöneben — EC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 597,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 597,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 597,
+          "endS": 1194,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1194,
+          "endS": 1791,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1791,
+          "endS": 2388,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2388,
+          "endS": 2985,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "schoeneben_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 803,
+          "lengthM": 43,
+          "heightM": 1
+        },
+        {
+          "id": "schoeneben_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1253,
+          "lengthM": 35,
+          "heightM": 0.69
+        },
+        {
+          "id": "schoeneben_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1602,
+          "lengthM": 46,
+          "heightM": 0.8
+        },
+        {
+          "id": "schoeneben_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1875,
+          "lengthM": 32,
+          "heightM": 0.61
+        },
+        {
+          "id": "schoeneben_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2327,
+          "lengthM": 42,
+          "heightM": 1.14
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1075,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1075,
+          "endS": 2149,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2149,
+          "endS": 2985,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2310,
+          "headingDeg": 171,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 229,
+          "elevationM": 2235,
+          "headingDeg": 193,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 473,
+          "elevationM": 2165,
+          "headingDeg": 211,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -7
+        },
+        {
+          "s": 678,
+          "elevationM": 2108,
+          "headingDeg": 205,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 927,
+          "elevationM": 2043,
+          "headingDeg": 180,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -7
+        },
+        {
+          "s": 1135,
+          "elevationM": 1989,
+          "headingDeg": 176,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 1375,
+          "elevationM": 1921,
+          "headingDeg": 201,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 1616,
+          "elevationM": 1879,
+          "headingDeg": 217,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -6
+        },
+        {
+          "s": 1839,
+          "elevationM": 1844,
+          "headingDeg": 227,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 2076,
+          "elevationM": 1785,
+          "headingDeg": 232,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -4
+        },
+        {
+          "s": 2307,
+          "elevationM": 1722,
+          "headingDeg": 247,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 2503,
+          "elevationM": 1669,
+          "headingDeg": 221,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 2756,
+          "elevationM": 1617,
+          "headingDeg": 239,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 2985,
+          "elevationM": 1570,
+          "headingDeg": 214,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "schoeneben_sg",
+      "name": "Schöneben — EC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 381,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 529,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 529,
+          "endS": 1058,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1058,
+          "endS": 1586,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1586,
+          "endS": 2115,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "schoeneben_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 547,
+          "lengthM": 31,
+          "heightM": 0.53
+        },
+        {
+          "id": "schoeneben_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 843,
+          "lengthM": 36,
+          "heightM": 1.04
+        },
+        {
+          "id": "schoeneben_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1166,
+          "lengthM": 38,
+          "heightM": 0.65
+        },
+        {
+          "id": "schoeneben_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1538,
+          "lengthM": 37,
+          "heightM": 1.23
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1134,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1134,
+          "endS": 2115,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2090,
+          "headingDeg": 349,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 233,
+          "elevationM": 2025,
+          "headingDeg": 358,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 7
+        },
+        {
+          "s": 439,
+          "elevationM": 1968,
+          "headingDeg": 20,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -7
+        },
+        {
+          "s": 708,
+          "elevationM": 1892,
+          "headingDeg": 4,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 972,
+          "elevationM": 1840,
+          "headingDeg": 359,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -4
+        },
+        {
+          "s": 1146,
+          "elevationM": 1800,
+          "headingDeg": 333,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 1389,
+          "elevationM": 1727,
+          "headingDeg": 328,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1627,
+          "elevationM": 1658,
+          "headingDeg": 356,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": -2
+        },
+        {
+          "s": 1851,
+          "elevationM": 1619,
+          "headingDeg": 24,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -8
+        },
+        {
+          "s": 2115,
+          "elevationM": 1570,
+          "headingDeg": 356,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

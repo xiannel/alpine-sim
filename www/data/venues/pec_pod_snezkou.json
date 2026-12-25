@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "pec_pod_snezkou",
+  "name": "Pec pod Sněžkou",
+  "country": "CZE",
+  "region": "Královéhradecký",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 815,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -4,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "javor_gs",
+      "name": "Javor — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 156,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 346,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 346,
+          "endS": 692,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 692,
+          "endS": 1038,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "javor_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 322,
+          "lengthM": 34,
+          "heightM": 0.6
+        },
+        {
+          "id": "javor_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 798,
+          "lengthM": 31,
+          "heightM": 0.6
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 468,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 468,
+          "endS": 1038,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1125,
+          "headingDeg": 145,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 152,
+          "elevationM": 1070,
+          "headingDeg": 160,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 285,
+          "elevationM": 1030,
+          "headingDeg": 175,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 428,
+          "elevationM": 994,
+          "headingDeg": 185,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 607,
+          "elevationM": 956,
+          "headingDeg": 190,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 743,
+          "elevationM": 910,
+          "headingDeg": 176,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 901,
+          "elevationM": 854,
+          "headingDeg": 189,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 1038,
+          "elevationM": 815,
+          "headingDeg": 206,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "javor_sl",
+      "name": "Javor — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 172,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 172,
+          "endS": 343,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 343,
+          "endS": 515,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "javor_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 249,
+          "lengthM": 38,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 249,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 249,
+          "endS": 515,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 990,
+          "headingDeg": 152,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 110,
+          "elevationM": 949,
+          "headingDeg": 161,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 198,
+          "elevationM": 918,
+          "headingDeg": 150,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 314,
+          "elevationM": 891,
+          "headingDeg": 155,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 400,
+          "elevationM": 861,
+          "headingDeg": 143,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 515,
+          "elevationM": 815,
+          "headingDeg": 149,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

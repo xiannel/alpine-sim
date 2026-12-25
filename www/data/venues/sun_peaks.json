@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "id": "sun_peaks",
+  "name": "Sun Peaks",
+  "country": "CAN",
+  "region": "British Columbia",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "COC",
+  "circuit": "NAC",
+  "baseAltitudeM": 1255,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -7,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.28,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "osv_sg",
+      "name": "OSV — Nor-Am Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 368,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 511,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 511,
+          "endS": 1023,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1023,
+          "endS": 1534,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1534,
+          "endS": 2045,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "osv_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 576,
+          "lengthM": 44,
+          "heightM": 0.85
+        },
+        {
+          "id": "osv_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 885,
+          "lengthM": 32,
+          "heightM": 0.62
+        },
+        {
+          "id": "osv_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1357,
+          "lengthM": 40,
+          "heightM": 0.86
+        },
+        {
+          "id": "osv_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1634,
+          "lengthM": 35,
+          "heightM": 0.49
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1187,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1187,
+          "endS": 2045,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1765,
+          "headingDeg": 223,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 237,
+          "elevationM": 1696,
+          "headingDeg": 211,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 9
+        },
+        {
+          "s": 482,
+          "elevationM": 1618,
+          "headingDeg": 225,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 690,
+          "elevationM": 1565,
+          "headingDeg": 209,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 8
+        },
+        {
+          "s": 937,
+          "elevationM": 1510,
+          "headingDeg": 239,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 5
+        },
+        {
+          "s": 1114,
+          "elevationM": 1473,
+          "headingDeg": 257,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -9
+        },
+        {
+          "s": 1336,
+          "elevationM": 1415,
+          "headingDeg": 245,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 1607,
+          "elevationM": 1339,
+          "headingDeg": 255,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 1828,
+          "elevationM": 1296,
+          "headingDeg": 243,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": 7
+        },
+        {
+          "s": 2045,
+          "elevationM": 1255,
+          "headingDeg": 215,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "osv_gs",
+      "name": "OSV — Nor-Am Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 180,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 400,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 400,
+          "endS": 801,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 801,
+          "endS": 1201,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "osv_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 305,
+          "lengthM": 39,
+          "heightM": 0.7
+        },
+        {
+          "id": "osv_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 815,
+          "lengthM": 32,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 517,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 517,
+          "endS": 1201,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1615,
+          "headingDeg": 15,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 187,
+          "elevationM": 1555,
+          "headingDeg": 9,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 364,
+          "elevationM": 1491,
+          "headingDeg": 2,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 4
+        },
+        {
+          "s": 491,
+          "elevationM": 1458,
+          "headingDeg": 351,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 665,
+          "elevationM": 1423,
+          "headingDeg": 2,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 860,
+          "elevationM": 1366,
+          "headingDeg": 12,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 1015,
+          "elevationM": 1314,
+          "headingDeg": 24,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 1201,
+          "elevationM": 1255,
+          "headingDeg": 34,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "osv_sl",
+      "name": "OSV — Nor-Am Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 182,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 182,
+          "endS": 363,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 363,
+          "endS": 545,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "osv_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 225,
+          "lengthM": 36,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 279,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 279,
+          "endS": 545,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1440,
+          "headingDeg": 166,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 114,
+          "elevationM": 1399,
+          "headingDeg": 180,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 2
+        },
+        {
+          "s": 231,
+          "elevationM": 1363,
+          "headingDeg": 176,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 329,
+          "elevationM": 1339,
+          "headingDeg": 188,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 428,
+          "elevationM": 1302,
+          "headingDeg": 200,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 545,
+          "elevationM": 1255,
+          "headingDeg": 190,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "mt_hotham",
+  "name": "Mt Hotham",
+  "country": "AUS",
+  "region": "Victoria",
+  "macroRegion": "OCEANIA",
+  "tier": "COC",
+  "circuit": "ANC",
+  "baseAltitudeM": 1450,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.5,
+    "flatLightRisk": 0.4
+  },
+  "courses": [
+    {
+      "id": "heavenly_valley_gs",
+      "name": "Heavenly Valley — ANC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 167,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 371,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 371,
+          "endS": 743,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 743,
+          "endS": 1114,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "heavenly_valley_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 288,
+          "lengthM": 42,
+          "heightM": 0.48
+        },
+        {
+          "id": "heavenly_valley_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 833,
+          "lengthM": 29,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 615,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 615,
+          "endS": 1114,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1795,
+          "headingDeg": 293,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 147,
+          "elevationM": 1758,
+          "headingDeg": 280,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 303,
+          "elevationM": 1714,
+          "headingDeg": 296,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 490,
+          "elevationM": 1645,
+          "headingDeg": 282,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 658,
+          "elevationM": 1585,
+          "headingDeg": 286,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 797,
+          "elevationM": 1528,
+          "headingDeg": 272,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 974,
+          "elevationM": 1484,
+          "headingDeg": 286,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 1114,
+          "elevationM": 1450,
+          "headingDeg": 274,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "heavenly_valley_sl",
+      "name": "The Drift — ANC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 174,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 174,
+          "endS": 349,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 349,
+          "endS": 523,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "heavenly_valley_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 293,
+          "lengthM": 34,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 229,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 229,
+          "endS": 523,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1630,
+          "headingDeg": 310,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 112,
+          "elevationM": 1586,
+          "headingDeg": 303,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 205,
+          "elevationM": 1559,
+          "headingDeg": 312,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 317,
+          "elevationM": 1528,
+          "headingDeg": 299,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 426,
+          "elevationM": 1485,
+          "headingDeg": 310,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 523,
+          "elevationM": 1450,
+          "headingDeg": 321,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

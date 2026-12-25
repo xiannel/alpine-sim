@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "saas_fee",
+  "name": "Saas-Fee",
+  "country": "SUI",
+  "region": "Valais",
+  "macroRegion": "ALPS",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 2580,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -9,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.44,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "allalin_sg",
+      "name": "Allalin Glacier — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 325,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Glacier Start Flats",
+          "startS": 0,
+          "endS": 602,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "sg2",
+          "name": "Sustained Glacier Wall",
+          "startS": 602,
+          "endS": 1204,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Arena Run-Out",
+          "startS": 1204,
+          "endS": 1806,
+          "character": "flowing_camber"
+        }
+      ],
+      "features": [
+        {
+          "id": "allalin_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 568,
+          "lengthM": 40,
+          "heightM": 1.24
+        },
+        {
+          "id": "allalin_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 847,
+          "lengthM": 29,
+          "heightM": 0.66
+        },
+        {
+          "id": "allalin_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1210,
+          "lengthM": 39,
+          "heightM": 1.02
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 769,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 769,
+          "endS": 1806,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3040,
+          "headingDeg": 179,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        },
+        {
+          "s": 192,
+          "elevationM": 3001,
+          "headingDeg": 196,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 378,
+          "elevationM": 2954,
+          "headingDeg": 189,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 4
+        },
+        {
+          "s": 622,
+          "elevationM": 2905,
+          "headingDeg": 177,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 805,
+          "elevationM": 2849,
+          "headingDeg": 192,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 1031,
+          "elevationM": 2783,
+          "headingDeg": 180,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 1182,
+          "elevationM": 2729,
+          "headingDeg": 163,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 1404,
+          "elevationM": 2658,
+          "headingDeg": 168,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 1586,
+          "elevationM": 2623,
+          "headingDeg": 176,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 1806,
+          "elevationM": 2580,
+          "headingDeg": 185,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "allalin_gs",
+      "name": "Allalin Glacier — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 177,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Glacier Start Flats",
+          "startS": 0,
+          "endS": 394,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "gs2",
+          "name": "Sustained Glacier Wall",
+          "startS": 394,
+          "endS": 787,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Arena Run-Out",
+          "startS": 787,
+          "endS": 1181,
+          "character": "flowing_camber"
+        }
+      ],
+      "features": [
+        {
+          "id": "allalin_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 287,
+          "lengthM": 28,
+          "heightM": 0.66
+        },
+        {
+          "id": "allalin_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 544,
+          "lengthM": 30,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 608,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 608,
+          "endS": 1181,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2930,
+          "headingDeg": 13,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 161,
+          "elevationM": 2886,
+          "headingDeg": 4,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 348,
+          "elevationM": 2835,
+          "headingDeg": 13,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 2
+        },
+        {
+          "s": 486,
+          "elevationM": 2786,
+          "headingDeg": 1,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 672,
+          "elevationM": 2719,
+          "headingDeg": 347,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": -4
+        },
+        {
+          "s": 836,
+          "elevationM": 2657,
+          "headingDeg": 340,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 1024,
+          "elevationM": 2613,
+          "headingDeg": 352,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": -1
+        },
+        {
+          "s": 1181,
+          "elevationM": 2580,
+          "headingDeg": 339,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "allalin_sl",
+      "name": "Allalin Glacier — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 178,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 178,
+          "endS": 357,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 357,
+          "endS": 535,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "allalin_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 378,
+          "lengthM": 29,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 286,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 286,
+          "endS": 535,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2765,
+          "headingDeg": 235,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 97,
+          "elevationM": 2723,
+          "headingDeg": 240,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 214,
+          "elevationM": 2688,
+          "headingDeg": 248,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 330,
+          "elevationM": 2657,
+          "headingDeg": 235,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 420,
+          "elevationM": 2624,
+          "headingDeg": 228,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 535,
+          "elevationM": 2580,
+          "headingDeg": 216,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

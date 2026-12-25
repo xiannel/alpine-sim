@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "falls_creek",
+  "name": "Falls Creek",
+  "country": "AUS",
+  "region": "Victoria",
+  "macroRegion": "OCEANIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1450,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -2,
+    "typicalSnowSurface": "granular_salted",
+    "windRisk": 0.44,
+    "flatLightRisk": 0.38
+  },
+  "courses": [
+    {
+      "id": "summit_gs",
+      "name": "Summit — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 152,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 339,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 339,
+          "endS": 677,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 677,
+          "endS": 1016,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "summit_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 390,
+          "lengthM": 28,
+          "heightM": 0.6
+        },
+        {
+          "id": "summit_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 724,
+          "lengthM": 30,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 547,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 547,
+          "endS": 1016,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1765,
+          "headingDeg": 24,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 161,
+          "elevationM": 1704,
+          "headingDeg": 11,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 289,
+          "elevationM": 1663,
+          "headingDeg": 354,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 437,
+          "elevationM": 1626,
+          "headingDeg": 347,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 563,
+          "elevationM": 1599,
+          "headingDeg": 356,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 709,
+          "elevationM": 1555,
+          "headingDeg": 345,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 890,
+          "elevationM": 1485,
+          "headingDeg": 1,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 1016,
+          "elevationM": 1450,
+          "headingDeg": 347,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "summit_sl",
+      "name": "Summit — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 165,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 165,
+          "endS": 330,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 330,
+          "endS": 495,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "summit_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 323,
+          "lengthM": 33,
+          "heightM": 0.71
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 276,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 276,
+          "endS": 495,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1625,
+          "headingDeg": 15,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 93,
+          "elevationM": 1589,
+          "headingDeg": 5,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 202,
+          "elevationM": 1554,
+          "headingDeg": 16,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 298,
+          "elevationM": 1527,
+          "headingDeg": 7,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 394,
+          "elevationM": 1493,
+          "headingDeg": 19,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 495,
+          "elevationM": 1450,
+          "headingDeg": 33,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

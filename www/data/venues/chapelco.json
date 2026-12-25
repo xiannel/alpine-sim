@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "chapelco",
+  "name": "Cerro Chapelco",
+  "country": "ARG",
+  "region": "Neuquén",
+  "macroRegion": "SOUTH_AMERICA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1260,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.36,
+    "flatLightRisk": 0.32
+  },
+  "courses": [
+    {
+      "id": "italiana_gs",
+      "name": "La Italiana — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 163,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 362,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 362,
+          "endS": 725,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 725,
+          "endS": 1087,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "italiana_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 257,
+          "lengthM": 38,
+          "heightM": 0.57
+        },
+        {
+          "id": "italiana_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 638,
+          "lengthM": 37,
+          "heightM": 0.54
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 500,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 500,
+          "endS": 1087,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1595,
+          "headingDeg": 305,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 144,
+          "elevationM": 1547,
+          "headingDeg": 321,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 332,
+          "elevationM": 1481,
+          "headingDeg": 336,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 476,
+          "elevationM": 1449,
+          "headingDeg": 330,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 604,
+          "elevationM": 1419,
+          "headingDeg": 315,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 797,
+          "elevationM": 1360,
+          "headingDeg": 324,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 936,
+          "elevationM": 1308,
+          "headingDeg": 312,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 1087,
+          "elevationM": 1260,
+          "headingDeg": 299,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "italiana_sl",
+      "name": "La Italiana — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 170,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 170,
+          "endS": 340,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 340,
+          "endS": 510,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "italiana_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 165,
+          "lengthM": 28,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 285,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 285,
+          "endS": 510,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1440,
+          "headingDeg": 71,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 105,
+          "elevationM": 1396,
+          "headingDeg": 78,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 205,
+          "elevationM": 1362,
+          "headingDeg": 89,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 315,
+          "elevationM": 1334,
+          "headingDeg": 80,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 421,
+          "elevationM": 1292,
+          "headingDeg": 73,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 510,
+          "elevationM": 1260,
+          "headingDeg": 81,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

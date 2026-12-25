@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "popova_sapka",
+  "name": "Popova Šapka",
+  "country": "MKD",
+  "region": "Šar Mountains",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1710,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.44,
+    "flatLightRisk": 0.34
+  },
+  "courses": [
+    {
+      "id": "ceripasina_gs",
+      "name": "Ceripašina — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 161,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 357,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 357,
+          "endS": 715,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 715,
+          "endS": 1072,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ceripasina_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 541,
+          "lengthM": 35,
+          "heightM": 0.63
+        },
+        {
+          "id": "ceripasina_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 812,
+          "lengthM": 30,
+          "heightM": 0.69
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 503,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 503,
+          "endS": 1072,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2040,
+          "headingDeg": 36,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 147,
+          "elevationM": 1992,
+          "headingDeg": 23,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 322,
+          "elevationM": 1924,
+          "headingDeg": 29,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 457,
+          "elevationM": 1891,
+          "headingDeg": 22,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 606,
+          "elevationM": 1859,
+          "headingDeg": 8,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": -2
+        },
+        {
+          "s": 779,
+          "elevationM": 1808,
+          "headingDeg": 19,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 929,
+          "elevationM": 1753,
+          "headingDeg": 35,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 1072,
+          "elevationM": 1710,
+          "headingDeg": 51,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "ceripasina_sl",
+      "name": "Ceripašina — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 174,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 174,
+          "endS": 349,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 349,
+          "endS": 523,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ceripasina_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 259,
+          "lengthM": 42,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 229,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 229,
+          "endS": 523,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1890,
+          "headingDeg": 288,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 110,
+          "elevationM": 1844,
+          "headingDeg": 277,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 199,
+          "elevationM": 1817,
+          "headingDeg": 270,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 323,
+          "elevationM": 1784,
+          "headingDeg": 256,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 413,
+          "elevationM": 1747,
+          "headingDeg": 265,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 523,
+          "elevationM": 1710,
+          "headingDeg": 253,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

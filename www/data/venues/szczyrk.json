@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "szczyrk",
+  "name": "Szczyrk",
+  "country": "POL",
+  "region": "Silesia",
+  "macroRegion": "EASTERN_EUROPE",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 590,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.32,
+    "flatLightRisk": 0.36
+  },
+  "courses": [
+    {
+      "id": "skrzyczne_gs",
+      "name": "Skrzyczne FIS — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 169,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 376,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 376,
+          "endS": 752,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 752,
+          "endS": 1128,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "skrzyczne_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 610,
+          "lengthM": 33,
+          "heightM": 0.59
+        },
+        {
+          "id": "skrzyczne_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 920,
+          "lengthM": 37,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 648,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 648,
+          "endS": 1128,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 925,
+          "headingDeg": 78,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 179,
+          "elevationM": 883,
+          "headingDeg": 91,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 337,
+          "elevationM": 846,
+          "headingDeg": 75,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 464,
+          "elevationM": 801,
+          "headingDeg": 66,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 5
+        },
+        {
+          "s": 629,
+          "elevationM": 741,
+          "headingDeg": 80,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 785,
+          "elevationM": 684,
+          "headingDeg": 68,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 948,
+          "elevationM": 626,
+          "headingDeg": 77,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 1128,
+          "elevationM": 590,
+          "headingDeg": 69,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "skrzyczne_sl",
+      "name": "Skrzyczne FIS — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 175,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 175,
+          "endS": 351,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 351,
+          "endS": 526,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "skrzyczne_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 163,
+          "lengthM": 30,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 289,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 289,
+          "endS": 526,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 770,
+          "headingDeg": 357,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 114,
+          "elevationM": 720,
+          "headingDeg": 6,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 225,
+          "elevationM": 688,
+          "headingDeg": 1,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 329,
+          "elevationM": 660,
+          "headingDeg": 12,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 406,
+          "elevationM": 631,
+          "headingDeg": 22,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 526,
+          "elevationM": 590,
+          "headingDeg": 8,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

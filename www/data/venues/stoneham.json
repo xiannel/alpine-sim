@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "stoneham",
+  "name": "Stoneham",
+  "country": "CAN",
+  "region": "Quebec",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 250,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -11,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.3
+  },
+  "courses": [
+    {
+      "id": "grand_boulevard_gs",
+      "name": "La 6 — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "reserveStartS": 158,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 352,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 352,
+          "endS": 703,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 703,
+          "endS": 1055,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "grand_boulevard_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 438,
+          "lengthM": 37,
+          "heightM": 0.57
+        },
+        {
+          "id": "grand_boulevard_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 706,
+          "lengthM": 41,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 458,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 458,
+          "endS": 1055,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 570,
+          "headingDeg": 40,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 150,
+          "elevationM": 518,
+          "headingDeg": 48,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 284,
+          "elevationM": 476,
+          "headingDeg": 41,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 457,
+          "elevationM": 434,
+          "headingDeg": 49,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 598,
+          "elevationM": 403,
+          "headingDeg": 56,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 742,
+          "elevationM": 358,
+          "headingDeg": 44,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 903,
+          "elevationM": 298,
+          "headingDeg": 35,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 1055,
+          "elevationM": 250,
+          "headingDeg": 47,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "grand_boulevard_sl",
+      "name": "La 6 — FIS Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 177,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 177,
+          "endS": 355,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 355,
+          "endS": 532,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "grand_boulevard_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 158,
+          "lengthM": 30,
+          "heightM": 0.55
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 302,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 302,
+          "endS": 532,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 430,
+          "headingDeg": 92,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 114,
+          "elevationM": 388,
+          "headingDeg": 82,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 227,
+          "elevationM": 356,
+          "headingDeg": 90,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 310,
+          "elevationM": 333,
+          "headingDeg": 95,
+          "widthLeftM": 28,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 427,
+          "elevationM": 289,
+          "headingDeg": 87,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 532,
+          "elevationM": 250,
+          "headingDeg": 99,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

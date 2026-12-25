@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "semmering_hirschenkogel",
+  "name": "Semmering — Hirschenkogel",
+  "country": "AUT",
+  "region": "Lower Austria",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 995,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -3,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.35,
+    "flatLightRisk": 0.25
+  },
+  "courses": [
+    {
+      "id": "panorama_gs",
+      "name": "Panorama — Women's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "reserveStartS": 174,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Hirschenkogel Start Pitch",
+          "startS": 0,
+          "endS": 386,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Panorama Mid Traverse",
+          "startS": 386,
+          "endS": 772,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Zielhang Stadium",
+          "startS": 772,
+          "endS": 1158,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "panorama_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 341,
+          "lengthM": 39,
+          "heightM": 0.49
+        },
+        {
+          "id": "panorama_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 651,
+          "lengthM": 33,
+          "heightM": 0.61
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 524,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 524,
+          "endS": 1158,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1345,
+          "headingDeg": 68,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 169,
+          "elevationM": 1288,
+          "headingDeg": 79,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 339,
+          "elevationM": 1237,
+          "headingDeg": 91,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 505,
+          "elevationM": 1197,
+          "headingDeg": 104,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 657,
+          "elevationM": 1164,
+          "headingDeg": 110,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 829,
+          "elevationM": 1111,
+          "headingDeg": 93,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -5
+        },
+        {
+          "s": 1016,
+          "elevationM": 1040,
+          "headingDeg": 79,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 1158,
+          "elevationM": 995,
+          "headingDeg": 61,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "panorama_sl",
+      "name": "Panorama — Women's Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Upper Wall",
+          "startS": 0,
+          "endS": 186,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Rhythm Rollers",
+          "startS": 186,
+          "endS": 372,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Semmering Arena Finish",
+          "startS": 372,
+          "endS": 558,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "panorama_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 200,
+          "lengthM": 35,
+          "heightM": 0.71
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 328,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 328,
+          "endS": 558,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1190,
+          "headingDeg": 300,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 125,
+          "elevationM": 1141,
+          "headingDeg": 292,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 233,
+          "elevationM": 1113,
+          "headingDeg": 302,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 327,
+          "elevationM": 1091,
+          "headingDeg": 298,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 2
+        },
+        {
+          "s": 442,
+          "elevationM": 1047,
+          "headingDeg": 307,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 558,
+          "elevationM": 995,
+          "headingDeg": 317,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

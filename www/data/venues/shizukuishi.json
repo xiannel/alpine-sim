@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "id": "shizukuishi",
+  "name": "Shizukuishi",
+  "country": "JPN",
+  "region": "Iwate",
+  "macroRegion": "ASIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 520,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": true,
+  "wscYears": [
+    1993
+  ],
+  "climate": {
+    "typicalAirTempC": -5,
+    "typicalSnowSurface": "packed_powder",
+    "windRisk": 0.4,
+    "flatLightRisk": 0.42
+  },
+  "courses": [
+    {
+      "id": "kotakakura_dh",
+      "name": "Kotakakura — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 560,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 560,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 560,
+          "endS": 1121,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1121,
+          "endS": 1681,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1681,
+          "endS": 2242,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2242,
+          "endS": 2802,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "kotakakura_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 773,
+          "lengthM": 46,
+          "heightM": 1.13
+        },
+        {
+          "id": "kotakakura_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1306,
+          "lengthM": 42,
+          "heightM": 0.59
+        },
+        {
+          "id": "kotakakura_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1510,
+          "lengthM": 39,
+          "heightM": 0.91
+        },
+        {
+          "id": "kotakakura_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1716,
+          "lengthM": 36,
+          "heightM": 0.53
+        },
+        {
+          "id": "kotakakura_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2157,
+          "lengthM": 40,
+          "heightM": 0.97
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1009,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1009,
+          "endS": 2017,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2017,
+          "endS": 2802,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1210,
+          "headingDeg": 339,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 225,
+          "elevationM": 1139,
+          "headingDeg": 319,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -8
+        },
+        {
+          "s": 429,
+          "elevationM": 1072,
+          "headingDeg": 292,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 642,
+          "elevationM": 1008,
+          "headingDeg": 303,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 886,
+          "elevationM": 951,
+          "headingDeg": 286,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -8
+        },
+        {
+          "s": 1076,
+          "elevationM": 904,
+          "headingDeg": 279,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 1263,
+          "elevationM": 849,
+          "headingDeg": 272,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 7
+        },
+        {
+          "s": 1487,
+          "elevationM": 811,
+          "headingDeg": 247,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": 5
+        },
+        {
+          "s": 1731,
+          "elevationM": 768,
+          "headingDeg": 268,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 1943,
+          "elevationM": 714,
+          "headingDeg": 259,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -8
+        },
+        {
+          "s": 2139,
+          "elevationM": 666,
+          "headingDeg": 275,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 2344,
+          "elevationM": 612,
+          "headingDeg": 266,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 8
+        },
+        {
+          "s": 2605,
+          "elevationM": 564,
+          "headingDeg": 291,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 2802,
+          "elevationM": 520,
+          "headingDeg": 311,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kotakakura_sg",
+      "name": "Kotakakura — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 338,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 470,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 470,
+          "endS": 940,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 940,
+          "endS": 1409,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1409,
+          "endS": 1879,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "kotakakura_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 540,
+          "lengthM": 40,
+          "heightM": 1.25
+        },
+        {
+          "id": "kotakakura_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 877,
+          "lengthM": 41,
+          "heightM": 0.45
+        },
+        {
+          "id": "kotakakura_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1150,
+          "lengthM": 33,
+          "heightM": 0.61
+        },
+        {
+          "id": "kotakakura_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1420,
+          "lengthM": 37,
+          "heightM": 0.95
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 824,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 824,
+          "endS": 1879,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 995,
+          "headingDeg": 354,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 222,
+          "elevationM": 927,
+          "headingDeg": 349,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 418,
+          "elevationM": 868,
+          "headingDeg": 332,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 8
+        },
+        {
+          "s": 648,
+          "elevationM": 799,
+          "headingDeg": 357,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": 6
+        },
+        {
+          "s": 825,
+          "elevationM": 754,
+          "headingDeg": 347,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 1068,
+          "elevationM": 702,
+          "headingDeg": 317,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1244,
+          "elevationM": 650,
+          "headingDeg": 303,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 1454,
+          "elevationM": 595,
+          "headingDeg": 319,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -7
+        },
+        {
+          "s": 1668,
+          "elevationM": 558,
+          "headingDeg": 290,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 1879,
+          "elevationM": 520,
+          "headingDeg": 285,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kotakakura_gs",
+      "name": "Kotakakura — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 172,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 383,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 383,
+          "endS": 766,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 766,
+          "endS": 1149,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "kotakakura_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 300,
+          "lengthM": 36,
+          "heightM": 0.67
+        },
+        {
+          "id": "kotakakura_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 498,
+          "lengthM": 36,
+          "heightM": 0.63
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 550,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 550,
+          "endS": 1149,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 865,
+          "headingDeg": 313,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 148,
+          "elevationM": 824,
+          "headingDeg": 325,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 313,
+          "elevationM": 774,
+          "headingDeg": 311,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 508,
+          "elevationM": 704,
+          "headingDeg": 325,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 638,
+          "elevationM": 651,
+          "headingDeg": 308,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 800,
+          "elevationM": 596,
+          "headingDeg": 314,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 994,
+          "elevationM": 553,
+          "headingDeg": 302,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 1149,
+          "elevationM": 520,
+          "headingDeg": 290,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

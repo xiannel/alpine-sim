@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "id": "altenmarkt_zauchensee",
+  "name": "Altenmarkt-Zauchensee",
+  "country": "AUT",
+  "region": "Salzburg",
+  "macroRegion": "ALPS",
+  "tier": "WC",
+  "circuit": "WC",
+  "baseAltitudeM": 1370,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -6,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.42,
+    "flatLightRisk": 0.35
+  },
+  "courses": [
+    {
+      "id": "kaelberloch_dh",
+      "name": "Kälberloch — Women's Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 634,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Gamskogel Start Ramp",
+          "startS": 0,
+          "endS": 793,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Jägersprung & Hot Air",
+          "startS": 793,
+          "endS": 1585,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Kälberloch S-Curve",
+          "startS": 1585,
+          "endS": 2378,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Schikane & Weltcuparena",
+          "startS": 2378,
+          "endS": 3170,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "jaegersprung",
+          "name": "Jägersprung",
+          "type": "jump",
+          "centerS": 697,
+          "lengthM": 38,
+          "heightM": 1.15
+        },
+        {
+          "id": "kaelberloch_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1181,
+          "lengthM": 31,
+          "heightM": 0.67
+        },
+        {
+          "id": "hot_air",
+          "name": "Hot Air Jump",
+          "type": "jump",
+          "centerS": 1395,
+          "lengthM": 40,
+          "heightM": 1.2
+        },
+        {
+          "id": "kaelberloch_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2310,
+          "lengthM": 34,
+          "heightM": 1.16
+        },
+        {
+          "id": "kaelberloch_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 2524,
+          "lengthM": 34,
+          "heightM": 0.7
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1141,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1141,
+          "endS": 2282,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2282,
+          "endS": 3170,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2176,
+          "headingDeg": 218,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 264,
+          "elevationM": 2100,
+          "headingDeg": 193,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 489,
+          "elevationM": 2035,
+          "headingDeg": 217,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 757,
+          "elevationM": 1953,
+          "headingDeg": 240,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 981,
+          "elevationM": 1891,
+          "headingDeg": 251,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 8
+        },
+        {
+          "s": 1195,
+          "elevationM": 1832,
+          "headingDeg": 233,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 1480,
+          "elevationM": 1756,
+          "headingDeg": 243,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": 3
+        },
+        {
+          "s": 1717,
+          "elevationM": 1717,
+          "headingDeg": 251,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 1970,
+          "elevationM": 1671,
+          "headingDeg": 231,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 8
+        },
+        {
+          "s": 2194,
+          "elevationM": 1603,
+          "headingDeg": 235,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 3
+        },
+        {
+          "s": 2417,
+          "elevationM": 1541,
+          "headingDeg": 259,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -1
+        },
+        {
+          "s": 2674,
+          "elevationM": 1471,
+          "headingDeg": 285,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 4
+        },
+        {
+          "s": 2911,
+          "elevationM": 1428,
+          "headingDeg": 260,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 3170,
+          "elevationM": 1370,
+          "headingDeg": 269,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kaelberloch_sg",
+      "name": "Kälberloch — Women's Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 404,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 562,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 562,
+          "endS": 1123,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1123,
+          "endS": 1685,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1685,
+          "endS": 2246,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "kaelberloch_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 689,
+          "lengthM": 40,
+          "heightM": 1.23
+        },
+        {
+          "id": "kaelberloch_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1012,
+          "lengthM": 41,
+          "heightM": 0.48
+        },
+        {
+          "id": "kaelberloch_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1350,
+          "lengthM": 29,
+          "heightM": 0.63
+        },
+        {
+          "id": "kaelberloch_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1628,
+          "lengthM": 43,
+          "heightM": 1
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 976,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 976,
+          "endS": 2246,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1930,
+          "headingDeg": 316,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 239,
+          "elevationM": 1858,
+          "headingDeg": 294,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 512,
+          "elevationM": 1776,
+          "headingDeg": 283,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 734,
+          "elevationM": 1713,
+          "headingDeg": 313,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 989,
+          "elevationM": 1659,
+          "headingDeg": 342,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 1267,
+          "elevationM": 1597,
+          "headingDeg": 332,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 1509,
+          "elevationM": 1524,
+          "headingDeg": 337,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 1762,
+          "elevationM": 1460,
+          "headingDeg": 350,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 1993,
+          "elevationM": 1420,
+          "headingDeg": 15,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 2246,
+          "elevationM": 1370,
+          "headingDeg": 2,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

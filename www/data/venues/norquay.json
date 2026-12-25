@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "norquay",
+  "name": "Mt. Norquay / Banff",
+  "country": "CAN",
+  "region": "Alberta",
+  "macroRegion": "NORTH_AMERICA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 1630,
+  "nightRace": false,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -10,
+    "typicalSnowSurface": "hard_packed",
+    "windRisk": 0.3,
+    "flatLightRisk": 0.28
+  },
+  "courses": [
+    {
+      "id": "mystic_gs",
+      "name": "Mystic — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 168,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 373,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 373,
+          "endS": 745,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 745,
+          "endS": 1118,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "mystic_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 283,
+          "lengthM": 41,
+          "heightM": 0.59
+        },
+        {
+          "id": "mystic_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 627,
+          "lengthM": 30,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 533,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 533,
+          "endS": 1118,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1965,
+          "headingDeg": 4,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 163,
+          "elevationM": 1926,
+          "headingDeg": 12,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 299,
+          "elevationM": 1888,
+          "headingDeg": 5,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -6
+        },
+        {
+          "s": 493,
+          "elevationM": 1815,
+          "headingDeg": 18,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 648,
+          "elevationM": 1765,
+          "headingDeg": 25,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 778,
+          "elevationM": 1724,
+          "headingDeg": 13,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 948,
+          "elevationM": 1668,
+          "headingDeg": 26,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 1118,
+          "elevationM": 1630,
+          "headingDeg": 34,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "mystic_sl",
+      "name": "Mystic — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 173,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 173,
+          "endS": 345,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 345,
+          "endS": 518,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "mystic_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 360,
+          "lengthM": 40,
+          "heightM": 0.62
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 244,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 244,
+          "endS": 518,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1810,
+          "headingDeg": 193,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 103,
+          "elevationM": 1768,
+          "headingDeg": 199,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 198,
+          "elevationM": 1739,
+          "headingDeg": 204,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 320,
+          "elevationM": 1706,
+          "headingDeg": 196,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 401,
+          "elevationM": 1679,
+          "headingDeg": 185,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 518,
+          "elevationM": 1630,
+          "headingDeg": 174,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}

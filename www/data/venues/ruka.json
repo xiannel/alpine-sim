@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "ruka",
+  "name": "Ruka",
+  "country": "FIN",
+  "region": "North Ostrobothnia",
+  "macroRegion": "SCANDINAVIA",
+  "tier": "FIS",
+  "circuit": "FIS",
+  "baseAltitudeM": 285,
+  "nightRace": true,
+  "isOlympicHost": false,
+  "olympicYears": [],
+  "isWscHost": false,
+  "wscYears": [],
+  "climate": {
+    "typicalAirTempC": -11,
+    "typicalSnowSurface": "injected_ice",
+    "windRisk": 0.34,
+    "flatLightRisk": 0.46
+  },
+  "courses": [
+    {
+      "id": "batteryrun_gs",
+      "name": "BatteryRun — FIS Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "reserveStartS": 151,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 335,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 335,
+          "endS": 669,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 669,
+          "endS": 1004,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "batteryrun_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 269,
+          "lengthM": 30,
+          "heightM": 0.77
+        },
+        {
+          "id": "batteryrun_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 560,
+          "lengthM": 39,
+          "heightM": 0.5
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 532,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 532,
+          "endS": 1004,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 585,
+          "headingDeg": 279,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 131,
+          "elevationM": 549,
+          "headingDeg": 265,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 280,
+          "elevationM": 507,
+          "headingDeg": 281,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 438,
+          "elevationM": 443,
+          "headingDeg": 267,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 589,
+          "elevationM": 390,
+          "headingDeg": 252,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 707,
+          "elevationM": 350,
+          "headingDeg": 236,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 878,
+          "elevationM": 313,
+          "headingDeg": 240,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 1004,
+          "elevationM": 285,
+          "headingDeg": 232,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "batteryrun_sl",
+      "name": "BatteryRun — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 174,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 174,
+          "endS": 348,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 348,
+          "endS": 522,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "batteryrun_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 251,
+          "lengthM": 39,
+          "heightM": 0.77
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 278,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 278,
+          "endS": 522,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 465,
+          "headingDeg": 34,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        },
+        {
+          "s": 109,
+          "elevationM": 422,
+          "headingDeg": 22,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": -2
+        },
+        {
+          "s": 207,
+          "elevationM": 394,
+          "headingDeg": 31,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 326,
+          "elevationM": 365,
+          "headingDeg": 27,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 419,
+          "elevationM": 329,
+          "headingDeg": 37,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": -4
+        },
+        {
+          "s": 522,
+          "elevationM": 285,
+          "headingDeg": 46,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    }
+  ]
+}
