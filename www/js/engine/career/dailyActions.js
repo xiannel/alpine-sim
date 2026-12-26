@@ -189,10 +189,55 @@ function ensureAthleteState(athlete) {
   if (!athlete.health.permanentScars) {
     athlete.health.permanentScars = { knees: 0, back: 0, upperBody: 0, head: 0 };
   }
+  if (!athlete.health.illness) {
+    athlete.health.illness = { active: null, daysRemaining: 0, severity: 0 };
+  }
+  if (typeof athlete.condition.supercompBonus !== 'number') {
+    athlete.condition.supercompBonus = 0;
+  }
+  if (typeof athlete.condition.momentumStreak !== 'number') {
+    athlete.condition.momentumStreak = 0;
+  }
+}
+
+function fastHash01(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  h ^= h >>> 13;
+  h = Math.imul(h, 0x5bd1e995);
+  return ((h ^ (h >>> 15)) >>> 0) / 4294967296;
 }
 
 export function isAthleteInjured(athlete) {
   return Boolean(athlete?.health?.injury?.active && (athlete.health.injury.recoveryDays || 0) > 0);
+}
+
+export function isAthleteIll(athlete) {
+  return Boolean(athlete?.health?.illness?.active && (athlete.health.illness.daysRemaining || 0) > 0);
+}
+
+/**
+ * Symmetrical Racing-Hurt rule (Player & AI):
+ * Minor non-head injuries (<= 10d recovery) may be masked for a race via painkillers,
+ * carrying race-day pace/DNF penalties and post-race aggravation risk.
+ * Head injuries (concussion protocol) are strictly blocked.
+ */
+export function canRaceHurt(athlete) {
+  if (!isAthleteInjured(athlete)) return false;
+  const inj = athlete.health.injury;
+  if (inj.bodyPart === 'head') return false;
+  return inj.severity === 'minor' && (inj.recoveryDays || 0) <= 10;
+}
+
+export function applyPainkillerRaceDecision(athlete, { eventId = null, date = null } = {}) {
+  ensureAthleteState(athlete);
+  if (!canRaceHurt(athlete)) return { applied: false };
+  athlete.condition.painkillerActive = true;
+  athlete.condition.painkillerMeta = { eventId, date };
+  return { applied: true, bodyPart: athlete.health.injury.bodyPart };
 }
 
 /**
@@ -236,16 +281,29 @@ export function getAvailableDailyActions(athlete, {
 /**
  * Applies natural end-of-day physiological tick (sleep recovery, injury countdown, jet lag decay).
  */
-export function applyDailyBaselineTick(athlete, { jetLagDays = 0 } = {}) {
+export function applyDailyBaselineTick(athlete, { jetLagDays = 0, dateIso = null, seed = 'career' } = {}) {
   ensureAthleteState(athlete);
   const c = athlete.condition;
+  const ill = athlete.health.illness;
+  const illBefore = Boolean(ill?.active && (ill.daysRemaining || 0) > 0);
 
-  const sleepRecovery = jetLagDays > 0 ? 4.5 : 8.5;
+  let sleepRecovery = jetLagDays > 0 ? 4.5 : 8.5;
+  if (illBefore) sleepRecovery *= 0.55;
   c.acuteFatigue = round2(clamp(c.acuteFatigue - sleepRecovery, 0, 100));
   c.chronicLoad = round2(clamp(c.chronicLoad * 0.985, 0, 100));
 
   if (jetLagDays > 0) {
     c.sharpness = round2(clamp(c.sharpness - 1.2, 0, 100));
+  }
+
+  // Supercompensation Taper Window (symmetrical Player & AI)
+  const prevSupercomp = c.supercompBonus || 0;
+  if (!illBefore && !isAthleteInjured(athlete) && c.chronicLoad >= 42 && c.chronicLoad <= 74 && c.acuteFatigue <= 22) {
+    c.supercompBonus = round2(clamp(prevSupercomp + 0.16, 0, 1.0));
+  } else if (c.acuteFatigue > 36 || c.chronicLoad < 36 || illBefore) {
+    c.supercompBonus = round2(clamp(prevSupercomp - 0.22, 0, 1.0));
+  } else {
+    c.supercompBonus = round2(clamp(prevSupercomp - 0.05, 0, 1.0));
   }
 
   let healedToday = false;
@@ -255,14 +313,65 @@ export function applyDailyBaselineTick(athlete, { jetLagDays = 0 } = {}) {
       athlete.health.injury.active = null;
       athlete.health.injury.bodyPart = null;
       athlete.health.injury.severity = null;
+      c.painkillerActive = false;
       healedToday = true;
+    }
+  }
+
+  // Winter Flu countdown / contraction (Nov–Mar, symmetrical Player & AI)
+  let fluContracted = false;
+  let fluRecovered = false;
+  if (illBefore) {
+    ill.daysRemaining = Math.max(0, ill.daysRemaining - 1);
+    c.form = round2(clamp((c.form ?? 50) - 0.6, 0, 100));
+    if (ill.daysRemaining === 0) {
+      ill.active = null;
+      ill.severity = 0;
+      fluRecovered = true;
+    }
+  } else if (dateIso) {
+    const month = Number(dateIso.slice(5, 7));
+    const isWinter = month >= 11 || month <= 3;
+    if (isWinter) {
+      const overloadBoost = Math.max(0, c.chronicLoad - 62) * 0.00025 + Math.max(0, c.acuteFatigue - 55) * 0.00022;
+      const travelBoost = jetLagDays > 0 ? 0.0030 : 0;
+      const fluProb = clamp(0.0018 + overloadBoost + travelBoost, 0.001, 0.018);
+      const r = fastHash01(`${seed}:flu:${dateIso}:${athlete.id}`);
+      if (r < fluProb) {
+        const r2 = fastHash01(`${seed}:flusev:${dateIso}:${athlete.id}`);
+        ill.active = 'winter_flu';
+        ill.daysRemaining = 2 + Math.floor(r2 * 4);
+        ill.severity = round2(0.45 + r2 * 0.50);
+        c.supercompBonus = 0;
+        fluContracted = true;
+      }
     }
   }
 
   return {
     healedToday,
+    fluContracted,
+    fluRecovered,
     remainingJetLagDays: Math.max(0, jetLagDays - 1),
   };
+}
+
+export function tickAiDailyCondition(athlete, { dateIso, seed = 'career', isPeaking = false } = {}) {
+  if (!athlete || athlete.isPlayer || athlete.health?.retired) return null;
+  ensureAthleteState(athlete);
+  const c = athlete.condition;
+
+  if (!isAthleteInjured(athlete) && !isAthleteIll(athlete)) {
+    if (isPeaking) {
+      c.sharpness = round2(clamp((c.sharpness ?? 60) + 0.3, 0, 100));
+    } else if (c.acuteFatigue < 34 && c.chronicLoad < 56) {
+      c.acuteFatigue = round2(clamp(c.acuteFatigue + 7.5, 0, 100));
+      c.chronicLoad = round2(clamp(c.chronicLoad + 1.45, 0, 100));
+      c.sharpness = round2(clamp((c.sharpness ?? 60) + 0.35, 0, 100));
+    }
+  }
+
+  return applyDailyBaselineTick(athlete, { jetLagDays: 0, dateIso, seed });
 }
 
 function trainExtrinsicStat(athlete, key, baseGain, ceilings) {
@@ -485,7 +594,7 @@ export function executeDailyAction(athlete, {
 
   let tickResult = { healedToday: false, remainingJetLagDays: Math.max(0, jetLagDays - 1) };
   if (applyBaselineTick) {
-    tickResult = applyDailyBaselineTick(athlete, { jetLagDays });
+    tickResult = applyDailyBaselineTick(athlete, { jetLagDays, dateIso: currentDate });
   }
 
   return {

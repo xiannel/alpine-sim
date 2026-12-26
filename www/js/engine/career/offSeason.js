@@ -294,6 +294,12 @@ function progressAthleteAnnualBiology(athlete, registry, rand) {
     athlete.condition.chronicLoad = round2(clamp((athlete.condition.chronicLoad || 25) * 0.5, 10, 45));
     athlete.condition.crashYips = round2(Math.max(0, (athlete.condition.crashYips || 0) - 18));
     athlete.condition.equipmentPrep = 0;
+    athlete.condition.supercompBonus = 0;
+    athlete.condition.painkillerActive = false;
+    athlete.condition.momentumStreak = round2((athlete.condition.momentumStreak || 0) * 0.35);
+  }
+  if (athlete.health?.illness) {
+    athlete.health.illness = { active: null, daysRemaining: 0, severity: 0 };
   }
 
   // 4. Synchronize AI competitive tier & Option B gear tier from live FIS/WCSL

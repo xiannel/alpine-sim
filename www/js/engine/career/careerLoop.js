@@ -23,6 +23,7 @@ import {
   publishWeeklyList,
   recordMissedInjuryDay,
   getPublishedFisPoints,
+  getPublishedWcslOverall,
   } from './fisRegistry.js';
 import {
   selectRaceStartField,
@@ -34,6 +35,10 @@ import {
   executeDailyAction,
   chooseAutoDailyAction,
   isAthleteInjured,
+  isAthleteIll,
+  canRaceHurt,
+  applyPainkillerRaceDecision,
+  tickAiDailyCondition,
   } from './dailyActions.js';
 import {
   buildRaceEquipmentForAthlete,
@@ -323,11 +328,121 @@ export function autoPlanPlayerSchedule(state, { maxEvents = 18 } = {}) {
 // Race Start-Field Selection, Background Sim & Interactive raceWeekend Handoff
 // ─────────────────────────────────────────────────────────────────────────────
 
+const CLASSIC_VENUE_SET = new Set(['kitzbuehel', 'wengen', 'bormio', 'schladming', 'adelboden', 'val_gardena', 'cortina', 'soelden', 'garmisch', 'kranjska_gora']);
+
+function fastLoopHash01(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  h ^= h >>> 13;
+  h = Math.imul(h, 0x5bd1e995);
+  return ((h ^ (h >>> 15)) >>> 0) / 4294967296;
+}
+
+function getDaysUntilNextMajor(state, gender, dateIso) {
+  const events = state.calendar?.events || [];
+  let minDays = 999;
+  for (let i = 0; i < events.length; i++) {
+    const e = events[i];
+    if (e.gender !== gender) continue;
+    if (e.category !== 'OWG' && e.category !== 'WSC') continue;
+    if (e.date < dateIso) continue;
+    const d = diffDaysIso(dateIso, e.date);
+    if (d >= 0 && d < minDays) minDays = d;
+  }
+  return minDays;
+}
+
+export function setPlayerPainkillerGamble(state, eventId, enabled = true) {
+  const player = getPlayerAthlete(state);
+  if (!Array.isArray(state.playerSchedule.painkillerEventIds)) {
+    state.playerSchedule.painkillerEventIds = [];
+  }
+  if (!enabled) {
+    state.playerSchedule.painkillerEventIds = state.playerSchedule.painkillerEventIds.filter((id) => id !== eventId);
+    return { allowed: true, enabled: false, eventId };
+  }
+  if (!canRaceHurt(player)) {
+    return {
+      allowed: false,
+      enabled: false,
+      eventId,
+      reason: 'Painkiller gambles are only permitted for minor non-head injuries (<= 10 days recovery).',
+    };
+  }
+  if (!state.playerSchedule.painkillerEventIds.includes(eventId)) {
+    state.playerSchedule.painkillerEventIds.push(eventId);
+  }
+  return { allowed: true, enabled: true, eventId, bodyPart: player.health.injury.bodyPart };
+}
+
+function shouldAiRaceHurt(athlete, event, state) {
+  if (!canRaceHurt(athlete)) return false;
+  const isMajor = event.category === 'OWG' || event.category === 'WSC' || Boolean(event.isFinals);
+  const isClassic = CLASSIC_VENUE_SET.has(String(event.venueId || '').toLowerCase());
+  const wcsl = getPublishedWcslOverall(state.fisRegistry, athlete.id);
+  const drive = athlete.intrinsic?.careerDna?.drive ?? 55;
+  if (isMajor) return drive >= 40;
+  if (isClassic && wcsl >= 150) return drive >= 62;
+  if (event.category === 'WC' && wcsl >= 450 && drive >= 72) return true;
+  return false;
+}
+
+function shouldAiSkipForLoadManagement(athlete, event, state, daysToMajor) {
+  if (athlete.id === state.playerId) return false;
+  const isMajor = event.category === 'OWG' || event.category === 'WSC' || Boolean(event.isFinals);
+  if (isMajor) return false;
+
+  const c = athlete.condition || {};
+  const fatigue = c.acuteFatigue ?? 10;
+  const load = c.chronicLoad ?? 30;
+  const isClassic = CLASSIC_VENUE_SET.has(String(event.venueId || '').toLowerCase());
+
+  if (isAthleteIll(athlete) && (athlete.health.illness.severity || 0) >= 0.72 && !isClassic) {
+    return true;
+  }
+  if (fatigue >= 68 || load >= 78) {
+    if (!isClassic) return true;
+  }
+  if (daysToMajor >= 1 && daysToMajor <= 10) {
+    const wcsl = getPublishedWcslOverall(state.fisRegistry, athlete.id);
+    if (wcsl >= 180 && (fatigue >= 32 || load >= 56)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function buildEventStartField(state, event, { includePlayer = false } = {}) {
   const genderAthletes = getActiveAthletes(state, event.gender);
-  const injuredIds = genderAthletes
-    .filter((a) => isAthleteInjured(a))
-    .map((a) => a.id);
+  const daysToMajor = getDaysUntilNextMajor(state, event.gender, event.date);
+  const painkillerIds = state.playerSchedule?.painkillerEventIds || [];
+  const excludedIds = [];
+
+  for (let i = 0; i < genderAthletes.length; i++) {
+    const a = genderAthletes[i];
+    if (isAthleteInjured(a)) {
+      if (a.id === state.playerId) {
+        if (includePlayer && canRaceHurt(a) && painkillerIds.includes(event.id)) {
+          applyPainkillerRaceDecision(a, { eventId: event.id, date: event.date });
+          continue;
+        }
+        excludedIds.push(a.id);
+        continue;
+      }
+      if (shouldAiRaceHurt(a, event, state)) {
+        applyPainkillerRaceDecision(a, { eventId: event.id, date: event.date });
+        continue;
+      }
+      excludedIds.push(a.id);
+      continue;
+    }
+    if (shouldAiSkipForLoadManagement(a, event, state, daysToMajor)) {
+      excludedIds.push(a.id);
+    }
+  }
 
   let olympicDelegations = null;
   if (event.category === 'OWG') {
@@ -353,12 +468,12 @@ function buildEventStartField(state, event, { includePlayer = false } = {}) {
     isFinals: Boolean(event.isFinals),
     olympicDelegations,
     includePlayerId: includePlayer ? state.playerId : null,
-    excludeAthleteIds: injuredIds,
+    excludeAthleteIds: excludedIds,
   });
 
   const field = extractFieldArray(sel);
-  // Guarantee player is present in the field when explicitly included & healthy
-  if (includePlayer && !injuredIds.includes(state.playerId)) {
+  // Guarantee player is present in the field when explicitly included & medically cleared
+  if (includePlayer && !excludedIds.includes(state.playerId)) {
     const player = getPlayerAthlete(state);
     if (player && !field.some((a) => a.id === player.id)) {
       field.push(player);
@@ -423,6 +538,87 @@ export function commitRaceOutcome(state, event, raceResult, { includesPlayer = f
     updateCurrentSeasonStats: true,
   });
 
+  // Symmetrical Post-Race Physiological, Venue Familiarity, Momentum Streak & Painkiller Resolution
+  const starterIds = new Set(standings.map((r) => r.athleteId).filter(Boolean));
+  const starterMap = new Map();
+  for (let i = 0; i < state.athletes.length; i++) {
+    const a = state.athletes[i];
+    if (starterIds.has(a.id)) starterMap.set(a.id, a);
+  }
+  const venueKey = event.venueId ? String(event.venueId).toLowerCase() : null;
+  const isSpeed = event.discipline === 'DH' || event.discipline === 'SG';
+  const fieldFinishers = standings.filter((r) => r.status === 'FINISHED').length || 30;
+
+  for (let i = 0; i < standings.length; i++) {
+    const row = standings[i];
+    if (!row?.athleteId || row.status === 'DNS') continue;
+    const ath = starterMap.get(row.athleteId);
+    if (!ath) continue;
+
+    if (ath.condition) {
+      ath.condition.acuteFatigue = round2(clamp((ath.condition.acuteFatigue || 15) + (isSpeed ? 16 : 18), 0, 100));
+      ath.condition.chronicLoad = round2(clamp((ath.condition.chronicLoad || 30) + (isSpeed ? 4.2 : 4.5), 0, 100));
+      ath.condition.equipmentPrep = 0;
+      const prevStreak = clamp(ath.condition.momentumStreak ?? 0, -5, 5);
+
+      if (row.status === 'DNF' || row.status === 'DSQ') {
+        ath.condition.crashYips = round2(clamp((ath.condition.crashYips || 0) + 12, 0, 100));
+        ath.condition.morale = round2(clamp((ath.condition.morale || 55) - 6, 0, 100));
+        ath.condition.momentumStreak = round2(clamp(Math.min(-0.8, prevStreak - 1.4), -5, 5));
+      } else if (row.status === 'DNQ') {
+        ath.condition.morale = round2(clamp((ath.condition.morale || 55) - 2.5, 0, 100));
+        ath.condition.momentumStreak = round2(clamp(prevStreak - 0.7, -5, 5));
+      } else if (row.rank != null && row.rank <= 3) {
+        ath.condition.morale = round2(clamp((ath.condition.morale || 55) + 10, 0, 100));
+        ath.condition.form = round2(clamp((ath.condition.form || 50) + 4, 0, 100));
+        ath.condition.momentumStreak = round2(clamp(Math.max(1.0, prevStreak + (row.rank === 1 ? 1.8 : 1.3)), -5, 5));
+      } else if (row.rank != null && row.rank <= 15) {
+        ath.condition.morale = round2(clamp((ath.condition.morale || 55) + 3, 0, 100));
+        ath.condition.momentumStreak = round2(clamp(prevStreak + (row.rank <= 10 ? 0.8 : 0.4), -5, 5));
+      } else if (row.rank != null && row.rank > Math.max(25, Math.round(fieldFinishers * 0.72))) {
+        ath.condition.momentumStreak = round2(clamp(prevStreak - 0.5, -5, 5));
+      } else {
+        ath.condition.momentumStreak = round2(prevStreak * 0.85);
+      }
+
+      if (ath.condition.painkillerActive) {
+        ath.condition.painkillerActive = false;
+        const inj = ath.health?.injury;
+        if (inj?.active) {
+          const bp = inj.bodyPart || 'knees';
+          if (ath.health?.wear && typeof ath.health.wear[bp] === 'number') {
+            ath.health.wear[bp] = round2(clamp(ath.health.wear[bp] - 3.2, 25, 100));
+          }
+          inj.recoveryDays = (inj.recoveryDays || 0) + 3;
+          const aggRoll = fastLoopHash01(`${state.seed}:pk_agg:${event.id}:${ath.id}`);
+          if (aggRoll < 0.28) {
+            inj.severity = 'moderate';
+            inj.recoveryDays += 16;
+            if (ath.isPlayer || getPublishedWcslOverall(state.fisRegistry, ath.id) >= 350) {
+              addNewsItem(state, {
+                date: event.date,
+                type: 'INJURY_AGGRAVATED',
+                headline: `${ath.name} aggravated their ${bp} injury racing through pain at ${event.venueName} (out ${inj.recoveryDays}d).`,
+              });
+            }
+          }
+        }
+      }
+    }
+
+    if (ath.health?.wear) {
+      ath.health.wear.knees = round2(clamp((ath.health.wear.knees ?? 90) - 0.35, 25, 100));
+      ath.health.wear.back = round2(clamp((ath.health.wear.back ?? 90) - 0.22, 25, 100));
+    }
+
+    if (venueKey) {
+      if (!ath.venueFamiliarity) ath.venueFamiliarity = {};
+      const prevExp = ath.venueFamiliarity[venueKey] || 0;
+      const gain = row.status === 'FINISHED' ? 1.0 : 0.4;
+      ath.venueFamiliarity[venueKey] = round2(clamp(prevExp + gain, 0, 10));
+    }
+  }
+
   if (!state.completedEventIds.includes(event.id)) {
     state.completedEventIds.push(event.id);
   }
@@ -431,6 +627,9 @@ export function commitRaceOutcome(state, event, raceResult, { includesPlayer = f
   if (includesPlayer) {
     const player = getPlayerAthlete(state);
     const pRow = standings.find((r) => r.athleteId === player.id) || null;
+    if (Array.isArray(state.playerSchedule?.painkillerEventIds)) {
+      state.playerSchedule.painkillerEventIds = state.playerSchedule.painkillerEventIds.filter((id) => id !== event.id);
+    }
 
     // 1. Prize money + Sponsor race bonuses (with Fed cut vs Privateer 0%)
     const prizeEur = Math.round(pRow?.prizeEur || 0);
@@ -442,27 +641,6 @@ export function commitRaceOutcome(state, event, raceResult, { includesPlayer = f
       category: event.category,
       date: event.date,
     });
-
-    // 2. Post-race fatigue, wear, morale, yips & consume equipmentPrep
-    if (player.condition) {
-      player.condition.acuteFatigue = round2(clamp((player.condition.acuteFatigue || 15) + 18, 0, 100));
-      player.condition.chronicLoad = round2(clamp((player.condition.chronicLoad || 30) + 4.5, 0, 100));
-      player.condition.equipmentPrep = 0;
-
-      if (pRow?.status === "DNF" || pRow?.status === "DSQ") {
-        player.condition.crashYips = round2(clamp((player.condition.crashYips || 0) + 12, 0, 100));
-        player.condition.morale = round2(clamp((player.condition.morale || 55) - 6, 0, 100));
-      } else if (pRow?.rank != null && pRow.rank <= 3) {
-        player.condition.morale = round2(clamp((player.condition.morale || 55) + 10, 0, 100));
-        player.condition.form = round2(clamp((player.condition.form || 50) + 4, 0, 100));
-      } else if (pRow?.rank != null && pRow.rank <= 15) {
-        player.condition.morale = round2(clamp((player.condition.morale || 55) + 3, 0, 100));
-      }
-    }
-    if (player.health?.wear) {
-      player.health.wear.knees = round2(clamp((player.health.wear.knees ?? 90) - 0.35, 25, 100));
-      player.health.wear.back = round2(clamp((player.health.wear.back ?? 90) - 0.22, 25, 100));
-    }
 
     // 3. Fog-of-War rival scouting exposure from racing head-to-head against top-5 finishers
     for (const topRow of standings.slice(0, 5)) {
@@ -670,7 +848,10 @@ export async function advanceOneDay(state, {
   for (const evt of todaysEvents) {
     if (state.completedEventIds.includes(evt.id)) continue;
 
-    const playerEntered = state.playerSchedule.enteredEventIds.includes(evt.id) && !isAthleteInjured(player);
+    const playerCanStart = !isAthleteInjured(player) || (
+      canRaceHurt(player) && Boolean(state.playerSchedule.painkillerEventIds?.includes(evt.id))
+    );
+    const playerEntered = state.playerSchedule.enteredEventIds.includes(evt.id) && playerCanStart;
     if (playerEntered) {
       playerEventToday = evt;
       continue;
@@ -770,6 +951,27 @@ export async function advanceOneDay(state, {
       netEur: actionRes.netEur,
     });
     if (state.dailyLog.length > 120) state.dailyLog.splice(0, state.dailyLog.length - 120);
+  }
+
+  // 6b. Symmetrical Daily World Tick for all active AI athletes (sleep, training load, taper, injuries, winter flu)
+  const daysToMajorM = getDaysUntilNextMajor(state, 'M', date);
+  const daysToMajorW = getDaysUntilNextMajor(state, 'W', date);
+  for (let i = 0; i < state.athletes.length; i++) {
+    const a = state.athletes[i];
+    if (!a || a.isPlayer || a.health?.retired) continue;
+    if (isAthleteInjured(a)) {
+      recordMissedInjuryDay(state.fisRegistry, a.id, 1);
+    }
+    const dMajor = a.gender === 'W' ? daysToMajorW : daysToMajorM;
+    const isPeaking = dMajor >= 1 && dMajor <= 10 && a.tier === 'wc';
+    tickAiDailyCondition(a, { dateIso: date, seed: state.seed, isPeaking });
+  }
+  if (playerEventToday && isAthleteIll(player)) {
+    player.health.illness.daysRemaining = Math.max(0, player.health.illness.daysRemaining - 1);
+    if (player.health.illness.daysRemaining === 0) {
+      player.health.illness.active = null;
+      player.health.illness.severity = 0;
+    }
   }
 
   // 7. Advance clock to next calendar day & detect Apr 15 -> Apr 16 Off-Season transition

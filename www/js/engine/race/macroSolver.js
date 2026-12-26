@@ -588,6 +588,30 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   const equipPrep = clamp(cond?.equipmentPrep ?? 0, 0, 2);
   const equipPrepPct = -(equipPrep * 0.0018);
   const equipPrepDnfMult = 1.0 - equipPrep * 0.04;
+
+  // Symmetrical Feature 2: Supercompensation Taper & Winter Flu
+  const supercompPct = -(clamp(cond?.supercompBonus ?? 0, 0, 1) * 0.0038);
+  const illObj = athlete?.health?.illness;
+  const fluSev = (illObj?.active && (illObj.daysRemaining || 0) > 0) ? clamp(illObj.severity ?? 0.65, 0.3, 1.0) : 0;
+  const fluPacePct = fluSev * 0.0085;
+  const fluDnfMult = 1.0 + fluSev * 0.14;
+
+  // Symmetrical Feature 4: Career Venue Familiarity (0..10 starts -> log mastery)
+  const venueKey = ctx.geom?.venueId ? String(ctx.geom.venueId).toLowerCase() : null;
+  const careerVenueExp = venueKey ? clamp(athlete?.venueFamiliarity?.[venueKey] ?? 0, 0, 10) : 0;
+  const venueMastery01 = careerVenueExp > 0 ? Math.log1p(careerVenueExp) / Math.log1p(10) : 0;
+  const careerVenuePct = -(venueMastery01 * (isSpeedEvent ? 0.0032 : 0.0020));
+  const careerVenueDnfMult = 1.0 - venueMastery01 * (isSpeedEvent ? 0.09 : 0.05);
+
+  // Symmetrical Feature 5: Racing Hurt / Painkiller Gamble
+  const isPainkillerHurt = Boolean(cond?.painkillerActive && athlete?.health?.injury?.active);
+  const painkillerPacePct = isPainkillerHurt ? 0.0048 : 0;
+  const painkillerDnfMult = isPainkillerHurt ? 1.14 : 1.0;
+
+  // Symmetrical Feature 6: Hot/Cold Momentum Streaks (-5..+5)
+  const streakVal = clamp(cond?.momentumStreak ?? 0, -5, 5);
+  const streakPacePct = -(streakVal * 0.00075);
+  const streakDnfMult = clamp(1.0 - streakVal * 0.022, 0.88, 1.14);
   const sharpnessPct = (64 - clamp(cond?.sharpness ?? 64, 0, 100)) * 0.00010;
   const neutralForm = (athlete?.schemaVersion ?? 1) >= 2 ? 50 : 65;
   const formDeltaPct = (neutralForm - clamp(cond?.form ?? neutralForm, 0, 100)) * 0.00016;
@@ -663,7 +687,11 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
     comp.edgeDnfMult *
     chronicDnfMult *
     wearDnfMult *
-    equipPrepDnfMult;
+    equipPrepDnfMult *
+    fluDnfMult *
+    careerVenueDnfMult *
+    painkillerDnfMult *
+    streakDnfMult;
 
   if (ctx.discipline === 'DH' && familiarityBonus > 0) {
     dnfProb *= Math.max(0.62, 1.0 - familiarityBonus * 2.5);
@@ -755,6 +783,11 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
     chronicPacePct +
     wearPacePct +
     equipPrepPct +
+    supercompPct +
+    fluPacePct +
+    careerVenuePct +
+    painkillerPacePct +
+    streakPacePct +
     sharpnessPct +
     formDeltaPct +
     moralePct +
