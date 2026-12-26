@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { DISCIPLINE_RULES, SNOW_SURFACES } from '../www/js/engine/physics/constants.js';
 import { loadCourseTerrain } from '../www/js/engine/physics/terrain.js';
 import { generateCourse, SETTER_PROFILES } from '../www/js/engine/physics/courseGenerator.js';
-import { simulateRun } from '../www/js/engine/physics/runSim.js';
+import { generateAiAthlete } from '../www/js/engine/models/athlete.js';
+import { solveMacroRace } from '../www/js/engine/race/macroSolver.js';
 import { buildReserveStartVenue } from '../www/js/engine/race/raceWeekend.js';
 import {
   clearVenueCache,
@@ -16,41 +17,6 @@ import {
 
 const SETTER_IDS = Object.keys(SETTER_PROFILES);
 const VALID_SURFACES = new Set(Object.keys(SNOW_SURFACES));
-
-function makeBenchmarkSkier(tier) {
-  const scale = tier === 'WC' ? 0.90 : tier === 'COC' ? 0.80 : tier === 'FIS' ? 0.72 : 0.64;
-  return {
-    id: `probe_${tier}`,
-    name: `Probe Skier (${tier})`,
-    gender: 'M',
-    massKg: 82,
-    heightM: 1.80,
-    skills: {
-      carving: scale,
-      gliding: scale,
-      agility: scale,
-      strength: scale,
-      endurance: scale,
-      balance: scale,
-      airSense: scale,
-      lineIQ: scale,
-      composure: scale,
-      startExplosiveness: scale,
-    },
-    equipment: {
-      stiffness: 0.78,
-      edgeSharpness: 0.92,
-      waxMatch: 0.92,
-      suitAero: 0.85,
-    },
-    tactics: {
-      riskLevel: 0.20,
-      lineChoice: 'round',
-      tuckAggression: 0.72,
-      jumpAbsorption: 0.75,
-    },
-  };
-}
 
 // Plausible single-run physics windows (seconds) per discipline across all tiers (ENL -> WC)
 const SINGLE_RUN_TIME_BOUNDS = Object.freeze({
@@ -202,54 +168,51 @@ async function runTests() {
   assert.ok(slCoursesM.length > 0, 'Expected Men SL courses');
   console.log(`PASS: Registry query API verified (WC=${wcVenues.length} venues, Men SL=${slCoursesM.length} courses).`);
 
-  // 4. 50 Hz Physics Simulation check across EVERY present Tier × Discipline
-  console.log('\n50 Hz Physics Sampling Across Tiers & Disciplines:');
+  // 4. Macro Solver Simulation check across EVERY present Tier × Discipline
+  console.log('\nMacro Solver Sampling Across Tiers & Disciplines:');
+  const tierToAi = { WC: 'wc', COC: 'ec', FIS: 'fis', ENL: 'entry' };
   for (const sample of sampleByTierDisc.values()) {
-    const { venue, course, terrain } = await loadCourse(sample.venueId, sample.courseId);
-    const plan = generateCourse(terrain, {
-      seed: `sim:${sample.venueId}:${sample.courseId}`,
-      setterProfile: 'classic',
-      runNumber: 1,
+    const { venue, terrain } = await loadCourse(sample.venueId, sample.courseId);
+    const aiTier = tierToAi[sample.tier] || 'fis';
+    const field = Array.from({ length: 12 }, (_, idx) => {
+      const a = generateAiAthlete({ seed: `tv_${sample.tier}_${sample.disc}_${idx}`, tier: aiTier, gender: 'M' });
+      a.fis.points[sample.disc] =
+        sample.tier === 'WC' ? idx * 1.2 :
+        sample.tier === 'COC' ? 18 + idx * 1.5 :
+        sample.tier === 'FIS' ? 45 + idx * 2 :
+        90 + idx * 3;
+      return a;
     });
-    const skier = makeBenchmarkSkier(sample.tier);
-    let res = null;
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      res = simulateRun({
-        terrain,
-        coursePlan: plan,
-        physicalSkier: skier,
-        raceConditions: {
-          bibNumber: 3,
-          airTempC: venue.climate.typicalAirTempC,
-          snowTempC: venue.climate.typicalAirTempC - 2,
-          windSpeedMs: 1.5,
-          windHeadingDeg: 0,
-          visibility: 0.92,
-          surfaceOverride: course.defaultSurface,
-          rutMultiplier: 1.0,
-        },
-        seed: `run:${sample.venueId}:${sample.courseId}:${attempt}`,
-        recordTrace: false,
-      });
-      if (res.finished || res.status === 'FINISHED' || (res.dnf && res.dnf.reason !== 'STRADDLE')) break;
-    }
+    const res = solveMacroRace({
+      venueJson: venue,
+      courseId: sample.courseId,
+      discipline: sample.disc,
+      tier: sample.tier,
+      athletes: field,
+      seed: `run:${sample.venueId}:${sample.courseId}`,
+      skipJuryCancel: true,
+      forceJuryDecision: 'GREEN_LIGHT',
+      mutateAthletes: false,
+    });
 
-    assert.equal(
-      Boolean(res.finished || res.status === 'FINISHED'),
-      true,
-      `Physics probe DNF on ${sample.venueId}/${sample.courseId}: ${JSON.stringify(res.dnf)}`
-    );
+    assert.equal(res.cancelled, false, `Macro probe cancelled on ${sample.venueId}/${sample.courseId}`);
+    const winner = res.officialResults.standings.find((s) => s.status === 'FINISHED');
+    assert.ok(winner, `Macro probe had no finisher on ${sample.venueId}/${sample.courseId}`);
+
+    const run1Sec = winner.run1TimeSec ?? winner.timeSec;
     const bounds = SINGLE_RUN_TIME_BOUNDS[sample.disc];
     assert.ok(
-      (res.timeSec ?? res.finishTimeSec) >= bounds.min && (res.timeSec ?? res.finishTimeSec) <= bounds.max,
-      `${sample.venueId}/${sample.courseId} (${sample.disc}) time ${(res.timeSec ?? res.finishTimeSec).toFixed(2)}s outside [${bounds.min}, ${bounds.max}]`
+      run1Sec >= bounds.min && run1Sec <= bounds.max,
+      `${sample.venueId}/${sample.courseId} (${sample.disc}) time ${run1Sec.toFixed(2)}s outside [${bounds.min}, ${bounds.max}]`
     );
 
-    const maxKmh = res.telemetrySummary?.maxSpeedKmh ?? 0;
+    const dropM = terrain.verticalDropM ?? terrain.course?.verticalDropM ?? 0;
+    const lenM = terrain.lengthM ?? terrain.course?.lengthM ?? 0;
+    const avgKmh = (lenM / run1Sec) * 3.6;
     console.log(
       `  PASS [${sample.tier.padEnd(3)} ${sample.disc}] ${(sample.venueId + '/' + sample.courseId).padEnd(34)} ` +
-      `drop=${String(Math.round(terrain.course.verticalDropM)).padStart(4)}m | len=${String(Math.round(terrain.course.lengthM)).padStart(4)}m | ` +
-      `time=${(res.timeSec ?? res.finishTimeSec).toFixed(2).padStart(6)}s | vmax=${maxKmh.toFixed(1).padStart(5)} km/h`
+      `drop=${String(Math.round(dropM)).padStart(4)}m | len=${String(Math.round(lenM)).padStart(4)}m | ` +
+      `r1=${run1Sec.toFixed(2).padStart(6)}s | avg=${avgKmh.toFixed(1).padStart(5)} km/h`
     );
   }
 

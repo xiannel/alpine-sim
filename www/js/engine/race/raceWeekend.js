@@ -14,7 +14,6 @@
 
 import { loadCourseTerrain } from '../physics/terrain.js';
 import { generateCourse, SETTER_PROFILES } from '../physics/courseGenerator.js';
-import { simulateRun } from '../physics/runSim.js';
 import { createRng } from '../physics/prng.js';
 import {
   createStarterQuiver,
@@ -28,10 +27,7 @@ import {
   evolveWeatherToRun2,
   buildRaceConditionsForBib,
 } from '../models/weather.js';
-import {
-  buildPhysicalSkier,
-  evaluatePostRunInjury,
-} from '../models/skierAdapter.js';
+import { evaluatePostRunInjury } from '../models/injury.js';
 import {
   assertDiscipline,
   normalizeTier,

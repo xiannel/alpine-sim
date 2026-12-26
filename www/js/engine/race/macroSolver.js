@@ -7,7 +7,7 @@
 
 import { createRng } from '../physics/prng.js';
 import { getNatureModifiers } from '../models/athlete.js';
-import { evaluatePostRunInjury } from '../models/skierAdapter.js';
+import { evaluatePostRunInjury } from '../models/injury.js';
 import { SETTER_PROFILES } from '../physics/courseGenerator.js';
 import {
   GEAR_TIER_SPECS,

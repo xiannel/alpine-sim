@@ -7,7 +7,6 @@
   "scripts": {
     "dev": "node scripts/serve.js",
     "test:engine": "node scripts/test-engine.js",
-    "test:physics": "node scripts/test-physics.js",
     "test:models": "node scripts/test-models.js",
     "test:race": "node scripts/test-race.js",
     "build:venues": "node scripts/build-venues.js",
@@ -16,8 +15,9 @@
     "build:roster": "node scripts/build-roster.js",
     "test:roster": "node scripts/test-roster.js",
     "test:realism": "node scripts/test-realism.js",
-    "test:all": "npm run test:engine && npm run test:physics && npm run test:models && npm run test:race && npm run test:venues && npm run test:roster && npm run test:realism && npm run test:career",
-    "test:career": "node scripts/test-career.js"
+    "test:all": "npm run test:engine && npm run test:course && npm run test:models && npm run test:race && npm run test:venues && npm run test:roster && npm run test:realism && npm run test:career",
+    "test:career": "node scripts/test-career.js",
+    "test:course": "node scripts/test-terrain.js && node scripts/test-course.js"
   },
   "dependencies": {
     "@capacitor/android": "^8.7.1",

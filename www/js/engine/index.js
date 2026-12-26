@@ -17,14 +17,12 @@ export * from './physics/constants.js';
 export * from './physics/prng.js';
 export * from './physics/terrain.js';
 export * from './physics/courseGenerator.js';
-export * from './physics/forces.js';
-export * from './physics/runSim.js';
 
 // Step 2: Athlete, Equipment, Weather & Physics Adapter Models
 export * from "./models/athlete.js";
 export * from "./models/equipment.js";
 export * from "./models/weather.js";
-export * from "./models/skierAdapter.js";
+export * from "./models/injury.js";
 
 // Step 3: Official FIS Race Weekend Engine, Jury & Macro Solver
 export * from "./race/fisPoints.js";

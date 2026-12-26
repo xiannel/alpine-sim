@@ -127,7 +127,6 @@ class WeekendController {
 
   bindEvents() {
     $('btnModeWeekend').addEventListener('click', () => this.switchMode('weekend'));
-    $('btnModeSandbox').addEventListener('click', () => this.switchMode('sandbox'));
 
     $('wkBtnRollSeed')?.addEventListener('click', () => {
       const nextSeed = `fis-2027-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -211,9 +210,9 @@ class WeekendController {
   switchMode(mode) {
     const isWk = mode === 'weekend';
     $('weekendView').classList.toggle('hidden', !isWk);
-    $('sandboxView').classList.toggle('hidden', isWk);
+    $('sandboxView')?.classList.toggle('hidden', isWk);
     $('btnModeWeekend').classList.toggle('active', isWk);
-    $('btnModeSandbox').classList.toggle('active', !isWk);
+    $('btnModeSandbox')?.classList.toggle('active', !isWk);
     if (!isWk) this.viewer.pause();
     setTimeout(() => {
       window.dispatchEvent(new Event('resize'));
