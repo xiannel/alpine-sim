@@ -573,6 +573,21 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   const nD = comp.natureDeltas || { attack: 0, composure: 0, nerve: 0, drive: 0 };
   const isSpeedEvent = ctx.discipline === 'DH' || ctx.discipline === 'SG';
   const fatiguePct = clamp(cond?.acuteFatigue ?? cond?.fatigue ?? 8, 0, 100) * 0.00036 * (1 - nD.drive * 0.60);
+  const chronicOverload = Math.max(0, clamp(cond?.chronicLoad ?? 25, 0, 100) - 60);
+  const chronicPacePct = chronicOverload * 0.00018 * (1 - nD.drive * 0.50);
+  const chronicDnfMult = 1.0 + chronicOverload * 0.0045;
+
+  const wear = athlete?.health?.wear;
+  const kneeWearDef = wear && typeof wear.knees === 'number' && wear.knees < 75 ? (75 - Math.max(0, wear.knees)) / 75 : 0;
+  const backWearDef = wear && typeof wear.back === 'number' && wear.back < 75 ? (75 - Math.max(0, wear.back)) / 75 : 0;
+  const upperWearDef = wear && typeof wear.upperBody === 'number' && wear.upperBody < 75 ? (75 - Math.max(0, wear.upperBody)) / 75 : 0;
+  const headWearDef = wear && typeof wear.head === 'number' && wear.head < 75 ? (75 - Math.max(0, wear.head)) / 75 : 0;
+  const wearPacePct = kneeWearDef * 0.0110 + backWearDef * 0.0075 + upperWearDef * 0.0035 + headWearDef * 0.0040;
+  const wearDnfMult = 1.0 + kneeWearDef * 0.22 + backWearDef * 0.14 + headWearDef * 0.25 + upperWearDef * 0.06;
+
+  const equipPrep = clamp(cond?.equipmentPrep ?? 0, 0, 2);
+  const equipPrepPct = -(equipPrep * 0.0018);
+  const equipPrepDnfMult = 1.0 - equipPrep * 0.04;
   const sharpnessPct = (64 - clamp(cond?.sharpness ?? 64, 0, 100)) * 0.00010;
   const neutralForm = (athlete?.schemaVersion ?? 1) >= 2 ? 50 : 65;
   const formDeltaPct = (neutralForm - clamp(cond?.form ?? neutralForm, 0, 100)) * 0.00016;
@@ -645,7 +660,10 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
     (1.0 + bibFrac * 0.36 * ctx.rutMult) *
     weatherWindow.visDnfMult *
     weatherWindow.windDnfMult *
-    comp.edgeDnfMult;
+    comp.edgeDnfMult *
+    chronicDnfMult *
+    wearDnfMult *
+    equipPrepDnfMult;
 
   if (ctx.discipline === 'DH' && familiarityBonus > 0) {
     dnfProb *= Math.max(0.62, 1.0 - familiarityBonus * 2.5);
@@ -734,6 +752,9 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
     weatherWindow.visPacePct +
     weatherWindow.warmDragPct +
     fatiguePct +
+    chronicPacePct +
+    wearPacePct +
+    equipPrepPct +
     sharpnessPct +
     formDeltaPct +
     moralePct +
