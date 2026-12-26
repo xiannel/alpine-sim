@@ -1043,6 +1043,7 @@ export function solveMacroRace({
   setterProfileRun2 = null,
   dhTrainingSessionsPlanned = 1,
   playerDhTrainingEffort = 'test_gear',
+  run2Format = null,
   prizeMultiplier = null,
   skipJuryCancel = false,
   forceJuryDecision = null,
@@ -1309,7 +1310,7 @@ export function solveMacroRace({
   let finalRawEntries = run1Results;
 
   if (isTwoRun) {
-    const r2Meta = buildRun2StartList(run1Results);
+    const r2Meta = buildRun2StartList(run1Results, run2Format ? { run2Format } : undefined);
     const evolvedWeather = evolveWeatherToRun2(juryRun1.effectiveWeather, {
       seed: `${seed}:weather:r2`,
       hoursLater: 3.0,

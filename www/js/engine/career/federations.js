@@ -1,0 +1,758 @@
+/**
+ * National Ski Federations, Squad Selection, Official FIS/IOC Quotas
+ * & Player-Only Privateering Policy.
+ *
+ * Pure headless ES Module (zero DOM dependencies).
+ */
+
+import { VALID_DISCIPLINES, assertDiscipline } from '../race/fisPoints.js';
+import {
+  getPublishedFisPoints,
+  getPublishedWcslPoints,
+  getPublishedWcslOverall,
+  getWcFinalsEligibleIds,
+  COC_TOURS,
+} from './fisRegistry.js';
+
+export const POWERHOUSE_NATIONS = Object.freeze(['AUT', 'SUI', 'ITA', 'FRA', 'NOR', 'USA']);
+export const ESTABLISHED_NATIONS = Object.freeze([
+  'GER', 'CAN', 'SWE', 'SLO', 'CRO', 'JPN', 'FIN', 'CZE', 'GBR', 'NZL', 'POL', 'SVK',
+]);
+
+export const FEDERATION_TIER_SPECS = Object.freeze({
+  powerhouse: Object.freeze({
+    id: 'powerhouse',
+    label: 'Powerhouse Federation',
+    squadCaps: Object.freeze({ A: 14, B: 22, C: 30 }),
+    monthlyStipendsEur: Object.freeze({
+      national_a_team: 3200,
+      national_b_team: 1400,
+      national_c_team: 550,
+    }),
+    wcProvenRequiredForGrant: false,
+  }),
+  established: Object.freeze({
+    id: 'established',
+    label: 'Established Federation',
+    squadCaps: Object.freeze({ A: 8, B: 14, C: 18 }),
+    monthlyStipendsEur: Object.freeze({
+      national_a_team: 2000,
+      national_b_team: 850,
+      national_c_team: 300,
+    }),
+    wcProvenRequiredForGrant: false,
+  }),
+  small_emerging: Object.freeze({
+    id: 'small_emerging',
+    label: 'Small / Emerging Federation',
+    squadCaps: Object.freeze({ A: 4, B: 6, C: 10 }),
+    monthlyStipendsEur: Object.freeze({
+      national_a_team: 1200,
+      national_b_team: 450,
+      national_c_team: 0,
+    }),
+    wcProvenRequiredForGrant: true,
+  }),
+});
+
+/**
+ * Funding & Privateering Policy table.
+ * - Unfunded AI simply hold `self_funded`.
+ * - Only the player can select `privateer_pro`: 0% Fed sponsor cut, 100% calendar/tech freedom,
+ *   pays 100% of own costs; quotas remain strictly merit-based by nationality.
+ */
+export const FUNDING_POLICIES = Object.freeze({
+  national_a_team: Object.freeze({
+    tier: 'national_a_team',
+    fedSponsorCutPct: 0.25,
+    costCoveragePct: 1.0,
+    techFreedom: false,
+    calendarFreedom: false,
+    defaultSkiTechTier: 'dedicated_wc_serviceman',
+  }),
+  national_b_team: Object.freeze({
+    tier: 'national_b_team',
+    fedSponsorCutPct: 0.25,
+    costCoveragePct: 0.70,
+    techFreedom: false,
+    calendarFreedom: false,
+    defaultSkiTechTier: 'national_pool_tech',
+  }),
+  national_c_team: Object.freeze({
+    tier: 'national_c_team',
+    fedSponsorCutPct: 0.20,
+    costCoveragePct: 0.40,
+    techFreedom: false,
+    calendarFreedom: true,
+    defaultSkiTechTier: 'club_tech',
+  }),
+  privateer_pro: Object.freeze({
+    tier: 'privateer_pro',
+    fedSponsorCutPct: 0.0,
+    costCoveragePct: 0.0,
+    techFreedom: true,
+    calendarFreedom: true,
+    defaultSkiTechTier: 'club_tech',
+  }),
+  self_funded: Object.freeze({
+    tier: 'self_funded',
+    fedSponsorCutPct: 0.0,
+    costCoveragePct: 0.0,
+    techFreedom: true,
+    calendarFreedom: true,
+    defaultSkiTechTier: 'self_tuned',
+  }),
+});
+
+export const WC_POINT_GATES = Object.freeze({
+  SL: 140.0,
+  GS: 140.0,
+  SG: 80.0,
+  DH: 80.0,
+});
+
+export const CHAMPIONSHIP_POINT_GATES = Object.freeze({
+  SPEED_MAX_FIS: 80.0,
+  TECH_B_QUOTA_MAX_FIS: 160.0,
+  IOC_MAX_ATHLETES_PER_GENDER_NATION: 11,
+  MAX_STARTERS_PER_EVENT_NATION: 4,
+});
+
+export const COC_HOME_NATIONS = Object.freeze({
+  EC: new Set([
+    'AUT', 'SUI', 'ITA', 'FRA', 'NOR', 'GER', 'SWE', 'SLO', 'CRO', 'FIN', 'CZE', 'GBR',
+    'POL', 'SVK', 'AND', 'ESP', 'LIE', 'BUL', 'ROU', 'BIH', 'SRB', 'GRE', 'ISL', 'BEL',
+    'NED', 'ALB', 'MKD', 'UKR', 'EST', 'LAT', 'LTU', 'DEN', 'HUN', 'IRL', 'POR', 'TUR', 'GEO',
+  ]),
+  NAC: new Set(['USA', 'CAN', 'MEX']),
+  FEC: new Set(['JPN', 'KOR', 'CHN', 'KAZ', 'UZB', 'IND', 'MGL', 'TPE']),
+  SAC: new Set(['CHI', 'ARG', 'BRA', 'BOL', 'PER', 'URU', 'COL', 'VEN']),
+  ANC: new Set(['NZL', 'AUS']),
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Federation Tier & Funding Policy Helpers
+// ─────────────────────────────────────────────────────────────────────────────
+
+export function getFederationTier(nationCode) {
+  const code = String(nationCode || '').trim().toUpperCase();
+  if (POWERHOUSE_NATIONS.includes(code)) return 'powerhouse';
+  if (ESTABLISHED_NATIONS.includes(code)) return 'established';
+  return 'small_emerging';
+}
+
+export function getFederationSpec(nationCode) {
+  return FEDERATION_TIER_SPECS[getFederationTier(nationCode)];
+}
+
+export function getFundingPolicy(fundingTier = 'self_funded', nationCode = 'AUT') {
+  const base = FUNDING_POLICIES[fundingTier] || FUNDING_POLICIES.self_funded;
+  const fed = getFederationSpec(nationCode);
+  const monthlyStipendEur = fed.monthlyStipendsEur[base.tier] ?? 0;
+  return {
+    ...base,
+    federationTier: fed.id,
+    monthlyStipendEur,
+  };
+}
+
+export function isSmallNationWcProven(athlete, registry) {
+  const entry = registry?.entries?.[athlete.id];
+  const wcslOverall = entry ? entry.publishedWcsl.overall : getPublishedWcslOverall(registry, athlete.id);
+  const seasonWc = entry?.seasonWcPoints?.overall || 0;
+  const bestFis = Math.min(
+    ...VALID_DISCIPLINES.map((d) => getPublishedFisPoints(registry, athlete.id, d))
+  );
+  return wcslOverall > 0 || seasonWc > 0 || bestFis <= 25.0;
+}
+
+export function getBirthYear(athlete) {
+  if (athlete?.birthDate && typeof athlete.birthDate === 'string') {
+    const y = Number(athlete.birthDate.slice(0, 4));
+    if (Number.isFinite(y) && y > 1950) return y;
+  }
+  return 2026 - (athlete?.age ?? 22);
+}
+
+export function isU21Eligible(athlete, seasonStartYear) {
+  const birthYear = getBirthYear(athlete);
+  const ageOffset = seasonStartYear - birthYear;
+  return ageOffset <= 20 && ageOffset >= 15;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// National Squad Selection & Player-Only Privateering
+// ─────────────────────────────────────────────────────────────────────────────
+
+function computeSquadMeritScore(athlete, registry, seasonYear) {
+  const wcslOverall = getPublishedWcslOverall(registry, athlete.id);
+  const bestFis = Math.min(
+    ...VALID_DISCIPLINES.map((d) => getPublishedFisPoints(registry, athlete.id, d))
+  );
+  const secondBestFis = VALID_DISCIPLINES
+    .map((d) => getPublishedFisPoints(registry, athlete.id, d))
+    .sort((a, b) => a - b)[1] ?? 999.99;
+
+  // Higher score = stronger selection priority
+  const fisComponent = Math.max(0, 220 - bestFis) * 2.5 + Math.max(0, 180 - secondBestFis) * 0.6;
+  const wcslComponent = wcslOverall * 1.8;
+  const youthBonus = isU21Eligible(athlete, seasonYear) ? 28 : 0;
+  return wcslComponent + fisComponent + youthBonus;
+}
+
+/**
+ * Evaluates National Federation A/B/C squad selections per nation & gender.
+ * - Updates AI athletes' `finances.fundingTier` directly (`national_a_team` | `national_b_team` | `national_c_team` | `self_funded`).
+ * - Returns a structured `playerOffer` if a player athlete is present (so the player can accept OR toggle `privateer_pro`).
+ */
+export function assignNationalSquads(athletes, registry, {
+  seasonYear = 2026,
+  playerId = null,
+  applyToAi = true,
+} = {}) {
+  const byNationGender = new Map();
+  for (const a of athletes) {
+    if (!a || a.health?.retired) continue;
+    const key = `${a.nationality}:${a.gender}`;
+    if (!byNationGender.has(key)) byNationGender.set(key, []);
+    byNationGender.get(key).push(a);
+  }
+
+  const rosters = {};
+  let playerOffer = null;
+
+  for (const [key, group] of byNationGender.entries()) {
+    const [nation] = key.split(':');
+    const fedSpec = getFederationSpec(nation);
+    const { A, B, C } = fedSpec.squadCaps;
+
+    const ranked = group
+      .map((athlete) => ({
+        athlete,
+        score: computeSquadMeritScore(athlete, registry, seasonYear),
+        bestFis: Math.min(...VALID_DISCIPLINES.map((d) => getPublishedFisPoints(registry, athlete.id, d))),
+        wcProven: isSmallNationWcProven(athlete, registry),
+      }))
+      .sort((a, b) => (b.score - a.score) || (a.bestFis - b.bestFis) || a.athlete.id.localeCompare(b.athlete.id));
+
+    const squadA = [];
+    const squadB = [];
+    const squadC = [];
+
+    for (const item of ranked) {
+      const a = item.athlete;
+      let offeredTier = 'self_funded';
+
+      if (fedSpec.wcProvenRequiredForGrant) {
+        // Small / emerging nations only award national grants once WC/WSC-proven
+        if (item.wcProven && squadA.length < A) {
+          offeredTier = 'national_a_team';
+          squadA.push(a.id);
+        } else if (item.bestFis <= 45 && squadB.length < B) {
+          offeredTier = 'national_b_team';
+          squadB.push(a.id);
+        }
+      } else {
+        if (squadA.length < A && item.bestFis <= 32) {
+          offeredTier = 'national_a_team';
+          squadA.push(a.id);
+        } else if (squadB.length < B && item.bestFis <= 55) {
+          offeredTier = 'national_b_team';
+          squadB.push(a.id);
+        } else if (squadC.length < C && (item.bestFis <= 95 || isU21Eligible(a, seasonYear))) {
+          offeredTier = 'national_c_team';
+          squadC.push(a.id);
+        }
+      }
+
+      if (playerId && a.id === playerId) {
+        const policy = getFundingPolicy(offeredTier, nation);
+        playerOffer = {
+          athleteId: a.id,
+          nation,
+          federationTier: fedSpec.id,
+          offeredTier,
+          canTogglePrivateer: offeredTier !== 'self_funded' || item.bestFis <= 60,
+          squadPolicy: policy,
+          privateerPolicy: getFundingPolicy('privateer_pro', nation),
+        };
+      } else if (applyToAi) {
+        // Unfunded AI simply hold 'self_funded' (never 'privateer_pro')
+        if (!a.finances) a.finances = { balanceEur: 15000, monthlyExpenseEur: 2500, fundingTier: 'self_funded', sponsors: [] };
+        a.finances.fundingTier = offeredTier;
+      }
+    }
+
+    rosters[key] = { nation, federationTier: fedSpec.id, A: squadA, B: squadB, C: squadC };
+  }
+
+  return { rosters, playerOffer };
+}
+
+/**
+ * Applies the player's squad offer decision: accept offered National Squad OR go `privateer_pro`.
+ */
+export function applyPlayerSquadDecision(playerAthlete, offer, { goPrivateer = false } = {}) {
+  if (!playerAthlete) throw new Error('playerAthlete is required');
+  if (!playerAthlete.finances) {
+    playerAthlete.finances = { balanceEur: 10000, monthlyExpenseEur: 2000, fundingTier: 'self_funded', sponsors: [] };
+  }
+  const nextTier = goPrivateer ? 'privateer_pro' : (offer?.offeredTier || 'self_funded');
+  playerAthlete.finances.fundingTier = nextTier;
+  const policy = getFundingPolicy(nextTier, playerAthlete.nationality);
+  return {
+    athleteId: playerAthlete.id,
+    fundingTier: nextTier,
+    policy,
+  };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Official Race Quota Calculators (WC, WC Finals, COC, WSC, OWG, JWSC, NC, FIS, ENL)
+// ─────────────────────────────────────────────────────────────────────────────
+
+function getPersonalCocSpotIds(registry, gender, discipline) {
+  const prev = registry?.honors?.prevSeasonCocTop?.[gender] || {};
+  const set = new Set();
+  for (const tour of COC_TOURS) {
+    const ids = prev?.[tour]?.[discipline] || [];
+    for (const id of ids) set.add(id);
+  }
+  return set;
+}
+
+/**
+ * Computes World Cup nation quotas for a given gender & discipline:
+ * - 1 Basic Quota (for nations with at least 1 gate-eligible racer)
+ * - + Top-60 WCSL count (up to 8 nation spots)
+ * - + Personal COC spots (EC Top-3, NAC Top-2, FEC/SAC/ANC #1) up to max 9 total per nation.
+ */
+export function computeWcNationQuotas(athletes, registry, gender, discipline) {
+  const d = assertDiscipline(discipline);
+  const gate = WC_POINT_GATES[d];
+
+  // Top-60 WCSL in this discipline & gender
+  const wcslTop60 = Object.values(registry.entries)
+    .filter((e) => e.gender === gender && (e.publishedWcsl[d] || 0) > 0)
+    .sort((a, b) => (b.publishedWcsl[d] - a.publishedWcsl[d]) || (a.publishedPoints[d] - b.publishedPoints[d]))
+    .slice(0, 60);
+
+  const top60CountByNation = new Map();
+  for (const e of wcslTop60) {
+    top60CountByNation.set(e.nationality, (top60CountByNation.get(e.nationality) || 0) + 1);
+  }
+
+  const personalIds = getPersonalCocSpotIds(registry, gender, d);
+  const personalByNation = new Map();
+  for (const id of personalIds) {
+    const e = registry.entries[id];
+    if (!e || e.gender !== gender) continue;
+    if (!personalByNation.has(e.nationality)) personalByNation.set(e.nationality, new Set());
+    personalByNation.get(e.nationality).add(id);
+  }
+
+  const nations = new Set(
+    athletes
+      .filter((a) => a && !a.health?.retired && a.gender === gender && getPublishedFisPoints(registry, a.id, d) <= gate)
+      .map((a) => a.nationality)
+  );
+
+  const quotas = {};
+  for (const nation of nations) {
+    const top60Count = top60CountByNation.get(nation) || 0;
+    const baseAndWcsl = Math.min(8, Math.max(1, top60Count + (top60Count > 0 ? 1 : 0)));
+    const personalSet = personalByNation.get(nation) || new Set();
+    const maxTotal = Math.min(9, baseAndWcsl + personalSet.size);
+    quotas[nation] = {
+      nation,
+      basicQuota: 1,
+      top60WcslCount: top60Count,
+      nationQuota: baseAndWcsl,
+      personalSpotIds: [...personalSet],
+      maxTotal,
+    };
+  }
+
+  return quotas;
+}
+
+/**
+ * Selects Olympic Winter Games (OWG) national delegations enforcing:
+ * - IOC max 11 athletes per gender per nation across ALL 4 alpine disciplines.
+ * - Speed gate < 80.00 FIS points, Tech < 160.00 (with 1 universal basic slot for emerging nations).
+ */
+export function selectOlympicDelegations(athletes, registry, gender) {
+  const byNation = new Map();
+  for (const a of athletes) {
+    if (!a || a.health?.retired || a.gender !== gender) continue;
+    if (!byNation.has(a.nationality)) byNation.set(a.nationality, []);
+    byNation.get(a.nationality).push(a);
+  }
+
+  const delegations = {};
+  for (const [nation, pool] of byNation.entries()) {
+    const scored = pool
+      .map((a) => {
+        const bestSpeed = Math.min(
+          getPublishedFisPoints(registry, a.id, 'DH'),
+          getPublishedFisPoints(registry, a.id, 'SG')
+        );
+        const bestTech = Math.min(
+          getPublishedFisPoints(registry, a.id, 'GS'),
+          getPublishedFisPoints(registry, a.id, 'SL')
+        );
+        const eligibleSpeed = bestSpeed < CHAMPIONSHIP_POINT_GATES.SPEED_MAX_FIS;
+        const eligibleTech = bestTech < CHAMPIONSHIP_POINT_GATES.TECH_B_QUOTA_MAX_FIS;
+        const bestOverall = Math.min(bestSpeed, bestTech);
+        const wcsl = getPublishedWcslOverall(registry, a.id);
+        return {
+          athlete: a,
+          eligibleSpeed,
+          eligibleTech,
+          bestOverall,
+          score: wcsl * 2 + Math.max(0, 200 - bestOverall) * 3,
+        };
+      })
+      .sort((a, b) => (b.score - a.score) || (a.bestOverall - b.bestOverall));
+
+    const qualified = scored.filter((s) => s.eligibleSpeed || s.eligibleTech);
+    const chosen = (qualified.length > 0 ? qualified : scored.slice(0, 1))
+      .slice(0, CHAMPIONSHIP_POINT_GATES.IOC_MAX_ATHLETES_PER_GENDER_NATION)
+      .map((s) => s.athlete.id);
+
+    delegations[nation] = new Set(chosen);
+  }
+
+  return delegations;
+}
+
+/**
+ * Builds the official start field for ANY career race category strictly from
+ * the active published FIS list and real national/IOC/championship quotas.
+ */
+export function selectRaceStartField({
+  athletes = [],
+  registry,
+  category = 'FIS',
+  discipline,
+  gender = 'M',
+  tour = null,
+  hostCountry = null,
+  seasonYear = 2026,
+  isFinals = false,
+  maxFieldSize = null,
+  olympicDelegations = null,
+  includePlayerId = null,
+  excludeAthleteIds = null,
+}) {
+  const d = assertDiscipline(discipline);
+  const cat = String(category || 'FIS').toUpperCase();
+  const isSpeed = d === 'DH' || d === 'SG';
+  const excluded = excludeAthleteIds instanceof Set ? excludeAthleteIds : new Set(excludeAthleteIds || []);
+
+  const activePool = athletes.filter((a) => {
+    if (!a || a.health?.retired || a.gender !== gender) return false;
+    if (excluded.has(a.id)) return false;
+    if (a.health?.injury?.active && (a.health.injury.recoveryDays || 0) > 0) return false;
+    return true;
+  });
+
+  const sortByDisciplineStrength = (list) => [...list].sort((a, b) => {
+    const wa = getPublishedWcslPoints(registry, a.id, d);
+    const wb = getPublishedWcslPoints(registry, b.id, d);
+    if (wb !== wa) return wb - wa;
+    const fa = getPublishedFisPoints(registry, a.id, d);
+    const fb = getPublishedFisPoints(registry, b.id, d);
+    if (fa !== fb) return fa - fb;
+    return a.id.localeCompare(b.id);
+  });
+
+  // 1. WC FINALS — strictly Top-25 + >=500 Overall + reigning JWSC champ
+  if (cat === 'WC_FINALS' || (cat === 'WC' && isFinals)) {
+    const eligibleIds = getWcFinalsEligibleIds(registry, gender, d);
+    const field = sortByDisciplineStrength(activePool.filter((a) => eligibleIds.has(a.id)));
+    return {
+      category: 'WC_FINALS',
+      discipline: d,
+      gender,
+      field,
+      playerQualified: includePlayerId ? field.some((a) => a.id === includePlayerId) : false,
+      quotaReport: { rule: 'WC_FINALS_TOP25_500_JWSC', count: field.length },
+    };
+  }
+
+  // 2. WORLD CUP
+  if (cat === 'WC') {
+    const gate = WC_POINT_GATES[d];
+    const quotas = computeWcNationQuotas(activePool, registry, gender, d);
+    const byNation = new Map();
+    for (const a of activePool) {
+      if (getPublishedFisPoints(registry, a.id, d) > gate) continue;
+      if (!byNation.has(a.nationality)) byNation.set(a.nationality, []);
+      byNation.get(a.nationality).push(a);
+    }
+
+    const selected = [];
+    for (const [nation, q] of Object.entries(quotas)) {
+      const pool = sortByDisciplineStrength(byNation.get(nation) || []);
+      const personalSet = new Set(q.personalSpotIds);
+      const picked = [];
+      const pickedIds = new Set();
+
+      // First allocate standard nation quota spots strictly by merit
+      for (const a of pool) {
+        if (picked.length >= q.nationQuota) break;
+        picked.push(a);
+        pickedIds.add(a.id);
+      }
+      // Then add personal COC spot holders not already picked (up to max 9/nation)
+      for (const a of pool) {
+        if (picked.length >= q.maxTotal) break;
+        if (personalSet.has(a.id) && !pickedIds.has(a.id)) {
+          picked.push(a);
+          pickedIds.add(a.id);
+        }
+      }
+      selected.push(...picked);
+    }
+
+    const limit = maxFieldSize ?? 70;
+    const sorted = sortByDisciplineStrength(selected);
+    const field = sorted.slice(0, limit);
+    return {
+      category: 'WC',
+      discipline: d,
+      gender,
+      field,
+      playerQualified: includePlayerId ? field.some((a) => a.id === includePlayerId) : false,
+      quotaReport: quotas,
+    };
+  }
+
+  // 3. WORLD SKI CHAMPIONSHIPS (WSC) — Max 4/nation + 5th defending champ, <80 speed gate, <160 tech B-quota
+  if (cat === 'WSC') {
+    const defendingId = registry?.honors?.defendingWscChamps?.[gender]?.[d] || null;
+    const byNation = new Map();
+    for (const a of activePool) {
+      const fisPts = getPublishedFisPoints(registry, a.id, d);
+      if (isSpeed && fisPts >= CHAMPIONSHIP_POINT_GATES.SPEED_MAX_FIS) continue;
+      if (!isSpeed && fisPts >= CHAMPIONSHIP_POINT_GATES.TECH_B_QUOTA_MAX_FIS && getFederationTier(a.nationality) !== 'small_emerging') {
+        continue;
+      }
+      if (!byNation.has(a.nationality)) byNation.set(a.nationality, []);
+      byNation.get(a.nationality).push(a);
+    }
+
+    const selected = [];
+    const nationCounts = {};
+    for (const [nation, pool] of byNation.entries()) {
+      const ranked = sortByDisciplineStrength(pool);
+      const cap = CHAMPIONSHIP_POINT_GATES.MAX_STARTERS_PER_EVENT_NATION;
+      const picked = [];
+      const pickedIds = new Set();
+
+      // Defending champion gets guaranteed entry (+ unlocks 5th spot if 4 others also qualify)
+      const def = defendingId ? ranked.find((a) => a.id === defendingId) : null;
+      if (def) {
+        picked.push(def);
+        pickedIds.add(def.id);
+      }
+
+      const maxForNation = def ? cap + 1 : cap;
+      for (const a of ranked) {
+        if (picked.length >= maxForNation) break;
+        if (pickedIds.has(a.id)) continue;
+        // Small nations: at most 1 basic slot if athlete is above 160 in Tech
+        const fisPts = getPublishedFisPoints(registry, a.id, d);
+        if (!isSpeed && fisPts >= CHAMPIONSHIP_POINT_GATES.TECH_B_QUOTA_MAX_FIS && picked.length >= 1) {
+          continue;
+        }
+        picked.push(a);
+        pickedIds.add(a.id);
+      }
+      nationCounts[nation] = picked.length;
+      selected.push(...picked);
+    }
+
+    const limit = maxFieldSize ?? (isSpeed ? 55 : 95);
+    const field = sortByDisciplineStrength(selected).slice(0, limit);
+    return {
+      category: 'WSC',
+      discipline: d,
+      gender,
+      field,
+      playerQualified: includePlayerId ? field.some((a) => a.id === includePlayerId) : false,
+      quotaReport: { defendingId, nationCounts },
+    };
+  }
+
+  // 4. OLYMPIC WINTER GAMES (OWG) — Strict max 4/event, NO 5th spot, IOC max 11/gender/nation
+  if (cat === 'OWG') {
+    const delegations = olympicDelegations || selectOlympicDelegations(activePool, registry, gender);
+    const byNation = new Map();
+    for (const a of activePool) {
+      const del = delegations[a.nationality];
+      if (!del || !del.has(a.id)) continue;
+      const fisPts = getPublishedFisPoints(registry, a.id, d);
+      if (isSpeed && fisPts >= CHAMPIONSHIP_POINT_GATES.SPEED_MAX_FIS) continue;
+      if (!byNation.has(a.nationality)) byNation.set(a.nationality, []);
+      byNation.get(a.nationality).push(a);
+    }
+
+    const selected = [];
+    const nationCounts = {};
+    for (const [nation, pool] of byNation.entries()) {
+      const picked = sortByDisciplineStrength(pool).slice(0, CHAMPIONSHIP_POINT_GATES.MAX_STARTERS_PER_EVENT_NATION);
+      nationCounts[nation] = picked.length;
+      selected.push(...picked);
+    }
+
+    const limit = maxFieldSize ?? (isSpeed ? 50 : 85);
+    const field = sortByDisciplineStrength(selected).slice(0, limit);
+    return {
+      category: 'OWG',
+      discipline: d,
+      gender,
+      field,
+      playerQualified: includePlayerId ? field.some((a) => a.id === includePlayerId) : false,
+      quotaReport: { iocCapPerGenderNation: CHAMPIONSHIP_POINT_GATES.IOC_MAX_ATHLETES_PER_GENDER_NATION, nationCounts },
+    };
+  }
+
+  // 5. JUNIOR WORLD SKI CHAMPIONSHIPS (JWSC) — Strict U21, max 4/nation
+  if (cat === 'JWSC') {
+    const byNation = new Map();
+    for (const a of activePool) {
+      if (!isU21Eligible(a, seasonYear)) continue;
+      if (!byNation.has(a.nationality)) byNation.set(a.nationality, []);
+      byNation.get(a.nationality).push(a);
+    }
+    const selected = [];
+    for (const pool of byNation.values()) {
+      selected.push(...sortByDisciplineStrength(pool).slice(0, 4));
+    }
+    const field = sortByDisciplineStrength(selected).slice(0, maxFieldSize ?? 70);
+    return {
+      category: 'JWSC',
+      discipline: d,
+      gender,
+      field,
+      playerQualified: includePlayerId ? field.some((a) => a.id === includePlayerId) : false,
+      quotaReport: { rule: 'JWSC_U21_MAX4', count: field.length },
+    };
+  }
+
+  // 6. CONTINENTAL CUP (EC / NAC / FEC / SAC / ANC) — Nation caps + host bonus
+  if (cat === 'COC' || COC_TOURS.includes(cat)) {
+    const activeTour = COC_TOURS.includes(cat) ? cat : (tour || 'EC');
+    const homeSet = COC_HOME_NATIONS[activeTour] || COC_HOME_NATIONS.EC;
+
+    // COC fields draw primarily from B/C/EC/FIS skiers plus lower-ranked WC skiers (exclude top-15 WCSL during winter unless SH off-season)
+    const isSouthern = activeTour === 'SAC' || activeTour === 'ANC';
+    const eligible = activePool.filter((a) => {
+      const wcsl = getPublishedWcslPoints(registry, a.id, d);
+      if (!isSouthern && wcsl >= 160 && a.id !== includePlayerId) return false;
+      const fis = getPublishedFisPoints(registry, a.id, d);
+      return fis <= (isSpeed ? 140 : 180) || a.id === includePlayerId;
+    });
+
+    const byNation = new Map();
+    for (const a of eligible) {
+      if (!byNation.has(a.nationality)) byNation.set(a.nationality, []);
+      byNation.get(a.nationality).push(a);
+    }
+
+    const selected = [];
+    const nationCounts = {};
+    for (const [nation, pool] of byNation.entries()) {
+      const isHost = hostCountry && nation === hostCountry;
+      const isHomeRegion = homeSet.has(nation);
+      const fedTier = getFederationTier(nation);
+      let cap = isHomeRegion ? (fedTier === 'powerhouse' ? 10 : 8) : 4;
+      if (isHost) cap += 4;
+      const ranked = sortByDisciplineStrength(pool);
+      const picked = ranked.slice(0, cap);
+      // Always honor explicit player entry if eligible
+      if (includePlayerId && !picked.some((x) => x.id === includePlayerId)) {
+        const p = ranked.find((x) => x.id === includePlayerId);
+        if (p) picked[picked.length - 1] = p;
+      }
+      nationCounts[nation] = picked.length;
+      selected.push(...picked);
+    }
+
+    const limit = maxFieldSize ?? 65;
+    const field = sortByDisciplineStrength(selected).slice(0, limit);
+    return {
+      category: 'COC',
+      tour: activeTour,
+      discipline: d,
+      gender,
+      field,
+      playerQualified: includePlayerId ? field.some((a) => a.id === includePlayerId) : false,
+      quotaReport: { tour: activeTour, hostCountry, nationCounts },
+    };
+  }
+
+  // 7. NATIONAL CHAMPIONSHIPS (NC) — Home nation + small guest contingent
+  if (cat === 'NC') {
+    const primary = sortByDisciplineStrength(
+      activePool.filter((a) => a.nationality === hostCountry)
+    );
+    const guests = sortByDisciplineStrength(
+      activePool.filter((a) => a.nationality !== hostCountry && getPublishedFisPoints(registry, a.id, d) <= 85)
+    ).slice(0, 15);
+    const combined = [...primary, ...guests];
+    const field = combined.slice(0, maxFieldSize ?? 60);
+    return {
+      category: 'NC',
+      discipline: d,
+      gender,
+      field,
+      playerQualified: includePlayerId ? field.some((a) => a.id === includePlayerId) : false,
+      quotaReport: { hostCountry, primaryCount: primary.length, guestCount: guests.length },
+    };
+  }
+
+  // 8. NJC / NJR (U21 junior circuit), UNI, FIS, ENL
+  const isJunior = cat === 'NJC' || cat === 'NJR';
+  const isEnl = cat === 'ENL';
+  const filtered = activePool.filter((a) => {
+    if (isJunior && !isU21Eligible(a, seasonYear)) return false;
+    const fis = getPublishedFisPoints(registry, a.id, d);
+    if (isEnl) {
+      // ENL is entry league: skiers with >= 45 FIS pts (or player)
+      return fis >= 45 || a.tier === 'entry' || a.id === includePlayerId;
+    }
+    // FIS/UNI/NJC/NJR: exclude top WC elite (WCSL >= 100) so fields have realistic penalty
+    const wcsl = getPublishedWcslPoints(registry, a.id, d);
+    if (wcsl >= 100 && a.id !== includePlayerId) return false;
+    return true;
+  });
+
+  // Prefer host nation + nearby competitors while keeping strong FIS points at top
+  const ranked = [...filtered].sort((a, b) => {
+    const aHost = hostCountry && a.nationality === hostCountry ? 0 : 1;
+    const bHost = hostCountry && b.nationality === hostCountry ? 0 : 1;
+    if (aHost !== bHost) return aHost - bHost;
+    return (getPublishedFisPoints(registry, a.id, d) - getPublishedFisPoints(registry, b.id, d)) || a.id.localeCompare(b.id);
+  });
+
+  const limit = maxFieldSize ?? (isEnl ? 55 : 65);
+  let field = ranked.slice(0, limit);
+  if (includePlayerId && !field.some((a) => a.id === includePlayerId)) {
+    const player = filtered.find((a) => a.id === includePlayerId);
+    if (player) {
+      field = [...field.slice(0, Math.max(0, limit - 1)), player];
+    }
+  }
+
+  return {
+    category: cat,
+    discipline: d,
+    gender,
+    field,
+    playerQualified: includePlayerId ? field.some((a) => a.id === includePlayerId) : false,
+    quotaReport: { hostCountry, count: field.length },
+  };
+}

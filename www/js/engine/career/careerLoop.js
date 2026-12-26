@@ -1,0 +1,901 @@
+/**
+ * Career Mode Day-by-Day Clock, 4 Fast-Forward Modes, Player Scheduling,
+ * Background Macro Simulation & Interactive raceWeekend.js Handoff.
+ *
+ * Pure headless ES Module (zero DOM dependencies).
+ */
+
+import {
+  loadVenue } from '../data/venueRegistry.js';
+import { solveMacroRace } from '../race/macroSolver.js';
+import {
+  createRaceWeekend,
+  simulateRaceWeekend,
+  finalizeRaceWeekend,
+  } from '../race/raceWeekend.js';
+import { revealScoutingIntel } from '../models/athlete.js';
+import { VALID_DISCIPLINES } from '../race/fisPoints.js';
+import {
+  addDaysIso,
+  diffDaysIso,
+  getDayOfWeekIso,
+  recordRaceResults,
+  publishWeeklyList,
+  recordMissedInjuryDay,
+  getPublishedFisPoints,
+  } from './fisRegistry.js';
+import {
+  selectRaceStartField,
+  selectOlympicDelegations,
+  getFundingPolicy,
+  } from './federations.js';
+import {
+  computeTravelPlan,
+  executeDailyAction,
+  chooseAutoDailyAction,
+  isAthleteInjured,
+  } from './dailyActions.js';
+import {
+  buildRaceEquipmentForAthlete,
+  settleMonthlyFinances,
+  settleSponsorRaceBonuses,
+  getActiveSponsorsList,
+  } from './economy.js';
+import { runCompleteOffSeason } from './offSeason.js';
+import {
+  getPlayerAthlete,
+  getActiveAthletes,
+  getEventsOnDate,
+  getEventById,
+  addNewsItem,
+  recordStandingsCareerStats,
+  syncBestFisForAllAthletes,
+} from './careerState.js';
+
+export const FAST_FORWARD_MODES = Object.freeze([
+  'ONE_DAY',
+  'NEXT_RACE',
+  'NEXT_MONDAY',
+  'SEASON_END',
+]);
+
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function round2(v) {
+  return Math.round((Number(v) + Number.EPSILON) * 100) / 100;
+}
+
+function extractFieldArray(sel) {
+  const arr = Array.isArray(sel)
+    ? sel
+    : (sel?.field || sel?.athletes || sel?.startList || sel?.entries || []);
+  return arr.map((item) => (item && item.athlete ? item.athlete : item)).filter(Boolean);
+}
+
+function unwrapResultsCandidate(val) {
+  if (!val) return null;
+  if (Array.isArray(val)) return val;
+  if (typeof val === "object") {
+    for (const key of ["all", "full", "rows", "standings", "classification", "entries", "combined", "results", "final", "finalStandings", "finalResults", "list", "ordered"]) {
+      if (Array.isArray(val[key])) return val[key];
+    }
+    const skipKeys = new Set(["podium", "top3", "top10", "top30", "medals", "run1", "run2", "splits", "sectors", "warnings"]);
+    const preferredOrder = ["finished", "finishers", "ranked", "dnq", "dnfRun2", "dnfRun1", "dnf", "dnfs", "dsq", "dsqs", "dns", "dnss", "nonFinishers", "didNotFinish"];
+    const keys = [
+      ...preferredOrder.filter((k) => Array.isArray(val[k])),
+      ...Object.keys(val).filter((k) => !preferredOrder.includes(k) && !skipKeys.has(k) && Array.isArray(val[k])),
+    ];
+    if (keys.length > 0) {
+      const merged = [];
+      const seen = new Set();
+      for (const k of keys) {
+        const lk = k.toLowerCase();
+        const fallbackStatus = lk.includes("dnf") ? "DNF"
+          : lk.includes("dsq") ? "DSQ"
+          : lk.includes("dns") ? "DNS"
+          : lk.includes("dnq") ? "DNQ"
+          : (lk === "finished" || lk === "finishers" || lk === "ranked") ? "FINISHED"
+          : null;
+        for (const row of val[k]) {
+          if (!row || typeof row !== "object") continue;
+          const id = row.athleteId || row.id;
+          if (id && seen.has(id)) continue;
+          if (id) seen.add(id);
+          merged.push(fallbackStatus && !row.status ? { ...row, status: fallbackStatus } : row);
+        }
+      }
+      if (merged.length > 0) return merged;
+    }
+    const vals = Object.values(val);
+    if (vals.length > 0 && vals.every((v) => v && typeof v === "object" && (v.athleteId || v.id))) {
+      return vals;
+    }
+  }
+  return null;
+}
+
+function extractStandingsArray(res) {
+  if (Array.isArray(res)) return res;
+  if (!res || typeof res !== "object") return [];
+  for (const key of ["officialResults", "standings", "finalStandings", "finalResults", "classification", "results"]) {
+    const arr = unwrapResultsCandidate(res[key]);
+    if (arr && arr.length > 0) return arr;
+  }
+  return [];
+}
+
+function normalizeStandingRows(rows = [], raceResult = null) {
+  const arr = Array.isArray(rows) ? rows : (unwrapResultsCandidate(rows) || []);
+  const finMap = raceResult?.financesByAthlete || {};
+  return arr.map((r, idx) => {
+    const id = r.athleteId || r.id;
+    const rawStatus = String(r.status || (r.dnf ? "DNF" : r.dsq ? "DSQ" : r.dns ? "DNS" : "FINISHED")).toUpperCase();
+    let status = "FINISHED";
+    if (rawStatus.startsWith("DNF")) status = "DNF";
+    else if (rawStatus.startsWith("DSQ")) status = "DSQ";
+    else if (rawStatus.startsWith("DNS")) status = "DNS";
+    else if (rawStatus === "OK" || rawStatus === "FIN" || rawStatus === "FINISHED") status = "FINISHED";
+    else status = rawStatus;
+
+    const finEntry = id ? finMap[id] : null;
+    const prizeEur = r.prizeEur ?? r.prizeMoneyEur ?? finEntry?.prizeEur ?? finEntry?.prizeMoneyEur ?? 0;
+    const totalTimeS = r.totalTimeS ?? r.combinedTimeS ?? r.timeS ?? null;
+
+    return {
+      ...r,
+      athleteId: id,
+      rank: status === "FINISHED" ? (r.rank ?? r.position ?? idx + 1) : null,
+      status,
+      totalTimeS,
+      timeS: r.timeS ?? totalTimeS,
+      diffS: r.diffS ?? r.timeDiffS ?? r.gapS ?? null,
+      prizeEur,
+    };
+  });
+}
+
+function resolveMacroTier(event) {
+  if (event.homologationTier) return event.homologationTier;
+  if (event.tier === 'COC') return 'EC';
+  if (event.tier === 'ENL') return 'ENTRY';
+  return event.tier || 'FIS';
+}
+
+function getFisPublishEntryForDate(calendar, dateIso) {
+  const raw = calendar?.fisListSchedule;
+  if (!raw) return null;
+  if (!Array.isArray(raw) && typeof raw === "object" && raw[dateIso]) {
+    const hit = raw[dateIso];
+    return typeof hit === "string"
+      ? { publishDate: dateIso, cutoffDate: hit }
+      : {
+          publishDate: hit.publishedDate || hit.publishDate || hit.listDate || hit.date || dateIso,
+          cutoffDate: hit.cutoffDate || addDaysIso(dateIso, -3),
+        };
+  }
+  const schedule = Array.isArray(raw)
+    ? raw
+    : (raw.inSeasonWeeklyLists || raw.lists || raw.entries || raw.weeklyLists || raw.publishDates || raw.dates || Object.values(raw).find(Array.isArray) || []);
+  for (const item of schedule) {
+    if (typeof item === "string" && item === dateIso) {
+      return { publishDate: item, cutoffDate: addDaysIso(item, -3) };
+    }
+    const itemDate = item && (item.publishedDate || item.publishDate || item.listDate || item.date);
+    if (itemDate === dateIso) {
+      return {
+        publishDate: itemDate,
+        cutoffDate: item.cutoffDate || addDaysIso(itemDate, -3),
+      };
+    }
+  }
+  return null;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Player Eligibility & Race Entry Scheduling
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Lists upcoming in-season events eligible for the player (matching gender & tier/FIS gates).
+ */
+export function getEligibleEventsForPlayer(state, {
+  fromDate = null,
+  toDate = null,
+  maxCount = 40,
+} = {}) {
+  const player = getPlayerAthlete(state);
+  if (!player) return [];
+  const start = fromDate || state.currentDate;
+  const end = toDate || state.calendar?.inSeasonEndDate || `${state.seasonYear + 1}-04-15`;
+  const all = state.calendar?.inSeasonEvents || [];
+
+  const eligible = [];
+  for (const evt of all) {
+    if (evt.date < start || evt.date > end) continue;
+    if (evt.gender !== player.gender) continue;
+    if (state.completedEventIds.includes(evt.id)) continue;
+
+    // National Championships restricted to player's nation (or shared NC host)
+    if (evt.category === 'NC' && evt.nationalTitleCountry && evt.nationalTitleCountry !== player.nationality) {
+      continue;
+    }
+
+    const fisPts = getPublishedFisPoints(state.fisRegistry, player.id, evt.discipline);
+    // Rough eligibility screen (exact quotas enforced by federations.selectRaceStartField)
+    if ((evt.category === 'WC' || evt.category === 'WC_FINALS') && fisPts > 140 && player.tier === 'entry') {
+      continue;
+    }
+    if (evt.category === 'COC' && fisPts > 160 && player.tier === 'entry') {
+      continue;
+    }
+
+    eligible.push(evt);
+    if (eligible.length >= maxCount) break;
+  }
+  return eligible;
+}
+
+/**
+ * Enters the player into a scheduled event, calculating travel cost & travel days if changing region.
+ */
+export function enterPlayerInEvent(state, eventId) {
+  const player = getPlayerAthlete(state);
+  const evt = getEventById(state, eventId);
+  if (!player || !evt) {
+    return { entered: false, reason: 'Invalid player or eventId.' };
+  }
+  if (evt.gender !== player.gender) {
+    return { entered: false, reason: 'Event gender does not match player.' };
+  }
+  if (state.playerSchedule.enteredEventIds.includes(eventId)) {
+    return { entered: true, alreadyEntered: true, event: evt };
+  }
+
+  // Prevent double-booking on the exact same date
+  const conflict = state.playerSchedule.enteredEventIds
+    .map((id) => getEventById(state, id))
+    .find((other) => other && other.date === evt.date);
+  if (conflict) {
+    return { entered: false, reason: `Schedule conflict with ${conflict.name} on ${evt.date}.` };
+  }
+
+  const travelPlan = computeTravelPlan(state.travel?.currentRegion || 'ALPS', evt.macroRegion || 'ALPS');
+  const policy = getFundingPolicy(player.finances?.fundingTier, player.nationality);
+  const playerTravelCostEur = Math.round(travelPlan.grossCostEur * (1 - clamp(policy.costCoveragePct || 0, 0, 1)));
+
+  state.playerSchedule.enteredEventIds.push(eventId);
+  if (player.finances) {
+    player.finances.balanceEur = Math.round((player.finances.balanceEur || 0) - playerTravelCostEur);
+  }
+
+  return {
+    entered: true,
+    event: evt,
+    travelPlan,
+    playerTravelCostEur,
+  };
+}
+
+/**
+ * Auto-enters the player into a sensible slate of upcoming races for their current tier
+ * (used by fast-forward testing or assistant-managed scheduling).
+ */
+export function autoPlanPlayerSchedule(state, { maxEvents = 18 } = {}) {
+  const player = getPlayerAthlete(state);
+  if (!player) return [];
+  const candidates = getEligibleEventsForPlayer(state, { maxCount: 160 });
+
+  const tierPreference = {
+    entry: ['ENL', 'FIS', 'NC', 'WJC'],
+    fis: ['FIS', 'COC', 'NC', 'WJC', 'ENL'],
+    ec: ['COC', 'WC', 'NC', 'WSC', 'OWG', 'FIS'],
+    wc: ['WC', 'WC_FINALS', 'WSC', 'OWG', 'NC', 'COC'],
+  }[player.tier] || ['FIS', 'COC', 'WC'];
+
+  const bookedDates = new Set(
+    state.playerSchedule.enteredEventIds
+      .map((id) => getEventById(state, id)?.date)
+      .filter(Boolean)
+  );
+
+  const newlyEntered = [];
+  let lastBookedDate = null;
+
+  for (const evt of candidates) {
+    if (state.playerSchedule.enteredEventIds.length >= maxEvents) break;
+    if (bookedDates.has(evt.date)) continue;
+    if (!tierPreference.includes(evt.category)) continue;
+    if (lastBookedDate && diffDaysIso(lastBookedDate, evt.date) < 5) continue;
+
+    const res = enterPlayerInEvent(state, evt.id);
+    if (res.entered && !res.alreadyEntered) {
+      bookedDates.add(evt.date);
+      lastBookedDate = evt.date;
+      newlyEntered.push(evt);
+    }
+  }
+  return newlyEntered;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Race Start-Field Selection, Background Sim & Interactive raceWeekend Handoff
+// ─────────────────────────────────────────────────────────────────────────────
+
+function buildEventStartField(state, event, { includePlayer = false } = {}) {
+  const genderAthletes = getActiveAthletes(state, event.gender);
+  const injuredIds = genderAthletes
+    .filter((a) => isAthleteInjured(a))
+    .map((a) => a.id);
+
+  let olympicDelegations = null;
+  if (event.category === 'OWG') {
+    if (!state.olympicDelegationsByGender[event.gender]) {
+      state.olympicDelegationsByGender[event.gender] = selectOlympicDelegations(
+        genderAthletes,
+        state.fisRegistry,
+        event.gender
+      );
+    }
+    olympicDelegations = state.olympicDelegationsByGender[event.gender];
+  }
+
+  const sel = selectRaceStartField({
+    athletes: genderAthletes,
+    registry: state.fisRegistry,
+    category: event.category,
+    discipline: event.discipline,
+    gender: event.gender,
+    tour: event.tour,
+    hostCountry: event.nationalTitleCountry || event.country,
+    seasonYear: state.seasonYear,
+    isFinals: Boolean(event.isFinals),
+    olympicDelegations,
+    includePlayerId: includePlayer ? state.playerId : null,
+    excludeAthleteIds: injuredIds,
+  });
+
+  const field = extractFieldArray(sel);
+  // Guarantee player is present in the field when explicitly included & healthy
+  if (includePlayer && !injuredIds.includes(state.playerId)) {
+    const player = getPlayerAthlete(state);
+    if (player && !field.some((a) => a.id === player.id)) {
+      field.push(player);
+    }
+  }
+  return field;
+}
+
+/**
+ * Prepares an interactive raceWeekend.js state object for a player-entered race.
+ * Equips the player identically to AI via buildRaceEquipmentForAthlete() (Option B parity)
+ * and passes `run2Format` (supporting WSC/OWG 31st+ runners).
+ */
+export async function preparePlayerRaceWeekend(state, event, { venueLoader = loadVenue } = {}) {
+  const player = getPlayerAthlete(state);
+  const field = buildEventStartField(state, event, { includePlayer: true });
+  const venueJson = await venueLoader(event.venueId);
+
+  // Sync Option B race-ready equipment spec onto player before weekend starts
+  const playerEquip = buildRaceEquipmentForAthlete(player, state.economy);
+
+  const weekend = createRaceWeekend({
+    venueJson,
+    courseId: event.courseId,
+    discipline: event.discipline,
+    tier: resolveMacroTier(event),
+    athletes: field,
+    playerAthleteId: player.id,
+    seed: `${state.seed}:${event.id}`,
+    isNightRace: Boolean(event.nightRace),
+    run2Format: event.run2Format || 'STANDARD_30',
+  });
+
+  state.activeRaceEventId = event.id;
+  state.activeRaceWeekend = weekend;
+
+  return { event, weekend, fieldSize: field.length, playerEquip };
+}
+
+/**
+ * Commits a completed race (either background macro race or finalized player raceWeekend)
+ * into fisRegistry, economy, athlete condition/wear/scouting, and career stats.
+ */
+export function commitRaceOutcome(state, event, raceResult, { includesPlayer = false } = {}) {
+  const standings = normalizeStandingRows(extractStandingsArray(raceResult), raceResult);
+
+  const fisUpdate = recordRaceResults(state.fisRegistry, {
+    raceId: event.id,
+    date: event.date,
+    discipline: event.discipline,
+    gender: event.gender,
+    category: event.category,
+    isFinals: Boolean(event.isFinals),
+    tour: event.tour,
+    standings,
+    seasonYear: state.seasonYear,
+  });
+
+  // Update full careerStats for ALL participating athletes (AI + Player) with distinct DNF vs DNQ
+  recordStandingsCareerStats(state, event, standings, {
+    seasonYear: state.seasonYear,
+    updateCurrentSeasonStats: true,
+  });
+
+  if (!state.completedEventIds.includes(event.id)) {
+    state.completedEventIds.push(event.id);
+  }
+
+  let playerOutcome = null;
+  if (includesPlayer) {
+    const player = getPlayerAthlete(state);
+    const pRow = standings.find((r) => r.athleteId === player.id) || null;
+
+    // 1. Prize money + Sponsor race bonuses (with Fed cut vs Privateer 0%)
+    const prizeEur = Math.round(pRow?.prizeEur || 0);
+    if (prizeEur > 0 && player.finances) {
+      player.finances.balanceEur = Math.round((player.finances.balanceEur || 0) + prizeEur);
+    }
+    const bonusRes = settleSponsorRaceBonuses(state.economy, player, {
+      rank: pRow?.status === "FINISHED" ? pRow.rank : null,
+      category: event.category,
+      date: event.date,
+    });
+
+    // 2. Post-race fatigue, wear, morale, yips & consume equipmentPrep
+    if (player.condition) {
+      player.condition.acuteFatigue = round2(clamp((player.condition.acuteFatigue || 15) + 18, 0, 100));
+      player.condition.chronicLoad = round2(clamp((player.condition.chronicLoad || 30) + 4.5, 0, 100));
+      player.condition.equipmentPrep = 0;
+
+      if (pRow?.status === "DNF" || pRow?.status === "DSQ") {
+        player.condition.crashYips = round2(clamp((player.condition.crashYips || 0) + 12, 0, 100));
+        player.condition.morale = round2(clamp((player.condition.morale || 55) - 6, 0, 100));
+      } else if (pRow?.rank != null && pRow.rank <= 3) {
+        player.condition.morale = round2(clamp((player.condition.morale || 55) + 10, 0, 100));
+        player.condition.form = round2(clamp((player.condition.form || 50) + 4, 0, 100));
+      } else if (pRow?.rank != null && pRow.rank <= 15) {
+        player.condition.morale = round2(clamp((player.condition.morale || 55) + 3, 0, 100));
+      }
+    }
+    if (player.health?.wear) {
+      player.health.wear.knees = round2(clamp((player.health.wear.knees ?? 90) - 0.35, 25, 100));
+      player.health.wear.back = round2(clamp((player.health.wear.back ?? 90) - 0.22, 25, 100));
+    }
+
+    // 3. Fog-of-War rival scouting exposure from racing head-to-head against top-5 finishers
+    for (const topRow of standings.slice(0, 5)) {
+      if (!topRow.athleteId || topRow.athleteId === player.id) continue;
+      const rival = state.athletes.find((a) => a.id === topRow.athleteId);
+      if (rival) {
+        revealScoutingIntel(
+          rival,
+          { speedNerve: 0.06, riskAppetite: 0.06, bigStageNerve: 0.06 },
+          `Raced head-to-head at ${event.venueName} (${event.date})`
+        );
+      }
+    }
+
+    // 4. Podium news headline
+    if (pRow?.status === "FINISHED" && pRow.rank != null && pRow.rank <= 3) {
+      addNewsItem(state, {
+        date: event.date,
+        type: "PLAYER_PODIUM",
+        headline: `${player.name} finishes P${pRow.rank} in ${event.name}!`,
+      });
+    }
+
+    // Move player region to venue region
+    if (event.macroRegion) {
+      state.travel.currentRegion = event.macroRegion;
+    }
+
+    playerOutcome = {
+      eventId: event.id,
+      name: event.name,
+      date: event.date,
+      category: event.category,
+      discipline: event.discipline,
+      rank: pRow?.rank ?? null,
+      status: pRow?.status ?? "DNS",
+      prizeEur,
+      sponsorBonusEur: bonusRes.netBonusEur,
+    };
+    state.playerSchedule.completedPlayerEvents.push(playerOutcome);
+    state.activeRaceEventId = null;
+    state.activeRaceWeekend = null;
+  }
+
+  return {
+    eventId: event.id,
+    standingsCount: standings.length,
+    fisUpdate,
+    playerOutcome,
+  };
+}
+
+/**
+ * Commits a finalized interactive raceWeekend.js session back into the career state
+ * and resumes the calendar clock.
+ */
+export function commitCompletedPlayerRace(state, finalizedOrActiveWeekend = null) {
+  const event = getEventById(state, state.activeRaceEventId);
+  if (!event) {
+    throw new Error('No active player race event to commit.');
+  }
+  const wk = finalizedOrActiveWeekend || state.activeRaceWeekend;
+  const isAlreadyFinalized = Boolean(
+    wk?.status === 'FINALIZED' || wk?.officialResults || wk?.standings || wk?.finalStandings || wk?.finalResults || wk?.results || wk?.classification || !wk?.run1
+  );
+  const finalResult = isAlreadyFinalized ? wk : finalizeRaceWeekend(wk);
+
+  const out = commitRaceOutcome(state, event, finalResult, { includesPlayer: true });
+  // Advance past the completed interactive race day so the clock moves cleanly to tomorrow
+  if (state.currentDate === event.date) {
+    const nextDate = addDaysIso(state.currentDate, 1);
+    state.currentDate = nextDate;
+    const inSeasonEnd = state.calendar?.inSeasonEndDate || `${state.seasonYear + 1}-04-15`;
+    if (nextDate > inSeasonEnd) state.phase = "OFF_SEASON_PHASE_1";
+  }
+  state.updatedAt = new Date().toISOString();
+  return out;
+}
+
+/**
+ * Simulates a single background (or auto-resolved) calendar event via macroSolver.js.
+ */
+export async function simulateCalendarEvent(state, event, {
+  includePlayer = false,
+  venueLoader = loadVenue,
+  useRaceWeekendForPlayer = false,
+} = {}) {
+  const field = buildEventStartField(state, event, { includePlayer });
+  if (field.length < 3) {
+    if (!state.completedEventIds.includes(event.id)) state.completedEventIds.push(event.id);
+    return { eventId: event.id, skipped: true, reason: 'INSUFFICIENT_FIELD' };
+  }
+
+  const venueJson = await venueLoader(event.venueId);
+  const resolvedTier = resolveMacroTier(event);
+
+  let result;
+  if (includePlayer && useRaceWeekendForPlayer) {
+    const player = getPlayerAthlete(state);
+    buildRaceEquipmentForAthlete(player, state.economy);
+    result = simulateRaceWeekend({
+      venueJson,
+      courseId: event.courseId,
+      discipline: event.discipline,
+      tier: resolvedTier,
+      athletes: field,
+      playerAthleteId: player.id,
+      seed: `${state.seed}:${event.id}`,
+      isNightRace: Boolean(event.nightRace),
+      run2Format: event.run2Format || 'STANDARD_30',
+    });
+  } else {
+    result = solveMacroRace({
+      venueJson,
+      courseId: event.courseId,
+      discipline: event.discipline,
+      tier: resolvedTier,
+      athletes: field,
+      playerAthleteId: includePlayer ? state.playerId : null,
+      seed: `${state.seed}:${event.id}`,
+      isNightRace: Boolean(event.nightRace),
+      run2Format: event.run2Format || 'STANDARD_30',
+    });
+  }
+
+  return commitRaceOutcome(state, event, result, { includesPlayer: includePlayer });
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Day-by-Day Clock & 4 Fast-Forward Modes
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Advances the career simulation by 1 calendar day during IN_SEASON.
+ * Handles monthly financial settlement, weekly Wednesday FIS list publication,
+ * background events, player race handoff/execution, and player daily action cards.
+ */
+export async function advanceOneDay(state, {
+  actionId = null,
+  actionDiscipline = 'GS',
+  scoutTargets = [],
+  interactivePlayerRaces = true,
+  venueLoader = loadVenue,
+} = {}) {
+  if (state.phase !== 'IN_SEASON') {
+    return {
+      status: 'IN_OFF_SEASON',
+      date: state.currentDate,
+      phase: state.phase,
+    };
+  }
+
+  if (state.activeRaceEventId && state.activeRaceWeekend) {
+    return {
+      status: 'PLAYER_RACE_READY',
+      date: state.currentDate,
+      event: getEventById(state, state.activeRaceEventId),
+      weekend: state.activeRaceWeekend,
+    };
+  }
+
+  const date = state.currentDate;
+  const player = getPlayerAthlete(state);
+  const policy = getFundingPolicy(player.finances?.fundingTier, player.nationality);
+  const report = {
+    status: 'DAY_COMPLETED',
+    date,
+    monthlySettlement: null,
+    fisListPublished: null,
+    backgroundRacesSimulated: 0,
+    playerRaceOutcome: null,
+    dailyAction: null,
+  };
+
+  // 1. Monthly settlement on the 1st of each month (deduplicated via settledMonths)
+  const monthKey = date.slice(0, 7);
+  if (date.endsWith('-01') && !state.settledMonths.includes(monthKey)) {
+    report.monthlySettlement = settleMonthlyFinances(state.economy, player, {
+      date,
+      registry: state.fisRegistry,
+    });
+    state.settledMonths.push(monthKey);
+  }
+
+  // 2. Weekly FIS Points List publication (Wednesdays)
+  const pubEntry = getFisPublishEntryForDate(state.calendar, date);
+  if (pubEntry && !state.publishedListDates.includes(date)) {
+    report.fisListPublished = publishWeeklyList(state.fisRegistry, date, {
+      cutoffDateIso: pubEntry.cutoffDate,
+      athletes: state.athletes,
+    });
+  syncBestFisForAllAthletes(state);
+    state.publishedListDates.push(date);
+  }
+
+  // 3. Track injury missed days for Injury Protection eligibility
+  if (isAthleteInjured(player)) {
+    recordMissedInjuryDay(state.fisRegistry, player.id, 1);
+  }
+
+  // 4. Process all events scheduled on `date`
+  const todaysEvents = getEventsOnDate(state, date);
+  let playerEventToday = null;
+
+  for (const evt of todaysEvents) {
+    if (state.completedEventIds.includes(evt.id)) continue;
+
+    const playerEntered = state.playerSchedule.enteredEventIds.includes(evt.id) && !isAthleteInjured(player);
+    if (playerEntered) {
+      playerEventToday = evt;
+      continue;
+    }
+
+    await simulateCalendarEvent(state, evt, { includePlayer: false, venueLoader });
+    report.backgroundRacesSimulated += 1;
+  }
+
+  // 5. Handle Player Race Day (Interactive Pause OR Auto-Sim)
+  if (playerEventToday) {
+    // Update region & apply jet lag if inter-continental
+    const tp = computeTravelPlan(state.travel?.currentRegion || 'ALPS', playerEventToday.macroRegion || 'ALPS');
+    if (tp.interContinental && state.travel.currentRegion !== playerEventToday.macroRegion) {
+      state.travel.jetLagDays = Math.max(state.travel.jetLagDays || 0, tp.jetLagDays);
+    }
+    state.travel.currentRegion = playerEventToday.macroRegion || state.travel.currentRegion;
+
+    if (interactivePlayerRaces) {
+      const prepared = await preparePlayerRaceWeekend(state, playerEventToday, { venueLoader });
+      state.updatedAt = new Date().toISOString();
+      return {
+        ...report,
+        status: 'PLAYER_RACE_READY',
+        event: prepared.event,
+        weekend: prepared.weekend,
+        fieldSize: prepared.fieldSize,
+      };
+    }
+
+    const simRes = await simulateCalendarEvent(state, playerEventToday, {
+      includePlayer: true,
+      venueLoader,
+      useRaceWeekendForPlayer: false,
+    });
+    report.playerRaceOutcome = simRes.playerOutcome;
+  } else {
+    // 6. Non-race day: check if player is traveling toward an upcoming entered race
+    const upcomingEntered = state.playerSchedule.enteredEventIds
+      .map((id) => getEventById(state, id))
+      .filter((e) => e && e.date > date)
+      .sort((a, b) => a.date.localeCompare(b.date));
+    const nextRace = upcomingEntered[0] || null;
+    const daysUntilNextRace = nextRace ? diffDaysIso(date, nextRace.date) : 99;
+
+    let isTravelDay = (state.travel?.travelDaysRemaining || 0) > 0;
+    if (!isTravelDay && nextRace && nextRace.macroRegion && nextRace.macroRegion !== state.travel.currentRegion) {
+      const tp = computeTravelPlan(state.travel.currentRegion, nextRace.macroRegion);
+      if (tp.travelDays > 0 && daysUntilNextRace <= tp.travelDays + 1) {
+        state.travel.travelDaysRemaining = tp.travelDays;
+        state.travel.targetRegion = nextRace.macroRegion;
+        if (tp.interContinental) {
+          state.travel.jetLagDays = Math.max(state.travel.jetLagDays || 0, tp.jetLagDays);
+        }
+        isTravelDay = true;
+      }
+    }
+
+    const chosenActionId = actionId || chooseAutoDailyAction(player, {
+      currentDate: date,
+      isTravelDay,
+      lastSponsorMediaDate: state.economy.lastSponsorMediaDate,
+      daysUntilNextRace,
+    });
+
+    const actionRes = executeDailyAction(player, {
+      actionId: chosenActionId,
+      discipline: actionDiscipline,
+      currentDate: date,
+      isTravelDay,
+      jetLagDays: state.travel.jetLagDays || 0,
+      lastSponsorMediaDate: state.economy.lastSponsorMediaDate,
+      costCoveragePct: policy.costCoveragePct || 0,
+      scoutTargets,
+      sponsorContext: {
+        activeSponsors: getActiveSponsorsList(state.economy),
+        fedSponsorCutPct: policy.fedSponsorCutPct || 0,
+      },
+      applyBaselineTick: true,
+    });
+
+    if (actionRes.mediaDayExecuted) {
+      state.economy.lastSponsorMediaDate = date;
+    }
+    state.travel.jetLagDays = actionRes.remainingJetLagDays;
+    if (isTravelDay) {
+      state.travel.travelDaysRemaining = Math.max(0, (state.travel.travelDaysRemaining || 1) - 1);
+      if (state.travel.travelDaysRemaining === 0 && state.travel.targetRegion) {
+        state.travel.currentRegion = state.travel.targetRegion;
+      }
+    }
+
+    report.dailyAction = actionRes;
+    state.dailyLog.push({
+      date,
+      actionId: actionRes.actionId,
+      netEur: actionRes.netEur,
+    });
+    if (state.dailyLog.length > 120) state.dailyLog.splice(0, state.dailyLog.length - 120);
+  }
+
+  // 7. Advance clock to next calendar day & detect Apr 15 -> Apr 16 Off-Season transition
+  const nextDate = addDaysIso(date, 1);
+  state.currentDate = nextDate;
+  state.updatedAt = new Date().toISOString();
+
+  const inSeasonEnd = state.calendar?.inSeasonEndDate || `${state.seasonYear + 1}-04-15`;
+  if (nextDate > inSeasonEnd) {
+    state.phase = 'OFF_SEASON_PHASE_1';
+    report.status = 'OFF_SEASON_STARTED';
+  }
+
+  return report;
+}
+
+/**
+ * Executes one of the 4 Fast-Forward modes:
+ * - 'ONE_DAY' (+1d)
+ * - 'NEXT_RACE' (To Next Entered Player Race)
+ * - 'NEXT_MONDAY' (To Next Monday)
+ * - 'SEASON_END' (Through Apr 15, optionally running all 4 Off-Season phases)
+ */
+export async function fastForward(state, mode = 'ONE_DAY', {
+  interactivePlayerRaces = true,
+  venueLoader = loadVenue,
+  venueIndex = null,
+  autoRunOffSeason = false,
+  offSeasonOptions = {},
+  maxSafetyDays = 240,
+} = {}) {
+  if (!FAST_FORWARD_MODES.includes(mode)) {
+    throw new Error(`Unknown fast-forward mode: ${mode}`);
+  }
+
+  const startDate = state.currentDate;
+  let daysAdvanced = 0;
+  let racesSimulated = 0;
+  let playerRacesCompleted = 0;
+  let lastStep = null;
+
+  const limit = mode === 'ONE_DAY' ? 1 : maxSafetyDays;
+
+  for (let i = 0; i < limit; i++) {
+    if (state.phase !== 'IN_SEASON') break;
+
+    lastStep = await advanceOneDay(state, {
+      interactivePlayerRaces,
+      venueLoader,
+    });
+
+    if (lastStep.status === 'PLAYER_RACE_READY') {
+      return {
+        mode,
+        stopReason: 'PLAYER_RACE_READY',
+        startDate,
+        endDate: state.currentDate,
+        daysAdvanced,
+        racesSimulated,
+        playerRacesCompleted,
+        pendingRace: {
+          event: lastStep.event,
+          weekend: lastStep.weekend,
+          fieldSize: lastStep.fieldSize,
+        },
+      };
+    }
+
+    daysAdvanced += 1;
+    racesSimulated += lastStep.backgroundRacesSimulated || 0;
+    if (lastStep.playerRaceOutcome) playerRacesCompleted += 1;
+
+    if (lastStep.status === 'OFF_SEASON_STARTED') {
+      let offSeasonSummary = null;
+      if (mode === 'SEASON_END' && autoRunOffSeason && venueIndex) {
+        offSeasonSummary = await runCompleteOffSeason(state, {
+          venueIndex,
+          venueLoader,
+          ...offSeasonOptions,
+        });
+      }
+      return {
+        mode,
+        stopReason: offSeasonSummary ? 'NEXT_SEASON_LAUNCHED' : 'OFF_SEASON_STARTED',
+        startDate,
+        endDate: state.currentDate,
+        daysAdvanced,
+        racesSimulated,
+        playerRacesCompleted,
+        offSeasonSummary,
+      };
+    }
+
+    if (mode === 'NEXT_MONDAY' && getDayOfWeekIso(state.currentDate) === 1) {
+      return {
+        mode,
+        stopReason: 'REACHED_MONDAY',
+        startDate,
+        endDate: state.currentDate,
+        daysAdvanced,
+        racesSimulated,
+        playerRacesCompleted,
+      };
+    }
+
+    if (mode === 'NEXT_RACE' && lastStep.playerRaceOutcome) {
+      return {
+        mode,
+        stopReason: 'PLAYER_RACE_COMPLETED',
+        startDate,
+        endDate: state.currentDate,
+        daysAdvanced,
+        racesSimulated,
+        playerRacesCompleted,
+        lastPlayerRace: lastStep.playerRaceOutcome,
+      };
+    }
+  }
+
+  return {
+    mode,
+    stopReason: mode === 'ONE_DAY' ? 'ONE_DAY_DONE' : 'LIMIT_REACHED',
+    startDate,
+    endDate: state.currentDate,
+    daysAdvanced,
+    racesSimulated,
+    playerRacesCompleted,
+  };
+}

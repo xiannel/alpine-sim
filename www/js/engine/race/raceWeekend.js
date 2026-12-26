@@ -458,6 +458,7 @@ export function createRaceWeekend({
   setterProfileRun2 = null,
   dhTrainingSessionsPlanned = 1, // 1 or 2 for DH; ignored for SG/GS/SL
   prizeMultiplier = null,
+  run2Format = null,
   skipJuryCancel = false, // Optional deterministic test flag
   forceJuryDecision = null, // Optional test override ('GREEN_LIGHT'|'DELAYED'|'LOWERED_RESERVE_START'|'CANCELLED')
   mutateAthletes = true,
@@ -477,6 +478,7 @@ export function createRaceWeekend({
   const startList = generateStartList({
     athletes,
     discipline: d,
+    run2Format: run2Format || null,
     tier: tierId,
     seed: `${seed}:startlist`,
   });
@@ -1121,7 +1123,7 @@ export function prepareRun2(state) {
     return { canStart: false, cancelled: true, reason: state.cancellationReason };
   }
 
-  const startListMeta = buildRun2StartList(state.run1.results);
+  const startListMeta = buildRun2StartList(state.run1.results, state.run2Format ? { run2Format: state.run2Format } : undefined);
   state.run2.startListMeta = startListMeta;
 
   // Evolve Run 1 weather -> Run 2 weather

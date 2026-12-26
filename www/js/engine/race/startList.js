@@ -16,6 +16,19 @@ import {
 export const WCSL_OVERALL_500_THRESHOLD = 500;
 export const RUN2_QUALIFIER_LIMIT = 30;
 
+export const RUN2_FORMATS = Object.freeze({
+  STANDARD_30: 'STANDARD_30',
+  WSC_60: 'WSC_60',
+  OWG_ALL: 'OWG_ALL',
+});
+
+export function getRun2FormatForTier(tier) {
+  const t = String(tier || '').trim().toUpperCase();
+  if (t === 'WSC') return RUN2_FORMATS.WSC_60;
+  if (t === 'OWG') return RUN2_FORMATS.OWG_ALL;
+  return RUN2_FORMATS.STANDARD_30;
+}
+
 function makeRand(seed) {
   const rng = createRng(seed);
   if (typeof rng === 'function') return rng;
@@ -221,7 +234,7 @@ export function generateStartList({
  * - Ties on Run 1 time: higher original Run 1 bib starts earlier in Run 2 (FIS ICR 621.11.2.1).
  * - Athletes keep their original physical `bibNumber` while `run2StartOrder` drives start order & ruts.
  */
-export function buildRun2StartList(run1Results = [], { qualifierLimit = RUN2_QUALIFIER_LIMIT } = {}) {
+export function buildRun2StartList(run1Results = [], { qualifierLimit = RUN2_QUALIFIER_LIMIT, run2Format = null, reverseTopN = RUN2_QUALIFIER_LIMIT } = {}) {
   const finishers = run1Results
     .filter((r) => r && r.status === 'FINISHED' && Number.isFinite(r.timeSec))
     .map((r) => ({
@@ -247,12 +260,17 @@ export function buildRun2StartList(run1Results = [], { qualifierLimit = RUN2_QUA
   let qualifiedRaw = [];
   let dnqList = [];
 
-  if (finishers.length <= qualifierLimit) {
+  const effectiveFormat = run2Format || RUN2_FORMATS.STANDARD_30;
+  const effectiveLimit = effectiveFormat === RUN2_FORMATS.OWG_ALL
+    ? Number.POSITIVE_INFINITY
+    : (effectiveFormat === RUN2_FORMATS.WSC_60 ? 60 : qualifierLimit);
+
+  if (finishers.length <= effectiveLimit) {
     cutoffTimeSec = finishers.length > 0 ? finishers[finishers.length - 1].run1TimeSec : null;
     qualifiedRaw = finishers;
     dnqList = [];
   } else {
-    cutoffTimeSec = finishers[qualifierLimit - 1].run1TimeSec;
+    cutoffTimeSec = finishers[effectiveLimit - 1].run1TimeSec;
     qualifiedRaw = finishers.filter((r) => r.run1TimeSec <= cutoffTimeSec);
     dnqList = finishers
       .filter((r) => r.run1TimeSec > cutoffTimeSec)
@@ -262,13 +280,35 @@ export function buildRun2StartList(run1Results = [], { qualifierLimit = RUN2_QUA
       }));
   }
 
-  // Reverse-30 sort: slowest Run 1 time starts first; ties broken by HIGHER original bib first
-  const reversed = [...qualifiedRaw]
-    .sort((a, b) => (b.run1TimeSec - a.run1TimeSec) || ((b.bibNumber ?? 0) - (a.bibNumber ?? 0)))
-    .map((r, idx) => ({
+  // Standard WC/COC/FIS: Reverse all qualifiers (Top 30 -> 1).
+  // Opt-in WSC_60 / OWG_ALL: Reverse Top 30 (30 -> 1), then 31st+ in ascending Run 1 order (31 -> 60 / N).
+  let reversed;
+  if (effectiveFormat === RUN2_FORMATS.WSC_60 || effectiveFormat === RUN2_FORMATS.OWG_ALL) {
+    const revN = Math.max(1, reverseTopN);
+    let topGroup = qualifiedRaw;
+    let tailGroup = [];
+    if (qualifiedRaw.length > revN) {
+      const flipCutoff = qualifiedRaw[revN - 1].run1TimeSec;
+      topGroup = qualifiedRaw.filter((r) => r.run1TimeSec <= flipCutoff);
+      tailGroup = qualifiedRaw.filter((r) => r.run1TimeSec > flipCutoff);
+    }
+    const flippedTop = [...topGroup]
+      .sort((a, b) => (b.run1TimeSec - a.run1TimeSec) || ((b.bibNumber ?? 0) - (a.bibNumber ?? 0)));
+    const orderedTail = [...tailGroup]
+      .sort((a, b) => (a.run1TimeSec - b.run1TimeSec) || ((a.bibNumber ?? 999) - (b.bibNumber ?? 999)));
+    reversed = [...flippedTop, ...orderedTail].map((r, idx) => ({
       ...r,
       run2StartOrder: idx + 1,
     }));
+  } else {
+    // Reverse-30 sort: slowest Run 1 time starts first; ties broken by HIGHER original bib first
+    reversed = [...qualifiedRaw]
+      .sort((a, b) => (b.run1TimeSec - a.run1TimeSec) || ((b.bibNumber ?? 0) - (a.bibNumber ?? 0)))
+      .map((r, idx) => ({
+        ...r,
+        run2StartOrder: idx + 1,
+      }));
+  }
 
   const nonFinishers = run1Results
     .filter((r) => !r || r.status !== 'FINISHED' || !Number.isFinite(r.timeSec))
