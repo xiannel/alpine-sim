@@ -1,10 +1,12 @@
 /**
- * Macro-Driven 2D Replay Synthesizer (Step 6.0.2 — Telemetry Heartbeat Edition).
- * Converts an official Macro race run (exact finish time, splits, and DNF gate)
- * into a smooth 5 Hz curvilinear trace[] + broadcast events[] along the real course's
- * terrain & FIS gates with realistic start acceleration, slope/aero/turn momentum,
- * intra-sector heartbeat waves, localized micro-bobbles, jumps, ruts, and ghosts
- * while maintaining 100% official 0.00s split & finish time parity.
+ * Macro-Driven 2D Replay Synthesizer (v2.1 — Physics-Coupled + Monotone PCHIP + Causal Mistake Budget).
+ * Converts an official Macro race run (exact finish time, terrain-profiled splits,
+ * mistake sector, and DNF gate) into a smooth 5 Hz curvilinear trace[] along the
+ * real course's terrain & FIS gates with:
+ *   - Clean attribute-coupled 1D momentum (explosiveness, gliding/wax, carving, stamina/ruts)
+ *   - Fritsch-Carlson monotone cubic (PCHIP) split alignment (0.00s parity, C1 smooth, zero overshoot)
+ *   - Strictly time-budgeted causal mistake pulses (lost time stays lost — zero pre/post rubber-banding)
+ *   - Grade- & skill-calibrated DNF timing anchor + de-cluttered broadcast events[]
  *
  * Pure headless ES Module (zero DOM dependencies).
  */
@@ -39,7 +41,6 @@ function makeRand(seed) {
 }
 
 function sampleTerrainAtS(terrain, sTarget) {
-  // Prefer Step 1's official O(1) terrain.sample(s, 0) API
   if (terrain && typeof terrain.sample === 'function') {
     const pt = terrain.sample(sTarget, 0);
     if (pt) {
@@ -61,7 +62,6 @@ function sampleTerrainAtS(terrain, sTarget) {
     }
   }
 
-  // Fallback for lightweight mock terrains without sample()
   const stations = terrain?.stations;
   if (Array.isArray(stations) && stations.length >= 2) {
     const stepM = terrain.stepM || 2;
@@ -220,7 +220,6 @@ function buildRacingLineSpline(terrain, coursePlan, discipline, lineChoice, risk
     const h11 = t3 - t2;
     const d = h00 * k0.d + h10 * dx * slopes[i] + h01 * k1.d + h11 * dx * slopes[i + 1];
 
-    // Second derivative d''(s) gives true geometric carving curvature (1/R)
     const d2h00 = (12 * t - 6) / (dx * dx);
     const d2h10 = (6 * t - 4) / dx;
     const d2h01 = (-12 * t + 6) / (dx * dx);
@@ -240,10 +239,21 @@ function buildRacingLineSpline(terrain, coursePlan, discipline, lineChoice, risk
 }
 
 const DISC_DYNAMICS = Object.freeze({
-  DH: { vStart: 6.2, vMin: 8.0, vMax: 42.5, cAero: 0.00205, cTurn: 0.0055, mu: 0.038, pushDist: 42, pushAcc: 3.4 },
-  SG: { vStart: 5.8, vMin: 7.0, vMax: 36.0, cAero: 0.00315, cTurn: 0.0085, mu: 0.042, pushDist: 36, pushAcc: 3.2 },
-  GS: { vStart: 5.2, vMin: 5.5, vMax: 27.5, cAero: 0.00540, cTurn: 0.0135, mu: 0.046, pushDist: 28, pushAcc: 3.0 },
-  SL: { vStart: 4.5, vMin: 4.0, vMax: 18.8, cAero: 0.01550, cTurn: 0.0210, mu: 0.052, pushDist: 18, pushAcc: 2.8 },
+  DH: { vStart: 6.2, vMin: 8.0, vMax: 42.5, vHudCap: 44.5, cAero: 0.00205, cTurn: 0.0055, mu: 0.038, pushDist: 42, pushAcc: 3.4, refMs: 31.60, refGrade: 0.258, gradeExp: 0.34, spread: 0.095, maxRut: 0.0085 },
+  SG: { vStart: 5.8, vMin: 7.0, vMax: 36.0, vHudCap: 37.5, cAero: 0.00315, cTurn: 0.0085, mu: 0.042, pushDist: 36, pushAcc: 3.2, refMs: 26.42, refGrade: 0.275, gradeExp: 0.30, spread: 0.105, maxRut: 0.0120 },
+  GS: { vStart: 5.2, vMin: 5.5, vMax: 27.5, vHudCap: 29.4, cAero: 0.00540, cTurn: 0.0135, mu: 0.046, pushDist: 28, pushAcc: 3.0, refMs: 19.86, refGrade: 0.305, gradeExp: 0.24, spread: 0.115, maxRut: 0.0220 },
+  SL: { vStart: 4.5, vMin: 4.0, vMax: 18.8, vHudCap: 20.5, cAero: 0.01550, cTurn: 0.0210, mu: 0.052, pushDist: 18, pushAcc: 2.8, refMs: 11.00, refGrade: 0.335, gradeExp: 0.18, spread: 0.125, maxRut: 0.0320 },
+});
+
+const SURFACE_DNF_MULT = Object.freeze({
+  injected_ice: 0.986,
+  icy_hard: 0.992,
+  hard_packed: 1.000,
+  packed_powder: 1.014,
+  fresh_snow: 1.028,
+  salted_spring: 1.024,
+  soft_spring: 1.038,
+  slush: 1.050,
 });
 
 const EVENT_PRIORITY = Object.freeze({
@@ -268,151 +278,100 @@ function formatDnfLabel(reason) {
   }
 }
 
-/**
- * Builds deterministic intra-sector heartbeat models (exact 0 at u=0 and u=1,
- * strictly monotonic dt/du > 0) plus optional localized micro-bobbles.
- */
-function buildSectorHeartbeats({
-  checkpoints,
-  discipline,
-  riskLevel,
-  rutSeverity,
-  balance01,
-  consistency01,
-  isDnf,
-  mistakeSector = null,
-  rand,
-}) {
-  const numSectors = Math.max(1, checkpoints.length - 1);
-  const models = [];
-  const vol = clamp(
-    0.58 + 0.48 * (riskLevel - 0.5) + 0.28 * rutSeverity + 0.36 * (1 - consistency01),
-    0.34,
-    1.32
-  );
-  const baseBobbleProb = clamp(
-    0.18 + 0.28 * (riskLevel - 0.5) + 0.18 * rutSeverity + 0.22 * (1 - balance01),
-    0.08,
-    0.58
-  );
-
-  for (let sec = 0; sec < numSectors; sec++) {
-    const c0 = checkpoints[sec];
-    const c1 = checkpoints[sec + 1];
-    const dOff = c1.officialT - c0.officialT;
-    const isFinalDnfSector = isDnf && sec === numSectors - 1;
-    const paceRel = Number.isFinite(c1.sectorPaceRel) ? c1.sectorPaceRel : 0;
-    const isMacroMistake = Boolean(
-      c1.isMistakeSector ||
-      (mistakeSector && Number.isFinite(mistakeSector.sEnd) && Math.abs(mistakeSector.sEnd - c1.s) < 35)
-    );
-    const isChargeSector = !isMacroMistake && paceRel <= -0.016;
-
-    if (dOff < 2.6) {
-      models.push({ a1: 0, a2: 0, a3: 0, bobble: null, surgeU: null });
-      continue;
+function estimateAthleteSkill01(athlete, discipline) {
+  const ext = athlete?.extrinsic || {};
+  const inn = athlete?.intrinsic || {};
+  const vals = discipline === 'DH'
+    ? [ext.glidingAero, ext.jumpTerrainTech, ext.carvingEdgeFeel, ext.courseLineIQ, inn.speedNerve]
+    : discipline === 'SG'
+      ? [ext.glidingAero, ext.carvingEdgeFeel, ext.courseLineIQ, ext.jumpTerrainTech, ext.legStrength]
+      : discipline === 'GS'
+        ? [ext.carvingEdgeFeel, ext.legStrength, ext.courseLineIQ, ext.coreStability, ext.stamina]
+        : [ext.quickFeetRhythm, ext.carvingEdgeFeel, ext.coreStability, ext.courseLineIQ, inn.agility];
+  let sum = 0;
+  let cnt = 0;
+  for (const v of vals) {
+    if (Number.isFinite(v)) {
+      sum += v;
+      cnt++;
     }
-
-    let a1 = (rand() * 2 - 1) * 0.030 * vol;
-    let a2 = (rand() * 2 - 1) * 0.020 * vol;
-    let a3 = (rand() * 2 - 1) * 0.010 * vol;
-
-    const maxWaveDeriv = Math.PI * (Math.abs(a1) + 2 * Math.abs(a2) + 3 * Math.abs(a3));
-    if (maxWaveDeriv > 0.19) {
-      const k = 0.19 / maxWaveDeriv;
-      a1 *= k;
-      a2 *= k;
-      a3 *= k;
-    }
-
-    let bobble = null;
-    const secBobbleProb = isChargeSector
-      ? baseBobbleProb * 0.30
-      : clamp(baseBobbleProb + Math.max(0, paceRel) * 3.5, 0.06, 0.78);
-
-    if (!isFinalDnfSector && dOff >= 4.2 && (isMacroMistake || rand() < secBobbleProb)) {
-      const u0 = 0.22 + rand() * 0.56;
-      const sigma = isMacroMistake ? 0.088 : 0.080;
-      const amp = isMacroMistake
-        ? (0.018 + rand() * 0.011)
-        : (0.012 + rand() * 0.008);
-      const t0Val = Math.tanh((0 - u0) / sigma);
-      const t1Val = Math.tanh((1 - u0) / sigma);
-      const dir = rand() < 0.5 ? -1 : 1;
-      const driftScale = isMacroMistake ? 1.45 : 1.0;
-      const driftM = (
-        discipline === 'DH' ? 1.6 + rand() * 1.2 :
-        discipline === 'SG' ? 1.3 + rand() * 1.0 :
-        discipline === 'GS' ? 1.0 + rand() * 0.75 : 0.55 + rand() * 0.50
-      ) * driftScale;
-      const skidBoost = (0.20 + rand() * 0.15) * (isMacroMistake ? 1.35 : 1.0);
-      const stabDrop = (0.18 + rand() * 0.16) * (isMacroMistake ? 1.35 : 1.0);
-
-      let kind = 'WIDE_LINE';
-      const roll = rand();
-      if (discipline === 'SL' && roll < 0.56) kind = 'LATE_GATE';
-      else if (rutSeverity > 0.38 || skidBoost > 0.26 || roll < 0.48) kind = 'EDGE_SLIP';
-
-      bobble = { u0, sigma, amp, t0Val, t1Val, dir, driftM, skidBoost, stabDrop, kind };
-    }
-
-    let surgeU = null;
-    if (!bobble && !isFinalDnfSector && dOff >= 5.2) {
-      let bestU = null;
-      let minD = 0;
-      for (let k = 2; k <= 8; k++) {
-        const uu = k / 10;
-        const dw = Math.PI * (
-          a1 * Math.cos(Math.PI * uu) +
-          2 * a2 * Math.cos(2 * Math.PI * uu) +
-          3 * a3 * Math.cos(3 * Math.PI * uu)
-        );
-        if (dw < minD) {
-          minD = dw;
-          bestU = uu;
-        }
-      }
-      if (isChargeSector && rand() < 0.78) {
-        surgeU = bestU ?? (0.35 + rand() * 0.30);
-      } else if (bestU !== null && minD <= -0.055 && rand() < 0.58) {
-        surgeU = bestU;
-      }
-    }
-
-    models.push({ a1, a2, a3, bobble, surgeU });
   }
-
-  return models;
+  return cnt > 0 ? clamp((sum / cnt) / 100, 0.30, 0.99) : 0.72;
 }
 
-function evalSectorWarp(model, u) {
-  const wave =
-    model.a1 * Math.sin(Math.PI * u) +
-    model.a2 * Math.sin(2 * Math.PI * u) +
-    model.a3 * Math.sin(3 * Math.PI * u);
-  const dWave = Math.PI * (
-    model.a1 * Math.cos(Math.PI * u) +
-    2 * model.a2 * Math.cos(2 * Math.PI * u) +
-    3 * model.a3 * Math.cos(3 * Math.PI * u)
-  );
-
-  let bob = 0;
-  let dBob = 0;
-  let bobbleIntensity = 0;
-
-  if (model.bobble) {
-    const { u0, sigma, amp, t0Val, t1Val } = model.bobble;
-    const z = (u - u0) / sigma;
-    const th = Math.tanh(z);
-    const sech2 = Math.max(0, 1 - th * th);
-    bob = amp * (th - lerp(t0Val, t1Val, u));
-    dBob = amp * (sech2 / sigma - (t1Val - t0Val));
-    bobbleIntensity = sech2;
+/**
+ * Fritsch-Carlson Monotone Piecewise Cubic Hermite Interpolator (PCHIP)
+ * mapping raw physical time -> exact official Macro time across sector checkpoints.
+ * Guarantees:
+ *   - 0.000s exact passage through every official split beam & finish line
+ *   - C1-continuous derivative (no velocity kinks at sector beams)
+ *   - Strict monotonicity & zero mathematical overshoot
+ */
+function buildPchipSplitMap(checkpoints) {
+  const n = checkpoints.length;
+  const x = new Float64Array(n);
+  const y = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    x[i] = checkpoints[i].rawT;
+    y[i] = checkpoints[i].officialT;
   }
 
-  const uWarped = clamp(u + wave + bob, 0, 1);
-  const duDtRatio = Math.max(0.70, 1 + dWave + dBob);
-  return { uWarped, duDtRatio, bobbleIntensity };
+  const m = n - 1;
+  const h = new Float64Array(m);
+  const d = new Float64Array(m);
+  for (let k = 0; k < m; k++) {
+    h[k] = Math.max(1e-6, x[k + 1] - x[k]);
+    d[k] = Math.max(0.25, (y[k + 1] - y[k]) / h[k]);
+  }
+
+  const tangents = new Float64Array(n);
+  if (m === 1) {
+    tangents[0] = d[0];
+    tangents[1] = d[0];
+  } else {
+    for (let k = 1; k < m; k++) {
+      const w1 = 2 * h[k] + h[k - 1];
+      const w2 = h[k] + 2 * h[k - 1];
+      const rawSlope = (w1 + w2) / (w1 / d[k - 1] + w2 / d[k]);
+      const lo = Math.min(d[k - 1], d[k]);
+      const hi = Math.max(d[k - 1], d[k]);
+      tangents[k] = clamp(rawSlope, lo, hi);
+    }
+
+    const m0Raw = ((2 * h[0] + h[1]) * d[0] - h[0] * d[1]) / (h[0] + h[1]);
+    tangents[0] = clamp(m0Raw, d[0] * 0.92, d[0] * 1.08);
+
+    const mLastRaw = ((2 * h[m - 1] + h[m - 2]) * d[m - 1] - h[m - 1] * d[m - 2]) / (h[m - 1] + h[m - 2]);
+    tangents[m] = clamp(mLastRaw, d[m - 1] * 0.92, d[m - 1] * 1.08);
+  }
+
+  let cursor = 0;
+  function evalAtRawT(rt) {
+    if (rt <= x[0]) return { officialT: y[0], dtOffPerRaw: tangents[0], secIdx: 0, u: 0 };
+    if (rt >= x[m]) return { officialT: y[m], dtOffPerRaw: tangents[m], secIdx: m - 1, u: 1 };
+    while (cursor < m - 1 && rt > x[cursor + 1]) cursor++;
+    while (cursor > 0 && rt < x[cursor]) cursor--;
+
+    const k = cursor;
+    const hk = h[k];
+    const u = clamp((rt - x[k]) / hk, 0, 1);
+    const u2 = u * u;
+    const u3 = u2 * u;
+
+    const h00 = 2 * u3 - 3 * u2 + 1;
+    const h10 = u3 - 2 * u2 + u;
+    const h01 = -2 * u3 + 3 * u2;
+    const h11 = u3 - u2;
+
+    const officialT = h00 * y[k] + h10 * hk * tangents[k] + h01 * y[k + 1] + h11 * hk * tangents[k + 1];
+    const dtOffPerRaw = Math.max(
+      0.55,
+      6 * u * (1 - u) * d[k] + (3 * u2 - 4 * u + 1) * tangents[k] + (3 * u2 - 2 * u) * tangents[k + 1]
+    );
+    return { officialT, dtOffPerRaw, secIdx: k, u };
+  }
+
+  return { evalAtRawT, h, d };
 }
 
 function filterBroadcastEvents(rawEvents, minGapSec = 3.2) {
@@ -435,9 +394,9 @@ function filterBroadcastEvents(rawEvents, minGapSec = 3.2) {
 }
 
 /**
- * Maps a spatial distance s to official Macro elapsed time t(s)
- * using 1D slope/aero/turn momentum integration warped smoothly onto official splits
- * with deterministic intra-sector heartbeat & broadcast events.
+ * Maps spatial distance s to official Macro elapsed time t(s) using attribute-coupled
+ * 1D slope/aero/turn momentum integration, monotone PCHIP split alignment, and
+ * strictly time-budgeted causal mistake pulses (zero pre/post rubber-banding).
  */
 export function synthesizeMacroReplay({
   terrain,
@@ -452,7 +411,7 @@ export function synthesizeMacroReplay({
   traceHz = 5,
 }) {
   const rand = makeRand(`${seed}:synth`);
-  const hbRand = makeRand(`${seed}:heartbeat`);
+  const evRand = makeRand(`${seed}:events`);
   const lineChoice = preRunTactics?.lineChoice || 'balanced';
   const riskLevel = clamp(preRunTactics?.riskLevel ?? 0.58, 0.1, 1.0);
   const tuckAgg = clamp(preRunTactics?.tuckAggression ?? 0.72, 0.1, 1.0);
@@ -472,20 +431,18 @@ export function synthesizeMacroReplay({
     ? clamp(Number(macroSim?.dnf?.s ?? finishS * 0.55), 35, Math.max(40, finishS - 15))
     : finishS;
 
-  const nominalAvgMs =
-    discipline === 'DH' ? 30.5 :
-    discipline === 'SG' ? 25.5 :
-    discipline === 'GS' ? 19.2 : 10.8;
-
-  const targetTotalTime = isDnf
-    ? r2(Math.max(3.5, targetEndS / nominalAvgMs))
-    : Math.max(5.0, Number(macroSim.timeSec));
-
   const dyn = DISC_DYNAMICS[discipline] || DISC_DYNAMICS.GS;
   const isSpeed = discipline === 'DH' || discipline === 'SG';
-  const carving01 = clamp((athlete?.extrinsic?.carvingEdgeFeel ?? 70) / 100, 0.2, 1.0);
-  const balance01 = clamp((athlete?.intrinsic?.balance ?? athlete?.extrinsic?.recoveryBalance ?? 70) / 100, 0.2, 1.0);
-  const consistency01 = clamp((athlete?.intrinsic?.consistency ?? 70) / 100, 0.2, 1.0);
+
+  const start01 = clamp((athlete?.intrinsic?.explosiveness ?? 70) / 100, 0.25, 1.0);
+  const glide01 = clamp((athlete?.extrinsic?.glidingAero ?? 70) / 100, 0.25, 1.0);
+  const carving01 = clamp((athlete?.extrinsic?.carvingEdgeFeel ?? 70) / 100, 0.25, 1.0);
+  const quick01 = clamp((athlete?.extrinsic?.quickFeetRhythm ?? athlete?.intrinsic?.agility ?? 70) / 100, 0.25, 1.0);
+  const balance01 = clamp((athlete?.intrinsic?.balance ?? athlete?.extrinsic?.recoveryBalance ?? 70) / 100, 0.25, 1.0);
+  const stamina01 = clamp((athlete?.extrinsic?.stamina ?? athlete?.intrinsic?.stamina ?? 70) / 100, 0.25, 1.0);
+  const massKg = Number(athlete?.extrinsic?.massKg ?? athlete?.intrinsic?.massKg ?? 78);
+  const massRel = clamp((massKg - 75) / 15, -1.0, 1.2);
+  const waxMatch = clamp(Number(macroSim?.waxMatch ?? 0.88), 0.5, 1.05);
   const rutSeverity = clamp(((bibNumber - 1) / 50) * (raceConditions?.rutMultiplier ?? 1.0), 0, 1.6);
 
   // Extract explicit jump / big-roller zones from Step 1 terrain.course.features
@@ -508,34 +465,55 @@ export function synthesizeMacroReplay({
     });
   }
 
-  // Integrate realistic 1D momentum profile along 4m spatial grid
+  // Sample spatial terrain & racing line along 4m grid
   const stepM = 4.0;
   const numSteps = Math.max(24, Math.ceil(targetEndS / stepM));
   const sGrid = new Float64Array(numSteps + 1);
-  const rawTGrid = new Float64Array(numSteps + 1);
-  const rawVGrid = new Float64Array(numSteps + 1);
   const dGrid = new Float64Array(numSteps + 1);
   const curvGrid = new Float64Array(numSteps + 1);
   const turnGrid = new Float64Array(numSteps + 1);
   const pitchGrid = new Float64Array(numSteps + 1);
-  const jumpGrid = new Uint8Array(numSteps + 1);
-
-  const aeroFactor = 1.08 - 0.16 * tuckAgg;
-  let v = dyn.vStart;
-  let airRemainM = 0;
+  const slopeGrid = new Float64Array(numSteps + 1);
+  const curvVGrid = new Float64Array(numSteps + 1);
 
   for (let i = 0; i <= numSteps; i++) {
     const s = i === numSteps ? targetEndS : (i / numSteps) * targetEndS;
     sGrid[i] = s;
-
     const st = sampleTerrainAtS(terrain, s);
     const lat = evalAt(s);
     dGrid[i] = lat.d;
     curvGrid[i] = lat.curvature;
     turnGrid[i] = lat.turnIntensity;
     pitchGrid[i] = st.pitchRad;
+    slopeGrid[i] = st.slopeRatio;
+    curvVGrid[i] = st.curvatureV;
+  }
 
-    // Trigger jump flight from venue jump features or sharp convex speed crests
+  // Pass 1: Clean attribute-coupled 1D momentum profile (ZERO artificial mistake spikes!)
+  const rawTGrid = new Float64Array(numSteps + 1);
+  const rawVGrid = new Float64Array(numSteps + 1);
+  const jumpGrid = new Uint8Array(numSteps + 1);
+
+  const startPushMult = clamp(1.0 + (start01 - 0.65) * 0.16 + (riskLevel - 0.55) * 0.06, 0.88, 1.14);
+  const aeroFactor = clamp(
+    (1.04 - 0.08 * tuckAgg) * (1.0 - (glide01 - 0.65) * 0.07 - (isSpeed ? massRel * 0.025 : 0)),
+    0.88,
+    1.12
+  );
+  const fricFactor = clamp(1.0 + (1.0 - waxMatch) * 0.14 - (glide01 - 0.65) * 0.05, 0.90, 1.16);
+  const turnSkillFactor = clamp(
+    1.05 - 0.10 * carving01 - 0.05 * (quick01 - 0.65) + rutSeverity * 0.025,
+    0.88,
+    1.14
+  );
+  const lateFadeAmp = clamp((0.68 - stamina01) * 0.07 + rutSeverity * 0.02, -0.025, 0.085);
+
+  let v = dyn.vStart * clamp(1.0 + (start01 - 0.65) * 0.05, 0.95, 1.05);
+  let airRemainM = 0;
+
+  for (let i = 0; i <= numSteps; i++) {
+    const s = sGrid[i];
+
     if (isSpeed && airRemainM <= 0 && s < finishS - 45) {
       for (const jz of jumpZones) {
         if (!jz.triggered && s >= jz.takeoffS && s <= jz.takeoffS + 16) {
@@ -546,7 +524,7 @@ export function synthesizeMacroReplay({
           break;
         }
       }
-      if (airRemainM <= 0 && st.curvatureV > 0.011 && v > 23 && s > 100) {
+      if (airRemainM <= 0 && curvVGrid[i] > 0.011 && v > 23 && s > 100) {
         airRemainM = clamp((v - 18) * 1.45, 12, 34);
       }
     }
@@ -557,144 +535,296 @@ export function synthesizeMacroReplay({
       airRemainM -= stepM;
     }
 
+    // DNF wash-out deceleration in the final ~24m before the DNF point
+    let aDnfWash = 0;
+    if (isDnf && s > targetEndS - 24) {
+      const f = clamp((s - (targetEndS - 24)) / 24, 0, 1);
+      aDnfWash = f * f * (isSpeed ? 4.2 : 3.2);
+    }
+
     rawVGrid[i] = v;
 
     if (i > 0) {
-      const ds = sGrid[i] - sGrid[i - 1];
+      const ds = s - sGrid[i - 1];
       const vMid = Math.max(2.5, 0.5 * (rawVGrid[i - 1] + rawVGrid[i]));
       rawTGrid[i] = rawTGrid[i - 1] + ds / vMid;
     }
 
-    // Advance velocity to next spatial station via energy balance (v_next^2 = v^2 + 2 * a * ds)
     if (i < numSteps) {
-      const dsNext = (i + 1 === numSteps ? targetEndS : ((i + 1) / numSteps) * targetEndS) - s;
-      const sinP = Math.sin(clamp(st.pitchRad, 0.03, 0.95));
-      const cosP = Math.cos(clamp(st.pitchRad, 0.03, 0.95));
-      const aPush = s < dyn.pushDist ? dyn.pushAcc * (1 - s / dyn.pushDist) : 0;
-      const aGrav = GRAVITY * sinP;
-      const aFric = inAir ? 0 : GRAVITY * dyn.mu * cosP;
-      const aAero = dyn.cAero * aeroFactor * v * v;
-      const aTurn = inAir ? 0 : dyn.cTurn * lat.turnIntensity * (1.12 - 0.22 * carving01) * v * v;
+      const dsNext = sGrid[i + 1] - s;
+      const pitch = clamp(pitchGrid[i], 0.03, 0.95);
+      const sinP = Math.sin(pitch);
+      const cosP = Math.cos(pitch);
+      const posFrac = clamp(s / Math.max(100, finishS), 0, 1);
+      const lateMult = 1.0 + Math.max(0, posFrac - 0.55) * lateFadeAmp;
 
-      const aNet = aGrav + aPush - aFric - aAero - aTurn;
+      const aPush = s < dyn.pushDist ? dyn.pushAcc * startPushMult * (1 - s / dyn.pushDist) : 0;
+      const aGrav = GRAVITY * sinP;
+      const aFric = inAir ? 0 : GRAVITY * dyn.mu * fricFactor * cosP;
+      const aAero = dyn.cAero * aeroFactor * v * v;
+      const aTurn = inAir ? 0 : dyn.cTurn * turnGrid[i] * turnSkillFactor * lateMult * v * v;
+
+      const aNet = aGrav + aPush - aFric - aAero - aTurn - aDnfWash;
       const vSqNext = Math.max(dyn.vMin * dyn.vMin, v * v + 2 * aNet * dsNext);
       v = clamp(Math.sqrt(vSqNext), dyn.vMin, dyn.vMax);
     }
   }
 
-  // Piecewise time-warp onto exact Macro sector splits + intra-sector heartbeat waves
+  // Grade-, skill-, and gender-calibrated DNF time anchor (matches Macro tier/course pace)
   const rawEndT = Math.max(0.1, rawTGrid[numSteps]);
-  const checkpoints = [{ rawT: 0, officialT: 0, s: 0 }];
-  if (!isDnf && Array.isArray(macroSim.splits) && macroSim.splits.length > 0) {
-    for (const sp of macroSim.splits) {
+  let targetTotalTime;
+  if (isDnf) {
+    let rawFullT = rawEndT;
+    let vTail = rawVGrid[numSteps];
+    for (let sTail = targetEndS; sTail < finishS; sTail += stepM) {
+      const dsNext = Math.min(stepM, finishS - sTail);
+      const stT = sampleTerrainAtS(terrain, sTail);
+      const latT = evalAt(sTail);
+      const pitch = clamp(stT.pitchRad, 0.03, 0.95);
+      const aNet = GRAVITY * Math.sin(pitch)
+        - GRAVITY * dyn.mu * fricFactor * Math.cos(pitch)
+        - dyn.cAero * aeroFactor * vTail * vTail
+        - dyn.cTurn * latT.turnIntensity * turnSkillFactor * vTail * vTail;
+      const vNext = clamp(Math.sqrt(Math.max(dyn.vMin * dyn.vMin, vTail * vTail + 2 * aNet * dsNext)), dyn.vMin, dyn.vMax);
+      rawFullT += dsNext / Math.max(2.5, 0.5 * (vTail + vNext));
+      vTail = vNext;
+    }
+
+    const startSt = sampleTerrainAtS(terrain, 0);
+    const endSt = sampleTerrainAtS(terrain, finishS);
+    const dropM = Math.max(40, Number(terrain?.course?.verticalDropM ?? (startSt.z - endSt.z)));
+    const avgGrade = clamp(dropM / Math.max(100, finishS), 0.12, 0.55);
+    const refAvgMs = dyn.refMs * Math.pow(avgGrade / dyn.refGrade, dyn.gradeExp);
+    const skill01 = estimateAthleteSkill01(athlete, discipline);
+    const isWomen = athlete?.gender === 'W';
+    const surfKey = raceConditions?.surfaceOverride || terrain?.course?.defaultSurface || "hard_packed";
+    const surfMult = SURFACE_DNF_MULT[surfKey] ?? 1.0;
+    const ww = macroSim?.weatherWindow || {};
+    const weatherPct = (Number(ww.windPacePct) || 0) + (Number(ww.visPacePct) || 0) + (Number(ww.warmDragPct) || 0);
+    const warmFallback = (!(Number(ww.warmDragPct) > 0) && Number(raceConditions?.snowTempC) > -1.5) ? 0.022 : 0;
+    const waxPen = Math.max(0, 1.0 - waxMatch) * 0.045;
+    const rutPen = clamp(rutSeverity * dyn.maxRut, 0, 0.045);
+    const paceMult = (1.03 + (0.88 - skill01) * dyn.spread * 1.55 + (isWomen ? 0.035 : 0) + weatherPct + warmFallback + waxPen + rutPen) * surfMult;
+    const estFullOfficialT = (finishS / Math.max(4.0, refAvgMs)) * clamp(paceMult, 0.96, 1.40);
+    const scaleToOfficial = estFullOfficialT / Math.max(1.0, rawFullT);
+    targetTotalTime = r2(Math.max(2.5, rawEndT * scaleToOfficial));
+  } else {
+    targetTotalTime = Math.max(5.0, Number(macroSim.timeSec));
+  }
+
+  // Build exact checkpoints from official Macro splits (exact linear interpolation on rawTGrid)
+  const splitList = (!isDnf && Array.isArray(macroSim.splits)) ? macroSim.splits : [];
+  const checkpoints = [{ rawT: 0, officialT: 0, s: 0, paceRel: 0, isMacroMistake: false }];
+  if (!isDnf && splitList.length > 0) {
+    for (const sp of splitList) {
       if (!Number.isFinite(sp?.s) || !Number.isFinite(sp?.timeSec)) continue;
-      if (sp.s <= 10 || sp.s >= targetEndS - 10 || sp.timeSec <= 0.5 || sp.timeSec >= targetTotalTime - 0.3) continue;
-      const idx = clamp(Math.round((sp.s / targetEndS) * numSteps), 1, numSteps - 1);
-      const rawAtSplit = rawTGrid[idx];
+      if (sp.s <= 10 || sp.s >= targetEndS - 10 || sp.timeSec <= 0.5 || sp.timeSec >= targetTotalTime - 0.25) continue;
+      const fIdx = clamp((sp.s / targetEndS) * numSteps, 0, numSteps);
+      const i0 = Math.floor(fIdx);
+      const i1 = Math.min(numSteps, i0 + 1);
+      const rawAtSplit = lerp(rawTGrid[i0], rawTGrid[i1], fIdx - i0);
       if (
         rawAtSplit > checkpoints[checkpoints.length - 1].rawT + 0.05 &&
         sp.timeSec > checkpoints[checkpoints.length - 1].officialT + 0.05
       ) {
+        const isMacroMistake = Boolean(
+          sp.isMistakeSector ||
+          (macroSim?.mistakeSector && Number.isFinite(macroSim.mistakeSector.sEnd) && Math.abs(macroSim.mistakeSector.sEnd - sp.s) < 35)
+        );
         checkpoints.push({
           rawT: rawAtSplit,
           officialT: sp.timeSec,
           s: sp.s,
-          sectorPaceRel: sp.sectorPaceRel ?? 0,
-          isMistakeSector: Boolean(sp.isMistakeSector),
+          paceRel: Number.isFinite(sp.sectorPaceRel) ? sp.sectorPaceRel : 0,
+          isMacroMistake,
         });
       }
     }
   }
-  const finalSplitMeta = (!isDnf && Array.isArray(macroSim.splits) && macroSim.splits.length > 0)
-    ? macroSim.splits[macroSim.splits.length - 1]
-    : null;
+  const lastSp = splitList.length > 0 ? splitList[splitList.length - 1] : null;
+  const lastIsMistake = Boolean(
+    lastSp?.isMistakeSector ||
+    (macroSim?.mistakeSector && Number.isFinite(macroSim.mistakeSector.sEnd) && Math.abs(macroSim.mistakeSector.sEnd - targetEndS) < 35)
+  );
   checkpoints.push({
     rawT: rawEndT,
     officialT: targetTotalTime,
     s: targetEndS,
-    sectorPaceRel: finalSplitMeta?.sectorPaceRel ?? 0,
-    isMistakeSector: Boolean(finalSplitMeta?.isMistakeSector),
+    paceRel: Number.isFinite(lastSp?.sectorPaceRel) ? lastSp.sectorPaceRel : 0,
+    isMacroMistake: lastIsMistake,
   });
 
-  const sectorModels = buildSectorHeartbeats({
-    checkpoints,
-    discipline,
-    riskLevel,
-    rutSeverity,
-    balance01,
-    consistency01,
-    isDnf,
-    mistakeSector: macroSim?.mistakeSector || null,
-    rand: hbRand,
-  });
+  // Pass 2: Monotone PCHIP split warp (C1 smooth, 0.000s parity, zero overshoot)
+  const pchip = buildPchipSplitMap(checkpoints);
+  const runAvgScale = targetTotalTime / Math.max(0.1, rawEndT);
+  const numSectors = checkpoints.length - 1;
 
+  // Pass 3: Strictly time-budgeted CAUSAL mistake pulses & clean surge callouts per sector
+  const sectorOverlays = new Array(numSectors).fill(null);
+  const cleanSurges = [];
+
+  for (let k = 0; k < numSectors; k++) {
+    const c0 = checkpoints[k];
+    const c1 = checkpoints[k + 1];
+    const dRaw = Math.max(1e-6, c1.rawT - c0.rawT);
+    const dOff = Math.max(1e-6, c1.officialT - c0.officialT);
+    const spanLen = c1.s - c0.s;
+    if (isDnf || dOff < 3.5 || spanLen < 60) continue;
+
+    const excessSec = dOff - dRaw * runAvgScale;
+    const isFinalSector = k === numSectors - 1;
+    const minorSlipProb = c1.paceRel >= 0.025
+      ? clamp(0.16 + (c1.paceRel - 0.025) * 4.0 + (1 - balance01) * 0.14, 0.10, 0.45)
+      : 0;
+
+    if (c1.isMacroMistake || (minorSlipProb > 0 && evRand() < minorSlipProb)) {
+      const sLo = c0.s + spanLen * 0.24;
+      const sHi = c1.s - spanLen * 0.24;
+      let bestIdx = -1;
+      let bestScore = -1;
+      for (let i = 1; i < numSteps; i++) {
+        const s = sGrid[i];
+        if (s < sLo || s > sHi) continue;
+        const score = turnGrid[i] * 0.65 + slopeGrid[i] * 0.85 + evRand() * 0.20;
+        if (score > bestScore) {
+          bestScore = score;
+          bestIdx = i;
+        }
+      }
+
+      if (bestIdx > 0) {
+        const u0 = clamp((rawTGrid[bestIdx] - c0.rawT) / dRaw, 0.24, 0.76);
+        const sigma = 0.072;
+        const th0 = Math.tanh((0 - u0) / sigma);
+        const th1 = Math.tanh((1 - u0) / sigma);
+        const thSpan = Math.max(1e-6, th1 - th0);
+
+        const maxDipBySpeed = 0.16 * sigma * thSpan * dOff;
+        const maxLossCap = isFinalSector ? 0.11 : 0.18;
+        const lossSec = excessSec > 0.05
+          ? clamp(excessSec * 0.72, 0.0, Math.min(maxLossCap, maxDipBySpeed))
+          : 0.0;
+
+        const severity = c1.isMacroMistake ? 1.0 : 0.65;
+        const dir = evRand() < 0.5 ? -1 : 1;
+        const driftM = (
+          discipline === 'DH' ? 1.50 :
+          discipline === 'SG' ? 1.20 :
+          discipline === 'GS' ? 0.90 : 0.50
+        ) * severity * (0.85 + evRand() * 0.30);
+        const skidBoost = (0.24 + evRand() * 0.12) * severity;
+        const stabDrop = (0.22 + evRand() * 0.14) * severity;
+
+        let kind = 'WIDE_LINE';
+        const roll = evRand();
+        if (discipline === 'SL' && roll < 0.55) kind = 'LATE_GATE';
+        else if (rutSeverity > 0.38 || slopeGrid[bestIdx] > 0.32 || roll < 0.46) kind = 'EDGE_SLIP';
+
+        sectorOverlays[k] = {
+          secIdx: k,
+          idx: bestIdx,
+          s: sGrid[bestIdx],
+          u0,
+          sigma,
+          th0,
+          thSpan,
+          lossSec,
+          dir,
+          driftM,
+          skidBoost,
+          stabDrop,
+          kind,
+        };
+      }
+    } else if (c1.paceRel <= -0.016 && evRand() < 0.65) {
+      const sLo = c0.s + spanLen * 0.22;
+      const sHi = c1.s - spanLen * 0.22;
+      let bestIdx = -1;
+      let bestScore = -1;
+      for (let i = 1; i < numSteps; i++) {
+        const s = sGrid[i];
+        if (s < sLo || s > sHi) continue;
+        const score = isSpeed
+          ? (1.0 - slopeGrid[i]) * 0.6 + (1.0 - turnGrid[i]) * 0.5 + evRand() * 0.15
+          : turnGrid[i] * 0.75 + slopeGrid[i] * 0.45 + evRand() * 0.15;
+        if (score > bestScore) {
+          bestScore = score;
+          bestIdx = i;
+        }
+      }
+      if (bestIdx > 0) {
+        cleanSurges.push({ secIdx: k, idx: bestIdx, s: sGrid[bestIdx] });
+      }
+    }
+  }
+
+  // Evaluate final official tGrid, analytical speed scaleGrid, and visual bobble envelopes
   const tGrid = new Float64Array(numSteps + 1);
   const scaleGrid = new Float64Array(numSteps + 1);
   const bobbleDGrid = new Float64Array(numSteps + 1);
   const bobbleSkidGrid = new Float64Array(numSteps + 1);
   const bobbleStabGrid = new Float64Array(numSteps + 1);
 
-  let cpIdx = 0;
   for (let i = 0; i <= numSteps; i++) {
-    const rt = rawTGrid[i];
-    while (cpIdx < checkpoints.length - 2 && rt > checkpoints[cpIdx + 1].rawT) cpIdx++;
-    const c0 = checkpoints[cpIdx];
-    const c1 = checkpoints[cpIdx + 1];
-    const dRaw = Math.max(1e-6, c1.rawT - c0.rawT);
-    const dOff = Math.max(1e-6, c1.officialT - c0.officialT);
-    const u = clamp((rt - c0.rawT) / dRaw, 0, 1);
+    const ev = pchip.evalAtRawT(rawTGrid[i]);
+    let offT = ev.officialT;
+    let dtOffPerRaw = ev.dtOffPerRaw;
+    const ov = sectorOverlays[ev.secIdx];
 
-    const model = sectorModels[cpIdx];
-    const { uWarped, duDtRatio, bobbleIntensity } = evalSectorWarp(model, u);
+    if (ov) {
+      const z = (ev.u - ov.u0) / ov.sigma;
+      const th = Math.tanh(z);
+      const sech2 = Math.max(0, 1 - th * th);
+      const S = (th - ov.th0) / ov.thSpan;
+      const dSdu = sech2 / (ov.sigma * ov.thSpan);
 
-    tGrid[i] = lerp(c0.officialT, c1.officialT, uWarped);
-    // Exact analytical speed scale: dt_raw / dt_official = (dRaw / dOff) / (1 + w'(u) + b'(u))
-    scaleGrid[i] = (dRaw / dOff) / duDtRatio;
+      if (ov.lossSec > 1e-4) {
+        const dRawSec = Math.max(1e-6, pchip.h[ev.secIdx]);
+        offT += ov.lossSec * (S - ev.u);
+        dtOffPerRaw = Math.max(0.55, dtOffPerRaw + (ov.lossSec / dRawSec) * (dSdu - 1.0));
+      }
 
-    if (model.bobble && bobbleIntensity > 0.02) {
-      bobbleDGrid[i] = model.bobble.dir * model.bobble.driftM * bobbleIntensity;
-      bobbleSkidGrid[i] = model.bobble.skidBoost * bobbleIntensity;
-      bobbleStabGrid[i] = model.bobble.stabDrop * bobbleIntensity;
+      if (sech2 > 0.02) {
+        bobbleDGrid[i] = ov.dir * ov.driftM * sech2;
+        bobbleSkidGrid[i] = ov.skidBoost * sech2;
+        bobbleStabGrid[i] = ov.stabDrop * sech2;
+      }
     }
+
+    if (i > 0 && offT <= tGrid[i - 1] + 1e-5) {
+      offT = tGrid[i - 1] + 1e-5;
+    }
+    tGrid[i] = i === numSteps ? targetTotalTime : offT;
+    scaleGrid[i] = 1.0 / dtOffPerRaw;
   }
 
-  // Build deterministic mid-sector broadcast events from bobbles & clean surges
+  // Emit authentic causal broadcast events synced to actual station timestamps
   const rawEvents = [];
-  for (let sec = 0; sec < sectorModels.length; sec++) {
-    const model = sectorModels[sec];
-    const c0 = checkpoints[sec];
-    const c1 = checkpoints[sec + 1];
-    if (model.bobble) {
-      const { u0, kind } = model.bobble;
-      const { uWarped } = evalSectorWarp(model, u0);
-      const tEv = r2(lerp(c0.officialT, c1.officialT, uWarped));
-      const sEv = r2(lerp(c0.s, c1.s, u0));
-      const label =
-        kind === 'LATE_GATE' ? 'LATE ON GATE' :
-        kind === 'EDGE_SLIP' ? 'EDGE SLIP' : 'WIDE LINE';
-      rawEvents.push({
-        t: tEv,
-        s: sEv,
-        type: kind,
-        label,
-        severity: 'warn',
-        detail: `SECTOR ${sec + 1}`,
-        value: null,
-      });
-    } else if (model.surgeU !== null) {
-      const { uWarped } = evalSectorWarp(model, model.surgeU);
-      const tEv = r2(lerp(c0.officialT, c1.officialT, uWarped));
-      const sEv = r2(lerp(c0.s, c1.s, model.surgeU));
-      rawEvents.push({
-        t: tEv,
-        s: sEv,
-        type: isSpeed ? 'AERO_TUCK' : 'CLEAN_CARVE',
-        label: isSpeed ? 'FAST GLIDE' : 'CLEAN CARVE',
-        severity: 'positive',
-        detail: `SECTOR ${sec + 1}`,
-        value: null,
-      });
-    }
+  for (const ov of sectorOverlays) {
+    if (!ov) continue;
+    const label =
+      ov.kind === 'LATE_GATE' ? 'LATE ON GATE' :
+      ov.kind === 'EDGE_SLIP' ? 'EDGE SLIP' : 'WIDE LINE';
+    rawEvents.push({
+      t: r2(tGrid[ov.idx]),
+      s: r2(ov.s),
+      type: ov.kind,
+      label,
+      severity: 'warn',
+      detail: `SECTOR ${ov.secIdx + 1}`,
+      value: null,
+    });
+  }
+  for (const cs of cleanSurges) {
+    rawEvents.push({
+      t: r2(tGrid[cs.idx]),
+      s: r2(cs.s),
+      type: isSpeed ? 'AERO_TUCK' : 'CLEAN_CARVE',
+      label: isSpeed ? 'FAST GLIDE' : 'CLEAN CARVE',
+      severity: 'positive',
+      detail: `SECTOR ${cs.secIdx + 1}`,
+      value: null,
+    });
   }
 
   // Resample at fixed traceHz (default 5 Hz) ending at exact targetTotalTime
@@ -728,7 +858,7 @@ export function synthesizeMacroReplay({
 
     const rawV = lerp(rawVGrid[gIdx], rawVGrid[nextIdx], u);
     const localScale = lerp(scaleGrid[gIdx], scaleGrid[nextIdx], u);
-    const speedMs = clamp(rawV * localScale, 2.5, 45.0);
+    const speedMs = clamp(rawV * localScale, 2.5, dyn.vHudCap);
 
     const curvature = lerp(curvGrid[gIdx], curvGrid[nextIdx], u);
     const turnInt = lerp(turnGrid[gIdx], turnGrid[nextIdx], u);
@@ -739,7 +869,7 @@ export function synthesizeMacroReplay({
     let skidRatio = airborne
       ? 0
       : clamp(0.08 + turnInt * 0.38 + rutSeverity * 0.14 - (carving01 - 0.65) * 0.22 + bSkid, 0.04, 0.94);
-    let stability = clamp(0.97 - turnInt * 0.15 - rutSeverity * 0.08 - bStab, 0.30, 1.0);
+    let stability = clamp(0.97 - turnInt * 0.15 - rutSeverity * 0.08 - bStab, 0.28, 1.0);
     let d = clamp(dBase + bDrift, -(st.widthLeftM - 1.0), st.widthRightM - 1.0);
 
     if (isDnf && t > targetTotalTime - 1.2) {
@@ -749,7 +879,6 @@ export function synthesizeMacroReplay({
       d += (macroSim.dnf?.reason === 'MISSED_GATE' ? 3.8 : 2.1) * failFrac;
     }
 
-    // Real centripetal + normal G-load: sqrt(cos(pitch)^2 + (v^2 * kappa / g)^2)
     const normalG = Math.cos(clamp(pitchRad, 0, 1.0));
     const latG = (speedMs * speedMs * curvature) / GRAVITY;
     const gLoad = airborne
@@ -772,7 +901,7 @@ export function synthesizeMacroReplay({
       if (curJumpM > longestJumpM) longestJumpM = curJumpM;
     } else if (curJumpM > 0) {
       if (curJumpM >= 14) {
-        const nearZone = jumpZones.find(jz => Math.abs(jz.centerS - curJumpStartS) < 85);
+        const nearZone = jumpZones.find((jz) => Math.abs(jz.centerS - curJumpStartS) < 85);
         const distM = Math.round(curJumpM);
         rawEvents.push({
           t: r2(curJumpStartT + 0.35),
@@ -816,13 +945,12 @@ export function synthesizeMacroReplay({
     if (isFinalSample) break;
   }
 
-  // Emit Speed Trap callout in Speed disciplines (or high-velocity GS traps)
   if ((isSpeed || maxSpeedMs * 3.6 >= 88) && maxSpeedT > 4 && maxSpeedT < targetTotalTime - 2) {
     rawEvents.push({
       t: r2(maxSpeedT),
       s: r2(maxSpeedS),
       type: 'SPEED_TRAP',
-      label: `SPEED TRAP`,
+      label: 'SPEED TRAP',
       severity: 'info',
       detail: `${(maxSpeedMs * 3.6).toFixed(1)} KM/H`,
       value: r2(maxSpeedMs),

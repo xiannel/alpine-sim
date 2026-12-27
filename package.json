@@ -15,9 +15,10 @@
     "build:roster": "node scripts/build-roster.js",
     "test:roster": "node scripts/test-roster.js",
     "test:realism": "node scripts/test-realism.js",
-    "test:all": "npm run test:engine && npm run test:course && npm run test:models && npm run test:race && npm run test:venues && npm run test:roster && npm run test:realism && npm run test:career",
+    "test:all": "npm run test:engine && npm run test:course && npm run test:models && npm run test:race && npm run test:venues && npm run test:roster && npm run test:realism && npm run test:replay && npm run test:career",
     "test:career": "node scripts/test-career.js",
-    "test:course": "node scripts/test-terrain.js && node scripts/test-course.js"
+    "test:course": "node scripts/test-terrain.js && node scripts/test-course.js",
+    "test:replay": "node scripts/stress-test-replay.js --strict"
   },
   "dependencies": {
     "@capacitor/android": "^8.7.1",
