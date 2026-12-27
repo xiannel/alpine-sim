@@ -21,7 +21,9 @@
   },
   "dependencies": {
     "@capacitor/android": "^8.7.1",
-    "@capacitor/core": "^8.7.1"
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/haptics": "^8.0.3",
+    "@capacitor/screen-orientation": "^8.0.3"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.7.1"

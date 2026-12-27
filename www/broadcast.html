@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Alpine-Sim — Live Audi FIS Broadcast</title>
+  <link rel="stylesheet" href="./css/fis-broadcast.css" />
+</head>
+<body class="fis-stage-day">
+  <div id="broadcast-root"></div>
+
+  <script type="module">
+    import {
+      queryCourses,
+      loadVenue,
+      loadRosterSex,
+      createPresetAthlete,
+      generateAiAthlete,
+      PRESET_ATHLETE_IDS,
+      WEATHER_PRESETS,
+      createRaceWeekend,
+      runDhTrainingSession,
+      prepareRun1,
+    } from './js/engine/index.js';
+    import { FisBroadcastView } from './js/ui/fisBroadcastView.js';
+    import { audioHaptics } from './js/ui/audioHaptics.js';
+
+    const rootEl = document.getElementById('broadcast-root');
+    const showFatal = (label, err) => {
+      console.error(label, err);
+      const msg = err?.stack || err?.message || String(err);
+      const bar = document.createElement('div');
+      bar.style.cssText = 'position:fixed;inset:8px;z-index:9999;padding:12px;background:#fff;color:#D61A2E;border:2px solid #D61A2E;font:12px/1.4 monospace;overflow:auto;white-space:pre-wrap;';
+      bar.textContent = `${label}\n${msg}`;
+      document.body.appendChild(bar);
+    };
+    window.addEventListener('error', (e) => showFatal('RUNTIME ERROR', e.error || e.message));
+    window.addEventListener('unhandledrejection', (e) => showFatal('PROMISE ERROR', e.reason));
+
+    audioHaptics.lockLandscape();
+
+    const PREFERRED_VENUES = {
+      DH: ['kitzbuehel', 'wengen', 'bormio', 'val_gardena', 'beaver_creek'],
+      SG: ['beaver_creek', 'kitzbuehel', 'bormio', 'val_gardena', 'wengen'],
+      GS: ['adelboden', 'soelden', 'alta_badia', 'kranjska_gora', 'val_disere'],
+      SL: ['schladming', 'madonna_di_campiglio', 'kitzbuehel', 'wengen', 'adelboden'],
+    };
+
+    let cachedCourses = null;
+    let cachedRosterM = null;
+
+    function resolveWeatherPreset(disc, isNight) {
+      const list = Array.isArray(WEATHER_PRESETS) ? WEATHER_PRESETS : Object.values(WEATHER_PRESETS || {});
+      if (!list.length) return undefined;
+      const kw = isNight ? 'cold' : (disc === 'DH' ? 'cold' : 'clear');
+      const match = list.find((p) => String(p?.id || p?.name || p).toLowerCase().includes(kw)) || list[0];
+      return typeof match === 'string' ? match : match?.id;
+    }
+
+    function getWcsl(a, disc) {
+      return a?.fis?.wcslPoints?.[disc] ?? a?.wcslPoints?.[disc] ?? 0;
+    }
+
+    function getFisPts(a, disc) {
+      return a?.fis?.points?.[disc] ?? a?.fis?.fisPoints?.[disc] ?? a?.fisPoints?.[disc] ?? 999;
+    }
+
+    async function loadFieldForDiscipline(disc, onStep) {
+      if (!cachedRosterM) {
+        onStep('LOADING 2026-27 FIS ROSTER...');
+        try {
+          const raw = await loadRosterSex('M', './data/roster');
+          const arr = Array.isArray(raw) ? raw : (raw?.athletes || raw?.roster || []);
+          if (arr.length >= 20 && arr[0]?.intrinsic) {
+            cachedRosterM = arr;
+          }
+        } catch (err) {
+          console.warn('Roster load fallback:', err);
+        }
+      }
+
+      if (cachedRosterM && cachedRosterM.length >= 20) {
+        const sorted = [...cachedRosterM].sort((a, b) => {
+          const wb = getWcsl(b, disc);
+          const wa = getWcsl(a, disc);
+          if (wb !== wa) return wb - wa;
+          return getFisPts(a, disc) - getFisPts(b, disc);
+        });
+        const field = sorted.slice(0, 24).map((a) => JSON.parse(JSON.stringify(a)));
+        const player = field[5] || field[0];
+        return { athletes: field, player };
+      }
+
+      const player = createPresetAthlete(PRESET_ATHLETE_IDS[0]);
+      const field = [player];
+      for (let i = 1; i < 20; i++) {
+        field.push(generateAiAthlete({ seed: `wc-${disc}-${i}`, tier: 'WC', discipline: disc }));
+      }
+      return { athletes: field, player };
+    }
+
+    async function pickCourseForDiscipline(disc, onStep) {
+      if (!cachedCourses) {
+        onStep('LOADING VENUE INDEX...');
+        cachedCourses = await queryCourses({});
+      }
+      const matching = cachedCourses.filter((c) => {
+        const list = Array.isArray(c.disciplines) ? c.disciplines : [c.discipline];
+        return list.includes(disc);
+      });
+      const prefs = PREFERRED_VENUES[disc] || [];
+      let chosen = null;
+      for (const kw of prefs) {
+        chosen = matching.find((c) => c.venueId === kw || `${c.venueId} ${c.id}`.toLowerCase().includes(kw));
+        if (chosen) break;
+      }
+      chosen = chosen || matching[0] || cachedCourses[0];
+      onStep(`LOADING ${(chosen.venueName || chosen.venueId).toUpperCase()}...`);
+      const venueJson = await loadVenue(chosen.venueId);
+      return { chosen, venueJson };
+    }
+
+    const view = new FisBroadcastView(rootEl, {
+      onSwitchDiscipline: (disc) => startLiveRace(disc).catch((err) => showFatal('SWITCH ERROR', err)),
+    });
+
+    async function startLiveRace(disc = 'DH') {
+      const setStep = (msg) => view.setStatusText(msg);
+      const { chosen, venueJson } = await pickCourseForDiscipline(disc, setStep);
+      const { athletes, player } = await loadFieldForDiscipline(disc, setStep);
+
+      setStep(`PREPARING ${disc} START LIST...`);
+      const isNightRace = disc === 'SL';
+      const state = createRaceWeekend({
+        venueJson,
+        courseId: chosen.courseId || chosen.id,
+        discipline: disc,
+        tier: 'WC',
+        athletes,
+        playerAthleteId: player.id,
+        seed: `bc-${disc}-${Date.now() % 100000}`,
+        weatherPreset: resolveWeatherPreset(disc, isNightRace),
+        isNightRace,
+        dhTrainingSessionsPlanned: disc === 'DH' ? 1 : 0,
+        skipJuryCancel: true,
+        mutateAthletes: false,
+      });
+
+      if (state.isDh) {
+        runDhTrainingSession(state, { playerEffort: 'test_gear', playerWaxId: null, playerTuneAfter: true });
+      }
+      prepareRun1(state);
+
+      view.loadWeekend(state, {
+        venueName: chosen.venueName || venueJson.name || chosen.venueId,
+        courseName: chosen.courseName || chosen.name || chosen.courseId,
+        isNightRace,
+      });
+    }
+
+    startLiveRace('DH').catch((err) => showFatal('BROADCAST LOAD ERROR', err));
+  </script>
+</body>
+</html>

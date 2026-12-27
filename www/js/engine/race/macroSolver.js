@@ -161,14 +161,70 @@ function getCourseGeometry(venueJson, courseId, reserveStartS = 0) {
   const dropM = Math.max(40, r2(startElev - finishElev));
   const avgGrade = clamp(dropM / lengthM, 0.12, 0.55);
 
-  const sectors = (course.sectors || [])
-    .filter((sec) => sec.endS > effectiveCut + 5)
-    .map((sec) => ({
-      sectorId: sec.id || sec.sectorId || 's',
-      sectorName: sec.name || sec.sectorName || 'Sector',
-      s: r2(sec.endS - effectiveCut),
-      frac: clamp((sec.endS - effectiveCut) / lengthM, 0.05, 1.0),
-    }));
+  const interpWpElev = (sTarget, fallback) => {
+    if (!wps.length) return fallback;
+    if (sTarget <= wps[0].s) return wps[0].elevationM ?? fallback;
+    if (sTarget >= wps[wps.length - 1].s) return wps[wps.length - 1].elevationM ?? fallback;
+    let i0 = 0;
+    while (i0 < wps.length - 2 && wps[i0 + 1].s < sTarget) i0++;
+    const a = wps[i0];
+    const b = wps[i0 + 1];
+    const u = clamp((sTarget - a.s) / Math.max(1e-6, b.s - a.s), 0, 1);
+    return a.elevationM + (b.elevationM - a.elevationM) * u;
+  };
+  const courseFeatures = Array.isArray(course.features) ? course.features : [];
+  const filteredSecs = (course.sectors || []).filter((sec) => sec.endS > effectiveCut + 5);
+  let prevRawEnd = effectiveCut;
+  const rawSecProfiles = filteredSecs.map((sec, idx) => {
+    const rawStart = Number.isFinite(sec.startS) ? Math.max(effectiveCut, sec.startS) : prevRawEnd;
+    const rawEnd = Math.min(totalS, sec.endS);
+    prevRawEnd = Math.max(prevRawEnd, rawEnd);
+    const lenM = Math.max(25, r2(rawEnd - rawStart));
+    const e0 = interpWpElev(rawStart, startElev);
+    const e1 = interpWpElev(rawEnd, finishElev);
+    const grade = clamp((e0 - e1) / lenM, 0.05, 0.65);
+    const relGrade = clamp(grade / Math.max(0.12, avgGrade), 0.45, 1.85);
+    const hasJump = courseFeatures.some(
+      (f) =>
+        Number.isFinite(f?.centerS) &&
+        (f.type === 'jump' || (f.type === 'roller' && (f.heightM ?? 0) >= 0.85)) &&
+        f.centerS >= rawStart - 30 &&
+        f.centerS <= rawEnd + 30
+    );
+    const speedRel = Math.pow(clamp(relGrade, 0.55, 1.60), 0.24) * (idx === 0 ? 0.90 : 1.0);
+    const timeWeight = lenM / Math.max(0.45, speedRel);
+    return {
+      sectorId: sec.id || sec.sectorId || `s_${idx + 1}`,
+      sectorName: sec.name || sec.sectorName || `Sector ${idx + 1}`,
+      startS: r2(Math.max(0, rawStart - effectiveCut)),
+      s: r2(Math.max(5, rawEnd - effectiveCut)),
+      lenM,
+      grade: r2(grade),
+      relGrade: r2(relGrade),
+      hasJump,
+      timeWeight,
+    };
+  });
+  const lastSecS = rawSecProfiles.length ? rawSecProfiles[rawSecProfiles.length - 1].s : 0;
+  const tailLenM = Math.max(0, lengthM - lastSecS);
+  const totalWeight = rawSecProfiles.reduce((acc, x) => acc + x.timeWeight, 0) + (tailLenM > 25 ? tailLenM : 0);
+  let cumW = 0;
+  const sectors = rawSecProfiles.map((p) => {
+    cumW += p.timeWeight;
+    const baseDurFrac = totalWeight > 0 ? p.timeWeight / totalWeight : (p.lenM / lengthM);
+    return {
+      sectorId: p.sectorId,
+      sectorName: p.sectorName,
+      startS: p.startS,
+      s: p.s,
+      lenM: p.lenM,
+      grade: p.grade,
+      relGrade: p.relGrade,
+      hasJump: p.hasJump,
+      baseDurFrac,
+      frac: clamp(totalWeight > 0 ? cumW / totalWeight : p.s / lengthM, 0.04, 1.0),
+    };
+  });
 
   const geom = {
     course,
@@ -224,18 +280,78 @@ function getGeometryFromTerrain(terrain, coursePlan) {
   );
   const dropM = Math.max(40, r2(startElev - finishElev));
   const avgGrade = clamp(dropM / lengthM, 0.12, 0.55);
-  const rawSectors = coursePlan?.sectors || terrain?.course?.sectors || [];
-  const sectors = rawSectors
-    .filter((sec) => (sec.endS ?? sec.s ?? 0) > 5)
-    .map((sec, i) => {
-      const s = Math.min(lengthM, sec.endS ?? sec.s ?? ((i + 1) * lengthM / Math.max(1, rawSectors.length)));
-      return {
-        sectorId: sec.id || sec.sectorId || `sec_${i + 1}`,
-        sectorName: sec.name || sec.sectorName || `Sector ${i + 1}`,
-        s: r2(s),
-        frac: clamp(s / lengthM, 0.05, 1.0),
-      };
-    });
+  const sampleElevAt = (sTarget, fallback) => {
+    if (terrain && typeof terrain.sample === 'function') {
+      const pt = terrain.sample(clamp(sTarget, 0, lengthM), 0);
+      if (pt && Number.isFinite(pt.z)) return pt.z;
+    }
+    if (stations.length >= 2) {
+      const stepM = terrain.stepM || (lengthM / Math.max(1, stations.length - 1));
+      const f = clamp(sTarget / Math.max(0.5, stepM), 0, stations.length - 1);
+      const lo = Math.floor(f);
+      const hi = Math.min(stations.length - 1, lo + 1);
+      const u = f - lo;
+      const z0 = stations[lo].elevationM ?? stations[lo].z ?? fallback;
+      const z1 = stations[hi].elevationM ?? stations[hi].z ?? fallback;
+      return z0 + (z1 - z0) * u;
+    }
+    return fallback;
+  };
+  const terrainFeatures = Array.isArray(terrain?.course?.features) ? terrain.course.features : [];
+  const rawSectors = (coursePlan?.sectors || terrain?.course?.sectors || []).filter(
+    (sec) => (sec.endS ?? sec.s ?? 0) > 5
+  );
+  let prevEndS = 0;
+  const rawSecProfiles = rawSectors.map((sec, i) => {
+    const startS = Number.isFinite(sec.startS) ? clamp(sec.startS, 0, lengthM - 10) : prevEndS;
+    const endS = Math.min(lengthM, sec.endS ?? sec.s ?? ((i + 1) * lengthM / Math.max(1, rawSectors.length)));
+    prevEndS = Math.max(prevEndS, endS);
+    const lenM = Math.max(25, r2(endS - startS));
+    const e0 = sampleElevAt(startS, startElev);
+    const e1 = sampleElevAt(endS, finishElev);
+    const grade = clamp((e0 - e1) / lenM, 0.05, 0.65);
+    const relGrade = clamp(grade / Math.max(0.12, avgGrade), 0.45, 1.85);
+    const hasJump = terrainFeatures.some(
+      (f) =>
+        Number.isFinite(f?.centerS) &&
+        (f.type === 'jump' || (f.type === 'roller' && (f.heightM ?? 0) >= 0.85)) &&
+        f.centerS >= startS - 30 &&
+        f.centerS <= endS + 30
+    );
+    const speedRel = Math.pow(clamp(relGrade, 0.55, 1.60), 0.24) * (i === 0 ? 0.90 : 1.0);
+    const timeWeight = lenM / Math.max(0.45, speedRel);
+    return {
+      sectorId: sec.id || sec.sectorId || `sec_${i + 1}`,
+      sectorName: sec.name || sec.sectorName || `Sector ${i + 1}`,
+      startS: r2(startS),
+      s: r2(endS),
+      lenM,
+      grade: r2(grade),
+      relGrade: r2(relGrade),
+      hasJump,
+      timeWeight,
+    };
+  });
+  const lastSecS = rawSecProfiles.length ? rawSecProfiles[rawSecProfiles.length - 1].s : 0;
+  const tailLenM = Math.max(0, lengthM - lastSecS);
+  const totalWeight = rawSecProfiles.reduce((acc, x) => acc + x.timeWeight, 0) + (tailLenM > 25 ? tailLenM : 0);
+  let cumW = 0;
+  const sectors = rawSecProfiles.map((p) => {
+    cumW += p.timeWeight;
+    const baseDurFrac = totalWeight > 0 ? p.timeWeight / totalWeight : (p.lenM / lengthM);
+    return {
+      sectorId: p.sectorId,
+      sectorName: p.sectorName,
+      startS: p.startS,
+      s: p.s,
+      lenM: p.lenM,
+      grade: p.grade,
+      relGrade: p.relGrade,
+      hasJump: p.hasJump,
+      baseDurFrac,
+      frac: clamp(totalWeight > 0 ? cumW / totalWeight : p.s / lengthM, 0.04, 1.0),
+    };
+  });
 
   return {
     course: terrain?.course || {},
@@ -805,21 +921,170 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   const maxSpeedKmh = r2(avgKmh * cal.peakSpeedMult);
 
   let splits = null;
+  let mistakeSector = null;
   if (ctx.includeSplits) {
-    const secs = ctx.geom.sectors;
-    splits = new Array(secs.length);
-    for (let i = 0; i < secs.length; i++) {
-      const s = secs[i];
-      // Slight deterministic mid-course wobble while finish sector stays exact
-      const wobble = i === secs.length - 1 ? 0 : (rand() - 0.5) * 0.008;
-      const frac = clamp(s.frac + wobble, 0.04, 0.99);
-      splits[i] = {
-        sectorId: s.sectorId,
-        sectorName: s.sectorName,
-        s: s.s,
-        timeSec: i === secs.length - 1 && Math.abs(s.s - ctx.geom.lengthM) < 25 ? timeSec : r2(timeSec * frac),
-        speedKmh: avgKmh,
-      };
+    const secs = ctx.geom.sectors || [];
+    if (secs.length > 0) {
+      const reachesFinish = Math.abs(secs[secs.length - 1].s - ctx.geom.lengthM) < 25;
+      const tailLenM = reachesFinish ? 0 : Math.max(25, ctx.geom.lengthM - secs[secs.length - 1].s);
+      const segments = secs.map((sec, idx) => ({
+        sectorId: sec.sectorId,
+        sectorName: sec.sectorName,
+        startS: sec.startS ?? (idx === 0 ? 0 : secs[idx - 1].s),
+        s: sec.s,
+        lenM: sec.lenM ?? Math.max(25, sec.s - (idx === 0 ? 0 : secs[idx - 1].s)),
+        relGrade: sec.relGrade ?? 1.0,
+        hasJump: Boolean(sec.hasJump),
+        baseDurFrac: sec.baseDurFrac ?? Math.max(0.05, sec.frac - (idx === 0 ? 0 : secs[idx - 1].frac)),
+        isSyntheticTail: false,
+      }));
+      if (!reachesFinish) {
+        const usedFrac = segments.reduce((acc, g) => acc + g.baseDurFrac, 0);
+        segments.push({
+          sectorId: '_tail',
+          sectorName: 'Finish',
+          startS: secs[secs.length - 1].s,
+          s: ctx.geom.lengthM,
+          lenM: tailLenM,
+          relGrade: 1.0,
+          hasJump: false,
+          baseDurFrac: Math.max(0.05, 1.0 - usedFrac),
+          isSyntheticTail: true,
+        });
+      }
+
+      const start01 = (ext?.startPush ?? 65) * 0.01;
+      const glide01 = (ext?.glidingAero ?? 65) * 0.01;
+      const carve01 = (ext?.carvingEdgeFeel ?? 65) * 0.01;
+      const quick01 = (ext?.quickFeetRhythm ?? 65) * 0.01;
+      const jump01 = (ext?.jumpTerrainTech ?? 65) * 0.01;
+      const stamina01 = (ext?.stamina ?? 65) * 0.01;
+      const ice01 = (ext?.iceGrip ?? 65) * 0.01;
+      const rut01 = (ext?.rutRoughHandling ?? 65) * 0.01;
+      const lineIQ01 = (ext?.courseLineIQ ?? 65) * 0.01;
+      const refMassKg = athlete?.gender === 'W' ? 65 : 80;
+      const massRel = clamp((((ext?.massKg ?? refMassKg) - refMassKg) / 14), -1, 1);
+      const tuck01 = clamp(opts?.preRunTactics?.tuckAggression ?? 0.72, 0.1, 1.0);
+      const lineChoice = opts?.preRunTactics?.lineChoice || 'balanced';
+      const lineTight = lineChoice === 'tight' ? 1 : lineChoice === 'round' ? -1 : 0;
+
+      // Localize any non-DNF mistake into one specific pitch (steep/mid-late weighted)
+      let mistakeSegIdx = -1;
+      if (riskMistakePct > 0.0004 && segments.length >= 2) {
+        const weights = segments.map((seg, i) => {
+          const steepW = Math.max(0.45, seg.relGrade);
+          const posW = i === 0 ? 0.55 : (0.85 + (i / segments.length) * 0.65);
+          return steepW * posW;
+        });
+        const wSum = weights.reduce((a, b) => a + b, 0);
+        let pick = rand() * wSum;
+        for (let i = 0; i < weights.length; i++) {
+          pick -= weights[i];
+          if (pick <= 0) {
+            mistakeSegIdx = i;
+            break;
+          }
+        }
+        if (mistakeSegIdx < 0) mistakeSegIdx = segments.length - 1;
+      }
+
+      const segCount = segments.length;
+      const rawRel = new Array(segCount);
+      for (let i = 0; i < segCount; i++) {
+        const seg = segments[i];
+        const steepness = clamp((seg.relGrade - 1.0) * 2.4, -1, 1);
+        const posFrac = (i + 1) / segCount;
+
+        const startBias = i === 0
+          ? -(start01 - 0.65) * 0.075 - (risk - 0.50) * 0.028 - nD.attack * 0.018
+          : 0;
+
+        const steepBias = steepness > 0
+          ? steepness * (
+              -(carve01 - 0.65) * 0.070 -
+              ((isSpeedEvent ? lineIQ01 : quick01) - 0.65) * 0.052 -
+              (ice01 - 0.65) * 0.036 -
+              lineTight * 0.018
+            )
+          : 0;
+
+        const flatBias = steepness < 0
+          ? (-steepness) * (
+              -(glide01 - 0.65) * 0.088 -
+              massRel * (isSpeedEvent ? 0.024 : 0.010) -
+              (tuck01 - 0.70) * (isSpeedEvent ? 0.055 : 0.018) +
+              (1.0 - waxMatch) * 0.085
+            )
+          : 0;
+
+        const jumpBias = seg.hasJump
+          ? -(jump01 - 0.65) * 0.055 - (speedNerve01 - 0.65) * 0.030
+          : 0;
+
+        const lateBias = (posFrac - 0.45) * (
+          -(stamina01 - 0.65) * 0.078 +
+          fatiguePct * 2.8 +
+          bibFrac * ctx.rutMult * (0.68 - rut01) * 0.055 -
+          nD.drive * 0.028
+        );
+
+        const execSwing = (rand() - 0.5) * 0.064 * (1.28 - consistency01 * 0.50) * riskNoiseMult;
+
+        const mistakeSpike = i === mistakeSegIdx
+          ? clamp(riskMistakePct * segCount * 0.78, 0.014, 0.115)
+          : 0;
+
+        rawRel[i] = startBias + steepBias + flatBias + jumpBias + lateBias + execSwing + mistakeSpike;
+      }
+
+      const meanRel = rawRel.reduce((a, b) => a + b, 0) / segCount;
+      const segDurs = new Array(segCount);
+      let durSum = 0;
+      for (let i = 0; i < segCount; i++) {
+        const centered = clamp(rawRel[i] - meanRel, -0.14, 0.17);
+        const dur = Math.max(0.6, segments[i].baseDurFrac * timeSec * (1.0 + centered));
+        segDurs[i] = dur;
+        durSum += dur;
+      }
+      const normK = timeSec / Math.max(0.1, durSum);
+
+      splits = [];
+      let cumT = 0;
+      let prevSplitT = 0;
+      for (let i = 0; i < segCount; i++) {
+        const seg = segments[i];
+        const dur = segDurs[i] * normK;
+        cumT += dur;
+        const centered = clamp(rawRel[i] - meanRel, -0.14, 0.17);
+        if (i === mistakeSegIdx) {
+          mistakeSector = {
+            index: i,
+            sectorId: seg.sectorId,
+            sectorName: seg.sectorName,
+            sStart: seg.startS,
+            sEnd: seg.s,
+            lossSec: r2(Math.max(0.08, timeSec * riskMistakePct * 0.78)),
+          };
+        }
+        if (seg.isSyntheticTail) continue;
+        const isFinalFinish = i === secs.length - 1 && reachesFinish;
+        const splitT = isFinalFinish
+          ? timeSec
+          : r2(clamp(Math.max(prevSplitT + 0.05, cumT), 0.4, timeSec - 0.12));
+        prevSplitT = splitT;
+        const secSpeedKmh = r2(clamp((seg.lenM / Math.max(0.4, dur)) * 3.6, 18, 162));
+        splits.push({
+          sectorId: seg.sectorId,
+          sectorName: seg.sectorName,
+          s: seg.s,
+          timeSec: splitT,
+          speedKmh: secSpeedKmh,
+          sectorPaceRel: r2(centered),
+          isMistakeSector: i === mistakeSegIdx,
+        });
+      }
+    } else {
+      splits = [];
     }
   }
 
@@ -827,6 +1092,7 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
     status: 'FINISHED',
     timeSec,
     splits: splits || [],
+    mistakeSector,
     dnf: null,
     telemetrySummary: {
       maxSpeedKmh,
@@ -1010,6 +1276,7 @@ export function evaluateMacroBibRun({
     status: res.status,
     timeSec: res.timeSec,
     splits: res.splits || [],
+    mistakeSector: res.mistakeSector || null,
     dnf: res.dnf || null,
     injury: res.injury || null,
     waxId: res.waxId,
@@ -1033,6 +1300,7 @@ export function evaluateMacroBibRun({
       traceHz,
     });
     sim.trace = synth.trace;
+    sim.events = synth.events || [];
     sim.telemetrySummary = synth.telemetrySummary;
   }
 

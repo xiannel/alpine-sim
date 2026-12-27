@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Alpine-Sim — Authentic FIS TV Broadcast Preview</title>
+  <link rel="stylesheet" href="./css/fis-broadcast.css" />
+  <style>
+    .tv-shell {
+      width: 100vw;
+      height: 100dvh;
+      padding: calc(var(--safe-top) + 6px) calc(var(--safe-right) + 8px) calc(var(--safe-bottom) + 6px) calc(var(--safe-left) + 8px);
+      display: grid;
+      grid-template-rows: 34px 1fr 38px;
+      gap: 6px;
+    }
+
+    /* Official FIS Top Broadcast Ribbon */
+    .tv-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      background: var(--fis-navy);
+      color: #fff;
+      border-bottom: 3px solid var(--fis-cobalt);
+      border-radius: 2px;
+      box-shadow: var(--fis-shadow);
+    }
+    .tv-brand { display: flex; align-items: center; gap: 9px; }
+    .tv-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .tv-sub { font-size: 11px; color: var(--fis-ink-inv-muted); font-weight: 500; }
+
+    /* Main 3-Zone Landscape TV Console */
+    .tv-stage {
+      display: grid;
+      grid-template-columns: 225px 1fr 215px;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    /* Center Live Piste Map Stage */
+    .piste-stage {
+      position: relative;
+      border-radius: 2px;
+      border: 1px solid rgba(13, 30, 54, 0.18);
+      background:
+        radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255, 255, 255, 0.85) 0%, rgba(226, 236, 246, 0.65) 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), var(--fis-shadow);
+      overflow: hidden;
+    }
+    body.fis-stage-night .piste-stage {
+      background:
+        radial-gradient(ellipse 85% 75% at 50% 45%, rgba(44, 70, 108, 0.55) 0%, rgba(16, 28, 48, 0.88) 100%);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Top-Left Leader's Chair Banner inside Stage */
+    .tv-chair {
+      position: absolute;
+      top: 7px;
+      left: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 9px;
+      background: var(--fis-gold);
+      color: #0F172A;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 1px;
+      box-shadow: var(--fis-shadow);
+    }
+
+    /* Top-Right On-Deck Pill */
+    .tv-ondeck {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      background: rgba(13, 30, 54, 0.92);
+      color: #fff;
+      font-size: 11.5px;
+      border-left: 3px solid #fff;
+      border-radius: 1px;
+      box-shadow: var(--fis-shadow);
+    }
+
+    /* Bottom-Left Classic FIS Live Athlete + Sector Split Chyron */
+    .tv-lower-left {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      width: 258px;
+      box-shadow: var(--fis-shadow-lg);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .tv-chyron-top {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      align-items: center;
+      background: #FFFFFF;
+      color: var(--fis-ink);
+    }
+    .tv-bib {
+      background: var(--fis-cobalt);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 17px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tv-athlete-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      font-size: 13.5px;
+      min-width: 0;
+    }
+    .tv-live-clock {
+      padding: 5px 9px;
+      background: var(--fis-navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      min-width: 66px;
+      text-align: right;
+    }
+    .tv-chyron-split {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      background: #1B2432;
+      color: #fff;
+      font-size: 11.5px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* Bottom-Right Speed Trap & Callout */
+    .tv-lower-right {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+    .tv-callout {
+      padding: 2px 8px;
+      background: var(--fis-navy);
+      color: #fff;
+      border-left: 3px solid var(--fis-gold);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: var(--fis-shadow);
+    }
+    .tv-speed {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--fis-ink);
+      border-top: 3px solid var(--fis-cobalt);
+      border-radius: 1px;
+      box-shadow: var(--fis-shadow);
+    }
+    .tv-speed-num { font-size: 20px; font-weight: 700; line-height: 1; }
+    .tv-speed-unit { font-family: var(--font-display); font-weight: 700; font-size: 11px; color: var(--fis-ink-soft); }
+
+    /* Right Column: Sports Desk Career Card (Non-Race UI Feel) */
+    .desk-col { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; }
+    .desk-body { padding: 8px 9px; display: flex; flex-direction: column; gap: 6px; }
+    .desk-kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .desk-kv {
+      background: var(--fis-surface-alt);
+      border: 1px solid #E2E8F0;
+      padding: 4px 6px;
+      border-radius: 1px;
+    }
+    .desk-kv-lbl { font-size: 9.5px; font-weight: 700; color: var(--fis-ink-soft); letter-spacing: 0.05em; text-transform: uppercase; }
+    .desk-kv-val { font-size: 13px; font-weight: 700; color: var(--fis-ink); }
+
+    /* Bottom Broadcast Controls */
+    .tv-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--fis-border);
+      border-radius: 2px;
+      box-shadow: var(--fis-shadow);
+    }
+    .tv-btn-row { display: flex; align-items: center; gap: 5px; }
+
+    /* Course SVG Labels */
+    .map-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      fill: #334155;
+      text-transform: uppercase;
+    }
+    body.fis-stage-night .map-label { fill: #CBD5E1; }
+    .map-topo { stroke: rgba(13, 30, 54, 0.08); fill: none; }
+    body.fis-stage-night .map-topo { stroke: rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="fis-stage-day">
+  <div class="fis-portrait-guard">
+    <span class="fis-event-badge">FIS LIVE</span>
+    <h2>Rotate Phone to Landscape</h2>
+    <p>Turn your phone sideways to preview the Audi FIS Broadcast layout.</p>
+  </div>
+
+  <div class="tv-shell">
+    <!-- Top FIS World Cup Ribbon -->
+    <header class="tv-topbar">
+      <div class="tv-brand">
+        <span class="fis-event-badge">DH</span>
+        <span class="tv-title">KITZBÜHEL — STREIF</span>
+        <span class="tv-sub">AUDI FIS SKI WORLD CUP • -4°C INJECTED</span>
+      </div>
+      <div class="tv-btn-row">
+        <button class="fis-btn fis-btn-primary" id="btn-theme">DAYLIGHT SNOW</button>
+        <button class="fis-btn" id="btn-unit">KM/H</button>
+        <button class="fis-btn" id="btn-sfx">SFX: ON</button>
+      </div>
+    </header>
+
+    <!-- 3-Column Live Broadcast Preview -->
+    <main class="tv-stage">
+      <!-- LEFT: Official FIS Timing Tower -->
+      <aside class="fis-card" style="display:flex;flex-direction:column;overflow:hidden;">
+        <div class="fis-card-header">
+          <span>LIVE STANDINGS</span>
+          <span style="opacity:0.85;font-size:11px;">RUN 1</span>
+        </div>
+        <div id="tv-tower" style="overflow-y:auto;flex:1;"></div>
+      </aside>
+
+      <!-- CENTER: Live Animated FIS Course Graphic + Broadcast Chyrons -->
+      <section class="piste-stage">
+        <svg id="course-svg" viewBox="0 0 460 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <!-- Subtle Alpine Contour Lines -->
+          <path class="map-topo" stroke-width="1" d="M 10,60 Q 140,35 280,68 T 450,50" />
+          <path class="map-topo" stroke-width="1" d="M 10,125 Q 160,105 290,138 T 450,118" />
+          <path class="map-topo" stroke-width="1" d="M 10,195 Q 170,175 310,205 T 450,190" />
+
+          <!-- Unskied Piste Track Base -->
+          <path id="track-base" d="M 80,32 C 135,48 110,82 178,94 C 248,106 208,148 278,162 C 345,176 322,216 384,232"
+                fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round" opacity="0.5" />
+          <path d="M 80,32 C 135,48 110,82 178,94 C 248,106 208,148 278,162 C 345,176 322,216 384,232"
+                fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 5" opacity="0.7" />
+
+          <!-- Dynamic Live Green/Red Leader Trail Segments -->
+          <g id="trail-layer"></g>
+
+          <!-- Sector Gate Beams & Landmarks -->
+          <g>
+            <circle cx="80" cy="32" r="4.5" fill="#0D1E36" stroke="#fff" stroke-width="1.5" />
+            <text x="90" y="34" class="map-label">START • 1665m</text>
+
+            <line x1="162" y1="86" x2="192" y2="103" stroke="#D61A2E" stroke-width="2" />
+            <text x="197" y="96" class="map-label">S1 • MAUSEFALLE</text>
+
+            <line x1="258" y1="150" x2="294" y2="171" stroke="#004C97" stroke-width="2" />
+            <text x="299" y="160" class="map-label">S2 • STEILHANG</text>
+
+            <rect x="378" y="226" width="12" height="12" fill="#0D1E36" stroke="#fff" stroke-width="1.5" />
+            <text x="342" y="251" class="map-label">FINISH • 805m</text>
+          </g>
+
+          <!-- Moving Skier Marker -->
+          <circle id="skier-halo" cx="80" cy="32" r="9" fill="#009B48" opacity="0.24" />
+          <circle id="skier-dot" cx="80" cy="32" r="5" fill="#009B48" stroke="#FFFFFF" stroke-width="2" />
+        </svg>
+
+        <div class="tv-chair">★ LEADER'S CHAIR (P1) • <span class="fis-num">1:52.48</span></div>
+        <div class="tv-ondeck" id="tv-ondeck"></div>
+
+        <!-- Bottom-Left Official FIS Live Split Chyron -->
+        <div class="tv-lower-left">
+          <div class="tv-chyron-top">
+            <div class="tv-bib">7</div>
+            <div class="tv-athlete-cell" id="tv-active-athlete"></div>
+            <div class="tv-live-clock fis-num" id="tv-live-clock">0:00.00</div>
+          </div>
+          <div class="tv-chyron-split">
+            <span id="tv-sector-lbl" style="font-family:var(--font-display);font-weight:700;letter-spacing:0.05em;">INT 1 • VS ODERMATT</span>
+            <span class="fis-delta fis-delta-ahead" id="tv-live-delta">-0.18</span>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Callout + Speed Trap -->
+        <div class="tv-lower-right">
+          <div class="tv-callout" id="tv-callout">JUMP 48m • MAUSEFALLE</div>
+          <div class="tv-speed">
+            <span class="tv-speed-num fis-num" id="tv-speed">134.8</span>
+            <span class="tv-speed-unit" id="tv-speed-u">KM/H</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Non-Race Career Hub Sample (Same Clean Swiss Broadcast Theme) -->
+      <aside class="desk-col">
+        <div class="fis-card" style="overflow:hidden;">
+          <div class="fis-card-header fis-card-header-cobalt">
+            <span>ATHLETE BRIEFING</span>
+            <span>NOV 2026</span>
+          </div>
+          <div class="desk-body">
+            <div id="desk-player" style="display:flex;align-items:center;gap:6px;font-size:13.5px;"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;">
+              <span class="fis-pill fis-pill-peaked">PEAKED</span>
+              <span class="fis-pill fis-pill-flu">FLU</span>
+              <span class="fis-pill fis-pill-hurt">RACING HURT</span>
+            </div>
+            <div class="desk-kv-grid">
+              <div class="desk-kv">
+                <div class="desk-kv-lbl">WCSL RANK</div>
+                <div class="desk-kv-val fis-num">#4 DH</div>
+              </div>
+              <div class="desk-kv">
+                <div class="desk-kv-lbl">PRESTIGE</div>
+                <div class="desk-kv-val fis-num" style="color:var(--fis-cobalt);">78 / 100</div>
+              </div>
+              <div class="desk-kv">
+                <div class="desk-kv-lbl">BANK</div>
+                <div class="desk-kv-val fis-num" style="color:var(--fis-green-dark);">€142,500</div>
+              </div>
+              <div class="desk-kv">
+                <div class="desk-kv-lbl">FAMILIARITY</div>
+                <div class="desk-kv-val fis-num">7 / 10</div>
+              </div>
+            </div>
+            <button class="fis-btn fis-btn-primary" style="width:100%;">DROP IN — BIB #7</button>
+          </div>
+        </div>
+
+        <div class="fis-card" style="overflow:hidden;">
+          <div class="fis-card-header">
+            <span>4:3 SVG FLAGS</span>
+            <span>278 READY</span>
+          </div>
+          <div id="desk-flags" style="padding:6px 8px;display:flex;flex-wrap:wrap;gap:5px;"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Playback & Audio Strip -->
+    <footer class="tv-controls">
+      <div class="tv-btn-row">
+        <button class="fis-btn fis-btn-navy" id="sfx-start">▶ START BEEP</button>
+        <button class="fis-btn" id="sfx-green">GREEN SPLIT</button>
+        <button class="fis-btn" id="sfx-red">RED SPLIT</button>
+        <button class="fis-btn" id="sfx-finish">FINISH</button>
+        <button class="fis-btn fis-btn-danger" id="sfx-dnf">DNF</button>
+      </div>
+      <div class="tv-btn-row">
+        <button class="fis-btn fis-btn-primary">1X</button>
+        <button class="fis-btn">2X</button>
+        <button class="fis-btn">4X</button>
+        <button class="fis-btn">8X</button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { flagImgHtml, formatAthleteNameHtml, formatDelta } from './js/ui/fisFormat.js';
+    import { audioHaptics } from './js/ui/audioHaptics.js';
+
+    audioHaptics.lockLandscape();
+
+    const standings = [
+      { rank: 1, nation: 'SUI', name: 'Marco ODERMATT', time: '1:52.48', cls: 'is-leader' },
+      { rank: 2, nation: 'SUI', name: 'Franjo von Allmen', time: '+0.14', cls: '' },
+      { rank: 3, nation: 'ITA', name: 'Dominik PARIS', time: '+0.31', cls: '' },
+      { rank: 4, nation: 'AUT', name: 'Vincent KRIECHMAYR', time: '+0.47', cls: 'is-player' },
+      { rank: 5, nation: 'NOR', name: 'Aleksander Aamodt KILDE', time: '+0.62', cls: '' },
+      { rank: 6, nation: 'FRA', name: 'Cyprien SARRAZIN', time: '+0.85', cls: '' },
+      { rank: 'ON', nation: 'USA', name: 'Ryan COCHRAN-SIEGLE', time: 'LIVE', cls: 'is-active' },
+      { rank: 'DNF', nation: 'CAN', name: 'James CRAWFORD', time: 'DNF', cls: '' },
+    ];
+
+    document.getElementById('tv-tower').innerHTML = standings.map(r => `
+      <div class="fis-tower-row ${r.cls}">
+        <span class="fis-tower-rank">${r.rank}</span>
+        ${flagImgHtml(r.nation)}
+        ${formatAthleteNameHtml(r.name)}
+        <span class="fis-tower-time" style="${r.time === 'DNF' ? 'color:var(--fis-red);' : ''}">${r.time}</span>
+      </div>
+    `).join('');
+
+    document.getElementById('tv-active-athlete').innerHTML =
+      `${flagImgHtml('USA')} ${formatAthleteNameHtml('Ryan COCHRAN-SIEGLE')}`;
+    document.getElementById('tv-ondeck').innerHTML =
+      `<span style="font-family:var(--font-display);font-weight:700;opacity:0.8;">NEXT #8</span> ${flagImgHtml('BRA')} ${formatAthleteNameHtml('Lucas PINHEIRO BRAATHEN', { compact: true })}`;
+    document.getElementById('desk-player').innerHTML =
+      `${flagImgHtml('AUT', 'fis-flag fis-flag-lg')} ${formatAthleteNameHtml('Vincent KRIECHMAYR')}`;
+
+    const sampleFlags = ['AUT','SUI','ITA','FRA','NOR','USA','CAN','GER','CRO','SLO','GBR','SWE','JPN','BRA','PHI'];
+    document.getElementById('desk-flags').innerHTML = sampleFlags.map(c =>
+      `<span style="display:inline-flex;align-items:center;gap:3px;font-family:var(--font-display);font-weight:700;font-size:11px;background:#F1F5F9;padding:2px 4px;border:1px solid #CBD5E1;border-radius:1px;">${flagImgHtml(c)} ${c}</span>`
+    ).join('');
+
+    // Live 60fps Demo Animation along the Course SVG (Green <-> Red intra-sector swing!)
+    const track = document.getElementById('track-base');
+    const trailLayer = document.getElementById('trail-layer');
+    const dot = document.getElementById('skier-dot');
+    const halo = document.getElementById('skier-halo');
+    const clockEl = document.getElementById('tv-live-clock');
+    const deltaEl = document.getElementById('tv-live-delta');
+    const sectorEl = document.getElementById('tv-sector-lbl');
+    const speedEl = document.getElementById('tv-speed');
+    const speedUEl = document.getElementById('tv-speed-u');
+    const calloutEl = document.getElementById('tv-callout');
+
+    const totalLen = track.getTotalLength();
+    const SAMPLES = 60;
+    const pts = Array.from({ length: SAMPLES + 1 }, (_, i) => track.getPointAtLength((i / SAMPLES) * totalLen));
+
+    let startTs = performance.now();
+    const CYCLE_MS = 9500;
+
+    function animateDemo(now) {
+      const p = ((now - startTs) % CYCLE_MS) / CYCLE_MS;
+      const pos = track.getPointAtLength(p * totalLen);
+
+      // Realistic green -> red -> green heartbeat wave across sectors
+      const delta = -0.22 * Math.sin(p * Math.PI * 2.4) + 0.09 * Math.sin(p * Math.PI * 5.2) - 0.04;
+      const ahead = delta <= 0;
+      const color = ahead ? '#009B48' : '#D61A2E';
+
+      dot.setAttribute('cx', pos.x.toFixed(1));
+      dot.setAttribute('cy', pos.y.toFixed(1));
+      dot.setAttribute('fill', color);
+      halo.setAttribute('cx', pos.x.toFixed(1));
+      halo.setAttribute('cy', pos.y.toFixed(1));
+      halo.setAttribute('fill', color);
+
+      // Paint segmented green/red trail behind skier
+      const maxIdx = Math.floor(p * SAMPLES);
+      let segs = '';
+      for (let i = 0; i < maxIdx; i++) {
+        const sp = (i + 0.5) / SAMPLES;
+        const sd = -0.22 * Math.sin(sp * Math.PI * 2.4) + 0.09 * Math.sin(sp * Math.PI * 5.2) - 0.04;
+        const c = sd <= 0 ? '#009B48' : '#D61A2E';
+        segs += `<line x1="${pts[i].x.toFixed(1)}" y1="${pts[i].y.toFixed(1)}" x2="${pts[i+1].x.toFixed(1)}" y2="${pts[i+1].y.toFixed(1)}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;
+      }
+      trailLayer.innerHTML = segs;
+
+      const simSec = p * 112.34;
+      const mins = Math.floor(simSec / 60);
+      const secs = (simSec % 60).toFixed(2).padStart(5, '0');
+      clockEl.textContent = `${mins}:${secs}`;
+
+      deltaEl.textContent = formatDelta(delta);
+      deltaEl.className = `fis-delta ${ahead ? 'fis-delta-ahead' : 'fis-delta-behind'}`;
+
+      sectorEl.textContent = p < 0.35 ? 'INT 1 • MAUSEFALLE' : p < 0.72 ? 'INT 2 • STEILHANG' : 'FINISH • VS ODERMATT';
+      calloutEl.textContent = p < 0.30 ? 'JUMP 48m • MAUSEFALLE' : p < 0.65 ? 'WIDE LINE • STEILHANG' : 'TOP SPEED • ZIELSCHUSS';
+
+      const mps = 28 + 11.5 * Math.sin(p * Math.PI * 0.9 + 0.3);
+      const unit = audioHaptics.prefs.speedUnit;
+      speedEl.textContent = unit === 'mph' ? (mps * 2.23694).toFixed(1) : (mps * 3.6).toFixed(1);
+      speedUEl.textContent = unit.toUpperCase();
+
+      requestAnimationFrame(animateDemo);
+    }
+    requestAnimationFrame(animateDemo);
+
+    // Theme & Utility Controls
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.onclick = () => {
+      const isNight = document.body.classList.toggle('fis-stage-night');
+      document.body.classList.toggle('fis-stage-day', !isNight);
+      btnTheme.textContent = isNight ? 'NIGHT SLALOM' : 'DAYLIGHT SNOW';
+      audioHaptics.playClick();
+    };
+
+    const btnUnit = document.getElementById('btn-unit');
+    btnUnit.onclick = () => {
+      const next = audioHaptics.prefs.speedUnit === 'kmh' ? 'mph' : 'kmh';
+      audioHaptics.setSpeedUnit(next);
+      btnUnit.textContent = next.toUpperCase();
+      audioHaptics.playClick();
+    };
+
+    const btnSfx = document.getElementById('btn-sfx');
+    btnSfx.onclick = () => {
+      audioHaptics.setSfxEnabled(!audioHaptics.prefs.sfx);
+      btnSfx.textContent = `SFX: ${audioHaptics.prefs.sfx ? 'ON' : 'OFF'}`;
+      audioHaptics.playClick();
+    };
+
+    document.getElementById('sfx-start').onclick = () => audioHaptics.playStartCountdown();
+    document.getElementById('sfx-green').onclick = () => audioHaptics.playSectorBeam(true);
+    document.getElementById('sfx-red').onclick = () => audioHaptics.playSectorBeam(false);
+    document.getElementById('sfx-finish').onclick = () => audioHaptics.playFinish(true);
+    document.getElementById('sfx-dnf').onclick = () => audioHaptics.playDnf();
+  </script>
+</body>
+</html>

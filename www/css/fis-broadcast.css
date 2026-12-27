@@ -1,0 +1,687 @@
+/* ==========================================================================
+   ALPINE-SIM — Authentic FIS / Swiss Timing TV Broadcast Design System
+   Zero sci-fi glow. Matte alpine contrast, crisp Swiss geometry, tabular Barlow.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/barlow-condensed-latin-800-normal.woff2') format('woff2');
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/barlow-condensed-latin-700-italic.woff2') format('woff2');
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('../assets/fonts/barlow-latin-400-normal.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('../assets/fonts/barlow-latin-500-normal.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('../assets/fonts/barlow-latin-600-normal.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('../assets/fonts/barlow-latin-700-normal.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* Authentic FIS Broadcast Palette (Matte Swiss Editorial — No Neon) */
+  --fis-navy: #0D1E36;
+  --fis-navy-mid: #162B4D;
+  --fis-cobalt: #004C97;
+  --fis-cobalt-hi: #0A62BA;
+  --fis-charcoal: #181E27;
+  --fis-surface: #FFFFFF;
+  --fis-surface-alt: #F1F5F9;
+  --fis-surface-tint: #E2E8F0;
+  --fis-ink: #0F172A;
+  --fis-ink-soft: #475569;
+  --fis-ink-inv: #FFFFFF;
+  --fis-ink-inv-muted: #CBD5E1;
+
+  /* Official Swiss Timing Signal Colors (Solid Matte Broadcast Tones) */
+  --fis-green: #009B48;
+  --fis-green-dark: #007A38;
+  --fis-red: #D61A2E;
+  --fis-red-dark: #A81222;
+  --fis-gold: #D99B00;
+  --fis-gold-bg: #FEF3C7;
+  --fis-amber: #C27803;
+
+  /* Borders & Shadows (Crisp Broadcast Drop Shadows, Zero Glow) */
+  --fis-border: rgba(15, 23, 42, 0.14);
+  --fis-border-inv: rgba(255, 255, 255, 0.16);
+  --fis-shadow: 0 2px 8px rgba(9, 20, 38, 0.18);
+  --fis-shadow-lg: 0 6px 20px rgba(9, 20, 38, 0.26);
+  --fis-radius: 2px;
+
+  /* Typography — Authentic Condensed Swiss Broadcast */
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-ui: 'Barlow', system-ui, sans-serif;
+
+  /* Capacitor v8 Edge-to-Edge Safe Areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #DCE6F2;
+  color: var(--fis-ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* Alpine Daylight Snow Piste Canvas (Default FIS Daytime Broadcast) */
+.fis-stage-day {
+  background:
+    linear-gradient(180deg, #B8CEE8 0%, #D9E6F3 34%, #EFF4F9 68%, #E4ECF4 100%);
+}
+
+/* Floodlit Night Slalom Canvas (Schladming / Courchevel Evening Broadcast) */
+.fis-stage-night {
+  background:
+    linear-gradient(180deg, #101B2D 0%, #1B2C47 45%, #233857 100%);
+}
+
+/* Portrait Warning Guard */
+.fis-portrait-guard {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--fis-navy);
+  color: #fff;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 10px;
+}
+.fis-portrait-guard h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.fis-portrait-guard p { margin: 0; color: var(--fis-ink-inv-muted); font-size: 13px; max-width: 280px; }
+@media (orientation: portrait) and (max-width: 640px) {
+  .fis-portrait-guard { display: flex; }
+}
+
+/* Crisp 4:3 Vector Flags */
+.fis-flag {
+  width: 19px;
+  height: 14px;
+  object-fit: cover;
+  border-radius: 1px;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.22);
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+.fis-flag-lg { width: 26px; height: 19.5px; }
+
+/* Official FIS Athlete Typography: Regular First + BOLD ALL-CAPS LAST */
+.fis-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fis-name-first { font-weight: 400; }
+.fis-name-last  { font-weight: 700; letter-spacing: 0.015em; }
+
+/* Swiss Timing Tabular Numerals (Zero Jitter, Zero Coding-Font Look) */
+.fis-num {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+.fis-num-condensed {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Classic White Broadcast Chyron Card (Official FIS TV Look) */
+.fis-card {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--fis-ink);
+  border: 1px solid var(--fis-border);
+  border-radius: var(--fis-radius);
+  box-shadow: var(--fis-shadow);
+}
+
+/* Solid Navy Header Strip (Signature FIS Broadcast Top Bar) */
+.fis-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 9px;
+  background: var(--fis-navy);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.fis-card-header-cobalt {
+  background: var(--fis-cobalt);
+}
+
+/* Official FIS Broadcast Event Tag */
+.fis-event-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  background: var(--fis-red);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 1px;
+}
+
+/* Solid Swiss Timing Delta Blocks */
+.fis-delta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  padding: 2px 6px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  border-radius: 1px;
+  color: #fff;
+}
+.fis-delta-ahead  { background: var(--fis-green); }
+.fis-delta-behind { background: var(--fis-red); }
+.fis-delta-even   { background: var(--fis-cobalt); }
+.fis-delta-gold   { background: var(--fis-gold); color: #0F172A; }
+.fis-delta-dnf    { background: var(--fis-red-dark); color: #fff; }
+
+/* Authentic FIS Broadcast Timing Tower Rows (Crisp White & Slate Alternating) */
+.fis-tower-row {
+  display: grid;
+  grid-template-columns: 22px 21px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  background: #FFFFFF;
+  color: var(--fis-ink);
+  border-bottom: 1px solid #E2E8F0;
+}
+.fis-tower-row:nth-child(even) { background: #F4F7FA; }
+.fis-tower-row.is-leader {
+  background: #FFFBEB;
+  border-left: 3px solid var(--fis-gold);
+}
+.fis-tower-row.is-player {
+  background: #E6F0FA;
+  border-left: 3px solid var(--fis-cobalt);
+}
+.fis-tower-row.is-active {
+  background: var(--fis-navy);
+  color: #FFFFFF;
+  border-left: 3px solid var(--fis-red);
+}
+.fis-tower-rank {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  text-align: center;
+  color: var(--fis-ink-soft);
+}
+.fis-tower-row.is-leader .fis-tower-rank { color: #B45309; }
+.fis-tower-row.is-active .fis-tower-rank { color: #FFFFFF; }
+.fis-tower-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Status Pills (Editorial Matte, High Contrast) */
+.fis-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 1px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.fis-pill-peaked { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+.fis-pill-flu    { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+.fis-pill-hurt   { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+
+/* Broadcast Controls & Buttons (Crisp Matte Sports Desk Feel) */
+.fis-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 2px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: var(--fis-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.fis-btn:active { transform: translateY(1px); }
+.fis-btn-navy {
+  background: var(--fis-navy);
+  border-color: var(--fis-navy);
+  color: #FFFFFF;
+}
+.fis-btn-primary {
+  background: var(--fis-cobalt);
+  border-color: var(--fis-cobalt);
+  color: #FFFFFF;
+}
+.fis-btn-danger {
+  background: var(--fis-red);
+  border-color: var(--fis-red);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Step 6.0.3 — Responsive Mobile-Landscape Live Broadcast Console (No Desktop Mode)
+   ========================================================================== */
+.bc-shell {
+  width: 100vw;
+  height: 100dvh;
+  padding: calc(var(--safe-top) + 4px) calc(var(--safe-right) + 6px) calc(var(--safe-bottom) + 4px) calc(var(--safe-left) + 6px);
+  display: grid;
+  grid-template-rows: 32px 1fr 36px;
+  gap: 5px;
+}
+
+.bc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 8px;
+  background: var(--fis-navy);
+  color: #fff;
+  border-bottom: 3px solid var(--fis-cobalt);
+  border-radius: 2px;
+  box-shadow: var(--fis-shadow);
+  min-width: 0;
+}
+.bc-top-left { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; }
+.bc-venue-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(13px, 2vw, 16px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bc-venue-meta {
+  font-size: 11px;
+  color: var(--fis-ink-inv-muted);
+  white-space: nowrap;
+  display: none;
+}
+@media (min-width: 780px) { .bc-venue-meta { display: inline; } }
+
+.bc-top-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.bc-disc-group { display: inline-flex; background: rgba(255,255,255,0.1); border-radius: 2px; padding: 1px; gap: 1px; }
+.bc-disc-btn {
+  border: none;
+  background: transparent;
+  color: #CBD5E1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11.5px;
+  padding: 2px 6px;
+  border-radius: 1px;
+  cursor: pointer;
+}
+.bc-disc-btn.is-active { background: var(--fis-red); color: #fff; }
+
+/* 2-Column Native Mobile Landscape Grid */
+.bc-main {
+  display: grid;
+  grid-template-columns: clamp(178px, 26vw, 238px) 1fr;
+  gap: 6px;
+  min-height: 0;
+}
+
+.bc-tower-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+.bc-tower-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.bc-tower-row-click { cursor: pointer; }
+.bc-tower-row-click:active { filter: brightness(0.95); }
+
+/* Live Piste Stage */
+.bc-stage {
+  position: relative;
+  border-radius: 2px;
+  border: 1px solid rgba(13, 30, 54, 0.2);
+  background: radial-gradient(ellipse 92% 84% at 50% 48%, rgba(255,255,255,0.88) 0%, rgba(224,235,246,0.68) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), var(--fis-shadow);
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+body.fis-stage-night .bc-stage {
+  background: radial-gradient(ellipse 88% 80% at 50% 48%, rgba(44,70,108,0.52) 0%, rgba(14,25,44,0.92) 100%);
+  border-color: rgba(255,255,255,0.14);
+}
+
+.bc-svg-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Broadcast Overlays Inside Stage */
+.bc-chair {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  background: var(--fis-gold);
+  color: #0F172A;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 1px;
+  box-shadow: var(--fis-shadow);
+  max-width: 54%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.bc-ondeck {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  background: rgba(13, 30, 54, 0.92);
+  color: #fff;
+  font-size: 11px;
+  border-left: 3px solid #fff;
+  border-radius: 1px;
+  box-shadow: var(--fis-shadow);
+  max-width: 42%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+/* Official Split / Finish Flash Banner */
+.bc-flash {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  background: var(--fis-navy);
+  color: #fff;
+  border-radius: 2px;
+  box-shadow: var(--fis-shadow-lg);
+  opacity: 0;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  pointer-events: none;
+  z-index: 6;
+  white-space: nowrap;
+}
+.bc-flash.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+.bc-flash-lbl { font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+.bc-flash-val { font-weight: 800; font-size: 13px; padding: 1px 6px; border-radius: 1px; }
+.bc-flash.is-ahead .bc-flash-val  { background: var(--fis-green); color: #fff; }
+.bc-flash.is-behind .bc-flash-val { background: var(--fis-red); color: #fff; }
+.bc-flash.is-gold .bc-flash-val   { background: var(--fis-gold); color: #0F172A; }
+.bc-flash.is-dnf .bc-flash-val    { background: var(--fis-red-dark); color: #fff; }
+
+/* Lower-Left Classic FIS Athlete Chyron */
+.bc-chyron {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  width: clamp(202px, 42%, 268px);
+  box-shadow: var(--fis-shadow-lg);
+  border-radius: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+.bc-chyron-top {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  background: #FFFFFF;
+  color: var(--fis-ink);
+}
+.bc-bib {
+  background: var(--fis-cobalt);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bc-athlete {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  font-size: 12.5px;
+  min-width: 0;
+}
+.bc-clock {
+  padding: 4px 7px;
+  background: var(--fis-navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  min-width: 60px;
+  text-align: right;
+}
+.bc-chyron-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 7px;
+  background: #1B2432;
+  color: #fff;
+  font-size: 11px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Lower-Right Speed Trap & Live Callout */
+.bc-telemetry {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 5;
+}
+.bc-callout {
+  padding: 2px 7px;
+  background: var(--fis-navy);
+  color: #fff;
+  border-left: 3px solid var(--fis-gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--fis-shadow);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.bc-callout.is-visible { opacity: 1; transform: translateY(0); }
+.bc-callout.sev-warn { border-left-color: var(--fis-red); }
+.bc-callout.sev-positive { border-left-color: var(--fis-green); }
+.bc-callout.sev-danger { background: var(--fis-red-dark); border-left-color: #fff; }
+
+.bc-speed-box {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 3px 8px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--fis-ink);
+  border-top: 3px solid var(--fis-cobalt);
+  border-radius: 1px;
+  box-shadow: var(--fis-shadow);
+}
+.bc-speed-val { font-size: 18px; font-weight: 700; line-height: 1; }
+.bc-speed-unit { font-family: var(--font-display); font-weight: 700; font-size: 10.5px; color: var(--fis-ink-soft); }
+.bc-micro-row {
+  display: flex;
+  gap: 6px;
+  padding: 2px 6px;
+  background: rgba(13, 30, 54, 0.88);
+  color: #E2E8F0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  border-radius: 1px;
+}
+
+/* Bottom Broadcast Director Bar */
+.bc-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 0 6px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--fis-border);
+  border-radius: 2px;
+  box-shadow: var(--fis-shadow);
+  overflow-x: auto;
+}
+.bc-ctrl-group { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.bc-btn-sm { min-height: 26px; padding: 0 8px; font-size: 11.5px; }
+
+/* Pre-Run Tactics & Podium Overlays */
+.bc-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 30, 54, 0.62);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  z-index: 20;
+}
+.bc-modal-backdrop.is-open { display: flex; }
+.bc-modal {
+  width: min(440px, 96%);
+  max-height: 94%;
+  overflow-y: auto;
+  background: #FFFFFF;
+  color: var(--fis-ink);
+  border-radius: 2px;
+  box-shadow: var(--fis-shadow-lg);
+}
+.bc-modal-body { padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; font-size: 12px; }
+.bc-opt-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.bc-opt-btn {
+  padding: 5px 4px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: var(--fis-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.bc-opt-btn.is-active { background: var(--fis-cobalt); border-color: var(--fis-cobalt); color: #fff; }
+
+@media (max-height: 410px) {
+  .bc-shell { grid-template-rows: 28px 1fr 32px; gap: 4px; }
+  .fis-tower-row { padding: 3px 6px; font-size: 11px; }
+  .bc-btn-sm { min-height: 24px; padding: 0 7px; font-size: 11px; }
+}

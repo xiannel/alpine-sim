@@ -249,14 +249,56 @@ function pickAiSetup({
     }
   }
 
-  const riskApp = athlete?.intrinsic?.riskAppetite ?? 55;
-  const nerve = athlete?.intrinsic?.speedNerve ?? 62;
-  const baseRisk = clamp(0.54 + (riskApp - 55) * 0.0032 + (rand() - 0.5) * 0.08, 0.36, 0.88);
+  const inn = athlete?.intrinsic || {};
+  const ext = athlete?.extrinsic || {};
+  const riskApp = inn.riskAppetite ?? 55;
+  const nerve = inn.speedNerve ?? inn.fearThreshold ?? 62;
+  const nature = String(inn.nature || inn.temperament || '').toLowerCase();
+  const isSpeed = discipline === 'DH' || discipline === 'SG';
+  const surface = String(weatherBundle?.actual?.snowSurface || weatherBundle?.forecast?.snowSurface || 'hard_packed');
+  const lineIQ = ext.courseLineIQ ?? 65;
+  const glide = ext.glidingAero ?? 65;
+  const jumpTech = ext.jumpTerrainTech ?? 65;
+  const carving = ext.carvingEdgeFeel ?? 65;
+  const iceGrip = ext.iceGrip ?? 65;
+  const rutSkill = ext.rutRoughHandling ?? 65;
+
+  let natureRiskDelta = 0;
+  if (nature.includes('daredevil') || nature.includes('hothead') || nature.includes('aggressive') || nature.includes('charger')) {
+    natureRiskDelta = +0.085;
+  } else if (nature.includes('ice_cold') || nature.includes('calculated') || nature.includes('technician')) {
+    natureRiskDelta = -0.045;
+  } else if (nature.includes('volatile') || nature.includes('gambler')) {
+    natureRiskDelta = (rand() - 0.42) * 0.22;
+  }
+
+  const run2Delta = runNumber === 2 ? ((rand() - 0.36) * 0.14) : 0;
+  const surfaceRiskAdj =
+    (surface === 'injected_ice' || surface === 'glazed_ice') && iceGrip < 68 && lineIQ > 65 ? -0.045 :
+    (surface === 'slush' || surface === 'soft_spring') && rutSkill < 68 && lineIQ > 65 ? -0.040 : 0;
+
+  const baseRisk = clamp(
+    0.53 + (riskApp - 55) * 0.0038 + natureRiskDelta + run2Delta + surfaceRiskAdj + (rand() - 0.5) * 0.12,
+    0.32,
+    0.89
+  );
+
+  const lineScore = baseRisk + (carving - 65) * 0.0020 - (surface === 'injected_ice' && iceGrip < 65 ? 0.06 : 0);
+  const lineChoice = lineScore > 0.64 ? 'tight' : lineScore < 0.45 ? 'round' : 'balanced';
+
   const preRunTactics = defaultTactics || competitor.preRunTactics || {
     riskLevel: round2(baseRisk),
-    lineChoice: baseRisk > 0.67 ? 'tight' : baseRisk < 0.43 ? 'round' : 'balanced',
-    tuckAggression: round2(clamp(0.72 + (nerve - 60) * 0.0035 + (rand() - 0.5) * 0.08, 0.45, 0.96)),
-    jumpAbsorption: round2(clamp(0.68 + (rand() - 0.5) * 0.16, 0.40, 0.92)),
+    lineChoice,
+    tuckAggression: round2(clamp(
+      (isSpeed ? 0.76 : 0.62) + (nerve - 60) * 0.0038 + (glide - 65) * 0.0032 + (rand() - 0.5) * 0.10,
+      0.42,
+      0.97
+    )),
+    jumpAbsorption: round2(clamp(
+      0.66 + (jumpTech - 65) * 0.0040 + (rand() - 0.5) * 0.14,
+      0.38,
+      0.94
+    )),
   };
 
   return { waxId, preRunTactics, advice };

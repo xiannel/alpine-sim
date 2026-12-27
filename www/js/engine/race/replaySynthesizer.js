@@ -1,9 +1,10 @@
 /**
- * Macro-Driven 2D Replay Synthesizer.
+ * Macro-Driven 2D Replay Synthesizer (Step 6.0.2 — Telemetry Heartbeat Edition).
  * Converts an official Macro race run (exact finish time, splits, and DNF gate)
- * into a smooth 5 Hz curvilinear trace[] along the real course's terrain & FIS gates
- * with realistic start acceleration, slope/aero/turn momentum, jumps, ruts, and ghosts
- * while maintaining 100% official time parity.
+ * into a smooth 5 Hz curvilinear trace[] + broadcast events[] along the real course's
+ * terrain & FIS gates with realistic start acceleration, slope/aero/turn momentum,
+ * intra-sector heartbeat waves, localized micro-bobbles, jumps, ruts, and ghosts
+ * while maintaining 100% official 0.00s split & finish time parity.
  *
  * Pure headless ES Module (zero DOM dependencies).
  */
@@ -185,7 +186,6 @@ function buildRacingLineSpline(terrain, coursePlan, discipline, lineChoice, risk
       continue;
     }
     const prev = knots[i - 1];
-    const curr = knots[i];
     const next = knots[i + 1];
     const dsSpan = Math.max(0.5, next.s - prev.s);
     const rawSlope = (next.d - prev.d) / dsSpan;
@@ -246,9 +246,198 @@ const DISC_DYNAMICS = Object.freeze({
   SL: { vStart: 4.5, vMin: 4.0, vMax: 18.8, cAero: 0.01550, cTurn: 0.0210, mu: 0.052, pushDist: 18, pushAcc: 2.8 },
 });
 
+const EVENT_PRIORITY = Object.freeze({
+  DNF: 5,
+  JUMP: 4,
+  EDGE_SLIP: 3,
+  WIDE_LINE: 3,
+  LATE_GATE: 3,
+  SPEED_TRAP: 2,
+  AERO_TUCK: 1,
+  CLEAN_CARVE: 1,
+});
+
+function formatDnfLabel(reason) {
+  switch (String(reason || '').toUpperCase()) {
+    case 'STRADDLE': return 'STRADDLE DNF';
+    case 'MISSED_GATE': return 'MISSED GATE';
+    case 'CRASH':
+    case 'FALL': return 'CRASH DNF';
+    case 'LOST_SKI': return 'LOST SKI DNF';
+    default: return 'DNF';
+  }
+}
+
+/**
+ * Builds deterministic intra-sector heartbeat models (exact 0 at u=0 and u=1,
+ * strictly monotonic dt/du > 0) plus optional localized micro-bobbles.
+ */
+function buildSectorHeartbeats({
+  checkpoints,
+  discipline,
+  riskLevel,
+  rutSeverity,
+  balance01,
+  consistency01,
+  isDnf,
+  mistakeSector = null,
+  rand,
+}) {
+  const numSectors = Math.max(1, checkpoints.length - 1);
+  const models = [];
+  const vol = clamp(
+    0.58 + 0.48 * (riskLevel - 0.5) + 0.28 * rutSeverity + 0.36 * (1 - consistency01),
+    0.34,
+    1.32
+  );
+  const baseBobbleProb = clamp(
+    0.18 + 0.28 * (riskLevel - 0.5) + 0.18 * rutSeverity + 0.22 * (1 - balance01),
+    0.08,
+    0.58
+  );
+
+  for (let sec = 0; sec < numSectors; sec++) {
+    const c0 = checkpoints[sec];
+    const c1 = checkpoints[sec + 1];
+    const dOff = c1.officialT - c0.officialT;
+    const isFinalDnfSector = isDnf && sec === numSectors - 1;
+    const paceRel = Number.isFinite(c1.sectorPaceRel) ? c1.sectorPaceRel : 0;
+    const isMacroMistake = Boolean(
+      c1.isMistakeSector ||
+      (mistakeSector && Number.isFinite(mistakeSector.sEnd) && Math.abs(mistakeSector.sEnd - c1.s) < 35)
+    );
+    const isChargeSector = !isMacroMistake && paceRel <= -0.016;
+
+    if (dOff < 2.6) {
+      models.push({ a1: 0, a2: 0, a3: 0, bobble: null, surgeU: null });
+      continue;
+    }
+
+    let a1 = (rand() * 2 - 1) * 0.030 * vol;
+    let a2 = (rand() * 2 - 1) * 0.020 * vol;
+    let a3 = (rand() * 2 - 1) * 0.010 * vol;
+
+    const maxWaveDeriv = Math.PI * (Math.abs(a1) + 2 * Math.abs(a2) + 3 * Math.abs(a3));
+    if (maxWaveDeriv > 0.19) {
+      const k = 0.19 / maxWaveDeriv;
+      a1 *= k;
+      a2 *= k;
+      a3 *= k;
+    }
+
+    let bobble = null;
+    const secBobbleProb = isChargeSector
+      ? baseBobbleProb * 0.30
+      : clamp(baseBobbleProb + Math.max(0, paceRel) * 3.5, 0.06, 0.78);
+
+    if (!isFinalDnfSector && dOff >= 4.2 && (isMacroMistake || rand() < secBobbleProb)) {
+      const u0 = 0.22 + rand() * 0.56;
+      const sigma = isMacroMistake ? 0.088 : 0.080;
+      const amp = isMacroMistake
+        ? (0.018 + rand() * 0.011)
+        : (0.012 + rand() * 0.008);
+      const t0Val = Math.tanh((0 - u0) / sigma);
+      const t1Val = Math.tanh((1 - u0) / sigma);
+      const dir = rand() < 0.5 ? -1 : 1;
+      const driftScale = isMacroMistake ? 1.45 : 1.0;
+      const driftM = (
+        discipline === 'DH' ? 1.6 + rand() * 1.2 :
+        discipline === 'SG' ? 1.3 + rand() * 1.0 :
+        discipline === 'GS' ? 1.0 + rand() * 0.75 : 0.55 + rand() * 0.50
+      ) * driftScale;
+      const skidBoost = (0.20 + rand() * 0.15) * (isMacroMistake ? 1.35 : 1.0);
+      const stabDrop = (0.18 + rand() * 0.16) * (isMacroMistake ? 1.35 : 1.0);
+
+      let kind = 'WIDE_LINE';
+      const roll = rand();
+      if (discipline === 'SL' && roll < 0.56) kind = 'LATE_GATE';
+      else if (rutSeverity > 0.38 || skidBoost > 0.26 || roll < 0.48) kind = 'EDGE_SLIP';
+
+      bobble = { u0, sigma, amp, t0Val, t1Val, dir, driftM, skidBoost, stabDrop, kind };
+    }
+
+    let surgeU = null;
+    if (!bobble && !isFinalDnfSector && dOff >= 5.2) {
+      let bestU = null;
+      let minD = 0;
+      for (let k = 2; k <= 8; k++) {
+        const uu = k / 10;
+        const dw = Math.PI * (
+          a1 * Math.cos(Math.PI * uu) +
+          2 * a2 * Math.cos(2 * Math.PI * uu) +
+          3 * a3 * Math.cos(3 * Math.PI * uu)
+        );
+        if (dw < minD) {
+          minD = dw;
+          bestU = uu;
+        }
+      }
+      if (isChargeSector && rand() < 0.78) {
+        surgeU = bestU ?? (0.35 + rand() * 0.30);
+      } else if (bestU !== null && minD <= -0.055 && rand() < 0.58) {
+        surgeU = bestU;
+      }
+    }
+
+    models.push({ a1, a2, a3, bobble, surgeU });
+  }
+
+  return models;
+}
+
+function evalSectorWarp(model, u) {
+  const wave =
+    model.a1 * Math.sin(Math.PI * u) +
+    model.a2 * Math.sin(2 * Math.PI * u) +
+    model.a3 * Math.sin(3 * Math.PI * u);
+  const dWave = Math.PI * (
+    model.a1 * Math.cos(Math.PI * u) +
+    2 * model.a2 * Math.cos(2 * Math.PI * u) +
+    3 * model.a3 * Math.cos(3 * Math.PI * u)
+  );
+
+  let bob = 0;
+  let dBob = 0;
+  let bobbleIntensity = 0;
+
+  if (model.bobble) {
+    const { u0, sigma, amp, t0Val, t1Val } = model.bobble;
+    const z = (u - u0) / sigma;
+    const th = Math.tanh(z);
+    const sech2 = Math.max(0, 1 - th * th);
+    bob = amp * (th - lerp(t0Val, t1Val, u));
+    dBob = amp * (sech2 / sigma - (t1Val - t0Val));
+    bobbleIntensity = sech2;
+  }
+
+  const uWarped = clamp(u + wave + bob, 0, 1);
+  const duDtRatio = Math.max(0.70, 1 + dWave + dBob);
+  return { uWarped, duDtRatio, bobbleIntensity };
+}
+
+function filterBroadcastEvents(rawEvents, minGapSec = 3.2) {
+  if (!rawEvents.length) return [];
+  const sorted = [...rawEvents].sort((a, b) => a.t - b.t);
+  const kept = [];
+  for (const ev of sorted) {
+    if (!kept.length) {
+      kept.push(ev);
+      continue;
+    }
+    const prev = kept[kept.length - 1];
+    if (ev.t - prev.t >= minGapSec) {
+      kept.push(ev);
+    } else if ((EVENT_PRIORITY[ev.type] ?? 0) > (EVENT_PRIORITY[prev.type] ?? 0)) {
+      kept[kept.length - 1] = ev;
+    }
+  }
+  return kept;
+}
+
 /**
  * Maps a spatial distance s to official Macro elapsed time t(s)
- * using 1D slope/aero/turn momentum integration warped smoothly onto official splits.
+ * using 1D slope/aero/turn momentum integration warped smoothly onto official splits
+ * with deterministic intra-sector heartbeat & broadcast events.
  */
 export function synthesizeMacroReplay({
   terrain,
@@ -263,8 +452,9 @@ export function synthesizeMacroReplay({
   traceHz = 5,
 }) {
   const rand = makeRand(`${seed}:synth`);
+  const hbRand = makeRand(`${seed}:heartbeat`);
   const lineChoice = preRunTactics?.lineChoice || 'balanced';
-  const riskLevel = preRunTactics?.riskLevel ?? 0.58;
+  const riskLevel = clamp(preRunTactics?.riskLevel ?? 0.58, 0.1, 1.0);
   const tuckAgg = clamp(preRunTactics?.tuckAggression ?? 0.72, 0.1, 1.0);
   const jumpAbsorb = clamp(preRunTactics?.jumpAbsorption ?? 0.70, 0.1, 1.0);
 
@@ -294,6 +484,8 @@ export function synthesizeMacroReplay({
   const dyn = DISC_DYNAMICS[discipline] || DISC_DYNAMICS.GS;
   const isSpeed = discipline === 'DH' || discipline === 'SG';
   const carving01 = clamp((athlete?.extrinsic?.carvingEdgeFeel ?? 70) / 100, 0.2, 1.0);
+  const balance01 = clamp((athlete?.intrinsic?.balance ?? athlete?.extrinsic?.recoveryBalance ?? 70) / 100, 0.2, 1.0);
+  const consistency01 = clamp((athlete?.intrinsic?.consistency ?? 70) / 100, 0.2, 1.0);
   const rutSeverity = clamp(((bibNumber - 1) / 50) * (raceConditions?.rutMultiplier ?? 1.0), 0, 1.6);
 
   // Extract explicit jump / big-roller zones from Step 1 terrain.course.features
@@ -306,7 +498,14 @@ export function synthesizeMacroReplay({
     const len = Number.isFinite(f.lengthM) ? f.lengthM : 34;
     const h = Number.isFinite(f.heightM) ? f.heightM : 1.0;
     const takeoffS = Math.max(25, f.centerS - len * 0.18);
-    jumpZones.push({ takeoffS, len, h, triggered: false });
+    jumpZones.push({
+      takeoffS,
+      centerS: f.centerS,
+      name: f.name || f.label || '',
+      len,
+      h,
+      triggered: false,
+    });
   }
 
   // Integrate realistic 1D momentum profile along 4m spatial grid
@@ -383,9 +582,9 @@ export function synthesizeMacroReplay({
     }
   }
 
-  // Piecewise time-warp onto exact Macro sector splits and official finish time
+  // Piecewise time-warp onto exact Macro sector splits + intra-sector heartbeat waves
   const rawEndT = Math.max(0.1, rawTGrid[numSteps]);
-  const checkpoints = [{ rawT: 0, officialT: 0 }];
+  const checkpoints = [{ rawT: 0, officialT: 0, s: 0 }];
   if (!isDnf && Array.isArray(macroSim.splits) && macroSim.splits.length > 0) {
     for (const sp of macroSim.splits) {
       if (!Number.isFinite(sp?.s) || !Number.isFinite(sp?.timeSec)) continue;
@@ -396,14 +595,45 @@ export function synthesizeMacroReplay({
         rawAtSplit > checkpoints[checkpoints.length - 1].rawT + 0.05 &&
         sp.timeSec > checkpoints[checkpoints.length - 1].officialT + 0.05
       ) {
-        checkpoints.push({ rawT: rawAtSplit, officialT: sp.timeSec });
+        checkpoints.push({
+          rawT: rawAtSplit,
+          officialT: sp.timeSec,
+          s: sp.s,
+          sectorPaceRel: sp.sectorPaceRel ?? 0,
+          isMistakeSector: Boolean(sp.isMistakeSector),
+        });
       }
     }
   }
-  checkpoints.push({ rawT: rawEndT, officialT: targetTotalTime });
+  const finalSplitMeta = (!isDnf && Array.isArray(macroSim.splits) && macroSim.splits.length > 0)
+    ? macroSim.splits[macroSim.splits.length - 1]
+    : null;
+  checkpoints.push({
+    rawT: rawEndT,
+    officialT: targetTotalTime,
+    s: targetEndS,
+    sectorPaceRel: finalSplitMeta?.sectorPaceRel ?? 0,
+    isMistakeSector: Boolean(finalSplitMeta?.isMistakeSector),
+  });
+
+  const sectorModels = buildSectorHeartbeats({
+    checkpoints,
+    discipline,
+    riskLevel,
+    rutSeverity,
+    balance01,
+    consistency01,
+    isDnf,
+    mistakeSector: macroSim?.mistakeSector || null,
+    rand: hbRand,
+  });
 
   const tGrid = new Float64Array(numSteps + 1);
   const scaleGrid = new Float64Array(numSteps + 1);
+  const bobbleDGrid = new Float64Array(numSteps + 1);
+  const bobbleSkidGrid = new Float64Array(numSteps + 1);
+  const bobbleStabGrid = new Float64Array(numSteps + 1);
+
   let cpIdx = 0;
   for (let i = 0; i <= numSteps; i++) {
     const rt = rawTGrid[i];
@@ -413,17 +643,70 @@ export function synthesizeMacroReplay({
     const dRaw = Math.max(1e-6, c1.rawT - c0.rawT);
     const dOff = Math.max(1e-6, c1.officialT - c0.officialT);
     const u = clamp((rt - c0.rawT) / dRaw, 0, 1);
-    tGrid[i] = lerp(c0.officialT, c1.officialT, u);
-    // Analytical speed multiplier so official speed matches ds/dt cleanly without finite-diff jitter
-    scaleGrid[i] = dRaw / dOff;
+
+    const model = sectorModels[cpIdx];
+    const { uWarped, duDtRatio, bobbleIntensity } = evalSectorWarp(model, u);
+
+    tGrid[i] = lerp(c0.officialT, c1.officialT, uWarped);
+    // Exact analytical speed scale: dt_raw / dt_official = (dRaw / dOff) / (1 + w'(u) + b'(u))
+    scaleGrid[i] = (dRaw / dOff) / duDtRatio;
+
+    if (model.bobble && bobbleIntensity > 0.02) {
+      bobbleDGrid[i] = model.bobble.dir * model.bobble.driftM * bobbleIntensity;
+      bobbleSkidGrid[i] = model.bobble.skidBoost * bobbleIntensity;
+      bobbleStabGrid[i] = model.bobble.stabDrop * bobbleIntensity;
+    }
+  }
+
+  // Build deterministic mid-sector broadcast events from bobbles & clean surges
+  const rawEvents = [];
+  for (let sec = 0; sec < sectorModels.length; sec++) {
+    const model = sectorModels[sec];
+    const c0 = checkpoints[sec];
+    const c1 = checkpoints[sec + 1];
+    if (model.bobble) {
+      const { u0, kind } = model.bobble;
+      const { uWarped } = evalSectorWarp(model, u0);
+      const tEv = r2(lerp(c0.officialT, c1.officialT, uWarped));
+      const sEv = r2(lerp(c0.s, c1.s, u0));
+      const label =
+        kind === 'LATE_GATE' ? 'LATE ON GATE' :
+        kind === 'EDGE_SLIP' ? 'EDGE SLIP' : 'WIDE LINE';
+      rawEvents.push({
+        t: tEv,
+        s: sEv,
+        type: kind,
+        label,
+        severity: 'warn',
+        detail: `SECTOR ${sec + 1}`,
+        value: null,
+      });
+    } else if (model.surgeU !== null) {
+      const { uWarped } = evalSectorWarp(model, model.surgeU);
+      const tEv = r2(lerp(c0.officialT, c1.officialT, uWarped));
+      const sEv = r2(lerp(c0.s, c1.s, model.surgeU));
+      rawEvents.push({
+        t: tEv,
+        s: sEv,
+        type: isSpeed ? 'AERO_TUCK' : 'CLEAN_CARVE',
+        label: isSpeed ? 'FAST GLIDE' : 'CLEAN CARVE',
+        severity: 'positive',
+        detail: `SECTOR ${sec + 1}`,
+        value: null,
+      });
+    }
   }
 
   // Resample at fixed traceHz (default 5 Hz) ending at exact targetTotalTime
   const dt = 1 / Math.max(1, traceHz);
   const trace = [];
   let maxSpeedMs = 0;
+  let maxSpeedT = 0;
+  let maxSpeedS = 0;
   let skidSum = 0;
   let curJumpM = 0;
+  let curJumpStartT = 0;
+  let curJumpStartS = 0;
   let longestJumpM = 0;
 
   let gIdx = 0;
@@ -439,6 +722,10 @@ export function synthesizeMacroReplay({
 
     const s = isFinalSample ? targetEndS : lerp(sGrid[gIdx], sGrid[nextIdx], u);
     const dBase = lerp(dGrid[gIdx], dGrid[nextIdx], u);
+    const bDrift = lerp(bobbleDGrid[gIdx], bobbleDGrid[nextIdx], u);
+    const bSkid = lerp(bobbleSkidGrid[gIdx], bobbleSkidGrid[nextIdx], u);
+    const bStab = lerp(bobbleStabGrid[gIdx], bobbleStabGrid[nextIdx], u);
+
     const rawV = lerp(rawVGrid[gIdx], rawVGrid[nextIdx], u);
     const localScale = lerp(scaleGrid[gIdx], scaleGrid[nextIdx], u);
     const speedMs = clamp(rawV * localScale, 2.5, 45.0);
@@ -451,9 +738,9 @@ export function synthesizeMacroReplay({
     const st = sampleTerrainAtS(terrain, s);
     let skidRatio = airborne
       ? 0
-      : clamp(0.08 + turnInt * 0.38 + rutSeverity * 0.14 - (carving01 - 0.65) * 0.22, 0.04, 0.88);
-    let stability = clamp(0.97 - turnInt * 0.15 - rutSeverity * 0.08, 0.42, 1.0);
-    let d = dBase;
+      : clamp(0.08 + turnInt * 0.38 + rutSeverity * 0.14 - (carving01 - 0.65) * 0.22 + bSkid, 0.04, 0.94);
+    let stability = clamp(0.97 - turnInt * 0.15 - rutSeverity * 0.08 - bStab, 0.30, 1.0);
+    let d = clamp(dBase + bDrift, -(st.widthLeftM - 1.0), st.widthRightM - 1.0);
 
     if (isDnf && t > targetTotalTime - 1.2) {
       const failFrac = clamp((t - (targetTotalTime - 1.2)) / 1.2, 0, 1);
@@ -469,13 +756,34 @@ export function synthesizeMacroReplay({
       ? 0.0
       : r2(clamp(Math.hypot(normalG, latG), 0.85, 3.45));
 
-    if (speedMs > maxSpeedMs) maxSpeedMs = speedMs;
+    if (speedMs > maxSpeedMs) {
+      maxSpeedMs = speedMs;
+      maxSpeedT = t;
+      maxSpeedS = s;
+    }
     skidSum += skidRatio;
 
     if (airborne) {
+      if (curJumpM === 0) {
+        curJumpStartT = t;
+        curJumpStartS = s;
+      }
       curJumpM += speedMs * dt;
       if (curJumpM > longestJumpM) longestJumpM = curJumpM;
-    } else {
+    } else if (curJumpM > 0) {
+      if (curJumpM >= 14) {
+        const nearZone = jumpZones.find(jz => Math.abs(jz.centerS - curJumpStartS) < 85);
+        const distM = Math.round(curJumpM);
+        rawEvents.push({
+          t: r2(curJumpStartT + 0.35),
+          s: r2(curJumpStartS),
+          type: 'JUMP',
+          label: `JUMP ${distM}m`,
+          severity: 'info',
+          detail: nearZone?.name ? String(nearZone.name).toUpperCase() : '',
+          value: distM,
+        });
+      }
       curJumpM = 0;
     }
 
@@ -508,14 +816,43 @@ export function synthesizeMacroReplay({
     if (isFinalSample) break;
   }
 
+  // Emit Speed Trap callout in Speed disciplines (or high-velocity GS traps)
+  if ((isSpeed || maxSpeedMs * 3.6 >= 88) && maxSpeedT > 4 && maxSpeedT < targetTotalTime - 2) {
+    rawEvents.push({
+      t: r2(maxSpeedT),
+      s: r2(maxSpeedS),
+      type: 'SPEED_TRAP',
+      label: `SPEED TRAP`,
+      severity: 'info',
+      detail: `${(maxSpeedMs * 3.6).toFixed(1)} KM/H`,
+      value: r2(maxSpeedMs),
+    });
+  }
+
+  if (isDnf) {
+    rawEvents.push({
+      t: r2(targetTotalTime),
+      s: r2(targetEndS),
+      type: 'DNF',
+      label: formatDnfLabel(macroSim.dnf?.reason),
+      severity: 'danger',
+      detail: Number.isFinite(macroSim.dnf?.gate) ? `GATE #${macroSim.dnf.gate}` : '',
+      value: null,
+    });
+  }
+
+  const events = filterBroadcastEvents(rawEvents, 3.2);
   const avgSpeedMs = targetEndS / Math.max(0.1, targetTotalTime);
+
   return {
     trace,
+    events,
     telemetrySummary: {
       maxSpeedKmh: r2(maxSpeedMs * 3.6),
       avgSpeedKmh: r2(avgSpeedMs * 3.6),
       longestJumpM: r2(longestJumpM),
       avgSkidRatio: r3(trace.length ? skidSum / trace.length : 0.22),
+      eventCount: events.length,
     },
   };
 }
