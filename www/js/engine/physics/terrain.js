@@ -506,6 +506,7 @@ export function loadCourseTerrain(venueJson, courseId, stepM = DEFAULT_STEP_M) {
       maxCamberDeg,
       maxConvexCurvature,
       defaultSurface,
+      waypoints: course.waypoints || [],
       sectors,
       features,
       snowZones,
