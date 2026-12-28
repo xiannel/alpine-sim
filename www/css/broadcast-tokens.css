@@ -1,0 +1,179 @@
+/* ==========================================================================
+   alpine-sim — 2026–27 Audi FIS / Longines Broadcast Design Tokens
+   Frosted icy-white glass architecture • Flat 0deg geometry • Landscape-first
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/barlow-condensed-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('../assets/fonts/barlow-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('../assets/fonts/barlow-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('../assets/fonts/barlow-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('../assets/fonts/barlow-latin-700-normal.woff2') format('woff2');
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/jetbrains-mono-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* --- Frosted Icy-White Surfaces (Primary Broadcast Layer) --- */
+  --fis-glass-white: rgba(244, 247, 252, 0.86);
+  --fis-glass-white-strong: rgba(248, 250, 254, 0.93);
+  --fis-glass-white-soft: rgba(244, 247, 252, 0.76);
+  --fis-glass-blur: blur(10px);
+  --fis-glass-border: rgba(10, 22, 40, 0.14);
+  --fis-glass-divider: rgba(10, 22, 40, 0.12);
+  --fis-glass-shadow: 0 4px 14px rgba(8, 18, 36, 0.16);
+  --fis-glass-shadow-tight: 0 2px 8px rgba(8, 18, 36, 0.14);
+
+  /* --- Dual-Tinted Vertical Glass Edges (Tall Columns & Results Sheets) --- */
+  --fis-edge-warm-left: rgba(206, 198, 42, 0.78);
+  --fis-edge-cool-right: rgba(52, 206, 192, 0.78);
+
+  /* --- Reserved Solid Dark Navy Surfaces (Strict Usage Only) --- */
+  --fis-navy-950: #081224;
+  --fis-navy-900: #0E1C36;
+  --fis-longines-navy: #00264C;
+
+  /* --- Ink & Legibility --- */
+  --fis-ink-navy: #0A1628;
+  --fis-ink-secondary: #334155;
+  --fis-ink-muted: #52627A;
+  --fis-ink-white: #FFFFFF;
+  --fis-ink-white-soft: rgba(255, 255, 255, 0.82);
+
+  /* --- Semantic Broadcast Colors (Zero Gold for P1) --- */
+  --fis-green: #00B853;
+  --fis-green-deep: #009944;
+  --fis-green-wash: rgba(0, 184, 83, 0.92);
+  --fis-red: #E11D48;
+  --fis-red-vest: #D91E2A;
+  --fis-alpine-blue: #0072CE;
+
+  /* --- Slalom Spline Gradient & Spline Track --- */
+  --fis-spline-amber: #F59E0B;
+  --fis-spline-lime: #84CC16;
+  --fis-spline-white: rgba(255, 255, 255, 0.92);
+
+  /* --- Tier Accent Defaults (Overridden via [data-tier]) --- */
+  --fis-tier-accent: #0072CE;
+  --fis-tier-accent-secondary: #0072CE;
+
+  /* --- Hamburger Drawer (Ultra-Subtle Idle Trigger) --- */
+  --fis-drawer-trigger-bg: rgba(244, 247, 252, 0.42);
+  --fis-drawer-trigger-idle-opacity: 0.34;
+
+  /* --- Typography --- */
+  --fis-font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --fis-font-sans: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --fis-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* --- Flat Broadcast Geometry (0deg skew, crisp micro-chamfers) --- */
+  --fis-radius-none: 0px;
+  --fis-radius-xs: 2px;
+  --fis-radius-sm: 3px;
+
+  /* --- Capacitor v8 Edge-to-Edge Safe Areas (Landscape Phone) --- */
+  --fis-safe-top: max(8px, env(safe-area-inset-top, 0px));
+  --fis-safe-right: max(12px, env(safe-area-inset-right, 0px));
+  --fis-safe-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  --fis-safe-left: max(12px, env(safe-area-inset-left, 0px));
+
+  /* --- Responsive Scale Clamps (6-inch 16:9 & 20:9 Landscape) --- */
+  --fis-col-left-w: clamp(192px, 27.5vw, 268px);
+  --fis-spline-w: clamp(78px, 11vw, 110px);
+  --fis-chyron-h: clamp(44px, 12.2vh, 56px);
+
+  /* --- Broadcast Motion Curves --- */
+  --fis-ease-in: cubic-bezier(0.22, 1, 0.36, 1);
+  --fis-ease-out: cubic-bezier(0.4, 0, 1, 1);
+  --fis-dur-in: 280ms;
+  --fis-dur-out: 210ms;
+
+  /* --- Z-Index Layers --- */
+  --fis-z-base: 10;
+  --fis-z-spline: 20;
+  --fis-z-chyron: 30;
+  --fis-z-slate: 40;
+  --fis-z-tactics: 60;
+  --fis-z-drawer: 80;
+}
+
+/* --- Dynamic Tour Tier Accent Overrides --- */
+.fis-broadcast-root[data-tier="WC"] {
+  --fis-tier-accent: #0072CE;
+  --fis-tier-accent-secondary: #0072CE;
+}
+
+.fis-broadcast-root[data-tier="WSC"] {
+  --fis-tier-accent: #1E3A8A;
+  --fis-tier-accent-secondary: #0072CE;
+}
+
+.fis-broadcast-root[data-tier="OWG"] {
+  --fis-tier-accent: #0085C7;
+  --fis-tier-accent-secondary: #0E1C36;
+}
+
+.fis-broadcast-root[data-tier="COC"] {
+  --fis-tier-accent: #0072CE;
+  --fis-tier-accent-secondary: #38BDF8;
+}
+
+.fis-broadcast-root[data-tier="FIS"],
+.fis-broadcast-root[data-tier="ENL"] {
+  --fis-tier-accent: #0E1C36;
+  --fis-tier-accent-secondary: #64748B;
+}

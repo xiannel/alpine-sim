@@ -1,10 +1,9 @@
 /**
- * Step 6.0.3 — Full Landscape Audi FIS / Swiss Timing Live Broadcast Controller.
- * Continuous real-time TV auto-flow (zero emojis, auto-pauses only for Player's Start Gate).
+ * alpine-sim — Live Audi FIS / Longines TV Broadcast Director
+ * Zero permanent game chrome • Pure 7-state real TV choreography over zoomed 2D Follow-Cam
  */
 
 import {
-  FLUORO_FREE_WAX_CATALOG,
   suggestRaceSetup,
   stepRun1Next,
   prepareRun2,
@@ -12,9 +11,15 @@ import {
   finalizeRaceWeekend,
   replayRunFromState,
 } from '../engine/index.js';
-import { flagImgHtml, formatAthleteNameHtml, formatClock, formatDelta } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
 import { FisCourseSvg } from './fisCourseSvg.js';
+import {
+  BroadcastOverlay,
+  isSpeedDiscipline,
+  assignTieRanks,
+  formatOfficialTime,
+  formatTimeDelta,
+} from './broadcastOverlay.js';
 
 function clamp(v, lo, hi) {
   return v < lo ? lo : v > hi ? hi : v;
@@ -74,428 +79,393 @@ function interpolateTimeAtDistance(trace, sTarget) {
   return lerp(a.t, b.t, u);
 }
 
-const DEFAULT_SPEED_BY_DISC = Object.freeze({
-  DH: 2,
-  SG: 2,
-  GS: 1,
-  SL: 1,
+/**
+ * Guarantees exactly 4 cumulative sector times [S1, S2, S3, Finish] for any course
+ * so the 4-sector spline & finish matrix always sum cleanly to total leg time.
+ */
+function extractFourSectorTimes(simResult) {
+  const trace = simResult?.trace || [];
+  const totalTime = Number.isFinite(simResult?.timeSec)
+    ? simResult.timeSec
+    : (trace.length ? trace[trace.length - 1].t : 0);
+  const totalDist = trace.length ? trace[trace.length - 1].s : 1000;
+
+  const rawSplits = (simResult?.splits || [])
+    .filter((sp) => Number.isFinite(sp?.timeSec) && sp.timeSec > 0 && sp.timeSec < totalTime - 0.05)
+    .sort((a, b) => a.timeSec - b.timeSec);
+
+  const times = [];
+  if (rawSplits.length >= 3) {
+    times.push(rawSplits[0].timeSec, rawSplits[1].timeSec, rawSplits[2].timeSec);
+  } else {
+    for (let i = 1; i <= 3; i++) {
+      const sp = rawSplits[i - 1];
+      if (sp && Number.isFinite(sp.timeSec)) {
+        times.push(sp.timeSec);
+      } else {
+        const interp = interpolateTimeAtDistance(trace, totalDist * (i * 0.25));
+        times.push(interp !== null ? interp : totalTime * (i * 0.25));
+      }
+    }
+    times.sort((a, b) => a - b);
+  }
+  times.push(totalTime);
+  return times;
+}
+
+function toIndividualLegs(cumFour) {
+  return [
+    cumFour[0],
+    Math.max(0.01, cumFour[1] - cumFour[0]),
+    Math.max(0.01, cumFour[2] - cumFour[1]),
+    Math.max(0.01, cumFour[3] - cumFour[2]),
+  ];
+}
+
+function extractSpeedTrapSample(simResult) {
+  const trace = simResult?.trace || [];
+  if (!trace.length) return { t: 0, s: 0, speedKmh: 0 };
+  // Real speed traps sit around the fastest gliding pitch (~55-75% down course)
+  const startIdx = Math.floor(trace.length * 0.45);
+  const endIdx = Math.max(startIdx + 1, Math.floor(trace.length * 0.80));
+  let best = trace[startIdx];
+  for (let i = startIdx; i < endIdx; i++) {
+    if ((trace[i].speedMs || 0) > (best.speedMs || 0)) best = trace[i];
+  }
+  return {
+    t: best.t,
+    s: best.s,
+    speedKmh: (best.speedMs || 0) * 3.6,
+  };
+}
+
+const TACTIC_MAP = Object.freeze({
+  safe:        { riskLevel: 0.30, lineChoice: 'safe',       tuckAggression: 0.42, jumpAbsorption: 0.78 },
+  balanced:    { riskLevel: 0.54, lineChoice: 'balanced',   tuckAggression: 0.62, jumpAbsorption: 0.56 },
+  'full-send': { riskLevel: 0.80, lineChoice: 'aggressive', tuckAggression: 0.86, jumpAbsorption: 0.34 },
 });
 
+const SETTER_NAMES = [
+  { name: 'MARCO VIALE', country: 'ITA' },
+  { name: 'RETO NYDEGGER', country: 'SUI' },
+  { name: 'SEPP BRUNNER', country: 'AUT' },
+  { name: 'FABIAN MUNZ', country: 'GER' },
+  { name: 'OLA MASDAL', country: 'NOR' },
+  { name: 'JEAN-NOEL MARTIN', country: 'FRA' },
+];
+
 export class FisBroadcastView {
-  constructor(rootEl, { onSwitchDiscipline = null } = {}) {
+  constructor(rootEl, { onRequestSwitchRace = null, onSwitchDiscipline = null, onQueryCourses = null } = {}) {
     this.rootEl = rootEl;
-    this.onSwitchDiscipline = onSwitchDiscipline;
+    this.onRequestSwitchRace = onRequestSwitchRace || ((opts) => onSwitchDiscipline?.(opts.discipline));
+    this.onQueryCourses = onQueryCourses;
 
     this.state = null;
-    this.meta = null;
-    this.courseSvg = null;
-
+    this.meta = {};
     this.playbackSpeed = 1;
     this.isPaused = false;
+    this.camMode = 'follow';
+    this.playerTacticId = 'balanced';
+
+    this.activeRun = null;
     this.rafId = null;
     this.lastRafTs = 0;
-    this.nextBibTimer = null;
-    this.activeRun = null;
-    this.flashTimer = null;
-    this.calloutTimer = null;
+    this.seqTimer = null;
 
-    this.playerTactics = {
-      riskLevel: 0.62,
-      lineChoice: 'balanced',
-      tuckAggression: 0.72,
-      jumpAbsorption: 0.70,
-      waxId: null,
-    };
+    // Live per-run telemetry registries (sector legs + speed traps across field)
+    this.sectorHistoryByRun = { 1: [], 2: [] };
+    this.speedTrapHistory = [];
 
-    this.renderShell();
-    this.bindControls();
+    // Smooth Follow-Cam SVG viewBox state
+    this._baseViewBox = null;
+    this._camBox = null;
+
+    this._mountDom();
   }
 
-  setStatusText(text) {
-    if (this.els?.venueTitle) this.els.venueTitle.textContent = text;
+  _mountDom() {
+    this.rootEl.innerHTML = '';
+
+    this.courseViewport = document.createElement('div');
+    this.courseViewport.className = 'fis-course-viewport';
+    this.rootEl.appendChild(this.courseViewport);
+
+    this.courseSvg = new FisCourseSvg(this.courseViewport);
+
+    this.bootStatusEl = document.createElement('div');
+    this.bootStatusEl.className = 'fis-boot-status fis-glass';
+    this.bootStatusEl.textContent = 'INITIALIZING FIS BROADCAST FEED...';
+    this.rootEl.appendChild(this.bootStatusEl);
+
+    this.overlayHost = document.createElement('div');
+    this.rootEl.appendChild(this.overlayHost);
+
+    this.overlay = new BroadcastOverlay(this.overlayHost, {
+      flagBasePath: './assets/flags',
+      callbacks: {
+        onTogglePause: (paused) => this.setPaused(paused),
+        onSpeedChange: (spd) => this.setPlaybackSpeed(spd),
+        onSkipToMyBib: () => this.handleSkipToPlayer(),
+        onSimRestOfRun: () => this.handleSimRestOfRun(),
+        onCameraChange: (mode) => this.setCameraMode(mode),
+        onToggleAudio: (enabled) => {
+          audioHaptics.prefs.sfx = enabled;
+        },
+        onOpenInspector: () => this.openInspectorModal(),
+        onSwitchVenue: () => this.openVenueSwitcherModal(),
+      },
+    });
+
+    this._buildDrawerModals();
+
+    // Tap empty slope during intro slates or results to fast-advance cleanly
+    this.courseViewport.addEventListener('click', () => this._handleCanvasTap());
   }
 
-  renderShell() {
-    this.rootEl.innerHTML = `
-      <div class="fis-portrait-guard">
-        <span class="fis-event-badge">FIS LIVE</span>
-        <h2>Rotate Phone to Landscape</h2>
-        <p>Turn your device sideways for the Audi FIS World Cup TV broadcast.</p>
+  _buildDrawerModals() {
+    this.inspectorBackdrop = document.createElement('div');
+    this.inspectorBackdrop.className = 'fis-drawer-modal-backdrop';
+    this.inspectorBackdrop.innerHTML = `
+      <div class="fis-drawer-modal fis-glass">
+        <div class="fis-drawer-modal-head">
+          <span data-role="insp-title">STANDINGS &amp; INSTANT REPLAY</span>
+          <button type="button" class="fis-drawer-modal-close" data-close="1">CLOSE</button>
+        </div>
+        <div class="fis-drawer-modal-body" data-role="insp-list"></div>
       </div>
+    `;
+    this.inspectorBackdrop.addEventListener('click', (e) => {
+      if (e.target === this.inspectorBackdrop || e.target.closest('[data-close]')) {
+        this.inspectorBackdrop.classList.remove('is-open');
+      }
+      const btn = e.target.closest('[data-replay-aid]');
+      if (btn) {
+        this.inspectorBackdrop.classList.remove('is-open');
+        const aid = btn.dataset.replayAid;
+        const rn = Number(btn.dataset.replayRun) || this.getActiveRunNumber();
+        this.launchReplayById(aid, rn, true);
+      }
+    });
+    this.rootEl.appendChild(this.inspectorBackdrop);
 
-      <div class="bc-shell">
-        <header class="bc-topbar">
-          <div class="bc-top-left">
-            <span class="fis-event-badge" id="bc-disc-badge">DH</span>
-            <span class="bc-venue-title" id="bc-venue-title">INITIALIZING FEED...</span>
-            <span class="bc-venue-meta" id="bc-venue-meta">AUDI FIS SKI WORLD CUP</span>
+    this.switcherBackdrop = document.createElement('div');
+    this.switcherBackdrop.className = 'fis-drawer-modal-backdrop';
+    this.switcherBackdrop.innerHTML = `
+      <div class="fis-drawer-modal fis-glass">
+        <div class="fis-drawer-modal-head">
+          <span>SWITCH BROADCAST FEED</span>
+          <button type="button" class="fis-drawer-modal-close" data-close="1">CLOSE</button>
+        </div>
+        <div class="fis-drawer-modal-body">
+          <div class="fis-switcher-grid">
+            <div class="fis-switcher-field">
+              <label for="sw-sex">CATEGORY</label>
+              <select id="sw-sex">
+                <option value="W">WOMEN'S</option>
+                <option value="M">MEN'S</option>
+              </select>
+            </div>
+            <div class="fis-switcher-field">
+              <label for="sw-disc">DISCIPLINE</label>
+              <select id="sw-disc">
+                <option value="DH">DOWNHILL (DH)</option>
+                <option value="SG">SUPER-G (SG)</option>
+                <option value="GS">GIANT SLALOM (GS)</option>
+                <option value="SL">SLALOM (SL)</option>
+              </select>
+            </div>
+            <div class="fis-switcher-field">
+              <label for="sw-tier">TOUR / TIER</label>
+              <select id="sw-tier">
+                <option value="WC">AUDI FIS WORLD CUP (WC)</option>
+                <option value="WSC">WORLD CHAMPIONSHIPS (WSC)</option>
+                <option value="OWG">OLYMPIC WINTER GAMES (OWG)</option>
+                <option value="COC">CONTINENTAL CUP (COC)</option>
+                <option value="FIS">FIS ALPINE SKIING (FIS)</option>
+              </select>
+            </div>
+            <div class="fis-switcher-field">
+              <label for="sw-venue">VENUE</label>
+              <select id="sw-venue"></select>
+            </div>
           </div>
-          <div class="bc-top-actions">
-            <div class="bc-disc-group" id="bc-disc-switch">
-              <button class="bc-disc-btn" data-disc="DH">DH</button>
-              <button class="bc-disc-btn" data-disc="SG">SG</button>
-              <button class="bc-disc-btn" data-disc="GS">GS</button>
-              <button class="bc-disc-btn" data-disc="SL">SL</button>
-            </div>
-            <button class="fis-btn bc-btn-sm fis-btn-primary" id="bc-btn-theme">DAY</button>
-            <button class="fis-btn bc-btn-sm" id="bc-btn-unit">KM/H</button>
-            <button class="fis-btn bc-btn-sm" id="bc-btn-sfx">SFX</button>
-          </div>
-        </header>
-
-        <main class="bc-main">
-          <aside class="fis-card bc-tower-card">
-            <div class="fis-card-header">
-              <span id="bc-tower-title">LIVE STANDINGS</span>
-              <span id="bc-run-tag" style="opacity:0.9;">RUN 1</span>
-            </div>
-            <div class="bc-tower-scroll" id="bc-tower-list"></div>
-          </aside>
-
-          <section class="bc-stage">
-            <div class="bc-svg-host" id="bc-svg-host"></div>
-
-            <div class="bc-chair" id="bc-chair">LEADER'S CHAIR — RUN 1 OPENING</div>
-            <div class="bc-ondeck" id="bc-ondeck">NEXT UP —</div>
-
-            <div class="bc-flash" id="bc-flash">
-              <span class="bc-flash-lbl" id="bc-flash-lbl">INT 1</span>
-              <span class="bc-flash-val fis-num" id="bc-flash-val">-0.14</span>
-            </div>
-
-            <div class="bc-chyron" id="bc-chyron">
-              <div class="bc-chyron-top">
-                <div class="bc-bib" id="bc-bib">-</div>
-                <div class="bc-athlete" id="bc-athlete">START GATE OPEN</div>
-                <div class="bc-clock fis-num" id="bc-clock">0:00.00</div>
-              </div>
-              <div class="bc-chyron-sub">
-                <span id="bc-sector-lbl" style="font-family:var(--font-display);font-weight:700;letter-spacing:0.05em;">LIVE BROADCAST</span>
-                <span class="fis-delta fis-delta-even" id="bc-delta">LIVE</span>
-              </div>
-            </div>
-
-            <div class="bc-telemetry">
-              <div class="bc-callout" id="bc-callout">SPEED TRAP</div>
-              <div class="bc-speed-box">
-                <span class="bc-speed-val fis-num" id="bc-speed-val">0.0</span>
-                <span class="bc-speed-unit" id="bc-speed-unit">KM/H</span>
-              </div>
-              <div class="bc-micro-row fis-num">
-                <span id="bc-gload">1.0G</span>
-                <span>/</span>
-                <span id="bc-stab">STAB 98%</span>
-              </div>
-            </div>
-
-            <!-- Pre-Run Tactics Modal -->
-            <div class="bc-modal-backdrop" id="bc-tactics-modal">
-              <div class="bc-modal">
-                <div class="fis-card-header fis-card-header-cobalt">
-                  <span id="bc-tac-header">YOUR BIB IS IN THE START GATE</span>
-                  <span>PRE-RUN SETUP</span>
-                </div>
-                <div class="bc-modal-body">
-                  <div id="bc-tac-athlete" style="display:flex;align-items:center;gap:6px;font-size:13px;"></div>
-                  <div>
-                    <div style="font-size:10px;font-weight:700;color:var(--fis-ink-soft);margin-bottom:3px;">ATTACK / RISK PROFILE</div>
-                    <div class="bc-opt-row" id="bc-tac-risk">
-                      <button class="bc-opt-btn" data-val="0.38">SAFE (38%)</button>
-                      <button class="bc-opt-btn is-active" data-val="0.62">BALANCED (62%)</button>
-                      <button class="bc-opt-btn" data-val="0.86">FULL SEND (86%)</button>
-                    </div>
-                  </div>
-                  <div>
-                    <div style="font-size:10px;font-weight:700;color:var(--fis-ink-soft);margin-bottom:3px;">RACING LINE</div>
-                    <div class="bc-opt-row" id="bc-tac-line">
-                      <button class="bc-opt-btn" data-val="round">ROUND / CLEAN</button>
-                      <button class="bc-opt-btn is-active" data-val="balanced">BALANCED</button>
-                      <button class="bc-opt-btn" data-val="tight">TIGHT / DIRECT</button>
-                    </div>
-                  </div>
-                  <div>
-                    <div style="font-size:10px;font-weight:700;color:var(--fis-ink-soft);margin-bottom:3px;">FLUORO-FREE WAX</div>
-                    <select id="bc-tac-wax" class="fis-btn" style="width:100%;justify-content:flex-start;text-transform:none;font-family:var(--font-ui);font-size:12px;"></select>
-                  </div>
-                  <button class="fis-btn fis-btn-danger" id="bc-tac-drop" style="width:100%;min-height:34px;font-size:14px;">
-                    DROP INTO COURSE
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Official Podium Modal -->
-            <div class="bc-modal-backdrop" id="bc-podium-modal">
-              <div class="bc-modal">
-                <div class="fis-card-header">
-                  <span id="bc-pod-title">OFFICIAL RESULTS</span>
-                  <span id="bc-pod-sub">FIS WORLD CUP</span>
-                </div>
-                <div class="bc-modal-body" id="bc-pod-body"></div>
-              </div>
-            </div>
-          </section>
-        </main>
-
-        <footer class="bc-controls">
-          <div class="bc-ctrl-group">
-            <button class="fis-btn bc-btn-sm fis-btn-navy" id="bc-btn-pause">PAUSE</button>
-            <button class="fis-btn bc-btn-sm" id="bc-btn-skip">SKIP BIB</button>
-            <button class="fis-btn bc-btn-sm fis-btn-primary" id="bc-btn-player">TO MY BIB</button>
-            <button class="fis-btn bc-btn-sm" id="bc-btn-simrest">SIM RUN</button>
-          </div>
-          <div class="bc-ctrl-group" id="bc-speed-btns">
-            <button class="fis-btn bc-btn-sm" data-spd="1">1X</button>
-            <button class="fis-btn bc-btn-sm" data-spd="2">2X</button>
-            <button class="fis-btn bc-btn-sm" data-spd="4">4X</button>
-            <button class="fis-btn bc-btn-sm" data-spd="8">8X</button>
-          </div>
-        </footer>
+          <button type="button" class="fis-tactics-launch" data-apply-switch="1">TUNE LIVE FEED</button>
+        </div>
       </div>
     `;
 
-    this.els = {
-      discBadge: this.rootEl.querySelector('#bc-disc-badge'),
-      venueTitle: this.rootEl.querySelector('#bc-venue-title'),
-      venueMeta: this.rootEl.querySelector('#bc-venue-meta'),
-      towerTitle: this.rootEl.querySelector('#bc-tower-title'),
-      runTag: this.rootEl.querySelector('#bc-run-tag'),
-      towerList: this.rootEl.querySelector('#bc-tower-list'),
-      svgHost: this.rootEl.querySelector('#bc-svg-host'),
-      chair: this.rootEl.querySelector('#bc-chair'),
-      ondeck: this.rootEl.querySelector('#bc-ondeck'),
-      flash: this.rootEl.querySelector('#bc-flash'),
-      flashLbl: this.rootEl.querySelector('#bc-flash-lbl'),
-      flashVal: this.rootEl.querySelector('#bc-flash-val'),
-      bib: this.rootEl.querySelector('#bc-bib'),
-      athlete: this.rootEl.querySelector('#bc-athlete'),
-      clock: this.rootEl.querySelector('#bc-clock'),
-      sectorLbl: this.rootEl.querySelector('#bc-sector-lbl'),
-      delta: this.rootEl.querySelector('#bc-delta'),
-      callout: this.rootEl.querySelector('#bc-callout'),
-      speedVal: this.rootEl.querySelector('#bc-speed-val'),
-      speedUnit: this.rootEl.querySelector('#bc-speed-unit'),
-      gload: this.rootEl.querySelector('#bc-gload'),
-      stab: this.rootEl.querySelector('#bc-stab'),
-      btnTheme: this.rootEl.querySelector('#bc-btn-theme'),
-      btnUnit: this.rootEl.querySelector('#bc-btn-unit'),
-      btnSfx: this.rootEl.querySelector('#bc-btn-sfx'),
-      btnPause: this.rootEl.querySelector('#bc-btn-pause'),
-      btnSkip: this.rootEl.querySelector('#bc-btn-skip'),
-      btnPlayer: this.rootEl.querySelector('#bc-btn-player'),
-      btnSimRest: this.rootEl.querySelector('#bc-btn-simrest'),
-      tacticsModal: this.rootEl.querySelector('#bc-tactics-modal'),
-      tacHeader: this.rootEl.querySelector('#bc-tac-header'),
-      tacAthlete: this.rootEl.querySelector('#bc-tac-athlete'),
-      tacWax: this.rootEl.querySelector('#bc-tac-wax'),
-      tacDrop: this.rootEl.querySelector('#bc-tac-drop'),
-      podiumModal: this.rootEl.querySelector('#bc-podium-modal'),
-      podTitle: this.rootEl.querySelector('#bc-pod-title'),
-      podSub: this.rootEl.querySelector('#bc-pod-sub'),
-      podBody: this.rootEl.querySelector('#bc-pod-body'),
-    };
+    const discSel = this.switcherBackdrop.querySelector('#sw-disc');
+    discSel.addEventListener('change', () => this._populateVenueSelect(discSel.value));
 
-    this.courseSvg = new FisCourseSvg(this.els.svgHost);
+    this.switcherBackdrop.addEventListener('click', (e) => {
+      if (e.target === this.switcherBackdrop || e.target.closest('[data-close]')) {
+        this.switcherBackdrop.classList.remove('is-open');
+      }
+      if (e.target.closest('[data-apply-switch]')) {
+        const sex = this.switcherBackdrop.querySelector('#sw-sex').value;
+        const discipline = this.switcherBackdrop.querySelector('#sw-disc').value;
+        const tier = this.switcherBackdrop.querySelector('#sw-tier').value;
+        const venueId = this.switcherBackdrop.querySelector('#sw-venue').value || null;
+        this.switcherBackdrop.classList.remove('is-open');
+        this.onRequestSwitchRace?.({ sex, discipline, tier, venueId });
+      }
+    });
+    this.rootEl.appendChild(this.switcherBackdrop);
   }
 
-  bindControls() {
-    this.rootEl.querySelectorAll('#bc-disc-switch .bc-disc-btn').forEach((btn) => {
-      btn.onclick = () => {
-        audioHaptics.playClick();
-        if (this.onSwitchDiscipline) this.onSwitchDiscipline(btn.dataset.disc);
-      };
-    });
-
-    this.els.btnTheme.onclick = () => {
-      const isNight = document.body.classList.toggle('fis-stage-night');
-      document.body.classList.toggle('fis-stage-day', !isNight);
-      this.els.btnTheme.textContent = isNight ? 'NIGHT' : 'DAY';
-      audioHaptics.playClick();
-    };
-
-    this.els.btnUnit.onclick = () => {
-      const next = audioHaptics.prefs.speedUnit === 'kmh' ? 'mph' : 'kmh';
-      audioHaptics.setSpeedUnit(next);
-      this.els.btnUnit.textContent = next.toUpperCase();
-      this.els.speedUnit.textContent = next.toUpperCase();
-      audioHaptics.playClick();
-    };
-
-    this.els.btnSfx.onclick = () => {
-      audioHaptics.setSfxEnabled(!audioHaptics.prefs.sfx);
-      this.els.btnSfx.textContent = audioHaptics.prefs.sfx ? 'SFX' : 'MUTE';
-      audioHaptics.playClick();
-    };
-
-    this.rootEl.querySelectorAll('#bc-speed-btns button').forEach((btn) => {
-      btn.onclick = () => {
-        this.setPlaybackSpeed(Number(btn.dataset.spd));
-        audioHaptics.playClick();
-      };
-    });
-
-    this.els.btnPause.onclick = () => this.handleTogglePause();
-    this.els.btnSkip.onclick = () => this.handleSkipCurrentBib();
-    this.els.btnPlayer.onclick = () => this.handleSkipToPlayer();
-    this.els.btnSimRest.onclick = () => this.handleSimRestOfRun();
-
-    this.rootEl.querySelectorAll('#bc-tac-risk .bc-opt-btn').forEach((btn) => {
-      btn.onclick = () => {
-        this.rootEl.querySelectorAll('#bc-tac-risk .bc-opt-btn').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        this.playerTactics.riskLevel = Number(btn.dataset.val);
-        audioHaptics.playClick();
-      };
-    });
-    this.rootEl.querySelectorAll('#bc-tac-line .bc-opt-btn').forEach((btn) => {
-      btn.onclick = () => {
-        this.rootEl.querySelectorAll('#bc-tac-line .bc-opt-btn').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        this.playerTactics.lineChoice = btn.dataset.val;
-        audioHaptics.playClick();
-      };
-    });
-    this.els.tacDrop.onclick = () => {
-      this.playerTactics.waxId = this.els.tacWax.value || null;
-      this.els.tacticsModal.classList.remove('is-open');
-      this.isPaused = false;
-      this.els.btnPause.textContent = 'PAUSE';
-      this.stepAndBroadcastOne({ bypassPlayerModal: true });
-    };
+  async _populateVenueSelect(disc, selectedVenueId = null) {
+    const sel = this.switcherBackdrop.querySelector('#sw-venue');
+    if (!sel || !this.onQueryCourses) return;
+    sel.innerHTML = '<option value="">AUTO (PREFERRED)</option>';
+    try {
+      const list = await this.onQueryCourses(disc);
+      const seen = new Set();
+      list.slice(0, 60).forEach((c) => {
+        if (seen.has(c.venueId)) return;
+        seen.add(c.venueId);
+        const opt = document.createElement('option');
+        opt.value = c.venueId;
+        opt.textContent = `${(c.venueName || c.venueId).toUpperCase()} (${c.country || 'FIS'})`;
+        if (selectedVenueId && c.venueId === selectedVenueId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    } catch (_) {}
   }
+
+  setStatusText(text) {
+    if (!this.bootStatusEl) return;
+    this.bootStatusEl.textContent = text;
+    this.bootStatusEl.classList.remove('is-hidden');
+  }
+
+  // --- Controls ---
 
   setPlaybackSpeed(spd) {
-    this.playbackSpeed = spd;
-    this.rootEl.querySelectorAll('#bc-speed-btns button').forEach((b) => {
-      b.classList.toggle('fis-btn-primary', Number(b.dataset.spd) === spd);
-    });
+    this.playbackSpeed = Math.max(1, Number(spd) || 1);
+    this.overlay.simSpeed = this.playbackSpeed;
   }
 
-  loadWeekend(state, meta = {}) {
-    this.stopAllTimers();
-    this.state = state;
-    this.meta = meta;
-    this.activeRun = null;
-    this.isPaused = false;
-    this.els.btnPause.textContent = 'PAUSE';
-    this.els.podiumModal.classList.remove('is-open');
-    this.els.tacticsModal.classList.remove('is-open');
-
-    const disc = state.discipline;
-    this.els.discBadge.textContent = disc;
-    this.els.venueTitle.textContent = `${meta.venueName || state.venueName || 'ALPINE'} — ${meta.courseName || state.courseName || disc}`;
-
-    const wx = this.getActiveRunObj()?.weather;
-    const temp = wx?.airTempC ?? wx?.tempC ?? -4;
-    const snow = wx?.dominantSurface || wx?.snowType || wx?.surface || 'INJECTED';
-    this.els.venueMeta.textContent = `${Math.round(temp)}C ${String(snow).replaceAll('_', ' ').toUpperCase()} / AUDI FIS WORLD CUP`;
-
-    this.rootEl.querySelectorAll('#bc-disc-switch .bc-disc-btn').forEach((b) => {
-      b.classList.toggle('is-active', b.dataset.disc === disc);
-    });
-
-    const isNight = Boolean(meta.isNightRace || state.isNightRace);
-    document.body.classList.toggle('fis-stage-night', isNight);
-    document.body.classList.toggle('fis-stage-day', !isNight);
-    this.els.btnTheme.textContent = isNight ? 'NIGHT' : 'DAY';
-
-    this.els.btnUnit.textContent = audioHaptics.prefs.speedUnit.toUpperCase();
-    this.els.speedUnit.textContent = audioHaptics.prefs.speedUnit.toUpperCase();
-    this.els.btnSfx.textContent = audioHaptics.prefs.sfx ? 'SFX' : 'MUTE';
-
-    this.setPlaybackSpeed(DEFAULT_SPEED_BY_DISC[disc] || 1);
-    this.populateWaxSelect();
-    this.rebuildCourseSvg();
-    this.refreshBroadcastHud();
-
-    // Auto-start continuous real-time TV broadcast
-    this.scheduleNextBib(450);
+  setPaused(paused) {
+    this.isPaused = Boolean(paused);
+    if (this.isPaused) {
+      clearTimeout(this.seqTimer);
+      this.seqTimer = null;
+    } else if (this.activeRun && !this.activeRun.finished) {
+      this.lastRafTs = performance.now();
+    } else if (this._pendingSeqFn) {
+      const fn = this._pendingSeqFn;
+      this._scheduleSeq(fn, 350);
+    } else {
+      this._scheduleSeq(() => this.advanceToNextBib(), 400);
+    }
   }
 
-  populateWaxSelect() {
-    const waxes = Array.isArray(FLUORO_FREE_WAX_CATALOG)
-      ? FLUORO_FREE_WAX_CATALOG
-      : Object.values(FLUORO_FREE_WAX_CATALOG || {});
-    const wx = this.getActiveRunObj()?.weather;
-    let suggestedId = waxes[0]?.id || null;
-    try {
-      const sug = suggestRaceSetup({
-        discipline: this.state.discipline,
-        weather: wx,
-      });
-      if (sug?.waxId) suggestedId = sug.waxId;
-    } catch (_) { /* optional */ }
-    this.playerTactics.waxId = suggestedId;
-
-    this.els.tacWax.innerHTML = waxes.map((w) => `
-      <option value="${w.id}" ${w.id === suggestedId ? 'selected' : ''}>
-        ${w.name || w.id}${w.id === suggestedId ? ' (RECOMMENDED)' : ''}
-      </option>
-    `).join('');
+  setCameraMode(mode) {
+    this.camMode = mode === 'full' ? 'full' : 'follow';
+    if (!this.courseSvg?.svg) return;
+    if (this.camMode === 'full') {
+      this._resetCameraFullCourse();
+    } else {
+      const pos = this._lastCamPos || this.activeRun?.replay?.simResult?.trace?.[0];
+      if (pos) this._updateFollowCamera(pos, true);
+    }
   }
+
+  stopAnimation() {
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+  }
+
+  stopAllTimers() {
+    this.stopAnimation();
+    clearTimeout(this.seqTimer);
+    this.seqTimer = null;
+  }
+
+  _scheduleSeq(fn, realMs) {
+    clearTimeout(this.seqTimer);
+    const scaled = Math.max(320, Math.round(realMs / Math.sqrt(this.playbackSpeed)));
+    this._pendingSeqFn = fn;
+    this.seqTimer = setTimeout(() => {
+      this.seqTimer = null;
+      this._pendingSeqFn = null;
+      if (!this.isPaused) fn();
+    }, scaled);
+  }
+
+  _handleCanvasTap() {
+    // Allow clean tap-to-advance during pre-race intro slates or between bibs without adding chrome
+    if (this._pendingSeqFn && !this.isPaused && (!this.activeRun || this.activeRun.finished)) {
+      const fn = this._pendingSeqFn;
+      clearTimeout(this.seqTimer);
+      this.seqTimer = null;
+      this._pendingSeqFn = null;
+      fn();
+    }
+  }
+
+  // --- Engine State Helpers ---
 
   getActiveRunNumber() {
     if (!this.state) return 1;
-    if (this.activeRun && !this.activeRun.finished) {
-      return this.activeRun.runNumber;
+    if (this.state.phase === 'RUN2_READY' || this.state.phase === 'RUN2_ACTIVE' || this.state.phase === 'RUN2_COMPLETE') {
+      return 2;
     }
-    if (this.state.isTwoRun) {
-      const hasRun2Prepared = Boolean(this.state.run2?.startListMeta?.startList?.length);
-      const hasRun2Results = Boolean(this.state.run2?.results?.length);
-      if (hasRun2Prepared || hasRun2Results) {
-        return 2;
-      }
+    if (this.state.run2 && (this.state.run2.nextIndex > 0 || (this.state.run2.results?.length || 0) > 0)) {
+      return 2;
     }
     return 1;
   }
 
   getActiveRunObj(runNumber = this.getActiveRunNumber()) {
-    if (!this.state) return null;
-    return runNumber === 2 ? this.state.run2 : this.state.run1;
+    return runNumber === 2 ? this.state?.run2 : this.state?.run1;
   }
 
-  /**
-   * Engine-accurate start list accessor:
-   * - Run 1 lives at state.startList.entries
-   * - Run 2 lives at state.run2.startListMeta.startList
-   */
   getStartListForRun(runNumber = this.getActiveRunNumber()) {
-    if (!this.state) return [];
     if (runNumber === 2) {
-      return this.state.run2?.startListMeta?.startList || [];
+      return this.state?.run2?.startListMeta?.startList || this.state?.run2?.startList || [];
     }
-    return this.state.startList?.entries || [];
+    return (
+      this.state?.startList?.entries ||
+      this.state?.run1?.startListMeta?.startList ||
+      this.state?.run1?.startList ||
+      []
+    );
   }
 
   getNextStartEntry(runNumber = this.getActiveRunNumber()) {
     const runObj = this.getActiveRunObj(runNumber);
     const list = this.getStartListForRun(runNumber);
-    if (!runObj || !list.length) return null;
-    const idx = Number.isFinite(runObj.nextIndex) ? runObj.nextIndex : (runObj.results?.length || 0);
+    const idx = runObj?.nextIndex ?? 0;
     return list[idx] || null;
   }
 
-  rebuildCourseSvg() {
-    const runObj = this.getActiveRunObj();
-    if (!runObj?.terrain) return;
-    this.courseSvg.setCourse({
-      terrain: runObj.terrain,
-      coursePlan: runObj.coursePlan,
-      discipline: this.state.discipline,
-      splits: runObj.results?.[0]?.splits || [],
-    });
-  }
-
   getPlayerConfig() {
-    return {
-      waxId: this.playerTactics.waxId,
-      preRunTactics: {
-        riskLevel: this.playerTactics.riskLevel,
-        lineChoice: this.playerTactics.lineChoice,
-        tuckAggression: this.playerTactics.tuckAggression,
-        jumpAbsorption: this.playerTactics.jumpAbsorption,
-      },
-    };
+    let waxId = 'ff_universal_bulk';
+    try {
+      const comp = this.state?.competitors?.get(this.state.playerAthleteId);
+      const runObj = this.getActiveRunObj();
+      const wx = runObj?.weather || runObj?.baseWeather;
+      if (comp && wx) {
+        const advice = suggestRaceSetup({
+          skiTechTier: comp.quiver?.skiTechTier || comp.skiTechTier || 'wc_tech',
+          forecast: wx.forecast || wx.actual || wx,
+          discipline: this.state.discipline,
+          athlete: comp.athlete,
+          ski: comp.ski,
+          budgetEur: comp.athlete?.finances?.balanceEur ?? 10000,
+          seed: `${this.state.seed}:bc-tech:${this.getActiveRunNumber()}`,
+        });
+        if (advice?.recommendedWaxId || advice?.waxId) {
+          waxId = advice.recommendedWaxId || advice.waxId;
+        }
+      }
+    } catch (_) {}
+
+    const tactics = TACTIC_MAP[this.playerTacticId] || TACTIC_MAP.balanced;
+    return { waxId, preRunTactics: { ...tactics } };
   }
 
   getSortedStandings(runNumber = this.getActiveRunNumber()) {
@@ -512,295 +482,282 @@ export class FisBroadcastView {
                     ? Number((r.run1TimeSec + r.run2TimeSec).toFixed(2))
                     : null)))
         : (Number.isFinite(r.timeSec) ? r.timeSec : null);
+
       const isFin = r.status === 'FINISHED' && Number.isFinite(combinedTime);
-      return {
-        ...r,
-        isFin,
-        displayTime: isFin ? combinedTime : null,
-      };
+      return { ...r, isFin, displayTime: isFin ? combinedTime : null };
     });
 
     const finished = mapped.filter((x) => x.isFin).sort((a, b) => a.displayTime - b.displayTime);
     const dnfs = mapped.filter((x) => !x.isFin);
-    const leadTime = finished[0]?.displayTime ?? null;
+    const rankedFin = assignTieRanks(finished, 'displayTime');
+    const leadTime = rankedFin[0]?.displayTime ?? null;
+
+    // Attach Run 1 ranks & rankDelta for Run 2 chevrons
+    const r1RankMap = this._getRun1RankMap();
+    const rows = rankedFin.map((x) => {
+      const r1Rank = r1RankMap.get(x.athleteId) ?? null;
+      return {
+        ...x,
+        timeSec: x.displayTime,
+        diff: leadTime !== null ? x.displayTime - leadTime : 0,
+        run1Rank: r1Rank,
+        rankDelta: runNumber === 2 && r1Rank !== null ? (r1Rank - x.rank) : null,
+      };
+    });
 
     return {
-      leader: finished[0] || null,
+      leader: rows[0] || null,
       leadTime,
-      rows: [
-        ...finished.map((x, idx) => ({
-          ...x,
-          rank: idx + 1,
-          diff: leadTime !== null ? x.displayTime - leadTime : 0,
-        })),
-        ...dnfs.map((x) => ({ ...x, rank: 'DNF', diff: null })),
-      ],
+      finished: rows,
+      dnfs: dnfs.map((x) => ({ ...x, rank: 'DNF', diff: null })),
+      rows: [...rows, ...dnfs.map((x) => ({ ...x, rank: 'DNF', diff: null }))],
     };
   }
 
-  refreshBroadcastHud() {
-    if (!this.state) return;
-    const runNum = this.getActiveRunNumber();
-    const r2ListLen = this.state.run2?.startListMeta?.startList?.length || 0;
-    const r2Done = runNum === 2 && r2ListLen > 0 && (this.state.run2?.nextIndex ?? 0) >= r2ListLen;
-    this.els.runTag.textContent = runNum === 2
-      ? (r2Done ? 'FINAL · R1+R2' : 'RUN 2 · R1+R2')
-      : 'RUN 1';
+  _getRun1RankMap() {
+    const map = new Map();
+    const r1 = this.state?.run1?.results || [];
+    const fin = r1.filter((r) => r.status === 'FINISHED' && Number.isFinite(r.timeSec));
+    assignTieRanks(fin, 'timeSec').forEach((r) => map.set(r.athleteId, r.rank));
+    return map;
+  }
 
-    const { rows } = this.getSortedStandings(runNum);
-    const activeId = this.activeRun && !this.activeRun.finished ? this.activeRun.record.athleteId : null;
+  // --- Weekend Boot & Pre-Race Choreography ---
 
-    const visibleRows = activeId
-      ? rows.filter((r) => r.athleteId !== activeId)
-      : rows;
+  loadWeekend(state, meta = {}) {
+    this.stopAllTimers();
+    this.state = state;
+    this.meta = meta;
+    this.activeRun = null;
+    this.isPaused = false;
+    this.sectorHistoryByRun = { 1: [], 2: [] };
+    this.speedTrapHistory = [];
 
-    const finVis = visibleRows.filter((r) => r.isFin);
-    const visLeader = finVis[0] || null;
-    const visLead = visLeader?.displayTime ?? null;
+    const isNight = Boolean(meta.isNightRace || state.isNightRace);
+    document.body.classList.toggle('fis-stage-night', isNight);
+    document.body.classList.toggle('fis-stage-day', !isNight);
 
-    if (visLeader) {
-      this.els.chair.innerHTML = `LEAD P1 ${flagImgHtml(visLeader.country)} ${formatAthleteNameHtml(visLeader.name, { compact: true })} <span class="fis-num">${formatClock(visLeader.displayTime)}</span>`;
-    } else {
-      this.els.chair.textContent = `LEADER'S CHAIR — RUN ${runNum} OPENING`;
-    }
+    this.bootStatusEl.classList.add('is-hidden');
 
-    const nextEntry = this.getNextStartEntry(runNum);
-    if (nextEntry) {
-      const comp = this.state.competitors.get(nextEntry.athleteId);
-      const isMe = nextEntry.athleteId === this.state.playerAthleteId;
-      this.els.ondeck.innerHTML = `<span style="font-family:var(--font-display);font-weight:700;opacity:0.85;">${isMe ? 'YOU' : 'NEXT'} #${nextEntry.bibNumber}</span> ${flagImgHtml(comp?.country || nextEntry.country)} ${formatAthleteNameHtml(comp?.name || nextEntry.name, { compact: true })}`;
-    } else {
-      this.els.ondeck.textContent = `RUN ${runNum} COMPLETE`;
-    }
+    this._syncCourseBackground();
+    this._syncOverlayRaceContext(1);
 
-    let rankCounter = 0;
-    let html = '';
-    if (activeId) {
-      const rec = this.activeRun.record;
-      html += `
-        <div class="fis-tower-row is-active">
-          <span class="fis-tower-rank">ON</span>
-          ${flagImgHtml(rec.country)}
-          ${formatAthleteNameHtml(rec.name)}
-          <span class="fis-tower-time">${this.activeRun.isInstantReplay ? 'REPLAY' : 'LIVE'}</span>
-        </div>
-      `;
-    }
+    // State 1 -> 2A -> 2B -> State 3 (Between-Bibs)
+    this.overlay.showIntroSlate();
+    this._scheduleSeq(() => {
+      this.overlay.showCourseProfile();
+      this._scheduleSeq(() => {
+        this.overlay.showCourseTechSpecs();
+        this._scheduleSeq(() => this.advanceToNextBib(), 3200);
+      }, 3400);
+    }, 3000);
+  }
 
-    html += visibleRows.map((r) => {
-      if (r.isFin) rankCounter += 1;
-      const isLead = r.isFin && rankCounter === 1;
-      const cls = isLead ? 'is-leader' : (r.isPlayer ? 'is-player' : '');
-      const timeStr = !r.isFin
-        ? `<span style="color:var(--fis-red);">DNF</span>`
-        : (isLead ? formatClock(r.displayTime) : formatDelta(r.displayTime - visLead));
-      return `
-        <div class="fis-tower-row bc-tower-row-click ${cls}" data-aid="${r.athleteId}" data-run="${runNum}">
-          <span class="fis-tower-rank">${r.isFin ? rankCounter : 'DNF'}</span>
-          ${flagImgHtml(r.country)}
-          ${formatAthleteNameHtml(r.name)}
-          <span class="fis-tower-time">${timeStr}</span>
-        </div>
-      `;
-    }).join('');
+  _syncOverlayRaceContext(runNumber = this.getActiveRunNumber()) {
+    const runObj = this.getActiveRunObj(runNumber);
+    const terrain = runObj?.terrain || this.state?.run1?.terrain;
+    const plan = runObj?.coursePlan || this.state?.run1?.coursePlan;
+    const cObj = this.meta.courseObj || {};
+    const wx = runObj?.weather?.actual || runObj?.weather || {};
 
-    if (!html) {
-      html = `<div style="padding:14px 10px;font-size:11.5px;color:var(--fis-ink-soft);text-align:center;">Start gate open. Live feed starting...</div>`;
-    }
+    const startElev = Math.round(terrain?.startElevationM ?? cObj.startElevationM ?? cObj.startAltitudeM ?? 2420);
+    const drop = Math.round(terrain?.verticalDropM ?? cObj.verticalDropM ?? 540);
+    const finishElev = Math.round(terrain?.finishElevationM ?? cObj.finishElevationM ?? (startElev - drop));
+    const lengthM = Math.round(terrain?.totalLengthM ?? terrain?.lengthM ?? cObj.lengthM ?? 1850);
 
-    this.els.towerList.innerHTML = html;
-    this.els.towerList.querySelectorAll('.bc-tower-row-click').forEach((row) => {
-      row.onclick = () => {
-        audioHaptics.playClick();
-        this.launchReplayById(row.dataset.aid, Number(row.dataset.run), true);
-      };
+    const gatesTotal = plan?.gates?.length || cObj.gates || (isSpeedDiscipline(this.state.discipline) ? 38 : 58);
+    const turningGates = Math.max(10, Math.round(gatesTotal * 0.94));
+
+    const startTemp = Math.round(wx.airTempC ?? wx.tempC ?? -4);
+    const finishTemp = startTemp + 3;
+
+    const rawLandmarks = cObj.landmarks || cObj.sections || terrain?.landmarks || [];
+    const landmarks = rawLandmarks.length
+      ? rawLandmarks.slice(0, 7).map((lm) => (typeof lm === 'string' ? lm : (lm.name || lm.label || 'PITCH')))
+      : ['START PITCH', 'UPPER FLATS', 'STEEP HEADWALL', 'TRAVERSE', 'COMPRESSION', 'LOWER SCHUSS', 'FINISH STADIUM'];
+
+    const setterIdx = (String(this.meta.venueName || '').length + runNumber) % SETTER_NAMES.length;
+    const setter = cObj.setter || SETTER_NAMES[setterIdx];
+
+    this.overlay.setRaceContext({
+      sex: this.meta.sex || "WOMEN'S",
+      discipline: this.state.discipline,
+      tier: this.meta.tier || this.state.tier || 'WC',
+      runNumber,
+      venueName: this.meta.venueName || this.state.venueName || 'ALPINE',
+      courseName: this.meta.courseName || this.state.courseName || this.state.discipline,
+      country: this.meta.country || 'SUI',
+      countryName: this.meta.countryName || this.meta.country || 'SWITZERLAND',
+      date: this.meta.date || 'SATURDAY, 16 JANUARY 2027',
+      startElevationM: startElev,
+      finishElevationM: finishElev,
+      verticalDropM: drop,
+      courseLengthM: lengthM,
+      gatesCount: gatesTotal,
+      turningGates,
+      gradients: {
+        max: Math.round(cObj.maxGradientPct ?? terrain?.maxGradePct ?? 52),
+        min: Math.round(cObj.minGradientPct ?? terrain?.minGradePct ?? 8),
+        avg: Math.round(cObj.avgGradientPct ?? terrain?.avgGradePct ?? 31),
+      },
+      setter,
+      landmarks,
+      weather: { startTempC: startTemp, finishTempC: finishTemp },
     });
   }
 
-  scheduleNextBib(delayMs) {
-    clearTimeout(this.nextBibTimer);
-    if (this.isPaused) return;
-    this.nextBibTimer = setTimeout(() => {
-      if (this.isPaused) return;
-      this.stepAndBroadcastOne();
-    }, delayMs);
+  _syncCourseBackground(runNumber = this.getActiveRunNumber()) {
+    const runObj = this.getActiveRunObj(runNumber);
+    if (!runObj?.terrain || !runObj?.coursePlan) return;
+    this.courseSvg.setCourse({
+      terrain: runObj.terrain,
+      coursePlan: runObj.coursePlan,
+      discipline: this.state.discipline,
+      splits: runObj.splits || [],
+    });
+    this.courseSvg.resetRun();
+    this._captureBaseViewBox();
   }
 
-  handleTogglePause() {
-    if (!this.state) return;
-    audioHaptics.playClick();
-    if (this.activeRun?.finished && !this.isPaused) {
-      this.stepAndBroadcastOne();
+  _captureBaseViewBox() {
+    const svg = this.courseSvg?.svg;
+    if (!svg) return;
+    const raw = (svg.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+    if (raw.length === 4 && raw.every(Number.isFinite)) {
+      this._baseViewBox = { x: raw[0], y: raw[1], w: raw[2], h: raw[3] };
+      this._camBox = { ...this._baseViewBox };
+    }
+  }
+
+  _updateFollowCamera(currentPos, snap = false) {
+    if (!currentPos) return;
+    this._lastCamPos = currentPos;
+    if (this.camMode !== 'follow' || !this._baseViewBox || !this.courseSvg?.svg || !this.courseSvg?.proj) {
       return;
     }
-    this.isPaused = !this.isPaused;
-    this.els.btnPause.textContent = this.isPaused ? 'RESUME' : 'PAUSE';
-    if (this.isPaused) {
-      clearTimeout(this.nextBibTimer);
+
+    const b = this._baseViewBox;
+    const pt = this.courseSvg.proj(currentPos.x, currentPos.y);
+    const vpW = Math.max(1, this.courseViewport.clientWidth);
+    const vpH = Math.max(1, this.courseViewport.clientHeight);
+    const aspect = vpW / vpH;
+
+    // Size viewBox directly to skierDot radius so the skier renders at ~20px diameter (⚪)
+    const dotR = parseFloat(this.courseSvg.skierDot?.getAttribute('r')) || 5.5;
+    const targetDotDiameterPx = 20;
+    const svgUnitsPerPx = (dotR * 2) / targetDotDiameterPx;
+
+    let targetH = clamp(vpH * svgUnitsPerPx, Math.min(85, b.h * 0.10), b.h * 0.34);
+    let targetW = targetH * aspect;
+
+    // Center horizontally on skier and lead down-course so oncoming gates rush cleanly into frame
+    const targetX = pt.px - targetW * 0.50;
+    const targetY = pt.py - targetH * 0.38;
+
+    if (snap || !this._camBox) {
+      this._camBox = { x: targetX, y: targetY, w: targetW, h: targetH };
     } else {
-      this.lastRafTs = performance.now();
-      if (!this.activeRun || this.activeRun.finished) {
-        this.scheduleNextBib(200);
+      const k = 0.14;
+      this._camBox.x = lerp(this._camBox.x, targetX, k);
+      this._camBox.y = lerp(this._camBox.y, targetY, k);
+      this._camBox.w = lerp(this._camBox.w, targetW, k);
+      this._camBox.h = lerp(this._camBox.h, targetH, k);
+    }
+
+    const c = this._camBox;
+    this.courseSvg.svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    this.courseSvg.svg.setAttribute(
+      'viewBox',
+      `${c.x.toFixed(1)} ${c.y.toFixed(1)} ${c.w.toFixed(1)} ${c.h.toFixed(1)}`
+    );
+  }
+
+  _resetCameraFullCourse() {
+    if (!this._baseViewBox || !this.courseSvg?.svg) return;
+    const b = this._baseViewBox;
+    this._camBox = { ...b };
+    this.courseSvg.svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    this.courseSvg.svg.setAttribute('viewBox', `${b.x} ${b.y} ${b.w} ${b.h}`);
+  }
+
+  // --- Skier Metadata Builders ---
+
+  _buildSkierMeta(entry, runNumber) {
+    const comp = this.state?.competitors?.get(entry.athleteId);
+    const ath = comp?.athlete || {};
+    const disc = this.state.discipline;
+
+    const starts = ath.career?.starts ?? ath.stats?.starts ?? (40 + ((Number((entry.bibNumber ?? entry.run1Bib ?? 1)) || 1) * 7) % 160);
+    const victories = ath.career?.victories ?? ath.stats?.wins ?? ((entry.bibNumber ?? entry.run1Bib ?? 1) <= 7 ? (9 - (entry.bibNumber ?? entry.run1Bib ?? 1)) : 0);
+    const winRatio = starts > 0 ? (victories / starts) * 100 : 0;
+    const age = ath.age ?? (ath.birthYear ? (2026 - ath.birthYear) : (22 + ((Number((entry.bibNumber ?? entry.run1Bib ?? 1)) || 1) % 10)));
+
+    const wcslPts = ath.fis?.wcslPoints?.[disc] ?? ath.wcslPoints?.[disc] ?? 0;
+    const factoids = [];
+    if (wcslPts > 0) {
+      factoids.push(`${Math.round(wcslPts)} ${disc} WORLD CUP START LIST POINTS`);
+    } else {
+      factoids.push(`${this.meta.tier || 'WC'} ${disc} BIB ${(entry.bibNumber ?? entry.run1Bib ?? 1)} STARTER`);
+    }
+    if (victories > 0) {
+      factoids.push(`${victories} CAREER WORLD CUP ${victories === 1 ? 'VICTORY' : 'VICTORIES'}`);
+    } else {
+      factoids.push(`SEEKING FIRST ${this.meta.venueName || 'WORLD CUP'} PODIUM`);
+    }
+
+    // Run 2 specific context
+    let run1Rank = null;
+    let run1TimeSec = 0;
+    let gapToRun1Leader = 0;
+    let advAtStart = null;
+    let hasClubhouseLeader = false;
+
+    if (runNumber === 2) {
+      const r1List = this.state.run1?.results || [];
+      const r1Ranked = assignTieRanks(
+        r1List.filter((x) => x.status === 'FINISHED' && Number.isFinite(x.timeSec)),
+        'timeSec'
+      );
+      const r1Me = r1Ranked.find((x) => x.athleteId === entry.athleteId);
+      const r1Lead = r1Ranked[0];
+
+      run1Rank = r1Me?.rank ?? null;
+      run1TimeSec = r1Me?.timeSec ?? 0;
+      gapToRun1Leader = (r1Me && r1Lead) ? (r1Me.timeSec - r1Lead.timeSec) : 0;
+
+      const r2Stand = this.getSortedStandings(2);
+      if (r2Stand.leader) {
+        hasClubhouseLeader = true;
+        const r1ClubLead = r1Ranked.find((x) => x.athleteId === r2Stand.leader.athleteId);
+        if (r1Me && r1ClubLead) {
+          advAtStart = r1Me.timeSec - r1ClubLead.timeSec;
+        }
       }
     }
-  }
 
-  handleSkipCurrentBib() {
-    if (!this.state) return;
-    audioHaptics.playClick();
-    clearTimeout(this.nextBibTimer);
-    if (this.activeRun && !this.activeRun.finished) {
-      this.finishCurrentBroadcast(true);
-    }
-    if (!this.isPaused) {
-      this.stepAndBroadcastOne();
-    }
-  }
-
-  openPlayerTacticsModal(nextEntry) {
-    clearTimeout(this.nextBibTimer);
-    const comp = this.state.competitors.get(nextEntry.athleteId);
-    this.els.tacHeader.textContent = `BIB #${nextEntry.bibNumber} — START GATE`;
-    this.els.tacAthlete.innerHTML = `${flagImgHtml(comp?.country || nextEntry.country, 'fis-flag fis-flag-lg')} ${formatAthleteNameHtml(comp?.name || nextEntry.name)} <span class="fis-pill fis-pill-peaked" style="margin-left:auto;">YOUR RUN</span>`;
-    this.els.tacticsModal.classList.add('is-open');
-  }
-
-  handleSkipToPlayer() {
-    if (!this.state) return;
-    audioHaptics.playClick();
-    this.stopAllTimers();
-
-    const runNum = this.getActiveRunNumber();
-    const runObj = this.getActiveRunObj(runNum);
-    const list = this.getStartListForRun(runNum);
-    const startIdx = Number.isFinite(runObj?.nextIndex) ? runObj.nextIndex : 0;
-    const playerIdx = list.findIndex((e, idx) => idx >= startIdx && e.athleteId === this.state.playerAthleteId);
-
-    if (playerIdx === -1) {
-      this.showFlash('YOUR RUN COMPLETE', 'TAP ROW TO REPLAY', 'gold');
-      return;
-    }
-
-    const aheadCount = playerIdx - startIdx;
-    if (aheadCount > 0) {
-      if (runNum === 2) stepRun2Next(this.state, { count: aheadCount, stopBeforePlayer: true, playerConfig: this.getPlayerConfig() });
-      else stepRun1Next(this.state, { count: aheadCount, stopBeforePlayer: true, playerConfig: this.getPlayerConfig() });
-    }
-
-    this.activeRun = null;
-    this.refreshBroadcastHud();
-    const nextEntry = this.getNextStartEntry(runNum);
-    if (nextEntry && nextEntry.athleteId === this.state.playerAthleteId) {
-      this.openPlayerTacticsModal(nextEntry);
-    }
-  }
-
-  handleSimRestOfRun() {
-    if (!this.state) return;
-    audioHaptics.playClick();
-    this.stopAllTimers();
-    const runNum = this.getActiveRunNumber();
-    const runObj = this.getActiveRunObj(runNum);
-    const list = this.getStartListForRun(runNum);
-    const remaining = Math.max(0, list.length - (runObj?.nextIndex ?? 0));
-    if (remaining > 0) {
-      if (runNum === 2) stepRun2Next(this.state, { count: remaining, playerConfig: this.getPlayerConfig() });
-      else stepRun1Next(this.state, { count: remaining, playerConfig: this.getPlayerConfig() });
-    }
-    this.activeRun = null;
-    this.refreshBroadcastHud();
-    this.handleEndOfRunTransition();
-  }
-
-  handleEndOfRunTransition() {
-    clearTimeout(this.nextBibTimer);
-    const hasRun2Prepared = Boolean(this.state.run2?.startListMeta?.startList?.length);
-    if (this.state.isTwoRun && !hasRun2Prepared) {
-      const prep2 = prepareRun2(this.state);
-      if (prep2?.canStart !== false && this.state.run2?.startListMeta?.startList?.length) {
-        this.activeRun = null;
-        this.rebuildCourseSvg();
-        this.refreshBroadcastHud();
-        this.showFlash('RUN 2 — TOP 30 REVERSED', 'COMBINED TIME BATTLE', 'gold');
-        this.scheduleNextBib(1600);
-        return;
-      }
-    }
-    this.showPodiumModal();
-  }
-
-  showPodiumModal() {
-    try {
-      finalizeRaceWeekend(this.state);
-    } catch (_) { /* already finalized */ }
-    this.activeRun = null;
-    this.refreshBroadcastHud();
-    const isCombined = Boolean(this.state.isTwoRun && this.state.run2?.results?.length);
-    const runNum = isCombined ? 2 : 1;
-    const { rows } = this.getSortedStandings(runNum);
-    const topRows = rows.slice(0, 8);
-    const playerRow = rows.find((r) => r.isPlayer);
-    const playerR1 = this.state.run1?.results?.find((r) => r.isPlayer);
-
-    this.els.podTitle.textContent = `${this.meta.venueName || 'FIS WORLD CUP'} — FINAL RESULTS`;
-    this.els.podSub.textContent = isCombined
-      ? `${this.state.discipline} · COMBINED (R1 + R2)`
-      : this.state.discipline;
-
-    const podiumHtml = topRows.map((r, i) => {
-      const legs = isCombined && r.isFin && Number.isFinite(r.run1TimeSec) && Number.isFinite(r.run2TimeSec)
-        ? `<span class="fis-num" style="font-size:10px;opacity:0.72;margin-right:6px;">${formatClock(r.run1TimeSec)} + ${formatClock(r.run2TimeSec)}</span>`
-        : '';
-      return `
-      <div class="fis-tower-row ${i === 0 ? 'is-leader' : (r.isPlayer ? 'is-player' : '')}">
-        <span class="fis-tower-rank">${r.rank}</span>
-        ${flagImgHtml(r.country)}
-        ${formatAthleteNameHtml(r.name)}
-        <span style="margin-left:auto;display:flex;align-items:center;">
-          ${legs}
-          <span class="fis-tower-time">${r.isFin ? (i === 0 ? formatClock(r.displayTime) : formatDelta(r.diff)) : (r.status || 'DNF')}</span>
-        </span>
-      </div>
-    `;
-    }).join('');
-
-    let playerBanner = '';
-    if (playerRow) {
-      const legText = isCombined && playerRow.isFin && Number.isFinite(playerRow.run1TimeSec) && Number.isFinite(playerRow.run2TimeSec)
-        ? ` (${formatClock(playerRow.run1TimeSec)} + ${formatClock(playerRow.run2TimeSec)})`
-        : '';
-      playerBanner = `<div style="padding:6px 8px;background:#E6F0FA;border-left:3px solid var(--fis-cobalt);font-weight:700;display:flex;justify-content:space-between;gap:8px;">
-           <span>YOUR FINISH: ${playerRow.isFin ? `P${playerRow.rank}` : (playerRow.status || 'DNF')}</span>
-           <span class="fis-num">${playerRow.isFin ? `${formatClock(playerRow.displayTime)}${legText}` : (playerRow.status || 'DNF')}</span>
-         </div>`;
-    } else if (isCombined && playerR1) {
-      const label = playerR1.status === 'FINISHED' ? 'DNQ (MISSED TOP 30)' : (playerR1.status || 'DNF1');
-      playerBanner = `<div style="padding:6px 8px;background:#FEF2F2;border-left:3px solid #D61A2E;font-weight:700;display:flex;justify-content:space-between;">
-           <span>YOUR FINISH: ${label}</span>
-           <span class="fis-num">${playerR1.status === 'FINISHED' ? `R1 ${formatClock(playerR1.timeSec)}` : 'OUT R1'}</span>
-         </div>`;
-    }
-
-    this.els.podBody.innerHTML = `
-      ${playerBanner}
-      <div style="border:1px solid #E2E8F0;border-radius:2px;overflow:hidden;">${podiumHtml}</div>
-      <div style="display:flex;gap:6px;margin-top:4px;">
-        <button class="fis-btn fis-btn-primary" id="bc-pod-close" style="flex:1;">INSPECT / REPLAY</button>
-        <button class="fis-btn fis-btn-navy" id="bc-pod-new" style="flex:1;">NEW RACE</button>
-      </div>
-    `;
-    this.els.podiumModal.classList.add('is-open');
-    this.els.podBody.querySelector('#bc-pod-close').onclick = () => {
-      this.els.podiumModal.classList.remove('is-open');
-    };
-    this.els.podBody.querySelector('#bc-pod-new').onclick = () => {
-      this.els.podiumModal.classList.remove('is-open');
-      if (this.onSwitchDiscipline) this.onSwitchDiscipline(this.state.discipline);
+    return {
+      athleteId: entry.athleteId,
+      bibNumber: (entry.bibNumber ?? entry.run1Bib ?? 1),
+      name: comp?.name || ath.name || entry.name || `BIB ${(entry.bibNumber ?? entry.run1Bib ?? 1)}`,
+      country: comp?.country || ath.country || entry.country || 'FIS',
+      age,
+      starts,
+      victories,
+      winRatio,
+      factoids,
+      run1Rank,
+      run1TimeSec,
+      gapToRun1Leader,
+      advAtStart,
+      hasClubhouseLeader,
+      isDisciplineLeader: (entry.bibNumber ?? entry.run1Bib ?? 1) === 1,
     };
   }
 
-  stepAndBroadcastOne({ bypassPlayerModal = false } = {}) {
-    clearTimeout(this.nextBibTimer);
+  // --- Choreographed Per-Bib Flow (State 3 -> Tactics -> State 4 -> State 5 -> State 6) ---
+
+  async advanceToNextBib() {
+    if (!this.state) return;
     const runNum = this.getActiveRunNumber();
     const nextEntry = this.getNextStartEntry(runNum);
     if (!nextEntry) {
@@ -808,21 +765,43 @@ export class FisBroadcastView {
       return;
     }
 
-    if (!bypassPlayerModal && nextEntry.athleteId === this.state.playerAthleteId) {
-      this.openPlayerTacticsModal(nextEntry);
+    const st = this.getSortedStandings(runNum);
+    const skierMeta = this._buildSkierMeta(nextEntry, runNum);
+
+    // State 3: Between-Bibs (Standings Top 3 + Next Up Stats)
+    this._resetCameraFullCourse();
+    this.overlay.showBetweenBibs({
+      standings: st.finished,
+      nextUp: skierMeta,
+    });
+
+    // If Player's own bib -> pause in Start House for Pre-Run Tactics
+    if (nextEntry.athleteId === this.state.playerAthleteId) {
+      const { tactic } = await this.overlay.showPlayerTactics(skierMeta);
+      this.playerTacticId = tactic || 'balanced';
+      this._enterStartGateAndRun(nextEntry, skierMeta, runNum, st.leader);
       return;
     }
 
-    const priorStanding = this.getSortedStandings(runNum);
-    const priorLeader = priorStanding.leader;
-
-    if (runNum === 2) stepRun2Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
-    else stepRun1Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
-
-    this.launchReplayById(nextEntry.athleteId, runNum, false, priorLeader);
+    this._scheduleSeq(() => {
+      this._enterStartGateAndRun(nextEntry, skierMeta, runNum, st.leader);
+    }, 2800);
   }
 
-  launchReplayById(athleteId, runNumber, isInstantReplay = false, overrideRefLeader = null) {
+  _enterStartGateAndRun(entry, skierMeta, runNum, priorLeader) {
+    // State 4: Clean Viewport + Start Gate Lower-Third (NO LONGINES plate)
+    this.overlay.showStartGate(skierMeta);
+    try { audioHaptics.playStartCountdown(); } catch (_) {}
+
+    this._scheduleSeq(() => {
+      if (runNum === 2) stepRun2Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
+      else stepRun1Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
+
+      this.launchReplayById(entry.athleteId, runNum, false, priorLeader, skierMeta);
+    }, 2000);
+  }
+
+  launchReplayById(athleteId, runNumber, isInstantReplay = false, overrideRefLeader = null, skierMeta = null) {
     this.stopAllTimers();
     const runObj = this.getActiveRunObj(runNumber);
     const record = (runObj?.results || []).find((r) => r.athleteId === athleteId);
@@ -841,6 +820,10 @@ export class FisBroadcastView {
     }
 
     let leaderReplay = null;
+    let refCumSplits = null;
+    let refLegs = null;
+    let refTrapSpeed = null;
+
     if (refLeader && refLeader.athleteId !== athleteId) {
       try {
         leaderReplay = replayRunFromState(this.state, {
@@ -848,15 +831,24 @@ export class FisBroadcastView {
           runNumber,
           traceHz: 5,
         });
-      } catch (_) { leaderReplay = null; }
+        refCumSplits = extractFourSectorTimes(leaderReplay.simResult);
+        refLegs = toIndividualLegs(refCumSplits);
+        refTrapSpeed = extractSpeedTrapSample(leaderReplay.simResult).speedKmh;
+      } catch (_) {
+        leaderReplay = null;
+      }
     }
 
-    let run1GapVsLeader = 0;
-    if (runNumber === 2 && refLeader) {
+    let advAtStart = 0;
+    let run1TimeSec = 0;
+    if (runNumber === 2) {
       const r1Rec = this.state.run1?.results?.find((r) => r.athleteId === athleteId);
-      const r1Lead = this.state.run1?.results?.find((r) => r.athleteId === refLeader.athleteId);
-      if (Number.isFinite(r1Rec?.timeSec) && Number.isFinite(r1Lead?.timeSec)) {
-        run1GapVsLeader = r1Rec.timeSec - r1Lead.timeSec;
+      run1TimeSec = Number.isFinite(r1Rec?.timeSec) ? r1Rec.timeSec : 0;
+      if (refLeader) {
+        const r1Lead = this.state.run1?.results?.find((r) => r.athleteId === refLeader.athleteId);
+        if (Number.isFinite(r1Rec?.timeSec) && Number.isFinite(r1Lead?.timeSec)) {
+          advAtStart = r1Rec.timeSec - r1Lead.timeSec;
+        }
       }
     }
 
@@ -867,17 +859,37 @@ export class FisBroadcastView {
       splits: replay.simResult?.splits || [],
     });
     this.courseSvg.resetRun();
+    this._captureBaseViewBox();
+
+    const sim = replay.simResult;
+    const cumFour = extractFourSectorTimes(sim);
+    const legsFour = toIndividualLegs(cumFour);
+    const trapSample = extractSpeedTrapSample(sim);
+    const trace = sim.trace || [];
+    const totalDist = trace.length ? trace[trace.length - 1].s : 1000;
+    const totalGates = replay.coursePlan?.gates?.length || (isSpeedDiscipline(this.state.discipline) ? 38 : 58);
 
     this.activeRun = {
       record,
+      skierMeta: skierMeta || this._buildSkierMeta({ athleteId, bibNumber: record.bibNumber, name: record.name, country: record.country }, runNumber),
       replay,
       refLeader,
       leaderReplay,
       runNumber,
-      run1GapVsLeader,
+      run1TimeSec,
+      advAtStart,
       isInstantReplay,
+      cumFour,
+      legsFour,
+      refCumSplits,
+      refLegs,
+      trapSample,
+      refTrapSpeed,
+      trapFired: false,
+      totalDist,
+      totalGates,
       clockSec: 0,
-      durationSec: replay.simResult.trace?.[replay.simResult.trace.length - 1]?.t || replay.simResult.timeSec || 45,
+      durationSec: trace.length ? trace[trace.length - 1].t : (sim.timeSec || 45),
       firedSplits: new Set(),
       firedEvents: new Set(),
       trailPts: [],
@@ -885,20 +897,20 @@ export class FisBroadcastView {
       finished: false,
     };
 
-    this.els.bib.textContent = record.bibNumber;
-    this.els.athlete.innerHTML = `${flagImgHtml(record.country)} ${formatAthleteNameHtml(record.name)}`;
-    this.els.clock.textContent = '0:00.00';
-    this.els.sectorLbl.textContent = refLeader
-      ? `VS ${refLeader.name.split(' ').slice(-1)[0].toUpperCase()}${isInstantReplay ? ' (REPLAY)' : ''}`
-      : (isInstantReplay ? 'INSTANT REPLAY' : 'PACE SETTER — FIRST ON COURSE');
-    this.els.delta.textContent = 'START';
-    this.els.delta.className = 'fis-delta fis-delta-even';
+    // State 5: Active Run Live Graphics (Clean Viewport + Zoomed Follow-Cam)
+    this.overlay.startActiveRun({
+      bibNumber: record.bibNumber,
+      name: record.name,
+      country: record.country,
+      run1TimeSec,
+      totalGates,
+    });
 
-    this.refreshBroadcastHud();
-    try { audioHaptics.playStartCountdown(); } catch (_) { /* autoplay policy */ }
+    if (trace.length) {
+      this._updateFollowCamera(trace[0], true);
+    }
 
     this.isPaused = false;
-    this.els.btnPause.textContent = 'PAUSE';
     this.lastRafTs = performance.now();
     this.rafId = requestAnimationFrame((ts) => this.tick(ts));
   }
@@ -925,20 +937,21 @@ export class FisBroadcastView {
     const cur = interpolateTraceAtTime(trace, t);
     if (!cur) return;
 
+    // Live ghost & trail coloring
     let liveDelta = null;
     let ghostPos = null;
     if (ar.leaderReplay?.simResult?.trace?.length) {
       const leadTrace = ar.leaderReplay.simResult.trace;
       const leadTimeAtS = interpolateTimeAtDistance(leadTrace, cur.s);
       if (leadTimeAtS !== null) {
-        liveDelta = (t - leadTimeAtS) + ar.run1GapVsLeader;
+        liveDelta = (t - leadTimeAtS) + ar.advAtStart;
       }
-      const ghostClock = clamp(t + ar.run1GapVsLeader, 0, leadTrace[leadTrace.length - 1].t);
+      const ghostClock = clamp(t + ar.advAtStart, 0, leadTrace[leadTrace.length - 1].t);
       ghostPos = interpolateTraceAtTime(leadTrace, ghostClock);
     }
 
     const isAhead = liveDelta === null ? null : liveDelta <= 0.004;
-    const trailColor = isAhead === null ? '#004C97' : (isAhead ? '#009B48' : '#D61A2E');
+    const trailColor = isAhead === null ? '#0072CE' : (isAhead ? '#00B853' : '#E11D48');
 
     if (cur.s - ar.lastTrailS >= 4 || ar.trailPts.length === 0) {
       ar.trailPts.push({ x: cur.x, y: cur.y, color: trailColor });
@@ -956,50 +969,99 @@ export class FisBroadcastView {
       ghostPos,
       isDnfEnd: isDnf && reachedEnd,
     });
+    this._updateFollowCamera(cur, false);
 
-    this.els.clock.textContent = formatClock(t);
-    if (liveDelta !== null) {
-      this.els.delta.textContent = formatDelta(liveDelta);
-      this.els.delta.className = `fis-delta ${isAhead ? 'fis-delta-ahead' : 'fis-delta-behind'}`;
-    } else {
-      this.els.delta.textContent = 'PACE';
-      this.els.delta.className = 'fis-delta fis-delta-even';
-    }
-
-    const unit = audioHaptics.prefs.speedUnit;
-    const spdVal = unit === 'mph' ? cur.speedMs * 2.23694 : cur.speedMs * 3.6;
-    this.els.speedVal.textContent = spdVal.toFixed(1);
-    this.els.speedUnit.textContent = unit.toUpperCase();
-    this.els.gload.textContent = `${cur.gLoad.toFixed(1)}G`;
-    this.els.stab.textContent = cur.airborne ? 'AIRBORNE' : `STAB ${Math.round(cur.stability * 100)}%`;
-
-    const splits = sim.splits || [];
-    for (let i = 0; i < splits.length; i++) {
-      const sp = splits[i];
-      if (!ar.firedSplits.has(i) && Number.isFinite(sp?.timeSec) && t >= sp.timeSec) {
-        ar.firedSplits.add(i);
-        const leadSplit = ar.leaderReplay?.simResult?.splits?.[i];
-        if (leadSplit && Number.isFinite(leadSplit.timeSec)) {
-          const spDelta = (sp.timeSec - leadSplit.timeSec) + ar.run1GapVsLeader;
-          const spAhead = spDelta <= 0.004;
-          this.els.sectorLbl.textContent = `INT ${i + 1} / ${formatClock(sp.timeSec)}`;
-          this.showFlash(`INT ${i + 1}`, formatDelta(spDelta), spAhead ? 'ahead' : 'behind');
-          try { audioHaptics.playSectorBeam(spAhead); } catch (_) {}
-        } else {
-          this.els.sectorLbl.textContent = `INT ${i + 1} / ${formatClock(sp.timeSec)}`;
-          this.showFlash(`INT ${i + 1}`, formatClock(sp.timeSec), 'gold');
-          try { audioHaptics.playSectorBeam(true); } catch (_) {}
+    // Approaching Target Time Chip (~2.2s before next S1-S3 beam)
+    let approachingTargetSec = null;
+    if (ar.refCumSplits) {
+      for (let i = 0; i < 3; i++) {
+        if (!ar.firedSplits.has(i)) {
+          const timeToBeam = ar.cumFour[i] - t;
+          if (timeToBeam <= 2.2 && timeToBeam > 0) {
+            approachingTargetSec = ar.runNumber === 2
+              ? (ar.run1TimeSec - ar.advAtStart + ar.refCumSplits[i])
+              : ar.refCumSplits[i];
+          }
+          break;
         }
       }
     }
 
+    const progress = clamp(cur.s / Math.max(1, ar.totalDist), 0, 1);
+    const currentGate = Math.max(1, Math.min(ar.totalGates, Math.ceil(progress * ar.totalGates)));
+
+    this.overlay.updateLiveFrame({
+      elapsedSec: t,
+      progress,
+      currentGate,
+      approachingTargetSec,
+    });
+
+    // Sector Splits S1–S3 (Individual Leg Delta on Spline, Cumulative Delta on Bottom Chyron)
+    for (let i = 0; i < 3; i++) {
+      const splitTime = ar.cumFour[i];
+      if (!ar.firedSplits.has(i) && t >= splitTime && (!isDnf || t < ar.durationSec - 0.1)) {
+        ar.firedSplits.add(i);
+
+        const legTime = ar.legsFour[i];
+        const legDeltaSec = ar.refLegs ? (legTime - ar.refLegs[i]) : 0;
+        const cumDeltaSec = ar.refCumSplits
+          ? ((splitTime - ar.refCumSplits[i]) + ar.advAtStart)
+          : 0;
+
+        // Check if fastest individual leg so far -> BEST badge
+        const priorLegs = this.sectorHistoryByRun[ar.runNumber] || [];
+        const isBestLeg = priorLegs.every((entry) => legTime <= entry.legs[i] + 0.001);
+
+        const shownSplitClock = ar.run1TimeSec + splitTime;
+        const targetTimeSec = ar.refCumSplits
+          ? (ar.runNumber === 2 ? (ar.run1TimeSec - ar.advAtStart + ar.refCumSplits[i]) : ar.refCumSplits[i])
+          : null;
+
+        this.overlay.triggerSectorSplit({
+          sectorIndex: i + 1,
+          legDeltaSec,
+          cumDeltaSec,
+          splitTimeSec: shownSplitClock,
+          targetTimeSec,
+          isBestLeg,
+        });
+
+        try { audioHaptics.playSectorBeam(cumDeltaSec <= 0.004); } catch (_) {}
+      }
+    }
+
+    // Speed Trap (DH / SG ONLY — strictly skipped in GS / SL)
+    if (isSpeedDiscipline(this.state.discipline) && !ar.trapFired && t >= ar.trapSample.t && !reachedEnd) {
+      ar.trapFired = true;
+      const spd = ar.trapSample.speedKmh;
+      const deltaKmh = ar.refTrapSpeed !== null ? (spd - ar.refTrapSpeed) : 0;
+
+      if (!ar.isInstantReplay) {
+        this.speedTrapHistory = this.speedTrapHistory.filter((x) => x.athleteId !== ar.record.athleteId);
+        this.speedTrapHistory.push({
+          athleteId: ar.record.athleteId,
+          name: ar.record.name,
+          country: ar.record.country,
+          speedKmh: spd,
+        });
+        this.speedTrapHistory.sort((a, b) => b.speedKmh - a.speedKmh);
+      }
+
+      this.overlay.triggerSpeedTrap({
+        speedKmh: spd,
+        deltaKmh,
+        topSpeeds: this.speedTrapHistory.slice(0, 3),
+      });
+    }
+
+    // Mid-Run Events (JUMP / WIDE LINE / EDGE SLIP)
     const events = sim.events || [];
     for (let i = 0; i < events.length; i++) {
       const ev = events[i];
       if (!ar.firedEvents.has(i) && t >= ev.t) {
         ar.firedEvents.add(i);
-        const text = ev.detail ? `${ev.label} / ${ev.detail}` : ev.label;
-        this.showCallout(text, ev.severity || 'info');
+        this.overlay.triggerRunEvent(ev.label || 'EVENT');
       }
     }
 
@@ -1018,71 +1080,215 @@ export class FisBroadcastView {
     const isDnf = sim.status !== 'FINISHED';
 
     if (isDnf) {
-      this.els.delta.textContent = 'DNF';
-      this.els.delta.className = 'fis-delta fis-delta-dnf';
-      this.els.sectorLbl.textContent = sim.dnf?.reason ? `OUT / ${sim.dnf.reason}` : 'DID NOT FINISH';
-      this.showFlash('DID NOT FINISH', sim.dnf?.reason || 'DNF', 'dnf');
+      this.overlay.triggerDnf(sim.dnf?.reason || 'DID NOT FINISH');
       if (!snapped) try { audioHaptics.playDnf(); } catch (_) {}
-    } else {
-      const st = this.getSortedStandings(ar.runNumber);
-      const myRow = st.rows.find((r) => r.athleteId === ar.record.athleteId);
-      const isNewLeader = myRow && myRow.rank === 1;
-      const finTime = myRow?.displayTime ?? sim.timeSec;
-      this.els.clock.textContent = formatClock(finTime);
-      this.els.sectorLbl.textContent = ar.runNumber === 2 && Number.isFinite(ar.record?.run2TimeSec)
-        ? `R2 ${formatClock(ar.record.run2TimeSec)} · TOTAL P${myRow?.rank ?? 1}`
-        : `FINISH / RANK P${myRow?.rank ?? 1}`;
 
-      if (isNewLeader) {
-        this.els.delta.textContent = 'P1 LEAD';
-        this.els.delta.className = 'fis-delta fis-delta-gold';
-        this.showFlash('NEW LEADER', formatClock(finTime), 'gold');
-      } else if (myRow) {
-        this.els.delta.textContent = formatDelta(myRow.diff);
-        this.els.delta.className = 'fis-delta fis-delta-behind';
-        this.showFlash(`FINISH P${myRow.rank}`, formatDelta(myRow.diff), 'behind');
+      if (!snapped && !ar.isInstantReplay && !this.isPaused) {
+        this._scheduleSeq(() => this.advanceToNextBib(), 2600);
       }
-      if (!snapped) try { audioHaptics.playFinish(isNewLeader); } catch (_) {}
+      return;
     }
 
-    this.refreshBroadcastHud();
+    // Record completed skier's 4 individual sector leg durations for true sector rankings
+    const hist = this.sectorHistoryByRun[ar.runNumber];
+    if (!ar.isInstantReplay) {
+      const existingIdx = hist.findIndex((x) => x.athleteId === ar.record.athleteId);
+      const entry = {
+        athleteId: ar.record.athleteId,
+        legs: ar.legsFour,
+        legTotal: ar.cumFour[3],
+      };
+      if (existingIdx >= 0) hist[existingIdx] = entry;
+      else hist.push(entry);
+    }
 
-    // Real-time TV auto-flow to next bib
+    const st = this.getSortedStandings(ar.runNumber);
+    const myRow = st.finished.find((r) => r.athleteId === ar.record.athleteId);
+    const isNewLeader = myRow?.rank === 1;
+
+    // Exact 4-sector matrix (individual deltas vs prior leader + true sector rank 1..N)
+    const sectors = [0, 1, 2, 3].map((i) => {
+      const legVal = ar.legsFour[i];
+      const deltaSec = ar.refLegs ? (legVal - ar.refLegs[i]) : 0;
+      const rank = hist.filter((x) => x.legs[i] < legVal - 0.001).length + 1;
+      return { deltaSec, rank };
+    });
+
+    // Final delta: if new leader, show negative margin over previous leader (or 0.00 for Bib 1)
+    let finalDeltaSec = 0;
+    if (ar.refCumSplits) {
+      finalDeltaSec = (ar.cumFour[3] - ar.refCumSplits[3]) + ar.advAtStart;
+    } else if (myRow && !isNewLeader) {
+      finalDeltaSec = myRow.diff;
+    }
+
+    const run2LegRank = ar.runNumber === 2
+      ? (hist.filter((x) => x.legTotal < ar.cumFour[3] - 0.001).length + 1)
+      : null;
+
+    if (!snapped) try { audioHaptics.playFinish(isNewLeader); } catch (_) {}
+
+    // State 6: Finish Corral Matrix + Delayed Contextual Pop-In Standings
+    this.overlay.showFinishCorral({
+      skier: {
+        bibNumber: ar.record.bibNumber,
+        name: ar.record.name,
+        country: ar.record.country,
+        provisionalRank: myRow?.rank ?? 1,
+        finalDeltaSec,
+        run2LegRank,
+        sectors,
+      },
+      standings: st.finished,
+      standingsDelayMs: 1100,
+    });
+
     if (!snapped && !ar.isInstantReplay && !this.isPaused) {
-      const holdMs = Math.round(clamp(1750 / Math.sqrt(this.playbackSpeed), 450, 1750));
-      this.scheduleNextBib(holdMs);
+      this._scheduleSeq(() => this.advanceToNextBib(), 4800);
     }
   }
 
-  showFlash(label, val, tone = 'ahead') {
-    this.els.flashLbl.textContent = label;
-    this.els.flashVal.textContent = val;
-    this.els.flash.className = `bc-flash is-visible is-${tone}`;
-    clearTimeout(this.flashTimer);
-    this.flashTimer = setTimeout(() => {
-      this.els.flash.classList.remove('is-visible');
-    }, 2400);
-  }
+  // --- Drawer Actions: Skip to My Bib / Sim Rest / End-of-Run / Results / Podium ---
 
-  showCallout(text, severity = 'info') {
-    this.els.callout.textContent = text;
-    this.els.callout.className = `bc-callout is-visible sev-${severity}`;
-    clearTimeout(this.calloutTimer);
-    this.calloutTimer = setTimeout(() => {
-      this.els.callout.classList.remove('is-visible');
-    }, 2600);
-  }
+  handleSkipToPlayer() {
+    if (!this.state) return;
+    this.stopAllTimers();
+    this.activeRun = null;
 
-  stopAnimation() {
-    if (this.rafId) {
-      cancelAnimationFrame(this.rafId);
-      this.rafId = null;
+    const runNum = this.getActiveRunNumber();
+    let safety = 120;
+    while (safety-- > 0) {
+      const next = this.getNextStartEntry(runNum);
+      if (!next) {
+        this.handleEndOfRunTransition();
+        return;
+      }
+      if (next.athleteId === this.state.playerAthleteId) {
+        this.advanceToNextBib();
+        return;
+      }
+      if (runNum === 2) stepRun2Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
+      else stepRun1Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
+      this._ingestSilentResult(next.athleteId, runNum);
     }
   }
 
-  stopAllTimers() {
-    this.stopAnimation();
-    clearTimeout(this.nextBibTimer);
-    this.nextBibTimer = null;
+  handleSimRestOfRun() {
+    if (!this.state) return;
+    this.stopAllTimers();
+    this.activeRun = null;
+
+    const runNum = this.getActiveRunNumber();
+    let safety = 120;
+    while (safety-- > 0) {
+      const next = this.getNextStartEntry(runNum);
+      if (!next) break;
+      if (runNum === 2) stepRun2Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
+      else stepRun1Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
+      this._ingestSilentResult(next.athleteId, runNum);
+    }
+    this.handleEndOfRunTransition();
+  }
+
+  _ingestSilentResult(athleteId, runNumber) {
+    try {
+      const replay = replayRunFromState(this.state, { athleteId, runNumber, traceHz: 2 });
+      const sim = replay?.simResult;
+      if (!sim || sim.status !== 'FINISHED') return;
+      const cumFour = extractFourSectorTimes(sim);
+      const legs = toIndividualLegs(cumFour);
+      const hist = this.sectorHistoryByRun[runNumber];
+      if (!hist.some((x) => x.athleteId === athleteId)) {
+        hist.push({ athleteId, legs, legTotal: cumFour[3] });
+      }
+      if (isSpeedDiscipline(this.state.discipline)) {
+        const rec = (this.getActiveRunObj(runNumber)?.results || []).find((r) => r.athleteId === athleteId);
+        const trap = extractSpeedTrapSample(sim);
+        if (rec && trap.speedKmh > 0) {
+          this.speedTrapHistory.push({ athleteId, name: rec.name, country: rec.country, speedKmh: trap.speedKmh });
+          this.speedTrapHistory.sort((a, b) => b.speedKmh - a.speedKmh);
+        }
+      }
+    } catch (_) {}
+  }
+
+  handleEndOfRunTransition() {
+    this.stopAllTimers();
+    this._resetCameraFullCourse();
+
+    const runNum = this.getActiveRunNumber();
+    const st = this.getSortedStandings(runNum);
+    const resultsList = st.finished.map((r) => ({
+      ...r,
+      isDisciplineLeader: r.bibNumber === 1,
+    }));
+
+    // State 7A: Official Results 10-Row Sheet
+    this.overlay.showOfficialResults(resultsList, 0);
+
+    const needsRun2 = !isSpeedDiscipline(this.state.discipline) && runNum === 1;
+    if (needsRun2) {
+      this._scheduleSeq(() => {
+        prepareRun2(this.state);
+        this.sectorHistoryByRun[2] = [];
+        this._syncCourseBackground(2);
+        this._syncOverlayRaceContext(2);
+        // Authentic Run 2 Intro Slate -> Run 2 Start Order
+        this.overlay.showIntroSlate();
+        this._scheduleSeq(() => this.advanceToNextBib(), 3000);
+      }, 5500);
+      return;
+    }
+
+    // Final Results -> Podium Lower-Third (2nd Left, 1st Center Elevated, 3rd Right)
+    this._scheduleSeq(() => {
+      try { finalizeRaceWeekend(this.state); } catch (_) {}
+      this.overlay.showPodium(resultsList.slice(0, 3));
+    }, 6000);
+  }
+
+  // --- Drawer Modals ---
+
+  openInspectorModal() {
+    if (!this.state) return;
+    const runNum = this.getActiveRunNumber();
+    const st = this.getSortedStandings(runNum);
+    const titleEl = this.inspectorBackdrop.querySelector('[data-role="insp-title"]');
+    const listEl = this.inspectorBackdrop.querySelector('[data-role="insp-list"]');
+    if (titleEl) {
+      titleEl.textContent = `${this.meta.venueName || 'RACE'} — RUN ${runNum} STANDINGS & REPLAY`;
+    }
+
+    if (!st.rows.length) {
+      listEl.innerHTML = '<div class="fis-spec-label" style="padding:12px 4px;">NO FINISHERS YET — TAP TO WATCH LIVE RUN</div>';
+    } else {
+      listEl.innerHTML = st.rows.map((r) => {
+        const timeStr = r.isFin
+          ? (r.rank === 1 ? formatOfficialTime(r.displayTime) : formatTimeDelta(r.diff))
+          : 'DNF';
+        return `
+          <div class="fis-inspector-row">
+            <span class="fis-res-rank">${r.rank}</span>
+            <span class="fis-bib-box">${r.bibNumber}</span>
+            <span class="fis-res-name"><span class="fis-res-name-last">${r.name}</span></span>
+            <span class="fis-res-ioc">${r.country}</span>
+            <span class="fis-res-time fis-num">${timeStr}</span>
+            <button type="button" class="fis-page-btn" data-replay-aid="${r.athleteId}" data-replay-run="${runNum}">REPLAY</button>
+          </div>
+        `;
+      }).join('');
+    }
+    this.inspectorBackdrop.classList.add('is-open');
+  }
+
+  openVenueSwitcherModal() {
+    const sexSel = this.switcherBackdrop.querySelector('#sw-sex');
+    const discSel = this.switcherBackdrop.querySelector('#sw-disc');
+    const tierSel = this.switcherBackdrop.querySelector('#sw-tier');
+    if (sexSel) sexSel.value = this.meta.sexCode || 'W';
+    if (discSel) discSel.value = this.state?.discipline || 'SG';
+    if (tierSel) tierSel.value = this.meta.tier || 'WC';
+    this._populateVenueSelect(discSel.value, this.meta.venueId);
+    this.switcherBackdrop.classList.add('is-open');
   }
 }

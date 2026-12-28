@@ -4,7 +4,175 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Alpine-Sim — Live Audi FIS Broadcast</title>
-  <link rel="stylesheet" href="./css/fis-broadcast.css" />
+  <link rel="stylesheet" href="./css/broadcast-tokens.css" />
+  <link rel="stylesheet" href="./css/broadcast-overlay.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #DCE6F2;
+      font-family: var(--fis-font-sans);
+    }
+
+    body.fis-stage-day {
+      background: radial-gradient(circle at 50% 25%, #EEF4FB 0%, #D5E1EE 68%, #C0D0E2 100%);
+    }
+
+    body.fis-stage-night {
+      background: radial-gradient(circle at 50% 22%, #1C2E4A 0%, #0D192C 72%, #070E1A 100%);
+    }
+
+    #broadcast-root {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Full-bleed 2D bird's-eye course SVG canvas behind the broadcast overlay */
+    .fis-course-viewport {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .fis-course-viewport svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Subtle initial loading line (auto-hides once Intro Slate starts) */
+    .fis-boot-status {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 10px 18px;
+      font-family: var(--fis-font-display);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 90;
+    }
+
+    .fis-boot-status.is-hidden {
+      display: none;
+    }
+
+    /* Drawer-only secondary modals (Standings/Replay & Venue Switcher) */
+    .fis-drawer-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 18, 36, 0.34);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 95;
+      pointer-events: auto;
+      padding: var(--fis-safe-top) var(--fis-safe-right) var(--fis-safe-bottom) var(--fis-safe-left);
+    }
+
+    .fis-drawer-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .fis-drawer-modal {
+      width: min(500px, 90vw);
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .fis-drawer-modal-head {
+      background: var(--fis-navy-950);
+      color: var(--fis-ink-white);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--fis-font-display);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .fis-drawer-modal-close {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: var(--fis-font-display);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .fis-drawer-modal-body {
+      padding: 10px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fis-inspector-row {
+      display: grid;
+      grid-template-columns: 28px 22px 1fr 34px auto auto;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px;
+      border-bottom: 1px solid var(--fis-glass-divider);
+      font-size: 12px;
+    }
+
+    .fis-inspector-row:hover {
+      background: rgba(0, 114, 206, 0.08);
+    }
+
+    .fis-switcher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .fis-switcher-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .fis-switcher-field label {
+      font-family: var(--fis-font-display);
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--fis-ink-muted);
+      text-transform: uppercase;
+    }
+
+    .fis-switcher-field select {
+      border: 1px solid var(--fis-glass-border);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--fis-ink-navy);
+      font-family: var(--fis-font-sans);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 2px;
+    }
+  </style>
 </head>
 <body class="fis-stage-day">
   <div id="broadcast-root"></div>
@@ -30,24 +198,47 @@
       console.error(label, err);
       const msg = err?.stack || err?.message || String(err);
       const bar = document.createElement('div');
-      bar.style.cssText = 'position:fixed;inset:8px;z-index:9999;padding:12px;background:#fff;color:#D61A2E;border:2px solid #D61A2E;font:12px/1.4 monospace;overflow:auto;white-space:pre-wrap;';
+      bar.style.cssText = 'position:fixed;inset:8px;z-index:9999;padding:12px;background:#fff;color:#E11D48;border:2px solid #E11D48;font:12px/1.4 monospace;overflow:auto;white-space:pre-wrap;';
       bar.textContent = `${label}\n${msg}`;
       document.body.appendChild(bar);
     };
     window.addEventListener('error', (e) => showFatal('RUNTIME ERROR', e.error || e.message));
     window.addEventListener('unhandledrejection', (e) => showFatal('PROMISE ERROR', e.reason));
 
-    audioHaptics.lockLandscape();
+    try { audioHaptics.lockLandscape(); } catch (_) {}
 
     const PREFERRED_VENUES = {
-      DH: ['kitzbuehel', 'wengen', 'bormio', 'val_gardena', 'beaver_creek'],
-      SG: ['beaver_creek', 'kitzbuehel', 'bormio', 'val_gardena', 'wengen'],
-      GS: ['adelboden', 'soelden', 'alta_badia', 'kranjska_gora', 'val_disere'],
-      SL: ['schladming', 'madonna_di_campiglio', 'kitzbuehel', 'wengen', 'adelboden'],
+      M: {
+        DH: ['kitzbuehel', 'wengen', 'bormio', 'val_gardena', 'beaver_creek'],
+        SG: ['beaver_creek', 'kitzbuehel', 'bormio', 'val_gardena', 'wengen'],
+        GS: ['adelboden', 'soelden', 'alta_badia', 'kranjska_gora', 'val_disere'],
+        SL: ['schladming', 'madonna_di_campiglio', 'kitzbuehel', 'wengen', 'adelboden'],
+      },
+      W: {
+        DH: ['cortina', 'st_moritz', 'zauchensee', 'kvitfjell', 'garmisch'],
+        SG: ['st_moritz', 'cortina', 'zauchensee', 'kvitfjell', 'val_disere'],
+        GS: ['kronplatz', 'soelden', 'kranjska_gora', 'tremblant', 'semmering'],
+        SL: ['courchevel', 'flachau', 'levi', 'gurgl', 'semmering'],
+      },
+    };
+
+    const COUNTRY_NAMES = {
+      AUT: 'AUSTRIA', SUI: 'SWITZERLAND', ITA: 'ITALY', FRA: 'FRANCE', GER: 'GERMANY',
+      NOR: 'NORWAY', SWE: 'SWEDEN', USA: 'UNITED STATES', CAN: 'CANADA', SLO: 'SLOVENIA',
+      CRO: 'CROATIA', FIN: 'FINLAND', CZE: 'CZECHIA', SVK: 'SLOVAKIA', JPN: 'JAPAN',
+      AND: 'ANDORRA', ESP: 'SPAIN', CHN: 'CHINA', KOR: 'SOUTH KOREA', NZL: 'NEW ZEALAND',
+      CHI: 'CHILE', ARG: 'ARGENTINA', BUL: 'BULGARIA', POL: 'POLAND', GBR: 'GREAT BRITAIN',
+    };
+
+    const DEFAULT_DATES = {
+      DH: 'SATURDAY, 23 JANUARY 2027',
+      SG: 'FRIDAY, 18 DECEMBER 2026',
+      GS: 'SUNDAY, 10 JANUARY 2027',
+      SL: 'TUESDAY, 22 DECEMBER 2026',
     };
 
     let cachedCourses = null;
-    let cachedRosterM = null;
+    const rosterCache = { M: null, W: null };
 
     function resolveWeatherPreset(disc, isNight) {
       const list = Array.isArray(WEATHER_PRESETS) ? WEATHER_PRESETS : Object.values(WEATHER_PRESETS || {});
@@ -65,22 +256,31 @@
       return a?.fis?.points?.[disc] ?? a?.fis?.fisPoints?.[disc] ?? a?.fisPoints?.[disc] ?? 999;
     }
 
-    async function loadFieldForDiscipline(disc, onStep) {
-      if (!cachedRosterM) {
-        onStep('LOADING 2026-27 FIS ROSTER...');
+    async function ensureCourses(onStep) {
+      if (!cachedCourses) {
+        onStep('LOADING VENUE INDEX...');
+        cachedCourses = await queryCourses({});
+      }
+      return cachedCourses;
+    }
+
+    async function loadFieldForDiscipline(disc, sexCode, onStep) {
+      const key = sexCode === 'W' ? 'W' : 'M';
+      if (!rosterCache[key]) {
+        onStep(`LOADING 2026–27 ${key === 'W' ? "WOMEN'S" : "MEN'S"} FIS ROSTER...`);
         try {
-          const raw = await loadRosterSex('M', './data/roster');
+          const raw = await loadRosterSex(key, './data/roster');
           const arr = Array.isArray(raw) ? raw : (raw?.athletes || raw?.roster || []);
           if (arr.length >= 20 && arr[0]?.intrinsic) {
-            cachedRosterM = arr;
+            rosterCache[key] = arr;
           }
         } catch (err) {
           console.warn('Roster load fallback:', err);
         }
       }
 
-      if (cachedRosterM && cachedRosterM.length >= 20) {
-        const sorted = [...cachedRosterM].sort((a, b) => {
+      if (rosterCache[key] && rosterCache[key].length >= 20) {
+        const sorted = [...rosterCache[key]].sort((a, b) => {
           const wb = getWcsl(b, disc);
           const wa = getWcsl(a, disc);
           if (wb !== wa) return wb - wa;
@@ -94,51 +294,71 @@
       const player = createPresetAthlete(PRESET_ATHLETE_IDS[0]);
       const field = [player];
       for (let i = 1; i < 20; i++) {
-        field.push(generateAiAthlete({ seed: `wc-${disc}-${i}`, tier: 'WC', discipline: disc }));
+        field.push(generateAiAthlete({ seed: `wc-${key}-${disc}-${i}`, tier: 'WC', discipline: disc, sex: key }));
       }
       return { athletes: field, player };
     }
 
-    async function pickCourseForDiscipline(disc, onStep) {
-      if (!cachedCourses) {
-        onStep('LOADING VENUE INDEX...');
-        cachedCourses = await queryCourses({});
-      }
-      const matching = cachedCourses.filter((c) => {
+    async function pickCourse({ disc, sexCode, venueId = null }, onStep) {
+      const all = await ensureCourses(onStep);
+      const matching = all.filter((c) => {
         const list = Array.isArray(c.disciplines) ? c.disciplines : [c.discipline];
         return list.includes(disc);
       });
-      const prefs = PREFERRED_VENUES[disc] || [];
+
       let chosen = null;
-      for (const kw of prefs) {
-        chosen = matching.find((c) => c.venueId === kw || `${c.venueId} ${c.id}`.toLowerCase().includes(kw));
-        if (chosen) break;
+      if (venueId) {
+        chosen = matching.find((c) => c.venueId === venueId) || all.find((c) => c.venueId === venueId);
       }
-      chosen = chosen || matching[0] || cachedCourses[0];
+      if (!chosen) {
+        const prefs = PREFERRED_VENUES[sexCode === 'W' ? 'W' : 'M']?.[disc] || [];
+        for (const kw of prefs) {
+          chosen = matching.find((c) => c.venueId === kw || `${c.venueId} ${c.id}`.toLowerCase().includes(kw));
+          if (chosen) break;
+        }
+      }
+      chosen = chosen || matching[0] || all[0];
       onStep(`LOADING ${(chosen.venueName || chosen.venueId).toUpperCase()}...`);
       const venueJson = await loadVenue(chosen.venueId);
-      return { chosen, venueJson };
+      return { chosen, venueJson, matching };
     }
 
     const view = new FisBroadcastView(rootEl, {
-      onSwitchDiscipline: (disc) => startLiveRace(disc).catch((err) => showFatal('SWITCH ERROR', err)),
+      onRequestSwitchRace: (opts) => startLiveRace(opts).catch((err) => showFatal('SWITCH ERROR', err)),
+      onQueryCourses: async (disc) => {
+        const all = await ensureCourses(() => {});
+        return all.filter((c) => {
+          const list = Array.isArray(c.disciplines) ? c.disciplines : [c.discipline];
+          return list.includes(disc);
+        });
+      },
     });
 
-    async function startLiveRace(disc = 'DH') {
+    async function startLiveRace({
+      discipline = 'SG',
+      sex = 'W',
+      tier = 'WC',
+      venueId = null,
+    } = {}) {
+      const disc = String(discipline).toUpperCase();
+      const sexCode = sex === 'W' ? 'W' : 'M';
+      const tierCode = String(tier || 'WC').toUpperCase();
       const setStep = (msg) => view.setStatusText(msg);
-      const { chosen, venueJson } = await pickCourseForDiscipline(disc, setStep);
-      const { athletes, player } = await loadFieldForDiscipline(disc, setStep);
+
+      const { chosen, venueJson } = await pickCourse({ disc, sexCode, venueId }, setStep);
+      const { athletes, player } = await loadFieldForDiscipline(disc, sexCode, setStep);
 
       setStep(`PREPARING ${disc} START LIST...`);
-      const isNightRace = disc === 'SL';
+      const isNightRace = disc === 'SL' && sexCode === 'M';
+
       const state = createRaceWeekend({
         venueJson,
         courseId: chosen.courseId || chosen.id,
         discipline: disc,
-        tier: 'WC',
+        tier: tierCode,
         athletes,
         playerAthleteId: player.id,
-        seed: `bc-${disc}-${Date.now() % 100000}`,
+        seed: `bc-${sexCode}-${disc}-${Date.now() % 100000}`,
         weatherPreset: resolveWeatherPreset(disc, isNightRace),
         isNightRace,
         dhTrainingSessionsPlanned: disc === 'DH' ? 1 : 0,
@@ -151,14 +371,31 @@
       }
       prepareRun1(state);
 
+      const courseObj = (venueJson.courses || []).find(
+        (c) => c.id === (chosen.courseId || chosen.id) || c.courseId === (chosen.courseId || chosen.id)
+      ) || venueJson.courses?.[0] || {};
+
+      const countryIoc = String(venueJson.country || chosen.country || 'SUI').toUpperCase();
+
       view.loadWeekend(state, {
+        sex: sexCode === 'W' ? "WOMEN'S" : "MEN'S",
+        sexCode,
+        tier: tierCode,
+        venueId: chosen.venueId,
         venueName: chosen.venueName || venueJson.name || chosen.venueId,
-        courseName: chosen.courseName || chosen.name || chosen.courseId,
+        courseName: chosen.courseName || courseObj.name || chosen.name || chosen.courseId,
+        country: countryIoc,
+        countryName: COUNTRY_NAMES[countryIoc] || venueJson.countryName || countryIoc,
+        date: DEFAULT_DATES[disc] || 'SATURDAY, 16 JANUARY 2027',
+        courseObj,
+        venueJson,
         isNightRace,
       });
     }
 
-    startLiveRace('DH').catch((err) => showFatal('BROADCAST LOAD ERROR', err));
+    // Boot directly into Women's Super-G (St. Moritz) — switchable anytime via top-right hamburger drawer
+    startLiveRace({ discipline: 'SG', sex: 'W', tier: 'WC' })
+      .catch((err) => showFatal('BROADCAST LOAD ERROR', err));
   </script>
 </body>
 </html>

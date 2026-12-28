@@ -1,0 +1,1879 @@
+/* ==========================================================================
+   alpine-sim — 2026–27 Audi FIS / Longines Broadcast Overlay Stylesheet
+   100% Unskewed • Frosted Icy-White Glass • >=78% Center Follow-Cam Clearance
+   ========================================================================== */
+
+.fis-broadcast-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--fis-font-sans);
+  color: var(--fis-ink-navy);
+  z-index: var(--fis-z-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+.fis-broadcast-root *,
+.fis-broadcast-root *::before,
+.fis-broadcast-root *::after {
+  box-sizing: border-box;
+}
+
+/* --- Tabular Numeric Discipline (Zero Jitter at 60–120 fps) --- */
+.fis-num {
+  font-family: var(--fis-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.02em;
+}
+
+/* --- Base Frosted Panel & Dual-Tinted Vertical Glass Edges --- */
+.fis-glass {
+  background: var(--fis-glass-white);
+  -webkit-backdrop-filter: var(--fis-glass-blur);
+  backdrop-filter: var(--fis-glass-blur);
+  border: 1px solid var(--fis-glass-border);
+  box-shadow: var(--fis-glass-shadow);
+  border-radius: var(--fis-radius-xs);
+}
+
+.fis-glass--tall-edges {
+  border-left: 1.5px solid var(--fis-edge-warm-left);
+  border-right: 1.5px solid var(--fis-edge-cool-right);
+}
+
+/* --- Semantic State Utilities --- */
+.fis-is-green {
+  background-color: var(--fis-green) !important;
+  color: var(--fis-ink-white) !important;
+}
+
+.fis-is-red {
+  background-color: var(--fis-red) !important;
+  color: var(--fis-ink-white) !important;
+}
+
+.fis-text-green { color: var(--fis-green-deep); }
+.fis-text-red   { color: var(--fis-red); }
+.fis-text-navy  { color: var(--fis-ink-navy); }
+
+/* --- Shared Broadcast Micro-Components --- */
+.fis-flag {
+  display: block;
+  width: 22px;
+  height: 15px;
+  object-fit: cover;
+  border: 1px solid rgba(10, 22, 40, 0.18);
+  border-radius: 1px;
+  flex-shrink: 0;
+  background: #DCE4F0;
+}
+
+.fis-flag--sm {
+  width: 18px;
+  height: 12px;
+}
+
+.fis-flag--lg {
+  width: 28px;
+  height: 19px;
+}
+
+/* Flag stacked strictly ABOVE IOC code */
+.fis-nat-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.fis-nat-ioc {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(9px, 2.2vh, 11px);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--fis-ink-navy);
+}
+
+/* Stacked Athlete Identity: FIRST (400-500) over LAST (800) */
+.fis-name-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.02;
+  min-width: 0;
+}
+
+.fis-name-first {
+  font-family: var(--fis-font-sans);
+  font-weight: 500;
+  font-size: clamp(9px, 2.3vh, 11px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fis-ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fis-name-last-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.fis-name-last {
+  font-family: var(--fis-font-sans);
+  font-weight: 800;
+  font-size: clamp(12px, 3.3vh, 16px);
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--fis-ink-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bib Lifecycle: Outlined Square Box (Active Run, R2 Start, Finish, Results) */
+.fis-bib-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 16px;
+  padding: 0 3px;
+  border: 1px solid rgba(10, 22, 40, 0.42);
+  border-radius: 1px;
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(10px, 2.4vh, 12px);
+  line-height: 1;
+  color: var(--fis-ink-navy);
+  flex-shrink: 0;
+}
+
+/* Bib Lifecycle: Unboxed Plain Numeral (Speed / Run 1 Start Gate ONLY) */
+.fis-bib-plain {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(20px, 5.4vh, 28px);
+  line-height: 1;
+  color: var(--fis-ink-navy);
+  min-width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* State-Driven LONGINES Plate (Reserved Solid #00264C) */
+.fis-longines-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--fis-longines-navy);
+  color: var(--fis-ink-white);
+  padding: 3px 9px;
+  border-radius: var(--fis-radius-xs);
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(9px, 2.3vh, 11px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  box-shadow: var(--fis-glass-shadow-tight);
+}
+
+.fis-longines-plate.is-hidden {
+  display: none !important;
+}
+
+/* --- Tour Lockup Header (Dynamic Tier Overrides) --- */
+.fis-tour-lockup {
+  position: relative;
+  padding-bottom: 6px;
+  margin-bottom: 7px;
+  border-bottom: 2px solid var(--fis-tier-accent);
+}
+
+.fis-broadcast-root[data-tier="COC"] .fis-tour-lockup,
+.fis-broadcast-root[data-tier="WSC"] .fis-tour-lockup,
+.fis-broadcast-root[data-tier="OWG"] .fis-tour-lockup,
+.fis-broadcast-root[data-tier="FIS"] .fis-tour-lockup,
+.fis-broadcast-root[data-tier="ENL"] .fis-tour-lockup {
+  border-image: linear-gradient(90deg, var(--fis-tier-accent), var(--fis-tier-accent-secondary)) 1;
+}
+
+.fis-tour-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(10px, 2.4vh, 12px);
+  letter-spacing: 0.08em;
+  color: var(--fis-ink-navy);
+  text-transform: uppercase;
+}
+
+.fis-tour-brand-audi {
+  font-family: var(--fis-font-sans);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.fis-tour-title {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(12px, 3vh, 15px);
+  letter-spacing: 0.06em;
+  line-height: 1.08;
+  color: var(--fis-ink-navy);
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+
+/* Subtle Top-Right Globe Watermark inside Left Columns */
+.fis-globe-watermark {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 54px;
+  height: 54px;
+  opacity: 0.085;
+  pointer-events: none;
+  color: var(--fis-ink-navy);
+}
+
+/* --- Animations (Whip-In / Clean Exit) --- */
+@keyframes fisSlideInLeft {
+  from { opacity: 0; transform: translate3d(-18px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fisSlideInRight {
+  from { opacity: 0; transform: translate3d(18px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fisSlideInBottom {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fisFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.fis-anim-left   { animation: fisSlideInLeft var(--fis-dur-in) var(--fis-ease-in) both; }
+.fis-anim-right  { animation: fisSlideInRight var(--fis-dur-in) var(--fis-ease-in) both; }
+.fis-anim-bottom { animation: fisSlideInBottom var(--fis-dur-in) var(--fis-ease-in) both; }
+.fis-anim-fade   { animation: fisFadeIn 220ms var(--fis-ease-in) both; }
+
+/* ==========================================================================
+   STATE 1 & 2: LEFT-EDGE FROSTED COLUMNS (INTRO & 2-PART COURSE SLATES)
+   ~25-33% width, leaving right 2/3 of live slope completely open
+   ========================================================================== */
+
+.fis-left-column {
+  position: absolute;
+  top: var(--fis-safe-top);
+  bottom: var(--fis-safe-bottom);
+  left: var(--fis-safe-left);
+  width: var(--fis-col-left-w);
+  padding: clamp(10px, 2.6vh, 14px) clamp(11px, 1.8vw, 15px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: var(--fis-z-slate);
+  overflow: hidden;
+}
+
+.fis-intro-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2.2vh, 14px);
+  margin: auto 0;
+}
+
+.fis-intro-sex {
+  font-family: var(--fis-font-display);
+  font-weight: 600;
+  font-size: clamp(13px, 3.4vh, 17px);
+  letter-spacing: 0.08em;
+  color: var(--fis-ink-secondary);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.fis-intro-disc {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(24px, 6.8vh, 34px);
+  letter-spacing: 0.03em;
+  color: var(--fis-ink-navy);
+  text-transform: uppercase;
+  line-height: 0.96;
+}
+
+/* Plain uppercase navy text (NOT a skewed badge) */
+.fis-intro-run-label {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(15px, 4.2vh, 21px);
+  letter-spacing: 0.08em;
+  color: var(--fis-ink-navy);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.fis-intro-venue-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 6px;
+  border-top: 1px solid var(--fis-glass-divider);
+}
+
+.fis-intro-venue-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.fis-intro-venue {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(16px, 4.4vh, 22px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.fis-intro-country {
+  font-family: var(--fis-font-display);
+  font-weight: 600;
+  font-size: clamp(11px, 2.8vh, 14px);
+  letter-spacing: 0.08em;
+  color: var(--fis-ink-secondary);
+  text-transform: uppercase;
+}
+
+.fis-intro-date {
+  font-family: var(--fis-font-sans);
+  font-weight: 500;
+  font-size: clamp(9px, 2.2vh, 11px);
+  letter-spacing: 0.05em;
+  color: var(--fis-ink-muted);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.fis-intro-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid var(--fis-glass-divider);
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(9px, 2.2vh, 11px);
+  letter-spacing: 0.06em;
+  color: var(--fis-ink-secondary);
+}
+
+.fis-intro-footer-url {
+  font-family: var(--fis-font-sans);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--fis-ink-muted);
+  text-transform: lowercase;
+}
+
+/* --- Course Profile & Tech Specs Slates --- */
+.fis-course-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.fis-course-name {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(17px, 4.6vh, 23px);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.fis-course-loc {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--fis-font-display);
+  font-weight: 600;
+  font-size: clamp(10px, 2.5vh, 12px);
+  letter-spacing: 0.06em;
+  color: var(--fis-ink-secondary);
+  text-transform: uppercase;
+}
+
+.fis-elev-band {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-top: 1px solid var(--fis-glass-divider);
+  border-bottom: 1px solid var(--fis-glass-divider);
+}
+
+.fis-elev-tag {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(10px, 2.4vh, 12px);
+  letter-spacing: 0.08em;
+  color: var(--fis-ink-secondary);
+}
+
+.fis-elev-vals {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: clamp(11px, 2.8vh, 13px);
+  font-weight: 700;
+}
+
+.fis-landmarks-list {
+  list-style: none;
+  margin: 5px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2px, 0.9vh, 5px);
+  flex: 1;
+  justify-content: center;
+}
+
+.fis-landmarks-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fis-font-display);
+  font-weight: 600;
+  font-size: clamp(11px, 2.8vh, 13px);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.fis-landmark-idx {
+  font-family: var(--fis-font-mono);
+  font-weight: 700;
+  font-size: clamp(10px, 2.4vh, 11px);
+  color: var(--fis-alpine-blue);
+  min-width: 14px;
+}
+
+.fis-specs-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 1.5vh, 9px);
+  margin: auto 0;
+  padding: 4px 0;
+}
+
+.fis-spec-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.fis-spec-label {
+  font-family: var(--fis-font-display);
+  font-weight: 600;
+  font-size: clamp(9px, 2.1vh, 10px);
+  letter-spacing: 0.08em;
+  color: var(--fis-ink-muted);
+  text-transform: uppercase;
+}
+
+.fis-spec-val {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(13px, 3.3vh, 16px);
+  text-transform: uppercase;
+}
+
+.fis-spec-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.fis-spec-gradients {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding-top: 3px;
+  border-top: 1px solid var(--fis-glass-divider);
+}
+
+.fis-spec-grad-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   STATE 3: BETWEEN-BIBS (SINGLE STACKED LEFT COLUMN)
+   Top: Tour Lockup + Standings Top 3 | Bottom: Solid Navy NEXT UP + Stats
+   ========================================================================== */
+
+.fis-between-col {
+  position: absolute;
+  top: var(--fis-safe-top);
+  bottom: var(--fis-safe-bottom);
+  left: var(--fis-safe-left);
+  width: var(--fis-col-left-w);
+  display: flex;
+  flex-direction: column;
+  z-index: var(--fis-z-slate);
+  overflow: hidden;
+}
+
+.fis-between-top {
+  padding: clamp(8px, 2vh, 11px) clamp(10px, 1.6vw, 13px) 7px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.fis-event-subline {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(10px, 2.5vh, 12px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.fis-event-venue-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--fis-font-display);
+  font-weight: 600;
+  font-size: clamp(10px, 2.3vh, 11px);
+  letter-spacing: 0.06em;
+  color: var(--fis-ink-secondary);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.fis-standings-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-top: 1px solid var(--fis-glass-divider);
+  border-bottom: 1px solid var(--fis-glass-divider);
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(10px, 2.4vh, 12px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.fis-standings-sub {
+  color: var(--fis-ink-muted);
+  font-weight: 600;
+}
+
+.fis-compact-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fis-compact-row {
+  display: grid;
+  grid-template-columns: 16px 18px 1fr auto;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 5px;
+  border-radius: 1px;
+  font-size: clamp(10px, 2.6vh, 12px);
+}
+
+.fis-compact-row--p1 {
+  background: var(--fis-green);
+  color: var(--fis-ink-white);
+}
+
+.fis-compact-row--p1 .fis-compact-rank,
+.fis-compact-row--p1 .fis-compact-name,
+.fis-compact-row--p1 .fis-compact-time {
+  color: var(--fis-ink-white);
+}
+
+.fis-compact-row--active {
+  background: var(--fis-navy-900);
+  color: var(--fis-ink-white);
+}
+
+.fis-compact-row--active .fis-compact-rank,
+.fis-compact-row--active .fis-compact-name,
+.fis-compact-row--active .fis-compact-time {
+  color: var(--fis-ink-white);
+}
+
+.fis-compact-rank {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  text-align: right;
+}
+
+.fis-compact-name {
+  font-family: var(--fis-font-sans);
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.fis-compact-time {
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Reserved Solid Dark Navy NEXT UP Header */
+.fis-nextup-bar {
+  background: var(--fis-navy-950);
+  color: var(--fis-ink-white);
+  padding: 4px clamp(10px, 1.6vw, 13px);
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(10px, 2.5vh, 12px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fis-nextup-body {
+  padding: clamp(7px, 1.8vh, 10px) clamp(10px, 1.6vw, 13px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fis-nextup-athlete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fis-stats-label {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(9px, 2.1vh, 10px);
+  letter-spacing: 0.1em;
+  color: var(--fis-ink-muted);
+  border-top: 1px solid var(--fis-glass-divider);
+  padding-top: 4px;
+}
+
+.fis-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+}
+
+.fis-stat-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.fis-stat-key {
+  font-family: var(--fis-font-display);
+  font-weight: 600;
+  font-size: clamp(8.5px, 2vh, 10px);
+  letter-spacing: 0.06em;
+  color: var(--fis-ink-muted);
+  text-transform: uppercase;
+}
+
+.fis-stat-val {
+  font-family: var(--fis-font-mono);
+  font-weight: 700;
+  font-size: clamp(12px, 3vh, 14px);
+  color: var(--fis-ink-navy);
+}
+
+/* ==========================================================================
+   STATE 4: START GATE LOWER-THIRD (SPEED/R1 + TECH RUN 2 SPLIT VARIANT)
+   No LONGINES plate on Start Gate or Run 2 Start
+   ========================================================================== */
+
+.fis-start-gate-wrap {
+  position: absolute;
+  left: var(--fis-safe-left);
+  right: var(--fis-safe-right);
+  bottom: var(--fis-safe-bottom);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  z-index: var(--fis-z-chyron);
+}
+
+/* Speed / Run 1 Wide Frosted Bar */
+.fis-start-bar {
+  width: 100%;
+  max-width: min(640px, 86vw);
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  min-height: clamp(46px, 13vh, 58px);
+}
+
+.fis-start-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 13px);
+  padding: 6px 11px;
+  min-width: 0;
+}
+
+.fis-start-factoids {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding-left: 10px;
+  border-left: 1px solid var(--fis-glass-divider);
+  min-width: 0;
+}
+
+.fis-factoid-line {
+  font-family: var(--fis-font-display);
+  font-weight: 600;
+  font-size: clamp(9.5px, 2.3vh, 11.5px);
+  letter-spacing: 0.04em;
+  color: var(--fis-ink-secondary);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Flat Solid Navy Clock Box */
+.fis-clock-box {
+  background: var(--fis-navy-950);
+  color: var(--fis-ink-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(10px, 1.8vw, 16px);
+  min-width: clamp(66px, 11vw, 88px);
+  font-size: clamp(16px, 4.5vh, 22px);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Tech Run 2 Start Gate: Left Info Bar + Gap + Right Clock Stack */
+.fis-r2-start-left {
+  flex: 1;
+  max-width: min(460px, 64vw);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  min-height: clamp(46px, 13vh, 58px);
+}
+
+/* Reserved Solid Navy RUN 1 Rank Strip */
+.fis-r1-rank-badge {
+  background: var(--fis-navy-950);
+  color: var(--fis-ink-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  min-width: 44px;
+  flex-shrink: 0;
+}
+
+.fis-r1-rank-tag {
+  font-family: var(--fis-font-display);
+  font-weight: 600;
+  font-size: clamp(8px, 1.9vh, 9.5px);
+  letter-spacing: 0.08em;
+  color: var(--fis-ink-white-soft);
+  line-height: 1;
+}
+
+.fis-r1-rank-num {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(16px, 4.4vh, 22px);
+  line-height: 1.05;
+}
+
+.fis-r2-gap-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 4px 10px;
+  border-left: 1px solid var(--fis-glass-divider);
+  flex-shrink: 0;
+}
+
+.fis-r2-gap-label {
+  font-family: var(--fis-font-display);
+  font-weight: 600;
+  font-size: clamp(8px, 1.9vh, 9.5px);
+  letter-spacing: 0.06em;
+  color: var(--fis-ink-muted);
+  text-align: right;
+  line-height: 1.05;
+}
+
+.fis-r2-gap-val {
+  font-size: clamp(13px, 3.4vh, 16px);
+  font-weight: 700;
+  color: var(--fis-ink-navy);
+}
+
+.fis-r2-start-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.fis-adv-bar {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-bottom: none;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.fis-adv-label {
+  padding: 3px 7px;
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(8.5px, 2vh, 10px);
+  letter-spacing: 0.06em;
+  color: var(--fis-ink-navy);
+  display: flex;
+  align-items: center;
+}
+
+.fis-adv-val {
+  padding: 3px 8px;
+  font-size: clamp(11px, 2.8vh, 13px);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+
+.fis-r2-start-clock {
+  min-width: clamp(92px, 15vw, 124px);
+  height: clamp(32px, 8.6vh, 40px);
+  border-radius: var(--fis-radius-xs);
+}
+
+/* ==========================================================================
+   STATE 5: ACTIVE RUN LIVE GRAPHICS (>=78% CLEAN CENTER VIEWPORT)
+   Right-Edge Course Spline • Bottom-Center Chyron • Speed Trap (DH/SG ONLY)
+   ========================================================================== */
+
+/* Right-Edge Vertical Course Spline (NOT a boxed table) */
+.fis-spline-rail {
+  position: absolute;
+  top: calc(var(--fis-safe-top) + 34px);
+  bottom: calc(var(--fis-safe-bottom) + 52px);
+  right: var(--fis-safe-right);
+  width: var(--fis-spline-w);
+  z-index: var(--fis-z-spline);
+  transition: opacity 220ms ease;
+}
+
+.fis-spline-rail.is-dimmed {
+  opacity: 0.42;
+}
+
+.fis-spline-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.fis-spline-delta-label {
+  font-family: var(--fis-font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: rgba(244, 247, 252, 0.92);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.fis-spline-best-bg {
+  fill: var(--fis-green);
+}
+
+.fis-spline-best-txt {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  fill: #FFFFFF;
+}
+
+.fis-spline-gate-txt {
+  font-family: var(--fis-font-mono);
+  font-weight: 700;
+  font-size: 9px;
+  fill: #FFFFFF;
+}
+
+/* Mid-Run Event Micro-Tag (JUMP / WIDE LINE / EDGE SLIP) */
+.fis-event-pill {
+  position: absolute;
+  top: calc(var(--fis-safe-top) + 4px);
+  right: calc(var(--fis-safe-right) + 42px);
+  padding: 3px 8px;
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(10px, 2.5vh, 12px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: var(--fis-z-chyron);
+}
+
+/* Bottom-Center Active Run Chyron Stack */
+.fis-live-chyron-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: var(--fis-safe-bottom);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  z-index: var(--fis-z-chyron);
+}
+
+/* Speed Trap Semicircular Arc Tachometer (DH/SG ONLY, directly above LONGINES) */
+.fis-speed-trap-module {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: -2px;
+}
+
+.fis-speed-trap-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 10px 4px;
+  border-bottom: none;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.fis-tacho-svg {
+  width: 96px;
+  height: 52px;
+  display: block;
+  overflow: visible;
+}
+
+.fis-tacho-delta-pill {
+  margin-top: -4px;
+  padding: 1px 6px;
+  font-size: clamp(10px, 2.4vh, 11.5px);
+  font-weight: 700;
+  border-radius: 1px;
+}
+
+.fis-tacho-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin-top: 1px;
+}
+
+.fis-tacho-unit {
+  font-family: var(--fis-font-display);
+  font-weight: 600;
+  font-size: 9.5px;
+  color: var(--fis-ink-muted);
+  text-transform: lowercase;
+}
+
+.fis-tacho-val {
+  font-size: clamp(13px, 3.4vh, 16px);
+  font-weight: 700;
+  color: var(--fis-ink-navy);
+}
+
+/* Target Time Chip (Approaching Sector / Frozen Split Beat) */
+.fis-target-chip {
+  align-self: flex-end;
+  background: var(--fis-glass-white-strong);
+  border: 1px solid var(--fis-glass-border);
+  border-bottom: none;
+  padding: 2px 9px;
+  font-size: clamp(11px, 2.8vh, 13px);
+  font-weight: 700;
+  color: var(--fis-ink-navy);
+  box-shadow: var(--fis-glass-shadow-tight);
+}
+
+.fis-target-chip.is-hidden {
+  display: none;
+}
+
+/* Active Run Horizontal Timing Bar */
+.fis-live-bar {
+  display: flex;
+  align-items: stretch;
+  min-height: clamp(40px, 11vh, 48px);
+  min-width: clamp(276px, 44vw, 370px);
+  overflow: hidden;
+}
+
+.fis-live-identity {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 10px;
+}
+
+.fis-live-clock-slot {
+  display: flex;
+  align-items: stretch;
+}
+
+.fis-live-delta-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  min-width: clamp(68px, 11vw, 86px);
+  font-size: clamp(15px, 4.2vh, 20px);
+  font-weight: 700;
+}
+
+.fis-live-dnf-box {
+  background: var(--fis-red);
+  color: var(--fis-ink-white);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 12px;
+  min-width: 78px;
+}
+
+.fis-live-dnf-code {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(15px, 4vh, 19px);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.fis-live-dnf-reason {
+  font-family: var(--fis-font-display);
+  font-weight: 600;
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+  text-transform: uppercase;
+}
+
+/* TOP SPEED | KM/H Top-3 Box (DH/SG ONLY, Docked Bottom-Left, 2 Decimals) */
+.fis-top-speed-card {
+  position: absolute;
+  left: var(--fis-safe-left);
+  bottom: var(--fis-safe-bottom);
+  width: clamp(164px, 23vw, 208px);
+  padding: 6px 9px;
+  z-index: var(--fis-z-chyron);
+}
+
+/* ==========================================================================
+   STATE 6: FINISH CORRAL + CONTEXTUAL POP-IN STANDINGS
+   ========================================================================== */
+
+/* Bare Discipline / Venue Label (Bottom-Left before Standings / above compact card) */
+.fis-bare-event-label {
+  position: absolute;
+  left: var(--fis-safe-left);
+  bottom: var(--fis-safe-bottom);
+  padding: 4px 9px;
+  z-index: var(--fis-z-chyron);
+}
+
+/* New Leader Full-Height Left Column (Speed / Run 1) */
+.fis-finish-leader-col {
+  position: absolute;
+  top: var(--fis-safe-top);
+  bottom: var(--fis-safe-bottom);
+  left: var(--fis-safe-left);
+  width: var(--fis-col-left-w);
+  padding: clamp(9px, 2.2vh, 12px) clamp(10px, 1.6vw, 13px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: var(--fis-z-slate);
+}
+
+.fis-top3-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  justify-content: flex-start;
+  margin-top: 2px;
+}
+
+.fis-top3-card {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--fis-glass-divider);
+  border-radius: var(--fis-radius-xs);
+  background: rgba(255, 255, 255, 0.56);
+}
+
+/* New Leader P1 Card: Emerald Wash + DARK NAVY TIME INK per spec */
+.fis-top3-card--p1 {
+  background: var(--fis-green);
+  border-color: transparent;
+}
+
+.fis-top3-card--p1 .fis-top3-rank,
+.fis-top3-card--p1 .fis-name-first,
+.fis-top3-card--p1 .fis-name-last,
+.fis-top3-card--p1 .fis-nat-ioc {
+  color: var(--fis-ink-white);
+}
+
+.fis-top3-card--p1 .fis-top3-time {
+  color: var(--fis-ink-navy);
+  font-weight: 800;
+}
+
+.fis-top3-rank {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(16px, 4.2vh, 20px);
+  line-height: 1;
+}
+
+.fis-top3-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.fis-top3-time {
+  font-size: clamp(12px, 3vh, 14px);
+  font-weight: 700;
+  color: var(--fis-ink-navy);
+}
+
+/* Compact Pop-In Standings (Non-Leader 5-row or Tech Run 2 10-row, NO Tour Lockup) */
+.fis-finish-compact-wrap {
+  position: absolute;
+  left: var(--fis-safe-left);
+  bottom: var(--fis-safe-bottom);
+  width: clamp(186px, 26vw, 240px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: var(--fis-z-slate);
+}
+
+.fis-finish-compact-header {
+  padding: 4px 8px;
+}
+
+.fis-finish-compact-card {
+  padding: 6px 8px;
+}
+
+/* Run 2 10-Row Standings Row Grid (includes Movement Chevron column) */
+.fis-r2-standings-row {
+  display: grid;
+  grid-template-columns: 18px 20px 18px 1fr auto;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 5px;
+  border-radius: 1px;
+  font-size: clamp(9.5px, 2.3vh, 11.5px);
+}
+
+.fis-r2-standings-row--p1 {
+  background: var(--fis-green);
+  color: var(--fis-ink-white);
+}
+
+.fis-r2-standings-row--active {
+  background: var(--fis-navy-900);
+  color: var(--fis-ink-white);
+}
+
+/* Run 2 Rank-Movement Chevron Glyphs */
+.fis-move-glyph {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 0.85;
+  width: 18px;
+  height: 16px;
+}
+
+.fis-move-num {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: 8.5px;
+  line-height: 1;
+  margin-top: -1px;
+}
+
+.fis-move-glyph--up {
+  color: var(--fis-green-deep);
+}
+
+.fis-move-glyph--down {
+  color: var(--fis-ink-muted);
+}
+
+.fis-move-glyph--same {
+  color: var(--fis-ink-muted);
+}
+
+.fis-r2-standings-row--p1 .fis-move-glyph,
+.fis-r2-standings-row--active .fis-move-glyph,
+.fis-results-row--p1 .fis-move-glyph {
+  color: var(--fis-ink-white);
+}
+
+/* Bottom-Right Finish Corral Chyron + 4-Sector Matrix */
+.fis-finish-corral-wrap {
+  position: absolute;
+  right: var(--fis-safe-right);
+  bottom: var(--fis-safe-bottom);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  z-index: var(--fis-z-chyron);
+}
+
+/* Tech Run 2 Leg Rank Strip directly above 4-sector matrix */
+.fis-r2-leg-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 9px;
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(10px, 2.5vh, 12px);
+  letter-spacing: 0.08em;
+}
+
+.fis-r2-leg-rank {
+  padding: 0 5px;
+  background: var(--fis-navy-900);
+  color: var(--fis-ink-white);
+  border-radius: 1px;
+}
+
+.fis-sector-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(64px, 1fr));
+  overflow: hidden;
+}
+
+.fis-sector-cell {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 7px;
+  border-right: 1px solid var(--fis-glass-divider);
+  gap: 2px;
+}
+
+.fis-sector-cell:last-child {
+  border-right: none;
+}
+
+.fis-sector-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(9px, 2.2vh, 10.5px);
+  color: var(--fis-ink-muted);
+}
+
+.fis-sector-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 14px;
+  padding: 0 3px;
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: 9.5px;
+  border-radius: 1px;
+  background: rgba(10, 22, 40, 0.08);
+  color: var(--fis-ink-navy);
+}
+
+.fis-sector-rank--1 {
+  background: var(--fis-green);
+  color: var(--fis-ink-white);
+}
+
+.fis-sector-delta {
+  font-size: clamp(11px, 2.8vh, 13px);
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 1px;
+  text-align: center;
+}
+
+.fis-finish-bar-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.fis-finish-chyron {
+  display: flex;
+  align-items: stretch;
+  min-height: clamp(40px, 11vh, 48px);
+  overflow: hidden;
+}
+
+.fis-finish-rank-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  padding: 0 8px;
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(18px, 5vh, 24px);
+  background: var(--fis-navy-950);
+  color: var(--fis-ink-white);
+}
+
+.fis-finish-rank-box--p1 {
+  background: var(--fis-green);
+}
+
+.fis-finish-athlete {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  min-width: 165px;
+}
+
+.fis-finish-delta-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: clamp(68px, 11vw, 86px);
+  padding: 0 10px;
+  font-size: clamp(15px, 4.2vh, 20px);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   STATE 7A: OFFICIAL RESULTS (SPLIT 2-COLUMN LAYOUT)
+   Left Winner Strip (Flag Only) + Right 10-Row Frosted Sheet + Standalone LONGINES
+   ========================================================================== */
+
+.fis-results-layout {
+  position: absolute;
+  top: var(--fis-safe-top);
+  bottom: var(--fis-safe-bottom);
+  left: var(--fis-safe-left);
+  right: var(--fis-safe-right);
+  display: grid;
+  grid-template-columns: clamp(174px, 24vw, 234px) 1fr;
+  gap: clamp(10px, 1.8vw, 16px);
+  z-index: var(--fis-z-slate);
+}
+
+.fis-results-winner-strip {
+  position: relative;
+  padding: clamp(10px, 2.5vh, 14px) clamp(10px, 1.6vw, 14px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.fis-winner-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 8px;
+  border-top: 1px solid var(--fis-glass-divider);
+}
+
+.fis-winner-identity .fis-name-first {
+  font-size: clamp(11px, 2.8vh, 14px);
+}
+
+.fis-winner-identity .fis-name-last {
+  font-size: clamp(17px, 4.6vh, 23px);
+}
+
+.fis-results-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.fis-results-sheet {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(7px, 1.8vh, 11px) clamp(10px, 1.6vw, 14px);
+  min-height: 0;
+}
+
+.fis-results-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 5px;
+  margin-bottom: 4px;
+  border-bottom: 1.5px solid var(--fis-tier-accent);
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(12px, 3vh, 15px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fis-results-rows {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.fis-results-row {
+  display: grid;
+  grid-template-columns: 24px 20px 20px 1fr 34px 26px 16px auto;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px;
+  border-bottom: 1px solid rgba(10, 22, 40, 0.07);
+  border-radius: 1px;
+  min-height: clamp(20px, 6.2vh, 28px);
+}
+
+.fis-results-row--no-move {
+  grid-template-columns: 24px 20px 1fr 34px 26px 16px auto;
+}
+
+.fis-results-row--p1 {
+  background: var(--fis-green);
+  color: var(--fis-ink-white);
+  border-bottom-color: transparent;
+}
+
+.fis-results-row--p1 .fis-res-rank,
+.fis-results-row--p1 .fis-res-name,
+.fis-results-row--p1 .fis-res-ioc,
+.fis-results-row--p1 .fis-res-time {
+  color: var(--fis-ink-white);
+}
+
+.fis-results-row--p1 .fis-bib-box {
+  border-color: rgba(255, 255, 255, 0.72);
+  color: var(--fis-ink-white);
+}
+
+.fis-res-rank {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(11px, 2.8vh, 14px);
+  text-align: right;
+}
+
+/* Inline FIRST LAST on 10-row Results */
+.fis-res-name {
+  font-family: var(--fis-font-sans);
+  font-size: clamp(10.5px, 2.6vh, 13px);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fis-res-name-first {
+  font-weight: 400;
+  margin-right: 4px;
+}
+
+.fis-res-name-last {
+  font-weight: 800;
+}
+
+.fis-res-ioc {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(10px, 2.4vh, 12px);
+  letter-spacing: 0.05em;
+  color: var(--fis-ink-secondary);
+}
+
+.fis-res-time {
+  font-size: clamp(11px, 2.8vh, 13.5px);
+  font-weight: 700;
+  text-align: right;
+  min-width: 58px;
+}
+
+/* Red Discipline Leader Racing-Bib Vest Icon */
+.fis-leader-vest {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.fis-results-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: auto;
+}
+
+.fis-results-page-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fis-page-btn {
+  border: 1px solid var(--fis-glass-border);
+  background: var(--fis-glass-white);
+  color: var(--fis-ink-navy);
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: var(--fis-radius-xs);
+  cursor: pointer;
+}
+
+.fis-page-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Standalone Dark-Navy LONGINES Bar Floating Beneath Results Sheet */
+.fis-results-longines {
+  padding: 5px 16px;
+  font-size: clamp(10px, 2.6vh, 12px);
+  letter-spacing: 0.22em;
+}
+
+/* ==========================================================================
+   STATE 7B: PODIUM LOWER-THIRD
+   Ordered 2nd (Left) — 1st (Center, elevated 12px, emerald wash) — 3rd (Right)
+   ONLY Rank, stacked FIRST/LAST, Flag over IOC (NO bib boxes, NO times)
+   ========================================================================== */
+
+.fis-podium-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: var(--fis-safe-bottom);
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 200px));
+  align-items: end;
+  gap: 8px;
+  z-index: var(--fis-z-chyron);
+}
+
+.fis-podium-slot {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  min-height: 54px;
+}
+
+.fis-podium-slot--1 {
+  transform: translateY(-12px);
+  background: var(--fis-green-wash);
+  border-color: rgba(255, 255, 255, 0.28);
+  min-height: 60px;
+}
+
+.fis-podium-slot--1 .fis-podium-rank,
+.fis-podium-slot--1 .fis-name-first,
+.fis-podium-slot--1 .fis-name-last,
+.fis-podium-slot--1 .fis-nat-ioc {
+  color: var(--fis-ink-white);
+}
+
+.fis-podium-rank {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 6vh, 30px);
+  line-height: 1;
+  text-align: center;
+  color: var(--fis-ink-navy);
+}
+
+/* ==========================================================================
+   STATE 8A: TRANSLUCENT TOP-RIGHT HAMBURGER CONTROL DRAWER
+   Zero permanent game chrome; nearly invisible when closed
+   ========================================================================== */
+
+.fis-drawer-shell {
+  position: absolute;
+  top: var(--fis-safe-top);
+  right: var(--fis-safe-right);
+  z-index: var(--fis-z-drawer);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.fis-hamburger-btn {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(10, 22, 40, 0.16);
+  border-radius: var(--fis-radius-xs);
+  background: var(--fis-drawer-trigger-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--fis-ink-navy);
+  opacity: var(--fis-drawer-trigger-idle-opacity);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 180ms ease, background-color 180ms ease;
+}
+
+/* 44px touch target without bloating visible chrome */
+.fis-hamburger-btn::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+.fis-hamburger-btn:hover,
+.fis-hamburger-btn:focus-visible,
+.fis-drawer-shell.is-open .fis-hamburger-btn {
+  opacity: 0.96;
+  background: var(--fis-glass-white-strong);
+  outline: none;
+}
+
+.fis-drawer-panel {
+  margin-top: 6px;
+  width: clamp(228px, 32vw, 276px);
+  padding: 10px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fis-drawer-shell.is-open .fis-drawer-panel {
+  display: flex;
+  animation: fisFadeIn 160ms var(--fis-ease-in) both;
+}
+
+.fis-drawer-title {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--fis-ink-muted);
+  border-bottom: 1px solid var(--fis-glass-divider);
+  padding-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.fis-drawer-row {
+  display: flex;
+  gap: 5px;
+}
+
+.fis-ctrl-btn {
+  flex: 1;
+  border: 1px solid var(--fis-glass-border);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--fis-ink-navy);
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 6px 7px;
+  border-radius: var(--fis-radius-xs);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.fis-ctrl-btn.is-active {
+  background: var(--fis-navy-950);
+  color: var(--fis-ink-white);
+  border-color: var(--fis-navy-950);
+}
+
+.fis-ctrl-btn--primary {
+  background: var(--fis-alpine-blue);
+  color: var(--fis-ink-white);
+  border-color: var(--fis-alpine-blue);
+}
+
+/* ==========================================================================
+   STATE 8B: START-HOUSE PRE-RUN TACTICS MODAL (PLAYER'S OWN BIB ONLY)
+   ========================================================================== */
+
+.fis-tactics-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 18, 36, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--fis-z-tactics);
+  pointer-events: auto;
+  padding: var(--fis-safe-top) var(--fis-safe-right) var(--fis-safe-bottom) var(--fis-safe-left);
+}
+
+.fis-tactics-modal {
+  width: min(460px, 86vw);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.fis-tactics-head {
+  background: var(--fis-navy-950);
+  color: var(--fis-ink-white);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fis-tactics-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fis-tactics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.fis-tactic-option {
+  border: 1px solid var(--fis-glass-border);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 8px;
+  border-radius: var(--fis-radius-xs);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fis-tactic-option.is-selected {
+  background: var(--fis-navy-900);
+  color: var(--fis-ink-white);
+  border-color: var(--fis-navy-900);
+}
+
+.fis-tactic-option.is-selected .fis-tactic-desc {
+  color: var(--fis-ink-white-soft);
+}
+
+.fis-tactic-name {
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.fis-tactic-desc {
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--fis-ink-secondary);
+}
+
+.fis-tactics-launch {
+  align-self: flex-end;
+  background: var(--fis-green);
+  color: var(--fis-ink-white);
+  border: none;
+  padding: 8px 18px;
+  border-radius: var(--fis-radius-xs);
+  font-family: var(--fis-font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
