@@ -154,51 +154,191 @@ function readBestFisPoints(athlete, registry = null) {
  * (WCSL, FIS points, career wins/podiums, globes, medals, prodigy buzz, momentum, nation market).
  * Identical formula for Player & all 5,000 AI skiers — zero roster re-coding required.
  */
-export function computeAthletePrestige(athlete, registry = null) {
-  if (!athlete) return 0;
+function countJwscAndMajorMedals(medals) {
+  let majorMedals = 0;
+  let jwscMedals = 0;
+  if (!Array.isArray(medals)) return { majorMedals, jwscMedals };
+  for (const m of medals) {
+    const tag = String(m?.category || m?.event || m?.type || m?.label || '');
+    if (/jwsc|junior/i.test(tag)) jwscMedals++;
+    else majorMedals++;
+  }
+  return { majorMedals, jwscMedals };
+}
+
+/**
+ * Nonlinear 3-pillar Prestige breakdown (0..100):
+ *  - pedigree (0..65): WCSL, FIS craft, wins/podiums/globes/WSC-OWG medals
+ *  - hype     (0..25): age-curve trajectory multiplier, JWSC medals, momentum, giant-killer spikes
+ *  - market   (0..15): federation reach, emerging-nation Trailblazer bonus, media & privateer aura
+ * Pure & symmetrical across Player and all 5,000 AI athletes.
+ */
+export function computePrestigeBreakdown(athlete, registry = null, { economyState = null } = {}) {
+  if (!athlete) {
+    return {
+      total: 0,
+      pedigree: 0,
+      hype: 0,
+      market: 0,
+      isPrivateer: false,
+      tags: [],
+    };
+  }
 
   const wcsl = readLiveWcslOverall(athlete, registry);
   const bestFis = readBestFisPoints(athlete, registry);
-
-  // 1. Current World Standing (0..45)
-  const wcslScore = wcsl > 0 ? clamp(Math.sqrt(wcsl / 1200) * 32, 0, 32) : 0;
-  const fisScore = bestFis <= 6 ? 13
-    : bestFis <= 15 ? 10.5
-    : bestFis <= 25 ? 8.0
-    : bestFis <= 40 ? 5.5
-    : bestFis <= 75 ? 3.0
-    : 1.0;
-  const standingPts = clamp(wcslScore + fisScore, 0, 45);
-
-  // 2. Career Résumé & Trophies (0..35)
   const cs = athlete.careerStats || {};
-  const careerWins = Math.max(Number(athlete.fis?.careerWins || 0), Number(cs.wcWins || 0), Number(cs.wins || 0));
-  const careerPodiums = Math.max(Number(athlete.fis?.careerPodiums || 0), Number(cs.wcPodiums || 0), Number(cs.podiums || 0));
-  const globesCount = Array.isArray(cs.globesWon) ? cs.globesWon.length : 0;
-  const medalsCount = Array.isArray(cs.medals) ? cs.medals.length : 0;
-  const resumePts = clamp(
-    Math.min(16, careerWins * 1.6) +
-    Math.min(10, careerPodiums * 0.45) +
-    Math.min(16, globesCount * 7.5) +
-    Math.min(12, medalsCount * 5.0),
-    0,
-    35
-  );
-
-  // 3. Prodigy Buzz + Hot Momentum Streak (0..10)
   const age = athlete.age ?? 22;
-  let buzzPts = 0;
-  if (age <= 21 && (wcsl >= 30 || bestFis <= 22)) buzzPts += 5.5;
-  else if (age <= 19 && bestFis <= 45) buzzPts += 3.5;
+  const isPrivateer = athlete?.finances?.fundingTier === 'privateer_pro';
+  const tags = [];
+
+  // ── 1. Career Pedigree (0..65) ─────────────────────────────────────────────
+  const wcslBase = wcsl > 0 ? Math.pow(clamp(wcsl / 1500, 0, 1.3), 0.58) * 34 : 0;
+  const wcslDominance = wcsl >= 1000 ? clamp((wcsl - 1000) / 600, 0, 1) * 7.5 : 0;
+  const wcslPts = clamp(wcslBase + wcslDominance, 0, 41.5);
+
+  let fisPts = 0.5;
+  if (bestFis <= 6) fisPts = 16 + ((6 - bestFis) / 6) * 2.5;
+  else if (bestFis <= 15) fisPts = 11.5 + ((15 - bestFis) / 9) * 4.5;
+  else if (bestFis <= 28) fisPts = 7.5 + ((28 - bestFis) / 13) * 4.0;
+  else if (bestFis <= 50) fisPts = 3.5 + ((50 - bestFis) / 22) * 4.0;
+  else if (bestFis <= 100) fisPts = 1.0 + ((100 - bestFis) / 50) * 2.5;
+
+  const wcWins = Math.max(Number(athlete.fis?.careerWins || 0), Number(cs.wcWins || 0));
+  const wcPodiums = Math.max(Number(athlete.fis?.careerPodiums || 0), Number(cs.wcPodiums || 0));
+  const lowerWins = Math.max(0, Number(cs.wins || 0) - wcWins);
+  const globesCount = Array.isArray(cs.globesWon) ? cs.globesWon.length : 0;
+  const { majorMedals, jwscMedals } = countJwscAndMajorMedals(cs.medals);
+
+  const resumePts = clamp(
+    Math.min(14, Math.sqrt(wcWins) * 3.2) +
+    Math.min(8, Math.sqrt(wcPodiums) * 1.4) +
+    Math.min(3, Math.sqrt(lowerWins) * 0.7) +
+    Math.min(14, globesCount * 5.5) +
+    Math.min(12, majorMedals * 4.5) +
+    Math.min(3, jwscMedals * 1.5),
+    0,
+    28
+  );
+  const pedigree = clamp(wcslPts + fisPts + resumePts, 0, 65);
+
+  // ── 2. Breakout Hype (0..25, nonlinear age-curve & volatile) ───────────────
+  const ageMult = age <= 17 ? 2.0
+    : age === 18 ? 1.85
+    : age === 19 ? 1.65
+    : age === 20 ? 1.45
+    : age === 21 ? 1.20
+    : age === 22 ? 0.85
+    : 0.45;
+
+  let rawPerf = 0;
+  if (wcsl >= 150) rawPerf = 12.0;
+  else if (wcsl >= 50) rawPerf = 10.0;
+  else if (wcsl >= 15) rawPerf = 8.2;
+  else if (wcsl >= 1) rawPerf = 6.8;
+  else if (bestFis <= 15) rawPerf = 9.2;
+  else if (bestFis <= 22) rawPerf = 7.4;
+  else if (bestFis <= 32) rawPerf = 5.0;
+  else if (bestFis <= 45) rawPerf = 3.0;
+  else if (bestFis <= 65) rawPerf = 1.4;
+
+  const ageHype = Math.min(18, rawPerf * ageMult);
+  const dominanceBuzz = wcsl >= 700 ? clamp((wcsl - 700) / 900, 0, 1) * 3.2 : 0;
+  const jwscHype = Math.min(8, jwscMedals * 5.0 + (age <= 20 && (cs.wins || 0) >= 2 ? 2.5 : 0));
   const streak = clamp(athlete.condition?.momentumStreak ?? 0, -5, 5);
-  if (streak > 0) buzzPts += streak * 0.9;
-  buzzPts = clamp(buzzPts, 0, 10);
+  const streakHype = streak > 0 ? streak * 1.2 : 0;
+  const eventHype = clamp(Number(economyState?.breakoutHypeBonus || 0), 0, 8);
+  const hype = clamp(ageHype + dominanceBuzz + jwscHype + streakHype + eventHype, 0, 25);
 
-  // 4. National Market Reach (0..10)
+  if (age <= 20 && hype >= 14) tags.push('PRODIGY_BUZZ');
+  if (streak >= 2.5) tags.push('HOT_STREAK');
+
+  // ── 3. Market & Story Appeal (0..15) ───────────────────────────────────────
   const fedTier = getFederationTier(athlete.nationality);
-  const marketPts = fedTier === 'powerhouse' ? 10 : fedTier === 'established' ? 6.5 : 3.5;
+  const fedBase = fedTier === 'powerhouse' ? 8.0 : fedTier === 'established' ? 5.5 : 3.0;
 
-  return Math.round(clamp(standingPts + resumePts + buzzPts + marketPts, 0, 100) * 10) / 10;
+  let trailblazerPts = 0;
+  if (fedTier !== 'powerhouse') {
+    if (fedTier === 'established') {
+      if (wcsl >= 100 || bestFis <= 12) trailblazerPts = 3.5;
+      else if (wcsl >= 1 || bestFis <= 22) trailblazerPts = 2.0;
+    } else {
+      if (wcsl >= 80 || bestFis <= 12) trailblazerPts = 7.0;
+      else if (wcsl >= 1 || bestFis <= 22) trailblazerPts = 5.0;
+      else if (bestFis <= 35) trailblazerPts = 2.5;
+    }
+  }
+  if (trailblazerPts >= 4.5) tags.push('TRAILBLAZER');
+
+  const activeSponsors = economyState ? getActiveSponsorsList(economyState) : [];
+  const totalMediaDays = activeSponsors.reduce((sum, sp) => sum + (Number(sp?.completedMediaDays) || 0), 0);
+  const mediaPts = Math.min(2.0, totalMediaDays * 0.4);
+
+  const g = athlete.genetics || athlete.intrinsic || {};
+  const starAura = ((Number(g.bigStageNerve ?? 55) + Number(g.ambition ?? 55)) / 2 - 60) / 20;
+  const auraPts = clamp(starAura, 0, 2.0);
+  const iconReachPts = pedigree >= 46 ? clamp((pedigree - 46) / 19, 0, 1) * 5.2 : 0;
+  const privateerPts = isPrivateer && (wcsl >= 20 || bestFis <= 20) ? 1.5 : 0;
+  if (privateerPts > 0) tags.push('PRIVATEER_SPOTLIGHT');
+
+  const market = clamp(fedBase + trailblazerPts + iconReachPts + mediaPts + auraPts + privateerPts, 0, 15);
+  const total = Math.round(clamp(pedigree + hype + market, 0, 100) * 10) / 10;
+
+  if (pedigree >= 58) tags.push('HERITAGE_ICON');
+
+  return {
+    total,
+    pedigree: Math.round(pedigree * 10) / 10,
+    hype: Math.round(hype * 10) / 10,
+    market: Math.round(market * 10) / 10,
+    isPrivateer,
+    tags,
+  };
+}
+
+export function computeAthletePrestige(athlete, registry = null, opts = {}) {
+  return computePrestigeBreakdown(athlete, registry, opts).total;
+}
+
+/**
+ * Records a transient breakout moment (giant-killer high-bib run, maiden WC points,
+ * JWSC medal, surprise podium) that spikes Breakout Hype immediately and decays at season end.
+ */
+export function recordBreakoutHighlight(economyState, athlete, {
+  type = 'BREAKOUT',
+  rank = null,
+  bib = null,
+  category = 'FIS',
+  date = null,
+} = {}) {
+  if (!economyState) return 0;
+  const age = athlete?.age ?? 22;
+  const youthMult = age <= 20 ? 1.25 : 0.85;
+  let delta = 0;
+
+  if (type === 'JWSC_MEDAL' || (category === 'JWSC' && rank != null && rank <= 3)) {
+    delta = rank === 1 ? 5.5 : 3.5;
+  } else if (type === 'FIRST_WC_POINTS') {
+    delta = 4.5 * youthMult;
+  } else if (type === 'GIANT_KILLER' || (bib != null && bib >= 45 && rank != null && rank <= 15)) {
+    delta = (rank <= 5 ? 5.0 : rank <= 10 ? 3.5 : 2.2) * youthMult;
+  } else if ((category === 'WC' || category === 'WSC' || category === 'OWG') && rank != null && rank <= 3) {
+    delta = (rank === 1 ? 4.0 : 2.8) * youthMult;
+  } else if (category === 'COC' && rank != null && rank <= 3 && age <= 20) {
+    delta = 2.2;
+  }
+
+  delta = Math.round(delta * 10) / 10;
+  if (delta > 0) {
+    economyState.breakoutHypeBonus = Math.round(
+      clamp((economyState.breakoutHypeBonus || 0) + delta, 0, 8) * 10
+    ) / 10;
+    if (!Array.isArray(economyState.breakoutHighlights)) {
+      economyState.breakoutHighlights = [];
+    }
+    economyState.breakoutHighlights.push({ date, type, category, rank, bib, delta });
+  }
+  return delta;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -231,6 +371,8 @@ export function createPlayerEconomyState(athlete, { seasonYear = 2026 } = {}) {
     ledger: [],
     lastSponsorMediaDate: null,
     bankruptcyRescuesCount: 0,
+    breakoutHypeBonus: 0,
+    breakoutHighlights: [],
   };
 }
 
@@ -276,7 +418,7 @@ export function buildRaceEquipmentForAthlete(athlete, economyState = null) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Sponsor Generation, Prestige Gating, Conflict Exclusivity & Bonus Settlement
+// Sponsor Generation, Nonlinear Prestige Gating, Prospect Deals & Exclusivity
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function inferCommercialTier(athlete, registry = null) {
@@ -289,6 +431,48 @@ export function inferCommercialTier(athlete, registry = null) {
   return 'entry';
 }
 
+function evaluateBrandEligibility(brand, { athlete, rank, breakdown }) {
+  const isHome = Array.isArray(brand.homeNations) && brand.homeNations.includes(athlete.nationality);
+  const profile = brand.scoutingProfile || 'commercial_mainstream';
+  const tierRank = TIER_RANK[brand.minTier] || 1;
+
+  // 1. Standard Contract Check
+  const homeDiscount = profile === 'home_champion' && isHome ? (brand.homeDiscount || 10) : 0;
+  const effectiveMinPrestige = Math.max(0, (brand.minPrestige ?? 0) - homeDiscount);
+  const pedigreeReq = profile === 'heritage_luxury'
+    ? (brand.minPedigree ?? Math.round((brand.minPrestige ?? 0) * 0.72))
+    : 0;
+
+  if (
+    tierRank <= rank &&
+    breakdown.total >= effectiveMinPrestige &&
+    breakdown.pedigree >= pedigreeReq
+  ) {
+    return { eligible: true, contractType: 'standard', isHome, retainerScale: 1.0, bonusScale: 1.0 };
+  }
+
+  // 2. Prodigy Prospect Deal Check (bypasses minTier & full minPrestige for young phenoms)
+  const gate = brand.prospectGate;
+  if (
+    profile === 'prodigy_hunter' &&
+    gate &&
+    rank >= 2 &&
+    (athlete.age ?? 22) <= gate.maxAge &&
+    breakdown.hype >= gate.minHype &&
+    breakdown.total >= gate.minTotalPrestige
+  ) {
+    return {
+      eligible: true,
+      contractType: 'prospect',
+      isHome,
+      retainerScale: Math.round(((gate.retainerScale ?? 0.35) * 0.72) * 100) / 100,
+      bonusScale: gate.bonusScale ?? 0.90,
+    };
+  }
+
+  return { eligible: false, contractType: null, isHome, retainerScale: 1.0, bonusScale: 1.0 };
+}
+
 export function generateSponsorOffers(athlete, registry, {
   seasonYear = 2026,
   seed = 'sponsor-offers',
@@ -298,9 +482,17 @@ export function generateSponsorOffers(athlete, registry, {
   const marketTier = inferCommercialTier(athlete, registry);
   const rank = TIER_RANK[marketTier] || 1;
   const wcsl = readLiveWcslOverall(athlete, registry);
-  const prestige = computeAthletePrestige(athlete, registry);
-  const maxOtherSlots = getMaxOtherSponsorSlots(marketTier, prestige);
-  const starMult = 1 + Math.min(1.8, wcsl / 600 + Math.max(0, prestige - 50) / 140);
+  const prestigeBreakdown = computePrestigeBreakdown(athlete, registry, { economyState });
+  const prestige = prestigeBreakdown.total;
+  const maxOtherSlots = getMaxOtherSponsorSlots(marketTier, prestige, {
+    isPrivateer: prestigeBreakdown.isPrivateer,
+  });
+
+  // Nonlinear payout multiplier (0.85x rookie -> ~1.35x mid -> ~2.20x icon) + 12% privateer clean-gear bonus
+  const prestigeMult = 0.85 + Math.pow(clamp(prestige / 100, 0, 1), 1.45) * 1.35;
+  const wcslKick = Math.min(0.45, wcsl / 1800);
+  const privateerMult = prestigeBreakdown.isPrivateer ? 1.12 : 1.0;
+  const starMult = (prestigeMult + wcslKick) * privateerMult;
 
   const activeOthers = Array.isArray(economyState?.sponsorSlots?.other)
     ? economyState.sponsorSlots.other
@@ -309,27 +501,71 @@ export function generateSponsorOffers(athlete, registry, {
   const offersBySlot = {};
   for (const slot of ALL_SPONSOR_SLOTS) {
     const allPool = SPONSOR_BRAND_POOLS[slot] || [];
-    let eligible = allPool.filter(
-      (b) => (TIER_RANK[b.minTier] || 1) <= rank && prestige >= (b.minPrestige ?? 0)
-    );
-    if (eligible.length === 0) {
-      eligible = allPool.filter((b) => (TIER_RANK[b.minTier] || 1) <= rank);
-    }
-    if (eligible.length === 0 && allPool.length > 0) {
-      eligible = [allPool[allPool.length - 1]];
+    let candidates = [];
+    for (const brand of allPool) {
+      const ev = evaluateBrandEligibility(brand, { athlete, rank, breakdown: prestigeBreakdown });
+      if (ev.eligible) candidates.push({ brand, ...ev });
     }
 
-    const scored = eligible.map((brand) => {
+    if (candidates.length === 0) {
+      candidates = allPool
+        .filter((b) => (TIER_RANK[b.minTier] || 1) <= rank && b.scoutingProfile !== 'heritage_luxury')
+        .map((brand) => ({
+          brand,
+          eligible: true,
+          contractType: 'standard',
+          isHome: Array.isArray(brand.homeNations) && brand.homeNations.includes(athlete.nationality),
+          retainerScale: 1.0,
+          bonusScale: 1.0,
+        }));
+    }
+    if (candidates.length === 0 && allPool.length > 0) {
+      const fb = allPool[allPool.length - 1];
+      candidates = [{ brand: fb, eligible: true, contractType: 'standard', isHome: false, retainerScale: 1.0, bonusScale: 1.0 }];
+    }
+
+    const scored = candidates.map((c) => {
+      const { brand, contractType, isHome } = c;
       const tierFit = (TIER_RANK[brand.minTier] || 1) * 18;
       const prestigeFit = (brand.minPrestige ?? 0) * 0.35;
-      const homeBonus = Array.isArray(brand.homeNations) && brand.homeNations.includes(athlete.nationality) ? 12 : 0;
-      return { brand, score: tierFit + prestigeFit + homeBonus + rand() * 14 };
+      const homeBonus = isHome ? (brand.scoutingProfile === 'home_champion' ? 26 : 18) : 0;
+      const foreignLocalPenalty = !isHome && brand.global === false ? -22 : 0;
+      const prospectBoost = contractType === 'prospect' ? 8 : 0;
+      return { ...c, score: tierFit + prestigeFit + homeBonus + foreignLocalPenalty + prospectBoost + rand() * 12 };
     }).sort((a, b) => b.score - a.score);
 
     const pickCount = slot === 'other' ? 4 : 3;
-    const chosen = scored.slice(0, pickCount).map(({ brand }, idx) => {
+    const maxProspects = slot === 'other' ? 2 : 1;
+    const picked = [];
+    let prospectCount = 0;
+
+    for (const item of scored) {
+      if (picked.length >= pickCount) break;
+      if (item.contractType === 'prospect') {
+        if (prospectCount >= maxProspects) continue;
+        prospectCount++;
+      }
+      picked.push(item);
+    }
+    if (picked.length < pickCount) {
+      for (const item of scored) {
+        if (picked.length >= pickCount) break;
+        if (!picked.includes(item)) picked.push(item);
+      }
+    }
+
+    // Guarantee at least 1 Prospect Deal surfaces if the skier earned one
+    if (prospectCount === 0) {
+      const bestProspect = scored.find((p) => p.contractType === 'prospect');
+      if (bestProspect && picked.length > 0) {
+        picked[picked.length - 1] = bestProspect;
+      }
+    }
+
+    const chosen = picked.map((entry, idx) => {
+      const { brand, contractType, retainerScale, bonusScale } = entry;
       const variance = 0.90 + rand() * 0.24;
-      const annualEur = Math.round(brand.baseAnnual * starMult * variance);
+      const annualEur = Math.round(brand.baseAnnual * starMult * retainerScale * variance);
       const durationSeasons = brand.minTier === 'wc' ? 2 : 1;
       const conflictingActive = slot === 'other' && brand.conflictGroup
         ? activeOthers.find((sp) => sp.conflictGroup && sp.conflictGroup === brand.conflictGroup && sp.brandId !== brand.id)
@@ -342,15 +578,20 @@ export function generateSponsorOffers(athlete, registry, {
         brandName: brand.name,
         tier: brand.minTier,
         minPrestige: brand.minPrestige ?? 0,
+        scoutingProfile: brand.scoutingProfile || 'commercial_mainstream',
+        contractType,
         conflictGroup: brand.conflictGroup || null,
         replacesBrandId: conflictingActive ? conflictingActive.brandId : null,
         suppliedGearTier: brand.suppliedGearTier || null,
+        brandColor: brand.brandColor || null,
+        logoFile: brand.logoFile || null,
+        wordmarkStyle: brand.wordmarkStyle || null,
         annualEur,
         monthlyRetainerEur: Math.round(annualEur / 12),
-        podiumBonusEur: Math.round(brand.podium * starMult),
-        winBonusEur: Math.round(brand.win * starMult),
-        medalBonusEur: Math.round((brand.medalBonus || brand.win * 1.6) * starMult),
-        minMediaDaysPerSeason: brand.minTier === 'wc' ? 4 : (brand.minTier === 'ec' ? 3 : 2),
+        podiumBonusEur: Math.round(brand.podium * starMult * bonusScale),
+        winBonusEur: Math.round(brand.win * starMult * bonusScale),
+        medalBonusEur: Math.round((brand.medalBonus || brand.win * 1.6) * starMult * bonusScale),
+        minMediaDaysPerSeason: brand.minTier === 'wc' ? (contractType === 'prospect' ? 3 : 4) : (brand.minTier === 'ec' ? 3 : 2),
         completedMediaDays: 0,
         satisfaction: 74,
         startSeason: seasonYear,
@@ -360,7 +601,7 @@ export function generateSponsorOffers(athlete, registry, {
     offersBySlot[slot] = chosen;
   }
 
-  return { marketTier, prestige, maxOtherSlots, offersBySlot };
+  return { marketTier, prestige, prestigeBreakdown, maxOtherSlots, offersBySlot };
 }
 
 export function signSponsorContract(economyState, athlete, offer, {
@@ -377,8 +618,10 @@ export function signSponsorContract(economyState, athlete, offer, {
     }
     const list = economyState.sponsorSlots.other;
     const marketTier = inferCommercialTier(athlete, registry);
-    const prestige = computeAthletePrestige(athlete, registry);
-    const maxCap = getMaxOtherSponsorSlots(marketTier, prestige);
+    const breakdown = computePrestigeBreakdown(athlete, registry, { economyState });
+    const maxCap = getMaxOtherSponsorSlots(marketTier, breakdown.total, {
+      isPrivateer: breakdown.isPrivateer,
+    });
     const signed = { ...offer };
 
     const conflictIdx = list.findIndex((sp) =>
@@ -652,24 +895,48 @@ export function settleMonthlyFinances(economyState, athlete, {
   return { ...entry, guardrail };
 }
 
-export function reviewSeasonEndSponsors(economyState, athlete, { completedSeasonYear }) {
+export function reviewSeasonEndSponsors(economyState, athlete, { completedSeasonYear, registry = null }) {
   const expired = [];
   const retained = [];
+  const upgraded = [];
+
+  const breakdown = computePrestigeBreakdown(athlete, registry, { economyState });
+  const isStar = breakdown.total >= 65;
+  const isInjured = Boolean(athlete?.health?.injury?.active);
+  const mediaPenalty = isStar && isInjured ? 8 : (isStar ? 12 : 18);
+  const dropFloor = isStar ? 20 : 30;
+
+  const processSponsor = (sp) => {
+    if ((sp.completedMediaDays || 0) < (sp.minMediaDaysPerSeason || 2)) {
+      sp.satisfaction = clamp((sp.satisfaction ?? 70) - mediaPenalty, 0, 100);
+    }
+    if (completedSeasonYear >= sp.endSeason || sp.satisfaction < dropFloor) {
+      expired.push({ ...sp, reason: sp.satisfaction < dropFloor ? 'LOW_SATISFACTION' : 'CONTRACT_ENDED' });
+      return false;
+    }
+    sp.completedMediaDays = 0;
+
+    // Auto-upgrade retained Prospect Deal if the prodigy cleared the brand's full standard bar
+    if (sp.contractType === 'prospect') {
+      const brand = getBrandById(sp.brandId);
+      if (brand && breakdown.total >= (brand.minPrestige ?? 0)) {
+        const bumpedAnnual = Math.max(sp.annualEur, Math.round(brand.baseAnnual * 0.85));
+        sp.contractType = 'standard';
+        sp.annualEur = bumpedAnnual;
+        sp.monthlyRetainerEur = Math.round(bumpedAnnual / 12);
+        upgraded.push({ brandId: sp.brandId, brandName: sp.brandName, newAnnualEur: bumpedAnnual });
+      }
+    }
+
+    retained.push(sp);
+    return true;
+  };
 
   for (const slot of SPONSOR_SLOTS) {
     const sp = economyState.sponsorSlots[slot];
     if (!sp) continue;
-
-    if ((sp.completedMediaDays || 0) < (sp.minMediaDaysPerSeason || 2)) {
-      sp.satisfaction = clamp((sp.satisfaction ?? 70) - 18, 0, 100);
-    }
-
-    if (completedSeasonYear >= sp.endSeason || sp.satisfaction < 30) {
-      expired.push({ ...sp, reason: sp.satisfaction < 30 ? 'LOW_SATISFACTION' : 'CONTRACT_ENDED' });
+    if (!processSponsor(sp)) {
       economyState.sponsorSlots[slot] = null;
-    } else {
-      sp.completedMediaDays = 0;
-      retained.push(sp);
     }
   }
 
@@ -677,21 +944,18 @@ export function reviewSeasonEndSponsors(economyState, athlete, { completedSeason
     const keptOthers = [];
     for (const sp of economyState.sponsorSlots.other) {
       if (!sp) continue;
-      if ((sp.completedMediaDays || 0) < (sp.minMediaDaysPerSeason || 2)) {
-        sp.satisfaction = clamp((sp.satisfaction ?? 70) - 18, 0, 100);
-      }
-      if (completedSeasonYear >= sp.endSeason || sp.satisfaction < 30) {
-        expired.push({ ...sp, reason: sp.satisfaction < 30 ? 'LOW_SATISFACTION' : 'CONTRACT_ENDED' });
-      } else {
-        sp.completedMediaDays = 0;
-        keptOthers.push(sp);
-        retained.push(sp);
-      }
+      if (processSponsor(sp)) keptOthers.push(sp);
     }
     economyState.sponsorSlots.other = keptOthers;
   }
 
+  // Decay transient Breakout Hype (~35%/season) so hype must be sustained on snow
+  if (typeof economyState.breakoutHypeBonus === 'number' && economyState.breakoutHypeBonus > 0) {
+    economyState.breakoutHypeBonus = Math.round(economyState.breakoutHypeBonus * 0.65 * 10) / 10;
+    if (economyState.breakoutHypeBonus < 0.4) economyState.breakoutHypeBonus = 0;
+  }
+
   resolveEffectiveGearTier(economyState, athlete);
   syncSponsorsToAthlete(economyState, athlete);
-  return { expired, retained };
+  return { expired, retained, upgraded };
 }
