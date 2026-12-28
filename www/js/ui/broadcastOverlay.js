@@ -317,6 +317,14 @@ export class BroadcastOverlay {
     this.tacticsEl = document.createElement('div');
     this.tacticsEl.className = 'fis-tactics-host';
 
+    const _ctorOpts = arguments[1] || {};
+    this.showVenueSwitcher = _ctorOpts.showVenueSwitcher !== undefined
+      ? Boolean(_ctorOpts.showVenueSwitcher)
+      : (_ctorOpts.standalone !== undefined ? Boolean(_ctorOpts.standalone) : Boolean(this.callbacks?.onSwitchVenue));
+    this._exitArmed = false;
+    this._exitArmTimer = null;
+    this._outsideClickHandler = null;
+
     this.drawerEl = document.createElement('div');
     this.drawerEl.className = 'fis-drawer-shell';
     this.drawerEl.innerHTML = this._buildDrawerHtml();
@@ -331,6 +339,11 @@ export class BroadcastOverlay {
 
   destroy() {
     this._clearAllTimers();
+    clearTimeout(this._exitArmTimer);
+    if (this._outsideClickHandler) {
+      document.removeEventListener('click', this._outsideClickHandler);
+      this._outsideClickHandler = null;
+    }
     if (this.root && this.root.parentNode) {
       this.root.parentNode.removeChild(this.root);
     }
@@ -780,12 +793,19 @@ export class BroadcastOverlay {
   startActiveRun(run) {
     this._clearAllTimers();
     this.state = 'ACTIVE_RUN';
+    const sectorCount = Math.max(2, Math.min(7, Number(run.sectorCount) || 4));
+    const splitFractions = Array.isArray(run.splitFractions) && run.splitFractions.length === sectorCount
+      ? run.splitFractions
+      : Array.from({ length: sectorCount }, (_, i) => (i + 1) / sectorCount);
+
     this._activeRunData = {
       ...run,
+      sectorCount,
+      splitFractions,
       isSpeed: isSpeedDiscipline(this.race?.discipline),
       isRun2: this._isTechRun2(),
       run1TimeSec: this._isTechRun2() ? (Number(run.run1TimeSec) || 0) : 0,
-      completedSplits: {}, // { 1: { legDelta, cumDelta, rank, isBest }, ... }
+      completedSplits: {},
       isFrozenBeat: false,
       isDnf: false,
     };
@@ -796,7 +816,7 @@ export class BroadcastOverlay {
     this.stageEl.innerHTML = `
       <!-- Right-Edge Course Spline (NOT a boxed table) -->
       <div class="fis-spline-rail fis-anim-right" data-role="spline-rail">
-        ${this._buildCourseSplineSvg(this._activeRunData.isSpeed)}
+        ${this._buildCourseSplineSvg(this._activeRunData.isSpeed, sectorCount, splitFractions)}
       </div>
 
       <!-- Mid-run Event Micro-Tag -->
@@ -837,38 +857,42 @@ export class BroadcastOverlay {
     this._cacheLiveRefs();
   }
 
-  _buildCourseSplineSvg(isSpeed) {
-    // 4 sector legs across y = 26 -> 254 (viewBox 0 0 110 280)
-    // Speed: curvy white spline; Slalom/Tech: dead-straight amber->lime vertical line
-    const segPaths = isSpeed
-      ? [
-          'M 54 26 C 70 42, 38 66, 56 83',
-          'M 56 83 C 72 100, 42 124, 52 140',
-          'M 52 140 C 64 156, 36 180, 58 197',
-          'M 58 197 C 70 214, 46 236, 54 254',
-        ]
-      : [
-          'M 54 26 L 54 83',
-          'M 54 83 L 54 140',
-          'M 54 140 L 54 197',
-          'M 54 197 L 54 254',
-        ];
+  _buildCourseSplineSvg(isSpeed, sectorCount = 4, splitFractions = null) {
+    const yTop = 26;
+    const ySpan = 228;
+    const fracs = Array.isArray(splitFractions) && splitFractions.length === sectorCount
+      ? splitFractions
+      : Array.from({ length: sectorCount }, (_, i) => (i + 1) / sectorCount);
 
-    const splitPts = isSpeed
-      ? [
-          { idx: 1, x: 56, y: 83 },
-          { idx: 2, x: 52, y: 140 },
-          { idx: 3, x: 58, y: 197 },
-          { idx: 4, x: 54, y: 254 },
-        ]
-      : [
-          { idx: 1, x: 54, y: 83 },
-          { idx: 2, x: 54, y: 140 },
-          { idx: 3, x: 54, y: 197 },
-          { idx: 4, x: 54, y: 254 },
-        ];
+    const speedNodeXs = [56, 51, 58, 52, 57, 53, 54];
+    const segPaths = [];
+    const splitPts = [];
 
-    this._splineMeta = { isSpeed, segPaths, splitPts };
+    let prevX = 54;
+    let prevY = yTop;
+    for (let i = 0; i < sectorCount; i++) {
+      const isFinish = i === sectorCount - 1;
+      const nextY = isFinish ? (yTop + ySpan) : Number((yTop + fracs[i] * ySpan).toFixed(1));
+      const nextX = (!isSpeed || isFinish) ? 54 : speedNodeXs[i % speedNodeXs.length];
+
+      if (isSpeed) {
+        const dy = nextY - prevY;
+        const swing = (i % 2 === 0) ? 14 : -13;
+        const c1x = Number((prevX + swing).toFixed(1));
+        const c1y = Number((prevY + dy * 0.34).toFixed(1));
+        const c2x = Number((nextX - swing).toFixed(1));
+        const c2y = Number((prevY + dy * 0.68).toFixed(1));
+        segPaths.push(`M ${prevX} ${prevY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${nextX} ${nextY}`);
+      } else {
+        segPaths.push(`M 54 ${prevY} L 54 ${nextY}`);
+      }
+
+      splitPts.push({ idx: i + 1, x: nextX, y: nextY, frac: fracs[i] });
+      prevX = nextX;
+      prevY = nextY;
+    }
+
+    this._splineMeta = { isSpeed, sectorCount, segPaths, splitPts, fracs };
 
     const trackStroke = isSpeed ? 'rgba(255,255,255,0.92)' : 'url(#fisSlalomGrad)';
 
@@ -907,7 +931,7 @@ export class BroadcastOverlay {
         <!-- Start Circular Navy Up-Arrow Icon -->
         <g transform="translate(54, 16)">
           <circle r="10" fill="#081224" stroke="#FFFFFF" stroke-width="1.4" />
-          <path d="M 0 4.5 L 0 -4.5 M -3.5 -1 L 0 -4.5 L 3.5 -1"
+          <path d="M 0 -4.5 L 0 4.5 M -3.5 1 L 0 4.5 L 3.5 1"
                 fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="square" />
         </g>
 
@@ -954,9 +978,9 @@ export class BroadcastOverlay {
       splineCumRect: q('[data-role="spline-cum-rect"]'),
       splineCumTxt: q('[data-role="spline-cum-txt"]'),
       slalomGateNum: q('[data-role="slalom-gate-num"]'),
-      segPaths: [1, 2, 3, 4].map((i) => q(`[data-seg="${i}"]`)),
-      bestBadges: [1, 2, 3, 4].map((i) => q(`[data-best="${i}"]`)),
-      legDeltas: [1, 2, 3, 4].map((i) => q(`[data-leg-delta="${i}"]`)),
+      segPaths: Array.from({ length: this._activeRunData?.sectorCount || 4 }, (_, i) => q(`[data-seg="${i + 1}"]`)),
+      bestBadges: Array.from({ length: this._activeRunData?.sectorCount || 4 }, (_, i) => q(`[data-best="${i + 1}"]`)),
+      legDeltas: Array.from({ length: this._activeRunData?.sectorCount || 4 }, (_, i) => q(`[data-leg-delta="${i + 1}"]`)),
     };
   }
 
@@ -990,10 +1014,20 @@ export class BroadcastOverlay {
       }
     }
 
-    // 3. Move Live Marker Smoothly Along Right-Edge Spline
+    // 3. Move Live Marker Smoothly Along Right-Edge Spline (exact splitFractions sync)
     if (refs.liveMarker) {
-      const segIdx = Math.min(3, Math.floor(progress * 4));
-      const localT = (progress * 4) - segIdx;
+      const fracs = this._splineMeta?.fracs || [0.25, 0.5, 0.75, 1.0];
+      let segIdx = fracs.length - 1;
+      let prevFrac = 0;
+      for (let i = 0; i < fracs.length; i++) {
+        if (progress <= fracs[i] || i === fracs.length - 1) {
+          segIdx = i;
+          break;
+        }
+        prevFrac = fracs[i];
+      }
+      const span = Math.max(1e-4, fracs[segIdx] - prevFrac);
+      const localT = Math.max(0, Math.min(1, (progress - prevFrac) / span));
       const pathEl = refs.segPaths[segIdx];
       if (pathEl && typeof pathEl.getTotalLength === 'function') {
         const len = pathEl.getTotalLength();
@@ -1032,37 +1066,44 @@ export class BroadcastOverlay {
     this._splitFreezeTimer = null;
 
     const refs = this._liveRefs;
-    const idx = Math.max(1, Math.min(4, Number(split.sectorIndex) || 1));
-    const legAhead = isDeltaAhead(split.legDeltaSec);
-    const cumAhead = isDeltaAhead(split.cumDeltaSec);
-    const legColor = legAhead ? '#00B853' : '#E11D48';
+    const maxSec = this._activeRunData?.sectorCount || 4;
+    const idx = Math.max(1, Math.min(maxSec, Number(split.sectorIndex) || 1));
+    const hasLegDelta = split.legDeltaSec !== null && split.legDeltaSec !== undefined;
+    const hasCumDelta = split.cumDeltaSec !== null && split.cumDeltaSec !== undefined;
+    const legAhead = hasLegDelta ? isDeltaAhead(split.legDeltaSec) : false;
+    const cumAhead = hasCumDelta ? isDeltaAhead(split.cumDeltaSec) : false;
+    const legColor = !hasLegDelta ? '#0072CE' : (legAhead ? '#00B853' : '#E11D48');
 
-    // Color completed spline leg & individual leg delta on right of spline
     const segPath = refs.segPaths[idx - 1];
     if (segPath) segPath.setAttribute('stroke', legColor);
 
     const legLabel = refs.legDeltas[idx - 1];
     if (legLabel) {
-      legLabel.textContent = formatTimeDelta(split.legDeltaSec);
-      legLabel.setAttribute('fill', legAhead ? '#009944' : '#E11D48');
+      if (hasLegDelta) {
+        legLabel.textContent = formatTimeDelta(split.legDeltaSec);
+        legLabel.setAttribute('fill', legAhead ? '#009944' : '#E11D48');
+      } else {
+        legLabel.textContent = Number.isFinite(split.legTimeSec) ? formatOfficialTime(split.legTimeSec) : `S${idx}`;
+        legLabel.setAttribute('fill', '#0F172A');
+      }
       legLabel.setAttribute('opacity', '0.94');
     }
 
-    // BEST pill left of spline if leg rank === 1
     const bestBadge = refs.bestBadges[idx - 1];
     if (bestBadge) {
-      bestBadge.style.display = split.isBestLeg ? '' : 'none';
+      bestBadge.style.display = (hasLegDelta && split.isBestLeg) ? '' : 'none';
     }
 
-    // Speed floats live cumulative delta bar at the active transition dot
     if (this._activeRunData.isSpeed && refs.splineCumBar) {
-      refs.splineCumBar.style.display = '';
-      refs.splineCumRect.setAttribute('fill', cumAhead ? '#00B853' : '#E11D48');
-      refs.splineCumTxt.textContent = formatTimeDelta(split.cumDeltaSec);
+      if (hasCumDelta) {
+        refs.splineCumBar.style.display = '';
+        refs.splineCumRect.setAttribute('fill', cumAhead ? '#00B853' : '#E11D48');
+        refs.splineCumTxt.textContent = formatTimeDelta(split.cumDeltaSec);
+      } else {
+        refs.splineCumBar.style.display = 'none';
+      }
     }
 
-    // Bottom Chyron Frozen Target / Split Beat:
-    // HIDE LONGINES plate during the frozen target/split beat per broadcast spec
     this._activeRunData.isFrozenBeat = true;
     refs.longines?.classList.add('is-hidden');
 
@@ -1072,12 +1113,15 @@ export class BroadcastOverlay {
     }
 
     if (refs.clockSlot) {
-      refs.clockSlot.innerHTML = `
-        <div class="fis-live-delta-box fis-num ${cumAhead ? 'fis-is-green' : 'fis-is-red'}">
-          ${esc(formatTimeDelta(split.cumDeltaSec))}
-        </div>
-        <div class="fis-clock-box fis-num">${esc(formatOfficialTime(split.splitTimeSec))}</div>
-      `;
+      refs.clockSlot.innerHTML = hasCumDelta
+        ? `
+          <div class="fis-live-delta-box fis-num ${cumAhead ? 'fis-is-green' : 'fis-is-red'}">
+            ${esc(formatTimeDelta(split.cumDeltaSec))}
+          </div>
+        `
+        : `
+          <div class="fis-clock-box fis-num">${esc(formatOfficialTime(split.splitTimeSec))}</div>
+        `;
     }
 
     // Scale hold duration gently with sim speed while keeping readable floor
@@ -1107,17 +1151,19 @@ export class BroadcastOverlay {
 
     clearTimeout(this._speedTrapTimer);
     const refs = this._liveRefs;
-    const deltaPositive = (Number(trap.deltaKmh) || 0) >= 0;
+    const hasDelta = trap.deltaKmh !== null && trap.deltaKmh !== undefined && Number.isFinite(trap.deltaKmh);
+    const deltaPositive = hasDelta ? trap.deltaKmh >= 0 : true;
 
-    // Semicircular arc tachometer directly above LONGINES plate
     if (refs.speedTrap) {
       refs.speedTrap.style.display = 'flex';
       refs.speedTrap.innerHTML = `
         <div class="fis-speed-trap-card fis-glass fis-anim-bottom">
-          ${renderTachometerSvg(trap.speedKmh, trap.deltaKmh)}
-          <span class="fis-tacho-delta-pill fis-num ${deltaPositive ? 'fis-is-green' : 'fis-is-red'}">
-            ${esc(formatSpeedDelta(trap.deltaKmh))}
-          </span>
+          ${renderTachometerSvg(trap.speedKmh, hasDelta ? trap.deltaKmh : 0)}
+          ${hasDelta ? `
+            <span class="fis-tacho-delta-pill fis-num ${deltaPositive ? 'fis-is-green' : 'fis-is-red'}">
+              ${esc(formatSpeedDelta(trap.deltaKmh))}
+            </span>
+          ` : ''}
           <div class="fis-tacho-readout">
             <span class="fis-tacho-unit">km/h</span>
             <span class="fis-tacho-val fis-num">${esc(formatLiveSpeed(trap.speedKmh))}</span>
@@ -1126,8 +1172,9 @@ export class BroadcastOverlay {
       `;
     }
 
-    // Ensure LONGINES plate is visible beneath tachometer
-    refs.longines?.classList.remove('is-hidden');
+    if (!this._activeRunData.isFrozenBeat) {
+      refs.longines?.classList.remove('is-hidden');
+    }
 
     // TOP SPEED | KM/H Top-3 docked bottom-left with 2 decimals
     const top3 = (trap.topSpeeds || []).slice(0, 3);
@@ -1186,6 +1233,8 @@ export class BroadcastOverlay {
     this._activeRunData.isDnf = true;
     this._liveRefs.splineRail?.classList.add('is-dimmed');
     this._liveRefs.targetChip?.classList.add('is-hidden');
+    if (this._liveRefs.speedTrap) this._liveRefs.speedTrap.style.display = 'none';
+    if (this._liveRefs.topSpeedCard) this._liveRefs.topSpeedCard.style.display = 'none';
     if (this._liveRefs.clockSlot) {
       this._liveRefs.clockSlot.innerHTML = `
         <div class="fis-live-dnf-box">
@@ -1218,24 +1267,28 @@ export class BroadcastOverlay {
     const { first, last } = splitAthleteName(skier.name, skier.firstName, skier.lastName);
     const ranked = assignTieRanks(standings, 'timeSec');
     const isNewLeader = Number(skier.provisionalRank) === 1;
-    const finalAhead = isDeltaAhead(skier.finalDeltaSec);
+    const hasFinalDelta = skier.finalDeltaSec !== null && skier.finalDeltaSec !== undefined && Number.isFinite(skier.finalDeltaSec);
+    const finalAhead = hasFinalDelta ? isDeltaAhead(skier.finalDeltaSec) : true;
 
-    // State-driven LONGINES rule on Finish Corral:
-    // Visible ONLY docked left of rank badge on Slalom / Tech Run 1 Finish; HIDDEN on Speed & Run 2 Finish
     const showSlalomFinishLongines = isTechR1;
 
-    // 4-Sector Matrix (individual leg deltas; <= 0.00 green)
-    const sectors = (skier.sectors || []).slice(0, 4);
+    const sectors = (skier.sectors || []).slice(0, 7);
+    const isDenseMatrix = sectors.length >= 5;
     const matrixHtml = sectors.map((s, idx) => {
-      const ahead = isDeltaAhead(s.deltaSec);
+      const hasLegDelta = s.deltaSec !== null && s.deltaSec !== undefined && Number.isFinite(s.deltaSec);
+      const ahead = hasLegDelta ? isDeltaAhead(s.deltaSec) : false;
+      const cellClass = !hasLegDelta ? 'fis-is-neutral' : (ahead ? 'fis-is-green' : 'fis-is-red');
+      const cellText = hasLegDelta
+        ? formatTimeDelta(s.deltaSec)
+        : (Number.isFinite(s.legTimeSec) ? formatOfficialTime(s.legTimeSec) : '—');
       return `
         <div class="fis-sector-cell">
           <div class="fis-sector-top">
             <span>S${idx + 1}</span>
-            <span class="fis-sector-rank ${Number(s.rank) === 1 ? 'fis-sector-rank--1' : ''}">${esc(s.rank ?? '—')}</span>
+            <span class="fis-sector-rank ${hasLegDelta && Number(s.rank) === 1 ? 'fis-sector-rank--1' : ''}">${esc(hasLegDelta ? (s.rank ?? '—') : '1')}</span>
           </div>
-          <div class="fis-sector-delta fis-num ${ahead ? 'fis-is-green' : 'fis-is-red'}">
-            ${esc(formatTimeDelta(s.deltaSec))}
+          <div class="fis-sector-delta fis-num ${cellClass}">
+            ${esc(cellText)}
           </div>
         </div>
       `;
@@ -1263,7 +1316,7 @@ export class BroadcastOverlay {
           </div>
         ` : ''}
 
-        <div class="fis-sector-matrix fis-glass">${matrixHtml}</div>
+        <div class="fis-sector-matrix fis-glass ${isDenseMatrix ? 'fis-sector-matrix--dense' : ''}">${matrixHtml}</div>
 
         <div class="fis-finish-bar-row">
           ${showSlalomFinishLongines ? renderLonginesPlate() : ''}
@@ -1281,8 +1334,8 @@ export class BroadcastOverlay {
               </div>
               ${renderNatStack(skier.country, this.flagBasePath)}
             </div>
-            <div class="fis-finish-delta-box fis-num ${finalAhead ? 'fis-is-green' : 'fis-is-red'}">
-              ${esc(formatTimeDelta(skier.finalDeltaSec))}
+            <div class="fis-finish-delta-box fis-num ${hasFinalDelta ? (finalAhead ? 'fis-is-green' : 'fis-is-red') : 'fis-is-p1-time'}">
+              ${esc(hasFinalDelta ? formatTimeDelta(skier.finalDeltaSec) : formatOfficialTime(skier.finalTimeSec))}
             </div>
           </div>
         </div>
@@ -1604,71 +1657,131 @@ export class BroadcastOverlay {
   // STATE 8A: TRANSLUCENT TOP-RIGHT HAMBURGER CONTROL DRAWER
   // ==========================================================================
 
+  _pauseIconSvg(paused) {
+    return paused
+      ? '<svg width="10" height="11" viewBox="0 0 10 11" fill="currentColor" aria-hidden="true"><polygon points="2,1 9.5,5.5 2,10"/></svg>'
+      : '<svg width="10" height="11" viewBox="0 0 10 11" fill="currentColor" aria-hidden="true"><rect x="1.2" y="1" width="2.8" height="9" rx="0.5"/><rect x="6" y="1" width="2.8" height="9" rx="0.5"/></svg>';
+  }
+
   _buildDrawerHtml() {
+    const venueRow = this.showVenueSwitcher
+      ? `
+        <div class="fis-drawer-row">
+          <button class="fis-ctrl-btn" type="button" data-action="switch-venue">DISCIPLINE / VENUE</button>
+        </div>
+      `
+      : '';
+
     return `
-      <button class="fis-hamburger-btn" type="button" data-action="toggle-drawer" aria-label="Broadcast Controls">
-        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
-          <line x1="1" y1="1.5" x2="15" y2="1.5" />
-          <line x1="1" y1="6" x2="15" y2="6" />
-          <line x1="1" y1="10.5" x2="15" y2="10.5" />
-        </svg>
-      </button>
+      <div class="fis-corner-controls">
+        <button class="fis-corner-pill fis-pause-pill" type="button" data-action="pause" aria-label="Pause or Resume">
+          ${this._pauseIconSvg(this.paused)}
+        </button>
+        <button class="fis-corner-pill fis-speed-pill fis-num" type="button" data-action="cycle-speed" aria-label="Cycle Broadcast Speed">
+          ${this.simSpeed || 1}x
+        </button>
+        <button class="fis-hamburger-btn" type="button" data-action="toggle-drawer" aria-label="Live Race Menu">
+          <svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+            <line x1="1" y1="1.5" x2="15" y2="1.5" />
+            <line x1="1" y1="6" x2="15" y2="6" />
+            <line x1="1" y1="10.5" x2="15" y2="10.5" />
+          </svg>
+        </button>
+      </div>
 
       <div class="fis-drawer-panel fis-glass" role="menu">
-        <div class="fis-drawer-title">BROADCAST CONTROLS</div>
-
-        <div class="fis-drawer-row">
-          <button class="fis-ctrl-btn" type="button" data-action="pause">PAUSE</button>
-          <button class="fis-ctrl-btn" type="button" data-action="audio">AUDIO: ON</button>
-        </div>
-
-        <div class="fis-drawer-row">
-          ${[1, 2, 4, 8].map((spd) => `
-            <button class="fis-ctrl-btn ${spd === 1 ? 'is-active' : ''}" type="button" data-speed="${spd}">${spd}X</button>
-          `).join('')}
-        </div>
+        <div class="fis-drawer-title">LIVE RACE MENU</div>
 
         <div class="fis-drawer-row">
           <button class="fis-ctrl-btn fis-ctrl-btn--primary" type="button" data-action="skip-my-bib">SKIP TO MY BIB</button>
-          <button class="fis-ctrl-btn" type="button" data-action="sim-rest">SIM REST</button>
+          <button class="fis-ctrl-btn" type="button" data-action="sim-rest">SIM REST OF RUN</button>
         </div>
 
         <div class="fis-drawer-row">
           <button class="fis-ctrl-btn" type="button" data-action="toggle-cam">CAM: FOLLOW</button>
-          <button class="fis-ctrl-btn" type="button" data-action="open-inspector">STANDINGS / REPLAY</button>
+          <button class="fis-ctrl-btn" type="button" data-action="audio">AUDIO: ON</button>
         </div>
 
         <div class="fis-drawer-row">
-          <button class="fis-ctrl-btn" type="button" data-action="switch-venue">DISCIPLINE / VENUE</button>
+          <button class="fis-ctrl-btn" type="button" data-action="open-inspector">STANDINGS / REPLAY</button>
+        </div>
+
+        ${venueRow}
+
+        <div class="fis-drawer-divider"></div>
+
+        <div class="fis-drawer-row">
+          <button class="fis-ctrl-btn fis-ctrl-btn--danger" type="button" data-action="exit-race">SIM &amp; EXIT TO MENU</button>
         </div>
       </div>
     `;
   }
 
+  _disarmExitButton() {
+    this._exitArmed = false;
+    clearTimeout(this._exitArmTimer);
+    this._exitArmTimer = null;
+    const exitBtn = this.drawerEl?.querySelector('[data-action="exit-race"]');
+    if (exitBtn) {
+      exitBtn.classList.remove('is-armed');
+      exitBtn.textContent = 'SIM & EXIT TO MENU';
+    }
+  }
+
+  setPausedState(paused) {
+    this.paused = Boolean(paused);
+    const pill = this.drawerEl?.querySelector('[data-action="pause"]');
+    if (pill) {
+      pill.innerHTML = this._pauseIconSvg(this.paused);
+      pill.classList.toggle('is-paused', this.paused);
+      pill.setAttribute('aria-label', this.paused ? 'Resume Broadcast' : 'Pause Broadcast');
+    }
+  }
+
+  setSpeedState(speed) {
+    this.simSpeed = Number(speed) || 1;
+    const pill = this.drawerEl?.querySelector('[data-action="cycle-speed"]');
+    if (pill) {
+      pill.textContent = `${this.simSpeed}x`;
+      pill.classList.toggle('is-boosted', this.simSpeed > 1);
+    }
+  }
+
   _bindDrawerEvents() {
-    this.drawerEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('button');
+    const SPEEDS = [1, 2, 4, 8];
+
+    this._outsideClickHandler = (ev) => {
+      if (!this.drawerEl.classList.contains('is-open')) return;
+      if (!this.drawerEl.contains(ev.target)) {
+        this.drawerEl.classList.remove('is-open');
+        this._disarmExitButton();
+      }
+    };
+    document.addEventListener('click', this._outsideClickHandler);
+
+    this.drawerEl.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button');
       if (!btn) return;
+      ev.stopPropagation();
 
       if (btn.dataset.action === 'toggle-drawer') {
-        this.drawerEl.classList.toggle('is-open');
+        const opening = !this.drawerEl.classList.contains('is-open');
+        this.drawerEl.classList.toggle('is-open', opening);
+        if (!opening) this._disarmExitButton();
         return;
       }
 
-      if (btn.dataset.speed) {
-        this.simSpeed = Number(btn.dataset.speed) || 1;
-        this.drawerEl.querySelectorAll('[data-speed]').forEach((b) => {
-          b.classList.toggle('is-active', Number(b.dataset.speed) === this.simSpeed);
-        });
+      if (btn.dataset.action === 'cycle-speed') {
+        const curIdx = SPEEDS.indexOf(this.simSpeed);
+        const nextSpeed = SPEEDS[(curIdx + 1) % SPEEDS.length];
+        this.setSpeedState(nextSpeed);
         this.callbacks.onSpeedChange?.(this.simSpeed);
         return;
       }
 
       switch (btn.dataset.action) {
         case 'pause':
-          this.paused = !this.paused;
-          btn.textContent = this.paused ? 'RESUME' : 'PAUSE';
-          btn.classList.toggle('is-active', this.paused);
+          this.setPausedState(!this.paused);
           this.callbacks.onTogglePause?.(this.paused);
           break;
         case 'audio':
@@ -1684,19 +1797,36 @@ export class BroadcastOverlay {
           break;
         case 'skip-my-bib':
           this.drawerEl.classList.remove('is-open');
+          this._disarmExitButton();
           this.callbacks.onSkipToMyBib?.();
           break;
         case 'sim-rest':
           this.drawerEl.classList.remove('is-open');
+          this._disarmExitButton();
           this.callbacks.onSimRestOfRun?.();
           break;
         case 'open-inspector':
           this.drawerEl.classList.remove('is-open');
+          this._disarmExitButton();
           this.callbacks.onOpenInspector?.();
           break;
         case 'switch-venue':
           this.drawerEl.classList.remove('is-open');
+          this._disarmExitButton();
           this.callbacks.onSwitchVenue?.();
+          break;
+        case 'exit-race':
+          if (!this._exitArmed) {
+            this._exitArmed = true;
+            btn.classList.add('is-armed');
+            btn.textContent = 'TAP AGAIN TO SIM & EXIT';
+            clearTimeout(this._exitArmTimer);
+            this._exitArmTimer = setTimeout(() => this._disarmExitButton(), 4000);
+          } else {
+            this.drawerEl.classList.remove('is-open');
+            this._disarmExitButton();
+            this.callbacks.onExitRace?.({ simRest: true });
+          }
           break;
       }
     });

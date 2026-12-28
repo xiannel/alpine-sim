@@ -1877,3 +1877,210 @@
   text-transform: uppercase;
   cursor: pointer;
 }
+
+/* === SPEED SLICE 1 ADDITIONS === */
+.fis-sector-matrix--dense .fis-sector-cell {
+  min-width: 54px;
+  padding: 4px 5px;
+}
+.fis-sector-matrix--dense .fis-sector-delta {
+  font-size: 11px;
+}
+.fis-sector-delta.fis-is-neutral {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--fis-ink-navy);
+}
+.fis-finish-delta-box.fis-is-p1-time {
+  background: var(--fis-green);
+  color: #FFFFFF;
+}
+
+/* === SLICE 2: FINAL CORNER CONTROLS & FUNCTIONAL FIXES === */
+
+/* 1. Top-Right Corner Cluster: Low-opacity Pause + Speed pills beside Hamburger */
+.fis-drawer-shell {
+  top: max(var(--fis-safe-top, 8px), 8px);
+  right: max(var(--fis-safe-right, 14px), 16px);
+}
+
+.fis-corner-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fis-corner-pill,
+.fis-hamburger-btn {
+  position: relative;
+  height: 30px;
+  border: 1px solid rgba(10, 22, 40, 0.18);
+  border-radius: var(--fis-radius-xs, 4px);
+  background: var(--fis-drawer-trigger-bg, rgba(244, 247, 251, 0.78));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--fis-ink-navy, #0A1628);
+  opacity: 0.38;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.fis-corner-pill {
+  min-width: 32px;
+  padding: 0 8px;
+  font-family: var(--fis-font-display, 'Barlow Condensed', sans-serif);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.fis-hamburger-btn {
+  width: 32px;
+  padding: 0;
+}
+
+.fis-corner-pill::after,
+.fis-hamburger-btn::after {
+  content: '';
+  position: absolute;
+  inset: -5px -2px;
+}
+
+.fis-corner-pill:hover,
+.fis-corner-pill:focus-visible,
+.fis-corner-controls:hover .fis-corner-pill,
+.fis-corner-controls:hover .fis-hamburger-btn,
+.fis-drawer-shell.is-open .fis-corner-pill,
+.fis-drawer-shell.is-open .fis-hamburger-btn {
+  opacity: 0.96;
+  background: var(--fis-glass-white-strong, rgba(255, 255, 255, 0.94));
+  outline: none;
+}
+
+.fis-speed-pill.is-boosted {
+  opacity: 0.62;
+  border-color: rgba(0, 114, 206, 0.45);
+}
+
+.fis-pause-pill.is-paused {
+  opacity: 0.96;
+  background: #0A1628;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.fis-drawer-divider {
+  height: 1px;
+  background: rgba(10, 22, 40, 0.14);
+  margin: 1px 0;
+}
+
+.fis-ctrl-btn--danger {
+  background: rgba(225, 29, 72, 0.10);
+  border-color: rgba(225, 29, 72, 0.35);
+  color: #BE123C;
+  font-weight: 800;
+}
+
+.fis-ctrl-btn--danger.is-armed {
+  background: #E11D48;
+  border-color: #E11D48;
+  color: #FFFFFF;
+}
+
+/* 2. Bottom-Right Split Freeze: Fixed footprint matching the clock slot */
+.fis-live-delta-box {
+  min-width: clamp(76px, 11.5vw, 96px);
+  padding: 0 10px;
+}
+
+/* 3. Results Readability: Opaque backdrop, top clearance for corner pills, fixed row packing */
+.fis-results-sheet {
+  background: rgba(244, 247, 251, 0.96);
+  padding-top: clamp(36px, 10vh, 44px);
+}
+
+.fis-results-rows {
+  justify-content: flex-start;
+  gap: 2px;
+}
+
+/* 4. Podium: Fit landscape cleanly with opaque backing so course labels never bleed through */
+.fis-podium-wrap {
+  width: min(580px, calc(100vw - 24px));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--fis-radius-sm, 6px);
+  background: rgba(10, 22, 40, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.fis-podium-wrap > * {
+  min-width: 0;
+}
+
+/* 5. Start House Tactics Modal: Prevent FULL ATTACK clipping in landscape */
+.fis-tactics-modal {
+  width: min(500px, calc(100vw - 24px));
+  max-height: calc(100dvh - 18px);
+}
+
+.fis-tactics-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fis-tactic-option {
+  min-width: 0;
+  padding: 8px 7px;
+}
+
+/* --- SLICE 3 OVERRIDES --- */
+/* Fix podium centering: avoid transform: translateX(-50%) fighting fis-anim-bottom */
+.fis-podium-wrap {
+  left: 0;
+  right: 0;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin-inline: auto;
+  transform: none;
+  grid-template-columns: repeat(3, minmax(128px, 192px));
+}
+
+/* Fix Results Row 10 overlapping PREV / NEXT pager on landscape mobile heights */
+.fis-results-sheet {
+  overflow: hidden;
+  padding: clamp(5px, 1.3vh, 9px) clamp(9px, 1.5vw, 13px);
+}
+.fis-results-rows {
+  justify-content: flex-start;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  gap: 1.5px;
+}
+.fis-results-row,
+.fis-res-row {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding-top: 1.5px;
+  padding-bottom: 1.5px;
+}
+.fis-results-pager {
+  position: static !important;
+  flex: 0 0 auto;
+  margin-top: 5px;
+  z-index: 2;
+}
+
+/* Keep right-edge spline deltas legible over map FINISH text / gates */
+.fis-spline-delta-label {
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}

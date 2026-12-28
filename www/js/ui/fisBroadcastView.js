@@ -80,52 +80,115 @@ function interpolateTimeAtDistance(trace, sTarget) {
 }
 
 /**
- * Guarantees exactly 4 cumulative sector times [S1, S2, S3, Finish] for any course
- * so the 4-sector spline & finish matrix always sum cleanly to total leg time.
+ * Preserves every real intermediate timing beam on the course (3–6 intermediates + Finish)
+ * along with exact normalized distance fractions so the right-edge spline matches the 2D course beams.
  */
-function extractFourSectorTimes(simResult) {
+function extractSectorData(simResult, courseSplits = null, courseFinishS = null) {
   const trace = simResult?.trace || [];
+  const isFinished = simResult?.status === 'FINISHED';
   const totalTime = Number.isFinite(simResult?.timeSec)
     ? simResult.timeSec
     : (trace.length ? trace[trace.length - 1].t : 0);
-  const totalDist = trace.length ? trace[trace.length - 1].s : 1000;
+  const traceDist = trace.length ? Math.max(1, trace[trace.length - 1].s) : 1000;
+  const totalDist = (Number.isFinite(courseFinishS) && courseFinishS > 100)
+    ? Math.max(courseFinishS, traceDist)
+    : traceDist;
 
   const rawSplits = (simResult?.splits || [])
     .filter((sp) => Number.isFinite(sp?.timeSec) && sp.timeSec > 0 && sp.timeSec < totalTime - 0.05)
-    .sort((a, b) => a.timeSec - b.timeSec);
+    .sort((a, b) => a.timeSec - b.timeSec)
+    .slice(0, 6);
 
-  const times = [];
-  if (rawSplits.length >= 3) {
-    times.push(rawSplits[0].timeSec, rawSplits[1].timeSec, rawSplits[2].timeSec);
+  const cumTimes = [];
+  const splitFractions = [];
+
+  if (!isFinished) {
+    const refCourseSplits = Array.isArray(courseSplits) ? courseSplits.slice(0, 6) : [];
+    const interCount = refCourseSplits.length >= 2 ? refCourseSplits.length : Math.max(3, rawSplits.length);
+    for (let idx = 0; idx < interCount; idx++) {
+      const sp = rawSplits[idx];
+      cumTimes.push(sp && Number.isFinite(sp.timeSec) ? sp.timeSec : null);
+      let sVal = (sp && Number.isFinite(sp.s)) ? sp.s : (sp && Number.isFinite(sp.distanceM) ? sp.distanceM : null);
+      if (sVal === null && refCourseSplits[idx]) {
+        const cs = refCourseSplits[idx];
+        sVal = Number.isFinite(cs.s) ? cs.s : (Number.isFinite(cs.distanceM) ? cs.distanceM : null);
+      }
+      if (sVal === null && sp && Number.isFinite(sp.timeSec) && trace.length) {
+        const pt = interpolateTraceAtTime(trace, sp.timeSec);
+        sVal = pt ? pt.s : null;
+      }
+      const fallbackFrac = (idx + 1) / (interCount + 1);
+      splitFractions.push(clamp(sVal !== null ? (sVal / totalDist) : fallbackFrac, 0.06, 0.94));
+    }
+  } else if (rawSplits.length >= 2) {
+    rawSplits.forEach((sp, idx) => {
+      cumTimes.push(sp.timeSec);
+      let sVal = Number.isFinite(sp.s) ? sp.s : (Number.isFinite(sp.distanceM) ? sp.distanceM : null);
+      if (sVal === null && Array.isArray(courseSplits) && courseSplits[idx]) {
+        const cs = courseSplits[idx];
+        sVal = Number.isFinite(cs.s) ? cs.s : (Number.isFinite(cs.distanceM) ? cs.distanceM : null);
+      }
+      if (sVal === null && trace.length) {
+        const pt = interpolateTraceAtTime(trace, sp.timeSec);
+        sVal = pt ? pt.s : totalDist * ((idx + 1) / (rawSplits.length + 1));
+      }
+      const frac = clamp((sVal ?? (totalDist * ((idx + 1) / (rawSplits.length + 1)))) / totalDist, 0.06, 0.94);
+      splitFractions.push(frac);
+    });
   } else {
     for (let i = 1; i <= 3; i++) {
       const sp = rawSplits[i - 1];
+      const frac = i * 0.25;
       if (sp && Number.isFinite(sp.timeSec)) {
-        times.push(sp.timeSec);
+        cumTimes.push(sp.timeSec);
+        const pt = trace.length ? interpolateTraceAtTime(trace, sp.timeSec) : null;
+        splitFractions.push(pt ? clamp(pt.s / totalDist, 0.06, 0.94) : frac);
       } else {
-        const interp = interpolateTimeAtDistance(trace, totalDist * (i * 0.25));
-        times.push(interp !== null ? interp : totalTime * (i * 0.25));
+        const interp = interpolateTimeAtDistance(trace, totalDist * frac);
+        cumTimes.push(interp !== null ? interp : totalTime * frac);
+        splitFractions.push(frac);
       }
     }
-    times.sort((a, b) => a - b);
   }
-  times.push(totalTime);
-  return times;
+
+  for (let i = 1; i < splitFractions.length; i++) {
+    if (splitFractions[i] <= splitFractions[i - 1] + 0.03) {
+      splitFractions[i] = Math.min(0.95, splitFractions[i - 1] + 0.04);
+    }
+  }
+  cumTimes.push(isFinished ? totalTime : null);
+  splitFractions.push(1.0);
+
+  return {
+    cumTimes,
+    legs: toIndividualLegs(cumTimes),
+    splitFractions,
+    sectorCount: cumTimes.length,
+    totalDist,
+  };
 }
 
 function toIndividualLegs(cumFour) {
-  return [
-    cumFour[0],
-    Math.max(0.01, cumFour[1] - cumFour[0]),
-    Math.max(0.01, cumFour[2] - cumFour[1]),
-    Math.max(0.01, cumFour[3] - cumFour[2]),
-  ];
-}
+    const out = [null, null, null, null];
+    for (let i = 0; i < 4; i++) {
+      const cur = cumFour[i];
+      if (!Number.isFinite(cur)) continue;
+      const prev = i === 0 ? 0 : cumFour[i - 1];
+      out[i] = Number.isFinite(prev) ? Math.max(0.01, cur - prev) : cur;
+    }
+    return out;
+  }
 
 function extractSpeedTrapSample(simResult) {
   const trace = simResult?.trace || [];
+  if (Number.isFinite(simResult?.speedTrap?.speedKmh) && Number.isFinite(simResult?.speedTrap?.t)) {
+    return {
+      t: simResult.speedTrap.t,
+      s: simResult.speedTrap.s ?? 0,
+      speedKmh: simResult.speedTrap.speedKmh,
+    };
+  }
   if (!trace.length) return { t: 0, s: 0, speedKmh: 0 };
-  // Real speed traps sit around the fastest gliding pitch (~55-75% down course)
   const startIdx = Math.floor(trace.length * 0.45);
   const endIdx = Math.max(startIdx + 1, Math.floor(trace.length * 0.80));
   let best = trace[startIdx];
@@ -156,6 +219,9 @@ const SETTER_NAMES = [
 
 export class FisBroadcastView {
   constructor(rootEl, { onRequestSwitchRace = null, onSwitchDiscipline = null, onQueryCourses = null } = {}) {
+    const _ctorOpts = arguments[1] || {};
+    this.onExitRace = typeof _ctorOpts.onExitRace === 'function' ? _ctorOpts.onExitRace : null;
+    this._explicitVenueSwitcher = _ctorOpts.showVenueSwitcher;
     this.rootEl = rootEl;
     this.onRequestSwitchRace = onRequestSwitchRace || ((opts) => onSwitchDiscipline?.(opts.discipline));
     this.onQueryCourses = onQueryCourses;
@@ -202,6 +268,9 @@ export class FisBroadcastView {
 
     this.overlay = new BroadcastOverlay(this.overlayHost, {
       flagBasePath: './assets/flags',
+      showVenueSwitcher: this._explicitVenueSwitcher !== undefined
+        ? Boolean(this._explicitVenueSwitcher)
+        : !this.onExitRace,
       callbacks: {
         onTogglePause: (paused) => this.setPaused(paused),
         onSpeedChange: (spd) => this.setPlaybackSpeed(spd),
@@ -213,6 +282,7 @@ export class FisBroadcastView {
         },
         onOpenInspector: () => this.openInspectorModal(),
         onSwitchVenue: () => this.openVenueSwitcherModal(),
+        onExitRace: () => this.handleSimAndExitToMenu(),
       },
     });
 
@@ -409,13 +479,14 @@ export class FisBroadcastView {
   // --- Engine State Helpers ---
 
   getActiveRunNumber() {
-    if (!this.state) return 1;
-    if (this.state.phase === 'RUN2_READY' || this.state.phase === 'RUN2_ACTIVE' || this.state.phase === 'RUN2_COMPLETE') {
-      return 2;
-    }
-    if (this.state.run2 && (this.state.run2.nextIndex > 0 || (this.state.run2.results?.length || 0) > 0)) {
-      return 2;
-    }
+    if (!this.state || isSpeedDiscipline(this.state.discipline)) return 1;
+    const p = this.state.phase;
+    const r2 = this.state.run2;
+    const r2List = r2?.startListMeta?.startList || r2?.startList || [];
+    const r2Started = Boolean((r2?.results?.length || 0) > 0 || (r2?.nextIndex || 0) > 0);
+    if (p === 'RUN2_ACTIVE') return 2;
+    if (p === 'COMPLETE') return (r2List.length > 0 || r2Started) ? 2 : 1;
+    if (p === 'RUN2_READY') return r2Started ? 2 : 1;
     return 1;
   }
 
@@ -526,10 +597,12 @@ export class FisBroadcastView {
 
   loadWeekend(state, meta = {}) {
     this.stopAllTimers();
+    this._pendingSeqFn = null;
     this.state = state;
     this.meta = meta;
     this.activeRun = null;
     this.isPaused = false;
+    this.overlay?.setPausedState?.(false);
     this.sectorHistoryByRun = { 1: [], 2: [] };
     this.speedTrapHistory = [];
 
@@ -560,10 +633,53 @@ export class FisBroadcastView {
     const cObj = this.meta.courseObj || {};
     const wx = runObj?.weather?.actual || runObj?.weather || {};
 
-    const startElev = Math.round(terrain?.startElevationM ?? cObj.startElevationM ?? cObj.startAltitudeM ?? 2420);
-    const drop = Math.round(terrain?.verticalDropM ?? cObj.verticalDropM ?? 540);
-    const finishElev = Math.round(terrain?.finishElevationM ?? cObj.finishElevationM ?? (startElev - drop));
-    const lengthM = Math.round(terrain?.totalLengthM ?? terrain?.lengthM ?? cObj.lengthM ?? 1850);
+    const rawLengthM = terrain?.totalLength ?? terrain?.totalLengthM ?? terrain?.lengthM ?? plan?.finishS ?? cObj.lengthM ?? 1850;
+    const lengthM = Math.round(rawLengthM);
+
+    let sampledStartZ = null;
+    let sampledFinishZ = null;
+    let sampledMaxGrad = null;
+    let sampledMinGrad = null;
+    let sampledAvgGrad = null;
+    if (typeof terrain?.trackToWorld === 'function' && lengthM > 50) {
+      try {
+        const p0 = terrain.trackToWorld(0, 0);
+        const p1 = terrain.trackToWorld(rawLengthM, 0);
+        if (Number.isFinite(p0?.z) && Number.isFinite(p1?.z)) {
+          sampledStartZ = p0.z;
+          sampledFinishZ = p1.z;
+          const samples = 40;
+          const step = rawLengthM / samples;
+          let maxG = 0;
+          let minG = 999;
+          let prev = p0;
+          for (let i = 1; i <= samples; i++) {
+            const cur = terrain.trackToWorld(i * step, 0);
+            if (cur && Number.isFinite(cur.z)) {
+              const dz = Math.max(0, prev.z - cur.z);
+              const ds = Math.hypot((cur.x - prev.x), (cur.y - prev.y)) || step;
+              const pct = (dz / Math.max(1, ds)) * 100;
+              if (pct > maxG) maxG = pct;
+              if (pct < minG) minG = pct;
+              prev = cur;
+            }
+          }
+          if (maxG > 0) sampledMaxGrad = Math.round(maxG);
+          if (minG < 999) sampledMinGrad = Math.max(2, Math.round(minG));
+          sampledAvgGrad = Math.round(((p0.z - p1.z) / Math.max(1, rawLengthM)) * 100);
+        }
+      } catch (_) {}
+    }
+
+    const startElev = Math.round(sampledStartZ ?? terrain?.startElevationM ?? cObj.startElevationM ?? cObj.startAltitudeM ?? 2420);
+    const finishElev = Math.round(
+      sampledFinishZ ?? terrain?.finishElevationM ?? cObj.finishElevationM ?? (startElev - (terrain?.verticalDropM ?? cObj.verticalDropM ?? 540))
+    );
+    const drop = Math.max(50, Math.round(
+      (sampledStartZ !== null && sampledFinishZ !== null)
+        ? (sampledStartZ - sampledFinishZ)
+        : (terrain?.verticalDropM ?? cObj.verticalDropM ?? (startElev - finishElev))
+    ));
 
     const gatesTotal = plan?.gates?.length || cObj.gates || (isSpeedDiscipline(this.state.discipline) ? 38 : 58);
     const turningGates = Math.max(10, Math.round(gatesTotal * 0.94));
@@ -596,9 +712,9 @@ export class FisBroadcastView {
       gatesCount: gatesTotal,
       turningGates,
       gradients: {
-        max: Math.round(cObj.maxGradientPct ?? terrain?.maxGradePct ?? 52),
-        min: Math.round(cObj.minGradientPct ?? terrain?.minGradePct ?? 8),
-        avg: Math.round(cObj.avgGradientPct ?? terrain?.avgGradePct ?? 31),
+        max: Math.round(cObj.maxGradientPct ?? terrain?.maxGradePct ?? sampledMaxGrad ?? 52),
+        min: Math.round(cObj.minGradientPct ?? terrain?.minGradePct ?? sampledMinGrad ?? 8),
+        avg: Math.round(cObj.avgGradientPct ?? terrain?.avgGradePct ?? sampledAvgGrad ?? 31),
       },
       setter,
       landmarks,
@@ -647,12 +763,13 @@ export class FisBroadcastView {
     const targetDotDiameterPx = 20;
     const svgUnitsPerPx = (dotR * 2) / targetDotDiameterPx;
 
-    let targetH = clamp(vpH * svgUnitsPerPx, Math.min(85, b.h * 0.10), b.h * 0.34);
+    const isSpeed = isSpeedDiscipline(this.state?.discipline);
+    const speedBoost = isSpeed ? clamp(((currentPos.speedMs || 0) - 22) / 18, 0, 1) * 0.22 : 0;
+    let targetH = clamp(vpH * svgUnitsPerPx * (1 + speedBoost), Math.min(85, b.h * 0.10), b.h * 0.38);
     let targetW = targetH * aspect;
 
-    // Center horizontally on skier and lead down-course so oncoming gates rush cleanly into frame
     const targetX = pt.px - targetW * 0.50;
-    const targetY = pt.py - targetH * 0.38;
+    const targetY = pt.py - targetH * (isSpeed ? 0.31 : 0.38);
 
     if (snap || !this._camBox) {
       this._camBox = { x: targetX, y: targetY, w: targetW, h: targetH };
@@ -820,6 +937,7 @@ export class FisBroadcastView {
     }
 
     let leaderReplay = null;
+    let refSectorData = null;
     let refCumSplits = null;
     let refLegs = null;
     let refTrapSpeed = null;
@@ -831,8 +949,9 @@ export class FisBroadcastView {
           runNumber,
           traceHz: 5,
         });
-        refCumSplits = extractFourSectorTimes(leaderReplay.simResult);
-        refLegs = toIndividualLegs(refCumSplits);
+        refSectorData = extractSectorData(leaderReplay.simResult, runObj?.splits);
+        refCumSplits = refSectorData.cumTimes;
+        refLegs = refSectorData.legs;
         refTrapSpeed = extractSpeedTrapSample(leaderReplay.simResult).speedKmh;
       } catch (_) {
         leaderReplay = null;
@@ -862,11 +981,18 @@ export class FisBroadcastView {
     this._captureBaseViewBox();
 
     const sim = replay.simResult;
-    const cumFour = extractFourSectorTimes(sim);
-    const legsFour = toIndividualLegs(cumFour);
+    const courseFinishS = replay.coursePlan?.finishS
+      ?? replay.terrain?.course?.lengthM
+      ?? replay.terrain?.totalLengthM
+      ?? null;
+    const refSplitsMeta = (Array.isArray(runObj?.splits) && runObj.splits.length)
+      ? runObj.splits
+      : (leaderReplay?.simResult?.splits || null);
+    const secData = extractSectorData(sim, refSplitsMeta, courseFinishS);
+    const hasAlignedRef = Boolean(refCumSplits && refCumSplits.length === secData.sectorCount);
     const trapSample = extractSpeedTrapSample(sim);
     const trace = sim.trace || [];
-    const totalDist = trace.length ? trace[trace.length - 1].s : 1000;
+    const totalDist = secData.totalDist;
     const totalGates = replay.coursePlan?.gates?.length || (isSpeedDiscipline(this.state.discipline) ? 38 : 58);
 
     this.activeRun = {
@@ -879,10 +1005,13 @@ export class FisBroadcastView {
       run1TimeSec,
       advAtStart,
       isInstantReplay,
-      cumFour,
-      legsFour,
-      refCumSplits,
-      refLegs,
+      cumTimes: secData.cumTimes,
+      legs: secData.legs,
+      splitFractions: secData.splitFractions,
+      sectorCount: secData.sectorCount,
+      hasRef: hasAlignedRef,
+      refCumSplits: hasAlignedRef ? refCumSplits : null,
+      refLegs: hasAlignedRef ? refLegs : null,
       trapSample,
       refTrapSpeed,
       trapFired: false,
@@ -904,6 +1033,8 @@ export class FisBroadcastView {
       country: record.country,
       run1TimeSec,
       totalGates,
+      sectorCount: secData.sectorCount,
+      splitFractions: secData.splitFractions,
     });
 
     if (trace.length) {
@@ -971,12 +1102,14 @@ export class FisBroadcastView {
     });
     this._updateFollowCamera(cur, false);
 
-    // Approaching Target Time Chip (~2.2s before next S1-S3 beam)
+    const interCount = Math.max(0, ar.sectorCount - 1);
+
     let approachingTargetSec = null;
-    if (ar.refCumSplits) {
-      for (let i = 0; i < 3; i++) {
+    if (ar.hasRef && ar.refCumSplits) {
+      for (let i = 0; i < interCount; i++) {
         if (!ar.firedSplits.has(i)) {
-          const timeToBeam = ar.cumFour[i] - t;
+          if (!Number.isFinite(ar.cumTimes[i]) || !Number.isFinite(ar.refCumSplits[i])) break;
+          const timeToBeam = ar.cumTimes[i] - t;
           if (timeToBeam <= 2.2 && timeToBeam > 0) {
             approachingTargetSec = ar.runNumber === 2
               ? (ar.run1TimeSec - ar.advAtStart + ar.refCumSplits[i])
@@ -997,29 +1130,30 @@ export class FisBroadcastView {
       approachingTargetSec,
     });
 
-    // Sector Splits S1–S3 (Individual Leg Delta on Spline, Cumulative Delta on Bottom Chyron)
-    for (let i = 0; i < 3; i++) {
-      const splitTime = ar.cumFour[i];
-      if (!ar.firedSplits.has(i) && t >= splitTime && (!isDnf || t < ar.durationSec - 0.1)) {
+    for (let i = 0; i < interCount; i++) {
+      const splitTime = ar.cumTimes[i];
+      if (!ar.firedSplits.has(i) && Number.isFinite(splitTime) && t >= splitTime && (!isDnf || t < ar.durationSec - 0.1)) {
         ar.firedSplits.add(i);
 
-        const legTime = ar.legsFour[i];
-        const legDeltaSec = ar.refLegs ? (legTime - ar.refLegs[i]) : 0;
-        const cumDeltaSec = ar.refCumSplits
+        const legTime = ar.legs[i];
+        const legDeltaSec = ar.hasRef ? (legTime - ar.refLegs[i]) : null;
+        const cumDeltaSec = ar.hasRef
           ? ((splitTime - ar.refCumSplits[i]) + ar.advAtStart)
-          : 0;
+          : null;
 
-        // Check if fastest individual leg so far -> BEST badge
-        const priorLegs = this.sectorHistoryByRun[ar.runNumber] || [];
-        const isBestLeg = priorLegs.every((entry) => legTime <= entry.legs[i] + 0.001);
+        const priorLegs = (this.sectorHistoryByRun[ar.runNumber] || []).filter(
+          (entry) => entry.athleteId !== ar.record.athleteId && entry.legs.length === ar.sectorCount
+        );
+        const isBestLeg = priorLegs.length > 0 && priorLegs.every((entry) => legTime <= entry.legs[i] + 0.001);
 
         const shownSplitClock = ar.run1TimeSec + splitTime;
-        const targetTimeSec = ar.refCumSplits
+        const targetTimeSec = ar.hasRef
           ? (ar.runNumber === 2 ? (ar.run1TimeSec - ar.advAtStart + ar.refCumSplits[i]) : ar.refCumSplits[i])
           : null;
 
         this.overlay.triggerSectorSplit({
           sectorIndex: i + 1,
+          legTimeSec: legTime,
           legDeltaSec,
           cumDeltaSec,
           splitTimeSec: shownSplitClock,
@@ -1027,15 +1161,14 @@ export class FisBroadcastView {
           isBestLeg,
         });
 
-        try { audioHaptics.playSectorBeam(cumDeltaSec <= 0.004); } catch (_) {}
+        try { audioHaptics.playSectorBeam(cumDeltaSec === null ? true : cumDeltaSec <= 0.004); } catch (_) {}
       }
     }
 
-    // Speed Trap (DH / SG ONLY — strictly skipped in GS / SL)
-    if (isSpeedDiscipline(this.state.discipline) && !ar.trapFired && t >= ar.trapSample.t && !reachedEnd) {
+    if (isSpeedDiscipline(this.state.discipline) && !ar.trapFired && ar.trapSample.t > 0 && t >= ar.trapSample.t && !reachedEnd) {
       ar.trapFired = true;
       const spd = ar.trapSample.speedKmh;
-      const deltaKmh = ar.refTrapSpeed !== null ? (spd - ar.refTrapSpeed) : 0;
+      const deltaKmh = ar.refTrapSpeed !== null ? (spd - ar.refTrapSpeed) : null;
 
       if (!ar.isInstantReplay) {
         this.speedTrapHistory = this.speedTrapHistory.filter((x) => x.athleteId !== ar.record.athleteId);
@@ -1089,14 +1222,15 @@ export class FisBroadcastView {
       return;
     }
 
-    // Record completed skier's 4 individual sector leg durations for true sector rankings
+    const finishTotal = ar.cumTimes[ar.sectorCount - 1];
+
     const hist = this.sectorHistoryByRun[ar.runNumber];
     if (!ar.isInstantReplay) {
       const existingIdx = hist.findIndex((x) => x.athleteId === ar.record.athleteId);
       const entry = {
         athleteId: ar.record.athleteId,
-        legs: ar.legsFour,
-        legTotal: ar.cumFour[3],
+        legs: ar.legs,
+        legTotal: finishTotal,
       };
       if (existingIdx >= 0) hist[existingIdx] = entry;
       else hist.push(entry);
@@ -1105,30 +1239,27 @@ export class FisBroadcastView {
     const st = this.getSortedStandings(ar.runNumber);
     const myRow = st.finished.find((r) => r.athleteId === ar.record.athleteId);
     const isNewLeader = myRow?.rank === 1;
+    const sameLenHist = hist.filter((x) => x.legs.length === ar.sectorCount);
 
-    // Exact 4-sector matrix (individual deltas vs prior leader + true sector rank 1..N)
-    const sectors = [0, 1, 2, 3].map((i) => {
-      const legVal = ar.legsFour[i];
-      const deltaSec = ar.refLegs ? (legVal - ar.refLegs[i]) : 0;
-      const rank = hist.filter((x) => x.legs[i] < legVal - 0.001).length + 1;
-      return { deltaSec, rank };
+    const sectors = ar.legs.map((legVal, i) => {
+      const deltaSec = ar.hasRef ? (legVal - ar.refLegs[i]) : null;
+      const rank = sameLenHist.filter((x) => x.legs[i] < legVal - 0.001).length + 1;
+      return { deltaSec, legTimeSec: legVal, rank };
     });
 
-    // Final delta: if new leader, show negative margin over previous leader (or 0.00 for Bib 1)
-    let finalDeltaSec = 0;
-    if (ar.refCumSplits) {
-      finalDeltaSec = (ar.cumFour[3] - ar.refCumSplits[3]) + ar.advAtStart;
+    let finalDeltaSec = null;
+    if (ar.hasRef && ar.refCumSplits) {
+      finalDeltaSec = (finishTotal - ar.refCumSplits[ar.sectorCount - 1]) + ar.advAtStart;
     } else if (myRow && !isNewLeader) {
       finalDeltaSec = myRow.diff;
     }
 
     const run2LegRank = ar.runNumber === 2
-      ? (hist.filter((x) => x.legTotal < ar.cumFour[3] - 0.001).length + 1)
+      ? (hist.filter((x) => x.legTotal < finishTotal - 0.001).length + 1)
       : null;
 
     if (!snapped) try { audioHaptics.playFinish(isNewLeader); } catch (_) {}
 
-    // State 6: Finish Corral Matrix + Delayed Contextual Pop-In Standings
     this.overlay.showFinishCorral({
       skier: {
         bibNumber: ar.record.bibNumber,
@@ -1136,6 +1267,7 @@ export class FisBroadcastView {
         country: ar.record.country,
         provisionalRank: myRow?.rank ?? 1,
         finalDeltaSec,
+        finalTimeSec: myRow?.displayTime ?? (ar.run1TimeSec + finishTotal),
         run2LegRank,
         sectors,
       },
@@ -1187,7 +1319,7 @@ export class FisBroadcastView {
       else stepRun1Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
       this._ingestSilentResult(next.athleteId, runNum);
     }
-    this.handleEndOfRunTransition();
+    this.handleEndOfRunTransition(runNum);
   }
 
   _ingestSilentResult(athleteId, runNumber) {
@@ -1195,11 +1327,14 @@ export class FisBroadcastView {
       const replay = replayRunFromState(this.state, { athleteId, runNumber, traceHz: 2 });
       const sim = replay?.simResult;
       if (!sim || sim.status !== 'FINISHED') return;
-      const cumFour = extractFourSectorTimes(sim);
-      const legs = toIndividualLegs(cumFour);
+      const secData = extractSectorData(sim, this.getActiveRunObj(runNumber)?.splits);
       const hist = this.sectorHistoryByRun[runNumber];
       if (!hist.some((x) => x.athleteId === athleteId)) {
-        hist.push({ athleteId, legs, legTotal: cumFour[3] });
+        hist.push({
+          athleteId,
+          legs: secData.legs,
+          legTotal: secData.cumTimes[secData.sectorCount - 1],
+        });
       }
       if (isSpeedDiscipline(this.state.discipline)) {
         const rec = (this.getActiveRunObj(runNumber)?.results || []).find((r) => r.athleteId === athleteId);
@@ -1212,16 +1347,59 @@ export class FisBroadcastView {
     } catch (_) {}
   }
 
-  handleEndOfRunTransition() {
+  handleSimAndExitToMenu() {
+    if (!this.state) return;
+    this.stopAllTimers();
+    this.activeRun = null;
+
+    let runNum = this.getActiveRunNumber();
+    const runLoop = (rn) => {
+      let safety = 140;
+      while (safety-- > 0) {
+        const next = this.getNextStartEntry(rn);
+        if (!next) break;
+        if (rn === 2) stepRun2Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
+        else stepRun1Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
+        this._ingestSilentResult(next.athleteId, rn);
+      }
+    };
+
+    runLoop(runNum);
+
+    if (!isSpeedDiscipline(this.state.discipline) && runNum === 1) {
+      try { prepareRun2(this.state); } catch (_) {}
+      this.sectorHistoryByRun[2] = [];
+      runNum = 2;
+      runLoop(2);
+    }
+
+    let result = null;
+    try { result = finalizeRaceWeekend(this.state); } catch (_) {}
+
+    if (typeof this.onExitRace === 'function') {
+      this.onExitRace({ state: this.state, result, finalized: true, reason: 'exit-sim-rest' });
+      return;
+    }
+
+    this._resetCameraFullCourse();
+    const st = this.getSortedStandings(runNum);
+    const resultsList = st.finished.map((r) => ({ ...r, isDisciplineLeader: r.bibNumber === 1 }));
+    this.overlay.showOfficialResults(resultsList, 0);
+  }
+
+  handleEndOfRunTransition(explicitRunNum = null) {
     this.stopAllTimers();
     this._resetCameraFullCourse();
 
-    const runNum = this.getActiveRunNumber();
+    const runNum = Number.isInteger(explicitRunNum) ? explicitRunNum : this.getActiveRunNumber();
     const st = this.getSortedStandings(runNum);
     const resultsList = st.finished.map((r) => ({
       ...r,
       isDisciplineLeader: r.bibNumber === 1,
     }));
+
+    // Ensure overlay header context matches the run whose standings we show
+    if (this.overlay?.race) this.overlay.race.runNumber = runNum;
 
     // State 7A: Official Results 10-Row Sheet
     this.overlay.showOfficialResults(resultsList, 0);
@@ -1233,7 +1411,6 @@ export class FisBroadcastView {
         this.sectorHistoryByRun[2] = [];
         this._syncCourseBackground(2);
         this._syncOverlayRaceContext(2);
-        // Authentic Run 2 Intro Slate -> Run 2 Start Order
         this.overlay.showIntroSlate();
         this._scheduleSeq(() => this.advanceToNextBib(), 3000);
       }, 5500);

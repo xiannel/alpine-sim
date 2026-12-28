@@ -206,7 +206,7 @@ export class FisCourseSvg {
         'font-size': '10',
         'letter-spacing': '0.05em',
       });
-      lbl.textContent = `INT ${idx + 1}`;
+      lbl.textContent = `S${idx + 1}`;
       beamG.appendChild(lbl);
     });
     svg.appendChild(beamG);
