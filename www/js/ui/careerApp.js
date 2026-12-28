@@ -291,7 +291,7 @@ class CareerApp {
           </p>
           <div class="title-telemetry-strip">
             <div class="title-stat-chip"><small>Active Roster</small><strong>5,001 Skiers</strong></div>
-            <div class="title-stat-chip"><small>FIS Venues</small><strong>106 Mountains</strong></div>
+            <div class="title-stat-chip"><small>FIS Venues</small><strong>250 Mountains</strong></div>
             <div class="title-stat-chip"><small>Federations</small><strong>95+ Nations</strong></div>
           </div>
           <div class="title-footer-bar">

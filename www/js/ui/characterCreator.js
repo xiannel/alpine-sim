@@ -1764,7 +1764,7 @@ export class CharacterCreator {
       return;
     }
 
-    this.onBusy(true, 'Generating 2026-27 FIS World...', 'Loading 5,001 skiers, 106 venues & full season calendar');
+    this.onBusy(true, 'Generating 2026-27 FIS World...', 'Loading 5,001 skiers, 250 venues & full season calendar');
 
     try {
       const [menRoster, womenRoster, venueIndex] = await Promise.all([
