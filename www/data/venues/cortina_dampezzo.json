@@ -33,7 +33,7 @@
       "disciplines": [
         "DH"
       ],
-      "gender": "W",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "hard_packed",
       "nightRace": false,
@@ -250,7 +250,7 @@
       "disciplines": [
         "SG"
       ],
-      "gender": "W",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "hard_packed",
       "nightRace": false,
@@ -422,7 +422,7 @@
       "disciplines": [
         "GS"
       ],
-      "gender": "W",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "hard_packed",
       "nightRace": false,
@@ -545,6 +545,114 @@
           "headingDeg": 139,
           "widthLeftM": 30,
           "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "col_druscie_sl",
+      "name": "Col Drusciè A — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 196,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 196,
+          "endS": 392,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 392,
+          "endS": 588,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "col_druscie_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 163,
+          "lengthM": 30,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 315,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 315,
+          "endS": 588,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1760,
+          "headingDeg": 285,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 118,
+          "elevationM": 1725,
+          "headingDeg": 294,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 251,
+          "elevationM": 1666,
+          "headingDeg": 282,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 352,
+          "elevationM": 1631,
+          "headingDeg": 270,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 465,
+          "elevationM": 1590,
+          "headingDeg": 263,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 588,
+          "elevationM": 1560,
+          "headingDeg": 270,
+          "widthLeftM": 28,
+          "widthRightM": 27,
           "camberDeg": 0
         }
       ]

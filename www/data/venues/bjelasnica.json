@@ -506,6 +506,114 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "bjelasnica_sl",
+      "name": "Olympic Stadium — ENL Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 146,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Forest Corridor",
+          "startS": 146,
+          "endS": 292,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sl3",
+          "name": "Club Finish Slope",
+          "startS": 292,
+          "endS": 438,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "bjelasnica_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 117,
+          "lengthM": 36,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 199,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 199,
+          "endS": 438,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1418,
+          "headingDeg": 35,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 92,
+          "elevationM": 1383,
+          "headingDeg": 30,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 182,
+          "elevationM": 1355,
+          "headingDeg": 21,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 257,
+          "elevationM": 1328,
+          "headingDeg": 26,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 342,
+          "elevationM": 1300,
+          "headingDeg": 21,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 438,
+          "elevationM": 1270,
+          "headingDeg": 32,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

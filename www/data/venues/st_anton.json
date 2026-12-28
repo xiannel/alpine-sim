@@ -418,6 +418,247 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "karl_schranz_gs",
+      "name": "Karl Schranz — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 182,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 403,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 403,
+          "endS": 807,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 807,
+          "endS": 1210,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "karl_schranz_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 542,
+          "lengthM": 39,
+          "heightM": 0.76
+        },
+        {
+          "id": "karl_schranz_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 976,
+          "lengthM": 28,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 529,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 529,
+          "endS": 1210,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1685,
+          "headingDeg": 189,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 197,
+          "elevationM": 1627,
+          "headingDeg": 177,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 331,
+          "elevationM": 1591,
+          "headingDeg": 192,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 509,
+          "elevationM": 1524,
+          "headingDeg": 177,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 686,
+          "elevationM": 1453,
+          "headingDeg": 164,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 843,
+          "elevationM": 1393,
+          "headingDeg": 155,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 1045,
+          "elevationM": 1354,
+          "headingDeg": 148,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -4
+        },
+        {
+          "s": 1210,
+          "elevationM": 1320,
+          "headingDeg": 152,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "karl_schranz_sl",
+      "name": "Karl Schranz — EC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 184,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 184,
+          "endS": 368,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 368,
+          "endS": 552,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "karl_schranz_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 143,
+          "lengthM": 32,
+          "heightM": 0.74
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 300,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 300,
+          "endS": 552,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1510,
+          "headingDeg": 3,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 120,
+          "elevationM": 1464,
+          "headingDeg": 11,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 216,
+          "elevationM": 1430,
+          "headingDeg": 1,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 335,
+          "elevationM": 1398,
+          "headingDeg": 349,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 440,
+          "elevationM": 1362,
+          "headingDeg": 2,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 552,
+          "elevationM": 1320,
+          "headingDeg": 10,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

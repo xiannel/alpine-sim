@@ -409,6 +409,139 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "barros_negros_gs",
+      "name": "Barros Negros — SAC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 172,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 382,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 382,
+          "endS": 765,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 765,
+          "endS": 1147,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "barros_negros_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 406,
+          "lengthM": 39,
+          "heightM": 0.75
+        },
+        {
+          "id": "barros_negros_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 821,
+          "lengthM": 32,
+          "heightM": 0.73
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 688,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 688,
+          "endS": 1147,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 3120,
+          "headingDeg": 49,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 145,
+          "elevationM": 3076,
+          "headingDeg": 44,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 6
+        },
+        {
+          "s": 327,
+          "elevationM": 3024,
+          "headingDeg": 54,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 500,
+          "elevationM": 2958,
+          "headingDeg": 44,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 4
+        },
+        {
+          "s": 661,
+          "elevationM": 2905,
+          "headingDeg": 38,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 834,
+          "elevationM": 2845,
+          "headingDeg": 23,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 1001,
+          "elevationM": 2805,
+          "headingDeg": 10,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 1147,
+          "elevationM": 2770,
+          "headingDeg": 2,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

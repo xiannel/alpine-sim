@@ -254,6 +254,644 @@
         }
       ],
       "nightRace": true
+    },
+    {
+      "id": "planai_dh",
+      "name": "Planai — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 694,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 694,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 694,
+          "endS": 1389,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1389,
+          "endS": 2083,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 2083,
+          "endS": 2778,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2778,
+          "endS": 3472,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "planai_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 1077,
+          "lengthM": 46,
+          "heightM": 0.84
+        },
+        {
+          "id": "planai_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1365,
+          "lengthM": 42,
+          "heightM": 0.6
+        },
+        {
+          "id": "planai_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1834,
+          "lengthM": 42,
+          "heightM": 1.27
+        },
+        {
+          "id": "planai_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 2211,
+          "lengthM": 37,
+          "heightM": 0.57
+        },
+        {
+          "id": "planai_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2636,
+          "lengthM": 39,
+          "heightM": 0.9
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1250,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 1250,
+          "endS": 2500,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 2500,
+          "endS": 3472,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1610,
+          "headingDeg": 236,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 286,
+          "elevationM": 1525,
+          "headingDeg": 231,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 498,
+          "elevationM": 1452,
+          "headingDeg": 248,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 830,
+          "elevationM": 1360,
+          "headingDeg": 232,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 1036,
+          "elevationM": 1302,
+          "headingDeg": 239,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 1356,
+          "elevationM": 1221,
+          "headingDeg": 227,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 1588,
+          "elevationM": 1157,
+          "headingDeg": 246,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 1847,
+          "elevationM": 1119,
+          "headingDeg": 222,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 2168,
+          "elevationM": 1073,
+          "headingDeg": 238,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": 8
+        },
+        {
+          "s": 2398,
+          "elevationM": 1010,
+          "headingDeg": 220,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 2706,
+          "elevationM": 919,
+          "headingDeg": 227,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 2952,
+          "elevationM": 852,
+          "headingDeg": 200,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 3194,
+          "elevationM": 797,
+          "headingDeg": 225,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 3
+        },
+        {
+          "s": 3472,
+          "elevationM": 745,
+          "headingDeg": 220,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "planai_sg",
+      "name": "Planai — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 398,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 553,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 553,
+          "endS": 1105,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1105,
+          "endS": 1658,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1658,
+          "endS": 2210,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "planai_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 747,
+          "lengthM": 41,
+          "heightM": 1.27
+        },
+        {
+          "id": "planai_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 990,
+          "lengthM": 30,
+          "heightM": 0.53
+        },
+        {
+          "id": "planai_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1418,
+          "lengthM": 46,
+          "heightM": 1.25
+        },
+        {
+          "id": "planai_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1680,
+          "lengthM": 30,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1209,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1209,
+          "endS": 2210,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1305,
+          "headingDeg": 151,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 212,
+          "elevationM": 1241,
+          "headingDeg": 140,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 8
+        },
+        {
+          "s": 482,
+          "elevationM": 1168,
+          "headingDeg": 166,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 704,
+          "elevationM": 1096,
+          "headingDeg": 161,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 1012,
+          "elevationM": 1019,
+          "headingDeg": 166,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 1221,
+          "elevationM": 975,
+          "headingDeg": 179,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 1493,
+          "elevationM": 899,
+          "headingDeg": 187,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 7
+        },
+        {
+          "s": 1752,
+          "elevationM": 831,
+          "headingDeg": 166,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 1993,
+          "elevationM": 786,
+          "headingDeg": 142,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 2210,
+          "elevationM": 745,
+          "headingDeg": 121,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "planai_women_gs",
+      "name": "Planai — Women's Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "reserveStartS": 187,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 415,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 415,
+          "endS": 831,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 831,
+          "endS": 1246,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "planai_women_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 346,
+          "lengthM": 38,
+          "heightM": 0.76
+        },
+        {
+          "id": "planai_women_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 956,
+          "lengthM": 28,
+          "heightM": 0.5
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 595,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 595,
+          "endS": 1246,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1120,
+          "headingDeg": 5,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 193,
+          "elevationM": 1070,
+          "headingDeg": 13,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 372,
+          "elevationM": 1018,
+          "headingDeg": 6,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 527,
+          "elevationM": 956,
+          "headingDeg": 350,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 724,
+          "elevationM": 876,
+          "headingDeg": 338,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 6
+        },
+        {
+          "s": 866,
+          "elevationM": 828,
+          "headingDeg": 351,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 1083,
+          "elevationM": 779,
+          "headingDeg": 357,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 1246,
+          "elevationM": 745,
+          "headingDeg": 348,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "planai_women_sl",
+      "name": "Planai — Women's Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 186,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 186,
+          "endS": 373,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 373,
+          "endS": 559,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "planai_women_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 439,
+          "lengthM": 40,
+          "heightM": 0.46
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 272,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 272,
+          "endS": 559,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 940,
+          "headingDeg": 105,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 101,
+          "elevationM": 901,
+          "headingDeg": 96,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 224,
+          "elevationM": 857,
+          "headingDeg": 102,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 345,
+          "elevationM": 828,
+          "headingDeg": 94,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 1
+        },
+        {
+          "s": 437,
+          "elevationM": 790,
+          "headingDeg": 108,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 559,
+          "elevationM": 745,
+          "headingDeg": 95,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

@@ -31,7 +31,7 @@
       "disciplines": [
         "DH"
       ],
-      "gender": "M",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "injected_ice",
       "nightRace": false,
@@ -248,7 +248,7 @@
       "disciplines": [
         "SG"
       ],
-      "gender": "M",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "injected_ice",
       "nightRace": false,
@@ -402,6 +402,247 @@
           "headingDeg": 224,
           "widthLeftM": 26,
           "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "stelvio_gs",
+      "name": "Stelvio — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 198,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 441,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 441,
+          "endS": 881,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 881,
+          "endS": 1322,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "stelvio_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 334,
+          "lengthM": 40,
+          "heightM": 0.67
+        },
+        {
+          "id": "stelvio_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 541,
+          "lengthM": 32,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 679,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 679,
+          "endS": 1322,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1650,
+          "headingDeg": 52,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 194,
+          "elevationM": 1597,
+          "headingDeg": 39,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 359,
+          "elevationM": 1555,
+          "headingDeg": 52,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -6
+        },
+        {
+          "s": 583,
+          "elevationM": 1474,
+          "headingDeg": 57,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 778,
+          "elevationM": 1404,
+          "headingDeg": 46,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 3
+        },
+        {
+          "s": 942,
+          "elevationM": 1349,
+          "headingDeg": 59,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 1118,
+          "elevationM": 1286,
+          "headingDeg": 53,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 1322,
+          "elevationM": 1245,
+          "headingDeg": 45,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "stelvio_sl",
+      "name": "Stelvio — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 195,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 195,
+          "endS": 389,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 389,
+          "endS": 584,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "stelvio_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 310,
+          "lengthM": 34,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 263,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 263,
+          "endS": 584,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1450,
+          "headingDeg": 211,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 122,
+          "elevationM": 1405,
+          "headingDeg": 206,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 221,
+          "elevationM": 1370,
+          "headingDeg": 217,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 355,
+          "elevationM": 1339,
+          "headingDeg": 210,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 469,
+          "elevationM": 1292,
+          "headingDeg": 222,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 584,
+          "elevationM": 1245,
+          "headingDeg": 215,
+          "widthLeftM": 29,
+          "widthRightM": 29,
           "camberDeg": 0
         }
       ]

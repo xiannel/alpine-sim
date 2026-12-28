@@ -551,6 +551,114 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "shizukuishi_sl",
+      "name": "Shizukuishi — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "packed_powder",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 170,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 170,
+          "endS": 341,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 341,
+          "endS": 511,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "shizukuishi_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 355,
+          "lengthM": 37,
+          "heightM": 0.48
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 254,
+          "surface": "hard_packed",
+          "roughness": 0.12
+        },
+        {
+          "startS": 254,
+          "endS": 511,
+          "surface": "packed_powder",
+          "roughness": 0.17
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 700,
+          "headingDeg": 104,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 105,
+          "elevationM": 660,
+          "headingDeg": 94,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 200,
+          "elevationM": 630,
+          "headingDeg": 82,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 317,
+          "elevationM": 599,
+          "headingDeg": 87,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 400,
+          "elevationM": 565,
+          "headingDeg": 77,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 2
+        },
+        {
+          "s": 511,
+          "elevationM": 520,
+          "headingDeg": 70,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

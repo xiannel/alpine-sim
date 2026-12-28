@@ -8,7 +8,7 @@
   "tier": "WC",
   "circuit": "WC",
   "baseAltitudeM": 1700,
-  "nightRace": false,
+  "nightRace": true,
   "isOlympicHost": false,
   "olympicYears": [],
   "isWscHost": false,
@@ -26,7 +26,7 @@
       "disciplines": [
         "DH"
       ],
-      "gender": "W",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "hard_packed",
       "nightRace": false,
@@ -251,7 +251,7 @@
       "disciplines": [
         "SG"
       ],
-      "gender": "W",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "hard_packed",
       "nightRace": false,
@@ -413,6 +413,247 @@
           "headingDeg": 16,
           "widthLeftM": 26,
           "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "la_volata_gs",
+      "name": "La Volata — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": true,
+      "reserveStartS": 183,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 406,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 406,
+          "endS": 812,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 812,
+          "endS": 1218,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "la_volata_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 499,
+          "lengthM": 31,
+          "heightM": 0.65
+        },
+        {
+          "id": "la_volata_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 814,
+          "lengthM": 28,
+          "heightM": 0.73
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 701,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 701,
+          "endS": 1218,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2075,
+          "headingDeg": 303,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 198,
+          "elevationM": 2024,
+          "headingDeg": 291,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 364,
+          "elevationM": 1977,
+          "headingDeg": 303,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 528,
+          "elevationM": 1911,
+          "headingDeg": 295,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 687,
+          "elevationM": 1846,
+          "headingDeg": 285,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 886,
+          "elevationM": 1776,
+          "headingDeg": 301,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 1058,
+          "elevationM": 1737,
+          "headingDeg": 291,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 1218,
+          "elevationM": 1700,
+          "headingDeg": 307,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "aloch_sl",
+      "name": "Ski Stadium Aloch — Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 187,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 187,
+          "endS": 375,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 375,
+          "endS": 562,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "aloch_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 202,
+          "lengthM": 36,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 239,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 239,
+          "endS": 562,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1895,
+          "headingDeg": 26,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 127,
+          "elevationM": 1850,
+          "headingDeg": 21,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 225,
+          "elevationM": 1825,
+          "headingDeg": 11,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 350,
+          "elevationM": 1793,
+          "headingDeg": 2,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 459,
+          "elevationM": 1747,
+          "headingDeg": 353,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 562,
+          "elevationM": 1700,
+          "headingDeg": 2,
+          "widthLeftM": 29,
+          "widthRightM": 29,
           "camberDeg": 0
         }
       ]

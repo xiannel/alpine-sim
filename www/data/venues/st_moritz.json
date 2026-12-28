@@ -34,7 +34,7 @@
       "disciplines": [
         "DH"
       ],
-      "gender": "W",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "hard_packed",
       "nightRace": false,
@@ -259,7 +259,7 @@
       "disciplines": [
         "SG"
       ],
-      "gender": "W",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "hard_packed",
       "nightRace": false,
@@ -421,6 +421,247 @@
           "headingDeg": 162,
           "widthLeftM": 24,
           "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "corviglia_gs",
+      "name": "Corviglia — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 185,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 412,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 412,
+          "endS": 823,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 823,
+          "endS": 1235,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "corviglia_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 467,
+          "lengthM": 36,
+          "heightM": 0.49
+        },
+        {
+          "id": "corviglia_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 862,
+          "lengthM": 42,
+          "heightM": 0.57
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 668,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 668,
+          "endS": 1235,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2405,
+          "headingDeg": 282,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 179,
+          "elevationM": 2358,
+          "headingDeg": 286,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 372,
+          "elevationM": 2310,
+          "headingDeg": 298,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 2
+        },
+        {
+          "s": 547,
+          "elevationM": 2249,
+          "headingDeg": 286,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 729,
+          "elevationM": 2190,
+          "headingDeg": 292,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 887,
+          "elevationM": 2132,
+          "headingDeg": 302,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 1035,
+          "elevationM": 2075,
+          "headingDeg": 285,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": -5
+        },
+        {
+          "s": 1235,
+          "elevationM": 2030,
+          "headingDeg": 297,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "corviglia_sl",
+      "name": "Corviglia — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 187,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 187,
+          "endS": 373,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 373,
+          "endS": 560,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "corviglia_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 226,
+          "lengthM": 33,
+          "heightM": 0.6
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 264,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 264,
+          "endS": 560,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2225,
+          "headingDeg": 37,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 115,
+          "elevationM": 2177,
+          "headingDeg": 48,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 236,
+          "elevationM": 2139,
+          "headingDeg": 36,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 332,
+          "elevationM": 2115,
+          "headingDeg": 41,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 438,
+          "elevationM": 2077,
+          "headingDeg": 28,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 560,
+          "elevationM": 2030,
+          "headingDeg": 22,
+          "widthLeftM": 28,
+          "widthRightM": 30,
           "camberDeg": 0
         }
       ]

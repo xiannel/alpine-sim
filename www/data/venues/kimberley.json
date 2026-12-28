@@ -409,6 +409,139 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "dreadnaught_gs",
+      "name": "Dreadnaught — NAC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 174,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 387,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Rolling Terrain Mid",
+          "startS": 387,
+          "endS": 775,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Final Pitch & Finish",
+          "startS": 775,
+          "endS": 1162,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "dreadnaught_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 531,
+          "lengthM": 29,
+          "heightM": 0.74
+        },
+        {
+          "id": "dreadnaught_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 802,
+          "lengthM": 32,
+          "heightM": 0.59
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 692,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 692,
+          "endS": 1162,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1615,
+          "headingDeg": 270,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 159,
+          "elevationM": 1566,
+          "headingDeg": 263,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 332,
+          "elevationM": 1510,
+          "headingDeg": 271,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 497,
+          "elevationM": 1472,
+          "headingDeg": 255,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 677,
+          "elevationM": 1432,
+          "headingDeg": 267,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 808,
+          "elevationM": 1396,
+          "headingDeg": 281,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 983,
+          "elevationM": 1331,
+          "headingDeg": 267,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 1162,
+          "elevationM": 1270,
+          "headingDeg": 250,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

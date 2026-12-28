@@ -552,6 +552,114 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "birds_of_prey_sl",
+      "name": "Birds of Prey — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 187,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 187,
+          "endS": 375,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 375,
+          "endS": 562,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "birds_of_prey_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 271,
+          "lengthM": 36,
+          "heightM": 0.69
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 317,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 317,
+          "endS": 562,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2870,
+          "headingDeg": 255,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 119,
+          "elevationM": 2833,
+          "headingDeg": 242,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 238,
+          "elevationM": 2786,
+          "headingDeg": 237,
+          "widthLeftM": 27,
+          "widthRightM": 26,
+          "camberDeg": 3
+        },
+        {
+          "s": 348,
+          "elevationM": 2744,
+          "headingDeg": 242,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 5
+        },
+        {
+          "s": 461,
+          "elevationM": 2697,
+          "headingDeg": 250,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 562,
+          "elevationM": 2670,
+          "headingDeg": 238,
+          "widthLeftM": 29,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

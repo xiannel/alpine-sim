@@ -260,6 +260,163 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "feldberg_sg",
+      "name": "Seebuck — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 216,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 399,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 399,
+          "endS": 799,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 799,
+          "endS": 1198,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "feldberg_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 287,
+          "lengthM": 35,
+          "heightM": 0.72
+        },
+        {
+          "id": "feldberg_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 538,
+          "lengthM": 45,
+          "heightM": 0.91
+        },
+        {
+          "id": "feldberg_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 927,
+          "lengthM": 29,
+          "heightM": 0.56
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 518,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 518,
+          "endS": 1198,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1385,
+          "headingDeg": 76,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 147,
+          "elevationM": 1342,
+          "headingDeg": 85,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 282,
+          "elevationM": 1309,
+          "headingDeg": 76,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -6
+        },
+        {
+          "s": 385,
+          "elevationM": 1281,
+          "headingDeg": 88,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 532,
+          "elevationM": 1243,
+          "headingDeg": 69,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 666,
+          "elevationM": 1214,
+          "headingDeg": 88,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 801,
+          "elevationM": 1178,
+          "headingDeg": 93,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 918,
+          "elevationM": 1148,
+          "headingDeg": 112,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 1051,
+          "elevationM": 1119,
+          "headingDeg": 98,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 1198,
+          "elevationM": 1080,
+          "headingDeg": 113,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

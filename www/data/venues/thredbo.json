@@ -432,6 +432,231 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "world_cup_dh",
+      "name": "World Cup — ANC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 442,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 442,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 442,
+          "endS": 885,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 885,
+          "endS": 1327,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1327,
+          "endS": 1770,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 1770,
+          "endS": 2212,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "world_cup_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 674,
+          "lengthM": 45,
+          "heightM": 1.25
+        },
+        {
+          "id": "world_cup_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 926,
+          "lengthM": 34,
+          "heightM": 0.74
+        },
+        {
+          "id": "world_cup_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1120,
+          "lengthM": 36,
+          "heightM": 1.14
+        },
+        {
+          "id": "world_cup_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1509,
+          "lengthM": 41,
+          "heightM": 0.66
+        },
+        {
+          "id": "world_cup_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1703,
+          "lengthM": 41,
+          "heightM": 1.21
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 796,
+          "surface": "granular_salted",
+          "roughness": 0.22
+        },
+        {
+          "startS": 796,
+          "endS": 1593,
+          "surface": "hard_packed",
+          "roughness": 0.18
+        },
+        {
+          "startS": 1593,
+          "endS": 2212,
+          "surface": "granular_salted",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1925,
+          "headingDeg": 63,
+          "widthLeftM": 17,
+          "widthRightM": 15,
+          "camberDeg": 0
+        },
+        {
+          "s": 162,
+          "elevationM": 1867,
+          "headingDeg": 69,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 334,
+          "elevationM": 1806,
+          "headingDeg": 57,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 492,
+          "elevationM": 1760,
+          "headingDeg": 78,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 660,
+          "elevationM": 1716,
+          "headingDeg": 94,
+          "widthLeftM": 15,
+          "widthRightM": 17,
+          "camberDeg": -4
+        },
+        {
+          "s": 862,
+          "elevationM": 1662,
+          "headingDeg": 69,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -8
+        },
+        {
+          "s": 1012,
+          "elevationM": 1620,
+          "headingDeg": 74,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 1213,
+          "elevationM": 1587,
+          "headingDeg": 93,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 1347,
+          "elevationM": 1565,
+          "headingDeg": 79,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 1514,
+          "elevationM": 1539,
+          "headingDeg": 84,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 3
+        },
+        {
+          "s": 1679,
+          "elevationM": 1493,
+          "headingDeg": 58,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 1873,
+          "elevationM": 1434,
+          "headingDeg": 85,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 2038,
+          "elevationM": 1403,
+          "headingDeg": 63,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 2212,
+          "elevationM": 1365,
+          "headingDeg": 69,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

@@ -262,6 +262,403 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "stade_menuires_dh",
+      "name": "La Masse — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 469,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 469,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 469,
+          "endS": 938,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 938,
+          "endS": 1407,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1407,
+          "endS": 1876,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 1876,
+          "endS": 2345,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "stade_menuires_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 687,
+          "lengthM": 41,
+          "heightM": 0.87
+        },
+        {
+          "id": "stade_menuires_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 879,
+          "lengthM": 29,
+          "heightM": 0.61
+        },
+        {
+          "id": "stade_menuires_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1296,
+          "lengthM": 39,
+          "heightM": 1.27
+        },
+        {
+          "id": "stade_menuires_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1500,
+          "lengthM": 32,
+          "heightM": 0.74
+        },
+        {
+          "id": "stade_menuires_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1822,
+          "lengthM": 41,
+          "heightM": 1.08
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 844,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 844,
+          "endS": 1688,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1688,
+          "endS": 2345,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2440,
+          "headingDeg": 10,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 201,
+          "elevationM": 2372,
+          "headingDeg": 357,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -4
+        },
+        {
+          "s": 367,
+          "elevationM": 2317,
+          "headingDeg": 20,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 5
+        },
+        {
+          "s": 534,
+          "elevationM": 2261,
+          "headingDeg": 3,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -1
+        },
+        {
+          "s": 737,
+          "elevationM": 2210,
+          "headingDeg": 18,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -8
+        },
+        {
+          "s": 910,
+          "elevationM": 2168,
+          "headingDeg": 14,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 1079,
+          "elevationM": 2118,
+          "headingDeg": 35,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 1258,
+          "elevationM": 2086,
+          "headingDeg": 54,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 1438,
+          "elevationM": 2053,
+          "headingDeg": 29,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 1599,
+          "elevationM": 2030,
+          "headingDeg": 49,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 1809,
+          "elevationM": 1974,
+          "headingDeg": 64,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": -7
+        },
+        {
+          "s": 1985,
+          "elevationM": 1928,
+          "headingDeg": 41,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 2164,
+          "elevationM": 1889,
+          "headingDeg": 65,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 7
+        },
+        {
+          "s": 2345,
+          "elevationM": 1850,
+          "headingDeg": 58,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "stade_menuires_sg",
+      "name": "La Masse — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 315,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 437,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 437,
+          "endS": 875,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 875,
+          "endS": 1312,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1312,
+          "endS": 1749,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "stade_menuires_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 414,
+          "lengthM": 35,
+          "heightM": 0.57
+        },
+        {
+          "id": "stade_menuires_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 635,
+          "lengthM": 37,
+          "heightM": 0.81
+        },
+        {
+          "id": "stade_menuires_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 884,
+          "lengthM": 29,
+          "heightM": 0.77
+        },
+        {
+          "id": "stade_menuires_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1343,
+          "lengthM": 38,
+          "heightM": 1.23
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1022,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1022,
+          "endS": 1749,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2290,
+          "headingDeg": 65,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 195,
+          "elevationM": 2236,
+          "headingDeg": 53,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 6
+        },
+        {
+          "s": 402,
+          "elevationM": 2171,
+          "headingDeg": 70,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 573,
+          "elevationM": 2123,
+          "headingDeg": 57,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 802,
+          "elevationM": 2070,
+          "headingDeg": 72,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 959,
+          "elevationM": 2039,
+          "headingDeg": 64,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -7
+        },
+        {
+          "s": 1177,
+          "elevationM": 1976,
+          "headingDeg": 94,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 7
+        },
+        {
+          "s": 1373,
+          "elevationM": 1919,
+          "headingDeg": 110,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 1533,
+          "elevationM": 1889,
+          "headingDeg": 89,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": 5
+        },
+        {
+          "s": 1749,
+          "elevationM": 1850,
+          "headingDeg": 74,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

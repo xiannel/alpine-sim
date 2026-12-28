@@ -346,6 +346,311 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "ruthies_sg",
+      "name": "Ruthie's Run — NAC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 367,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 510,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 510,
+          "endS": 1020,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1020,
+          "endS": 1530,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1530,
+          "endS": 2040,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "ruthies_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 647,
+          "lengthM": 41,
+          "heightM": 1.08
+        },
+        {
+          "id": "ruthies_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 933,
+          "lengthM": 38,
+          "heightM": 0.6
+        },
+        {
+          "id": "ruthies_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1313,
+          "lengthM": 39,
+          "heightM": 0.85
+        },
+        {
+          "id": "ruthies_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1567,
+          "lengthM": 39,
+          "heightM": 0.61
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 868,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 868,
+          "endS": 2040,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2940,
+          "headingDeg": 112,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 244,
+          "elevationM": 2871,
+          "headingDeg": 104,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 436,
+          "elevationM": 2815,
+          "headingDeg": 92,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 687,
+          "elevationM": 2740,
+          "headingDeg": 105,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 890,
+          "elevationM": 2692,
+          "headingDeg": 86,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": 9
+        },
+        {
+          "s": 1137,
+          "elevationM": 2637,
+          "headingDeg": 91,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": -8
+        },
+        {
+          "s": 1390,
+          "elevationM": 2562,
+          "headingDeg": 63,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 1561,
+          "elevationM": 2510,
+          "headingDeg": 90,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 1809,
+          "elevationM": 2469,
+          "headingDeg": 83,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 2040,
+          "elevationM": 2430,
+          "headingDeg": 62,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "ruthies_gs",
+      "name": "Ruthie's Run — NAC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 186,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 414,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 414,
+          "endS": 827,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 827,
+          "endS": 1241,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ruthies_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 657,
+          "lengthM": 38,
+          "heightM": 0.72
+        },
+        {
+          "id": "ruthies_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 903,
+          "lengthM": 32,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 552,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 552,
+          "endS": 1241,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2805,
+          "headingDeg": 309,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 165,
+          "elevationM": 2764,
+          "headingDeg": 299,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 373,
+          "elevationM": 2704,
+          "headingDeg": 283,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 516,
+          "elevationM": 2654,
+          "headingDeg": 271,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 688,
+          "elevationM": 2586,
+          "headingDeg": 279,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -4
+        },
+        {
+          "s": 872,
+          "elevationM": 2510,
+          "headingDeg": 265,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 1077,
+          "elevationM": 2467,
+          "headingDeg": 253,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 1241,
+          "elevationM": 2430,
+          "headingDeg": 268,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

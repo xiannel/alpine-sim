@@ -30,7 +30,7 @@
       "disciplines": [
         "GS"
       ],
-      "gender": "W",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "hard_packed",
       "nightRace": false,
@@ -163,7 +163,7 @@
       "disciplines": [
         "SL"
       ],
-      "gender": "W",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "hard_packed",
       "nightRace": false,
@@ -261,6 +261,403 @@
           "headingDeg": 222,
           "widthLeftM": 27,
           "widthRightM": 27,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "olympia_dh",
+      "name": "Olympia — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 675,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 675,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 675,
+          "endS": 1350,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1350,
+          "endS": 2024,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 2024,
+          "endS": 2699,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2699,
+          "endS": 3374,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "olympia_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 818,
+          "lengthM": 42,
+          "heightM": 1.08
+        },
+        {
+          "id": "olympia_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1060,
+          "lengthM": 33,
+          "heightM": 0.55
+        },
+        {
+          "id": "olympia_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1568,
+          "lengthM": 37,
+          "heightM": 0.48
+        },
+        {
+          "id": "olympia_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1762,
+          "lengthM": 44,
+          "heightM": 1.06
+        },
+        {
+          "id": "olympia_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2465,
+          "lengthM": 40,
+          "heightM": 1.05
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1215,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1215,
+          "endS": 2429,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2429,
+          "endS": 3374,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1226,
+          "headingDeg": 119,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": 0
+        },
+        {
+          "s": 285,
+          "elevationM": 1148,
+          "headingDeg": 143,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 493,
+          "elevationM": 1083,
+          "headingDeg": 120,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 797,
+          "elevationM": 1002,
+          "headingDeg": 126,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 8
+        },
+        {
+          "s": 1021,
+          "elevationM": 942,
+          "headingDeg": 121,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 1330,
+          "elevationM": 859,
+          "headingDeg": 139,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 8
+        },
+        {
+          "s": 1539,
+          "elevationM": 803,
+          "headingDeg": 153,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 1797,
+          "elevationM": 761,
+          "headingDeg": 159,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 2070,
+          "elevationM": 718,
+          "headingDeg": 144,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -4
+        },
+        {
+          "s": 2321,
+          "elevationM": 643,
+          "headingDeg": 127,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 2564,
+          "elevationM": 582,
+          "headingDeg": 122,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 2841,
+          "elevationM": 514,
+          "headingDeg": 132,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 8
+        },
+        {
+          "s": 3096,
+          "elevationM": 453,
+          "headingDeg": 137,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 3374,
+          "elevationM": 396,
+          "headingDeg": 120,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "olympia_sg",
+      "name": "Olympia — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 386,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 536,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 536,
+          "endS": 1072,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1072,
+          "endS": 1608,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1608,
+          "endS": 2144,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "olympia_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 472,
+          "lengthM": 34,
+          "heightM": 0.59
+        },
+        {
+          "id": "olympia_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 677,
+          "lengthM": 38,
+          "heightM": 1.26
+        },
+        {
+          "id": "olympia_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1085,
+          "lengthM": 38,
+          "heightM": 0.68
+        },
+        {
+          "id": "olympia_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1460,
+          "lengthM": 41,
+          "heightM": 1.04
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1088,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1088,
+          "endS": 2144,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 936,
+          "headingDeg": 113,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 241,
+          "elevationM": 860,
+          "headingDeg": 118,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 479,
+          "elevationM": 797,
+          "headingDeg": 135,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 689,
+          "elevationM": 731,
+          "headingDeg": 123,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 951,
+          "elevationM": 676,
+          "headingDeg": 136,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 1213,
+          "elevationM": 614,
+          "headingDeg": 111,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1430,
+          "elevationM": 557,
+          "headingDeg": 135,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 1688,
+          "elevationM": 480,
+          "headingDeg": 122,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 1906,
+          "elevationM": 439,
+          "headingDeg": 107,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 8
+        },
+        {
+          "s": 2144,
+          "elevationM": 396,
+          "headingDeg": 87,
+          "widthLeftM": 25,
+          "widthRightM": 25,
           "camberDeg": 0
         }
       ]

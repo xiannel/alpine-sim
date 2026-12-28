@@ -260,6 +260,380 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "falls_creek_dh",
+      "name": "Summit — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 422,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 528,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 528,
+          "endS": 1055,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1055,
+          "endS": 1583,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 1583,
+          "endS": 2110,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "falls_creek_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 577,
+          "lengthM": 43,
+          "heightM": 1.23
+        },
+        {
+          "id": "falls_creek_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 815,
+          "lengthM": 33,
+          "heightM": 0.6
+        },
+        {
+          "id": "falls_creek_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1148,
+          "lengthM": 41,
+          "heightM": 0.85
+        },
+        {
+          "id": "falls_creek_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1527,
+          "lengthM": 37,
+          "heightM": 0.88
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 760,
+          "surface": "granular_salted",
+          "roughness": 0.22
+        },
+        {
+          "startS": 760,
+          "endS": 1519,
+          "surface": "hard_packed",
+          "roughness": 0.18
+        },
+        {
+          "startS": 1519,
+          "endS": 2110,
+          "surface": "granular_salted",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1970,
+          "headingDeg": 0,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 143,
+          "elevationM": 1929,
+          "headingDeg": 10,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 315,
+          "elevationM": 1879,
+          "headingDeg": 355,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 483,
+          "elevationM": 1831,
+          "headingDeg": 347,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 659,
+          "elevationM": 1792,
+          "headingDeg": 342,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 5
+        },
+        {
+          "s": 833,
+          "elevationM": 1756,
+          "headingDeg": 347,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -5
+        },
+        {
+          "s": 981,
+          "elevationM": 1726,
+          "headingDeg": 355,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1146,
+          "elevationM": 1692,
+          "headingDeg": 342,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 1290,
+          "elevationM": 1665,
+          "headingDeg": 334,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": -2
+        },
+        {
+          "s": 1440,
+          "elevationM": 1620,
+          "headingDeg": 351,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 1618,
+          "elevationM": 1574,
+          "headingDeg": 0,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1765,
+          "elevationM": 1530,
+          "headingDeg": 6,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 1963,
+          "elevationM": 1486,
+          "headingDeg": 22,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 2110,
+          "elevationM": 1450,
+          "headingDeg": 34,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "falls_creek_sg",
+      "name": "Summit — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 278,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 386,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 386,
+          "endS": 772,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 772,
+          "endS": 1157,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1157,
+          "endS": 1543,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "falls_creek_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 532,
+          "lengthM": 43,
+          "heightM": 1.16
+        },
+        {
+          "id": "falls_creek_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 924,
+          "lengthM": 30,
+          "heightM": 0.7
+        },
+        {
+          "id": "falls_creek_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1123,
+          "lengthM": 45,
+          "heightM": 1.26
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 697,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 697,
+          "endS": 1543,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1840,
+          "headingDeg": 5,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 179,
+          "elevationM": 1788,
+          "headingDeg": 338,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 5
+        },
+        {
+          "s": 329,
+          "elevationM": 1750,
+          "headingDeg": 347,
+          "widthLeftM": 19,
+          "widthRightM": 17,
+          "camberDeg": 0
+        },
+        {
+          "s": 517,
+          "elevationM": 1692,
+          "headingDeg": 333,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 706,
+          "elevationM": 1652,
+          "headingDeg": 308,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": 6
+        },
+        {
+          "s": 838,
+          "elevationM": 1625,
+          "headingDeg": 333,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 1046,
+          "elevationM": 1569,
+          "headingDeg": 344,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 1177,
+          "elevationM": 1532,
+          "headingDeg": 329,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 1351,
+          "elevationM": 1487,
+          "headingDeg": 334,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -8
+        },
+        {
+          "s": 1543,
+          "elevationM": 1450,
+          "headingDeg": 340,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

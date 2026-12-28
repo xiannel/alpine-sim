@@ -411,6 +411,247 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "gariwangsan_gs",
+      "name": "Gariwangsan — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 185,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 410,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 410,
+          "endS": 821,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 821,
+          "endS": 1231,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "gariwangsan_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 398,
+          "lengthM": 41,
+          "heightM": 0.46
+        },
+        {
+          "id": "gariwangsan_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 761,
+          "lengthM": 31,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 689,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 689,
+          "endS": 1231,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 915,
+          "headingDeg": 145,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 199,
+          "elevationM": 866,
+          "headingDeg": 138,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 371,
+          "elevationM": 815,
+          "headingDeg": 148,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 6
+        },
+        {
+          "s": 528,
+          "elevationM": 765,
+          "headingDeg": 162,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 694,
+          "elevationM": 708,
+          "headingDeg": 172,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 863,
+          "elevationM": 652,
+          "headingDeg": 177,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 4
+        },
+        {
+          "s": 1044,
+          "elevationM": 584,
+          "headingDeg": 172,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 1231,
+          "elevationM": 545,
+          "headingDeg": 162,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "gariwangsan_sl",
+      "name": "Gariwangsan — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 180,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 180,
+          "endS": 361,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 361,
+          "endS": 541,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "gariwangsan_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 138,
+          "lengthM": 39,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 274,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 274,
+          "endS": 541,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 737,
+          "headingDeg": 325,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 104,
+          "elevationM": 693,
+          "headingDeg": 333,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 222,
+          "elevationM": 654,
+          "headingDeg": 345,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 324,
+          "elevationM": 630,
+          "headingDeg": 338,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 430,
+          "elevationM": 587,
+          "headingDeg": 329,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": -4
+        },
+        {
+          "s": 541,
+          "elevationM": 545,
+          "headingDeg": 334,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

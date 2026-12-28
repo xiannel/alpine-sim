@@ -432,6 +432,224 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "victoria_dh",
+      "name": "Victoria — FEC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 497,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 622,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 622,
+          "endS": 1244,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1244,
+          "endS": 1865,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 1865,
+          "endS": 2487,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "victoria_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 596,
+          "lengthM": 40,
+          "heightM": 1.09
+        },
+        {
+          "id": "victoria_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 796,
+          "lengthM": 36,
+          "heightM": 0.63
+        },
+        {
+          "id": "victoria_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1054,
+          "lengthM": 30,
+          "heightM": 0.7
+        },
+        {
+          "id": "victoria_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1266,
+          "lengthM": 37,
+          "heightM": 0.96
+        },
+        {
+          "id": "victoria_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1803,
+          "lengthM": 44,
+          "heightM": 1.06
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 895,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 895,
+          "endS": 1791,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1791,
+          "endS": 2487,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1365,
+          "headingDeg": 216,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 189,
+          "elevationM": 1312,
+          "headingDeg": 205,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -4
+        },
+        {
+          "s": 401,
+          "elevationM": 1246,
+          "headingDeg": 220,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 5
+        },
+        {
+          "s": 555,
+          "elevationM": 1200,
+          "headingDeg": 213,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -3
+        },
+        {
+          "s": 754,
+          "elevationM": 1161,
+          "headingDeg": 195,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 978,
+          "elevationM": 1116,
+          "headingDeg": 201,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": -3
+        },
+        {
+          "s": 1167,
+          "elevationM": 1079,
+          "headingDeg": 186,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -5
+        },
+        {
+          "s": 1364,
+          "elevationM": 1041,
+          "headingDeg": 200,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -3
+        },
+        {
+          "s": 1534,
+          "elevationM": 992,
+          "headingDeg": 184,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 1748,
+          "elevationM": 936,
+          "headingDeg": 194,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 1931,
+          "elevationM": 881,
+          "headingDeg": 179,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 2094,
+          "elevationM": 832,
+          "headingDeg": 192,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": -2
+        },
+        {
+          "s": 2277,
+          "elevationM": 794,
+          "headingDeg": 179,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 6
+        },
+        {
+          "s": 2487,
+          "elevationM": 745,
+          "headingDeg": 175,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

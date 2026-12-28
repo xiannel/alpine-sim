@@ -264,6 +264,403 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "kandahar_banchetta_dh",
+      "name": "Kandahar Banchetta — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 684,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 684,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 684,
+          "endS": 1368,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1368,
+          "endS": 2053,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 2053,
+          "endS": 2737,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2737,
+          "endS": 3421,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "kandahar_banchetta_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 840,
+          "lengthM": 36,
+          "heightM": 1.11
+        },
+        {
+          "id": "kandahar_banchetta_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1349,
+          "lengthM": 42,
+          "heightM": 0.46
+        },
+        {
+          "id": "kandahar_banchetta_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1776,
+          "lengthM": 40,
+          "heightM": 0.86
+        },
+        {
+          "id": "kandahar_banchetta_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 2355,
+          "lengthM": 34,
+          "heightM": 0.48
+        },
+        {
+          "id": "kandahar_banchetta_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2628,
+          "lengthM": 36,
+          "heightM": 1.01
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1232,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1232,
+          "endS": 2463,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2463,
+          "endS": 3421,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2875,
+          "headingDeg": 159,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 248,
+          "elevationM": 2801,
+          "headingDeg": 149,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 495,
+          "elevationM": 2720,
+          "headingDeg": 167,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -7
+        },
+        {
+          "s": 804,
+          "elevationM": 2618,
+          "headingDeg": 140,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": -8
+        },
+        {
+          "s": 1072,
+          "elevationM": 2541,
+          "headingDeg": 156,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": 7
+        },
+        {
+          "s": 1322,
+          "elevationM": 2479,
+          "headingDeg": 177,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -7
+        },
+        {
+          "s": 1558,
+          "elevationM": 2423,
+          "headingDeg": 171,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1839,
+          "elevationM": 2383,
+          "headingDeg": 195,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -4
+        },
+        {
+          "s": 2124,
+          "elevationM": 2334,
+          "headingDeg": 206,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 2338,
+          "elevationM": 2279,
+          "headingDeg": 225,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 2659,
+          "elevationM": 2199,
+          "headingDeg": 212,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 2861,
+          "elevationM": 2145,
+          "headingDeg": 224,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 3182,
+          "elevationM": 2082,
+          "headingDeg": 204,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -1
+        },
+        {
+          "s": 3421,
+          "elevationM": 2035,
+          "headingDeg": 228,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kandahar_banchetta_sg",
+      "name": "Kandahar Banchetta — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 403,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 560,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 560,
+          "endS": 1120,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1120,
+          "endS": 1680,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1680,
+          "endS": 2240,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "kandahar_banchetta_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 529,
+          "lengthM": 35,
+          "heightM": 0.72
+        },
+        {
+          "id": "kandahar_banchetta_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 756,
+          "lengthM": 36,
+          "heightM": 0.91
+        },
+        {
+          "id": "kandahar_banchetta_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1096,
+          "lengthM": 36,
+          "heightM": 0.77
+        },
+        {
+          "id": "kandahar_banchetta_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1496,
+          "lengthM": 37,
+          "heightM": 1.2
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1141,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1141,
+          "endS": 2240,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2585,
+          "headingDeg": 266,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 283,
+          "elevationM": 2504,
+          "headingDeg": 241,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 4
+        },
+        {
+          "s": 496,
+          "elevationM": 2441,
+          "headingDeg": 256,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 3
+        },
+        {
+          "s": 732,
+          "elevationM": 2365,
+          "headingDeg": 235,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -5
+        },
+        {
+          "s": 1029,
+          "elevationM": 2306,
+          "headingDeg": 265,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": -3
+        },
+        {
+          "s": 1263,
+          "elevationM": 2258,
+          "headingDeg": 241,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 7
+        },
+        {
+          "s": 1464,
+          "elevationM": 2201,
+          "headingDeg": 226,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 1708,
+          "elevationM": 2134,
+          "headingDeg": 203,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -5
+        },
+        {
+          "s": 2020,
+          "elevationM": 2072,
+          "headingDeg": 183,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 2240,
+          "elevationM": 2035,
+          "headingDeg": 193,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

@@ -549,6 +549,114 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "marte_sl",
+      "name": "Marte — SAC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 174,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Main Steep Wall",
+          "startS": 174,
+          "endS": 347,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sl3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 347,
+          "endS": 521,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "marte_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 390,
+          "lengthM": 29,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 282,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 282,
+          "endS": 521,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2425,
+          "headingDeg": 147,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 115,
+          "elevationM": 2389,
+          "headingDeg": 155,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 219,
+          "elevationM": 2342,
+          "headingDeg": 162,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 321,
+          "elevationM": 2299,
+          "headingDeg": 174,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 406,
+          "elevationM": 2268,
+          "headingDeg": 179,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 521,
+          "elevationM": 2240,
+          "headingDeg": 171,
+          "widthLeftM": 28,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

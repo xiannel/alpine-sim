@@ -411,6 +411,254 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "olympiabakken_gs",
+      "name": "Olympiabakken — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 182,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 303,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Long Gliding Flats",
+          "startS": 303,
+          "endS": 606,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "gs3",
+          "name": "Rolling Speed Sweep",
+          "startS": 606,
+          "endS": 908,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "gs4",
+          "name": "Finish Schuss",
+          "startS": 908,
+          "endS": 1211,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "olympiabakken_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 437,
+          "lengthM": 38,
+          "heightM": 0.71
+        },
+        {
+          "id": "olympiabakken_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 768,
+          "lengthM": 29,
+          "heightM": 0.61
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 577,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 577,
+          "endS": 1211,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 557,
+          "headingDeg": 273,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 190,
+          "elevationM": 487,
+          "headingDeg": 278,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 2
+        },
+        {
+          "s": 326,
+          "elevationM": 454,
+          "headingDeg": 267,
+          "widthLeftM": 27,
+          "widthRightM": 27,
+          "camberDeg": -3
+        },
+        {
+          "s": 496,
+          "elevationM": 412,
+          "headingDeg": 261,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 4
+        },
+        {
+          "s": 686,
+          "elevationM": 362,
+          "headingDeg": 273,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 4
+        },
+        {
+          "s": 854,
+          "elevationM": 298,
+          "headingDeg": 279,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": -3
+        },
+        {
+          "s": 1035,
+          "elevationM": 233,
+          "headingDeg": 272,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        },
+        {
+          "s": 1211,
+          "elevationM": 182,
+          "headingDeg": 278,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "olympiabakken_sl",
+      "name": "Olympiabakken — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 182,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 182,
+          "endS": 364,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 364,
+          "endS": 546,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "olympiabakken_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 187,
+          "lengthM": 28,
+          "heightM": 0.72
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 269,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 269,
+          "endS": 546,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 377,
+          "headingDeg": 121,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 115,
+          "elevationM": 328,
+          "headingDeg": 116,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 217,
+          "elevationM": 294,
+          "headingDeg": 123,
+          "widthLeftM": 22,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 330,
+          "elevationM": 266,
+          "headingDeg": 110,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 2
+        },
+        {
+          "s": 445,
+          "elevationM": 222,
+          "headingDeg": 103,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 546,
+          "elevationM": 182,
+          "headingDeg": 96,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

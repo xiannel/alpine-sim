@@ -260,6 +260,178 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "arcalis_sg",
+      "name": "La Coma — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 317,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 441,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 441,
+          "endS": 881,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 881,
+          "endS": 1322,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1322,
+          "endS": 1762,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "arcalis_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 605,
+          "lengthM": 41,
+          "heightM": 1.15
+        },
+        {
+          "id": "arcalis_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 881,
+          "lengthM": 41,
+          "heightM": 0.54
+        },
+        {
+          "id": "arcalis_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1096,
+          "lengthM": 37,
+          "heightM": 0.56
+        },
+        {
+          "id": "arcalis_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1293,
+          "lengthM": 39,
+          "heightM": 1.16
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 816,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 816,
+          "endS": 1762,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2380,
+          "headingDeg": 311,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 187,
+          "elevationM": 2327,
+          "headingDeg": 287,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 370,
+          "elevationM": 2279,
+          "headingDeg": 310,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 600,
+          "elevationM": 2213,
+          "headingDeg": 292,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 789,
+          "elevationM": 2167,
+          "headingDeg": 266,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 959,
+          "elevationM": 2125,
+          "headingDeg": 258,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 1181,
+          "elevationM": 2068,
+          "headingDeg": 264,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1375,
+          "elevationM": 2010,
+          "headingDeg": 277,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 1591,
+          "elevationM": 1972,
+          "headingDeg": 262,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 8
+        },
+        {
+          "s": 1762,
+          "elevationM": 1940,
+          "headingDeg": 271,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

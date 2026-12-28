@@ -127,6 +127,139 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "hermann_maier_gs",
+      "name": "Hermann Maier Weltcupstrecke — Night Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "W",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "reserveStartS": 175,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 390,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Mid Arena Transition",
+          "startS": 390,
+          "endS": 779,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "gs3",
+          "name": "Stadium Zielhang",
+          "startS": 779,
+          "endS": 1169,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "hermann_maier_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 442,
+          "lengthM": 36,
+          "heightM": 0.57
+        },
+        {
+          "id": "hermann_maier_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 757,
+          "lengthM": 33,
+          "heightM": 0.75
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 641,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 641,
+          "endS": 1169,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1315,
+          "headingDeg": 131,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 184,
+          "elevationM": 1253,
+          "headingDeg": 138,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 2
+        },
+        {
+          "s": 344,
+          "elevationM": 1202,
+          "headingDeg": 132,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 512,
+          "elevationM": 1167,
+          "headingDeg": 117,
+          "widthLeftM": 28,
+          "widthRightM": 29,
+          "camberDeg": -3
+        },
+        {
+          "s": 672,
+          "elevationM": 1129,
+          "headingDeg": 131,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 854,
+          "elevationM": 1063,
+          "headingDeg": 125,
+          "widthLeftM": 26,
+          "widthRightM": 27,
+          "camberDeg": 2
+        },
+        {
+          "s": 985,
+          "elevationM": 1023,
+          "headingDeg": 135,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": 4
+        },
+        {
+          "s": 1169,
+          "elevationM": 965,
+          "headingDeg": 129,
+          "widthLeftM": 30,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

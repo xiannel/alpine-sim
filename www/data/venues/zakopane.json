@@ -262,6 +262,395 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "kasprowy_dh",
+      "name": "Kasprowy Wierch — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 450,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 450,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 450,
+          "endS": 900,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 900,
+          "endS": 1349,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1349,
+          "endS": 1799,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 1799,
+          "endS": 2249,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "kasprowy_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 636,
+          "lengthM": 34,
+          "heightM": 1.01
+        },
+        {
+          "id": "kasprowy_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 860,
+          "lengthM": 32,
+          "heightM": 0.7
+        },
+        {
+          "id": "kasprowy_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1093,
+          "lengthM": 43,
+          "heightM": 1.06
+        },
+        {
+          "id": "kasprowy_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1401,
+          "lengthM": 38,
+          "heightM": 0.73
+        },
+        {
+          "id": "kasprowy_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1713,
+          "lengthM": 35,
+          "heightM": 0.96
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 810,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 810,
+          "endS": 1619,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1619,
+          "endS": 2249,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1600,
+          "headingDeg": 99,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 164,
+          "elevationM": 1553,
+          "headingDeg": 79,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 322,
+          "elevationM": 1508,
+          "headingDeg": 90,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 516,
+          "elevationM": 1456,
+          "headingDeg": 100,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 7
+        },
+        {
+          "s": 700,
+          "elevationM": 1407,
+          "headingDeg": 83,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 887,
+          "elevationM": 1354,
+          "headingDeg": 63,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -6
+        },
+        {
+          "s": 1022,
+          "elevationM": 1320,
+          "headingDeg": 84,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 7
+        },
+        {
+          "s": 1202,
+          "elevationM": 1289,
+          "headingDeg": 96,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 2
+        },
+        {
+          "s": 1386,
+          "elevationM": 1259,
+          "headingDeg": 75,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 1555,
+          "elevationM": 1209,
+          "headingDeg": 83,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 1728,
+          "elevationM": 1159,
+          "headingDeg": 87,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 1879,
+          "elevationM": 1119,
+          "headingDeg": 109,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -5
+        },
+        {
+          "s": 2057,
+          "elevationM": 1073,
+          "headingDeg": 89,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 2249,
+          "elevationM": 1040,
+          "headingDeg": 112,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kasprowy_sg",
+      "name": "Kasprowy Wierch — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 306,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 426,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 426,
+          "endS": 851,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 851,
+          "endS": 1277,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1277,
+          "endS": 1702,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "kasprowy_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 542,
+          "lengthM": 36,
+          "heightM": 1.19
+        },
+        {
+          "id": "kasprowy_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 852,
+          "lengthM": 39,
+          "heightM": 0.51
+        },
+        {
+          "id": "kasprowy_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1189,
+          "lengthM": 39,
+          "heightM": 1.01
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 873,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 873,
+          "endS": 1702,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1460,
+          "headingDeg": 211,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 165,
+          "elevationM": 1414,
+          "headingDeg": 241,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 369,
+          "elevationM": 1360,
+          "headingDeg": 225,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 4
+        },
+        {
+          "s": 578,
+          "elevationM": 1295,
+          "headingDeg": 201,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -7
+        },
+        {
+          "s": 758,
+          "elevationM": 1259,
+          "headingDeg": 182,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 928,
+          "elevationM": 1223,
+          "headingDeg": 165,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -5
+        },
+        {
+          "s": 1129,
+          "elevationM": 1160,
+          "headingDeg": 154,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": -2
+        },
+        {
+          "s": 1318,
+          "elevationM": 1102,
+          "headingDeg": 167,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 6
+        },
+        {
+          "s": 1517,
+          "elevationM": 1070,
+          "headingDeg": 176,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 3
+        },
+        {
+          "s": 1702,
+          "elevationM": 1040,
+          "headingDeg": 171,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

@@ -416,6 +416,247 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "di_prampero_gs",
+      "name": "Di Prampero — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 177,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 393,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 393,
+          "endS": 786,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 786,
+          "endS": 1179,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "di_prampero_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 362,
+          "lengthM": 31,
+          "heightM": 0.71
+        },
+        {
+          "id": "di_prampero_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 564,
+          "lengthM": 34,
+          "heightM": 0.5
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 692,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 692,
+          "endS": 1179,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1155,
+          "headingDeg": 353,
+          "widthLeftM": 24,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 146,
+          "elevationM": 1110,
+          "headingDeg": 347,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -5
+        },
+        {
+          "s": 318,
+          "elevationM": 1064,
+          "headingDeg": 357,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 6
+        },
+        {
+          "s": 516,
+          "elevationM": 999,
+          "headingDeg": 12,
+          "widthLeftM": 27,
+          "widthRightM": 28,
+          "camberDeg": -2
+        },
+        {
+          "s": 673,
+          "elevationM": 943,
+          "headingDeg": 7,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 4
+        },
+        {
+          "s": 862,
+          "elevationM": 871,
+          "headingDeg": 1,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 3
+        },
+        {
+          "s": 1025,
+          "elevationM": 833,
+          "headingDeg": 6,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -2
+        },
+        {
+          "s": 1179,
+          "elevationM": 800,
+          "headingDeg": 0,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "di_prampero_sl",
+      "name": "Di Prampero — EC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 178,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 178,
+          "endS": 357,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 357,
+          "endS": 535,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "di_prampero_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 140,
+          "lengthM": 39,
+          "heightM": 0.76
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 231,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 231,
+          "endS": 535,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 985,
+          "headingDeg": 58,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 100,
+          "elevationM": 945,
+          "headingDeg": 62,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 214,
+          "elevationM": 909,
+          "headingDeg": 68,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 325,
+          "elevationM": 878,
+          "headingDeg": 73,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 416,
+          "elevationM": 844,
+          "headingDeg": 85,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 535,
+          "elevationM": 800,
+          "headingDeg": 95,
+          "widthLeftM": 30,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

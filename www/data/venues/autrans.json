@@ -262,6 +262,163 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "autrans_sg",
+      "name": "La Sure — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 238,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 441,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 441,
+          "endS": 881,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 881,
+          "endS": 1322,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "autrans_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 455,
+          "lengthM": 37,
+          "heightM": 0.64
+        },
+        {
+          "id": "autrans_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 692,
+          "lengthM": 45,
+          "heightM": 1.24
+        },
+        {
+          "id": "autrans_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1025,
+          "lengthM": 37,
+          "heightM": 0.67
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 589,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 589,
+          "endS": 1322,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1680,
+          "headingDeg": 143,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 153,
+          "elevationM": 1638,
+          "headingDeg": 155,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 291,
+          "elevationM": 1600,
+          "headingDeg": 148,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 446,
+          "elevationM": 1555,
+          "headingDeg": 137,
+          "widthLeftM": 18,
+          "widthRightM": 20,
+          "camberDeg": -5
+        },
+        {
+          "s": 600,
+          "elevationM": 1518,
+          "headingDeg": 152,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -6
+        },
+        {
+          "s": 747,
+          "elevationM": 1481,
+          "headingDeg": 144,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 865,
+          "elevationM": 1452,
+          "headingDeg": 130,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 1014,
+          "elevationM": 1417,
+          "headingDeg": 139,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1172,
+          "elevationM": 1383,
+          "headingDeg": 126,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 1322,
+          "elevationM": 1350,
+          "headingDeg": 109,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

@@ -549,6 +549,114 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "home_basin_sl",
+      "name": "Home Basin — ANC Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 180,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 180,
+          "endS": 360,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 360,
+          "endS": 540,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "home_basin_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 131,
+          "lengthM": 39,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 246,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 246,
+          "endS": 540,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1445,
+          "headingDeg": 83,
+          "widthLeftM": 23,
+          "widthRightM": 25,
+          "camberDeg": 0
+        },
+        {
+          "s": 106,
+          "elevationM": 1399,
+          "headingDeg": 73,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -1
+        },
+        {
+          "s": 202,
+          "elevationM": 1365,
+          "headingDeg": 84,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 3
+        },
+        {
+          "s": 332,
+          "elevationM": 1336,
+          "headingDeg": 88,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 441,
+          "elevationM": 1293,
+          "headingDeg": 100,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 540,
+          "elevationM": 1260,
+          "headingDeg": 108,
+          "widthLeftM": 29,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

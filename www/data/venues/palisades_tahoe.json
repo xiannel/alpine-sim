@@ -262,6 +262,396 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "kt22_dh",
+      "name": "KT-22 Olympic — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 661,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 827,
+          "character": "steep_technical"
+        },
+        {
+          "id": "dh2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 827,
+          "endS": 1654,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1654,
+          "endS": 2480,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh4",
+          "name": "Arena Finish Turn",
+          "startS": 2480,
+          "endS": 3307,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "kt22_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 876,
+          "lengthM": 36,
+          "heightM": 1.16
+        },
+        {
+          "id": "kt22_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1588,
+          "lengthM": 46,
+          "heightM": 1.22
+        },
+        {
+          "id": "kt22_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1814,
+          "lengthM": 38,
+          "heightM": 0.56
+        },
+        {
+          "id": "kt22_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 2333,
+          "lengthM": 29,
+          "heightM": 0.58
+        },
+        {
+          "id": "kt22_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2544,
+          "lengthM": 42,
+          "heightM": 0.85
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1191,
+          "surface": "granular_salted",
+          "roughness": 0.22
+        },
+        {
+          "startS": 1191,
+          "endS": 2381,
+          "surface": "hard_packed",
+          "roughness": 0.18
+        },
+        {
+          "startS": 2381,
+          "endS": 3307,
+          "surface": "granular_salted",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2715,
+          "headingDeg": 247,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 249,
+          "elevationM": 2644,
+          "headingDeg": 252,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -10
+        },
+        {
+          "s": 511,
+          "elevationM": 2576,
+          "headingDeg": 266,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 5
+        },
+        {
+          "s": 795,
+          "elevationM": 2489,
+          "headingDeg": 234,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 2
+        },
+        {
+          "s": 1040,
+          "elevationM": 2425,
+          "headingDeg": 214,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 1258,
+          "elevationM": 2373,
+          "headingDeg": 198,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 1556,
+          "elevationM": 2311,
+          "headingDeg": 204,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -10
+        },
+        {
+          "s": 1746,
+          "elevationM": 2265,
+          "headingDeg": 181,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -8
+        },
+        {
+          "s": 2065,
+          "elevationM": 2184,
+          "headingDeg": 162,
+          "widthLeftM": 20,
+          "widthRightM": 18,
+          "camberDeg": -6
+        },
+        {
+          "s": 2268,
+          "elevationM": 2123,
+          "headingDeg": 129,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 2550,
+          "elevationM": 2047,
+          "headingDeg": 144,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 2768,
+          "elevationM": 1990,
+          "headingDeg": 150,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -8
+        },
+        {
+          "s": 3041,
+          "elevationM": 1940,
+          "headingDeg": 173,
+          "widthLeftM": 16,
+          "widthRightM": 16,
+          "camberDeg": 0
+        },
+        {
+          "s": 3307,
+          "elevationM": 1890,
+          "headingDeg": 183,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "kt22_sg",
+      "name": "KT-22 Olympic — Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 379,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 527,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 527,
+          "endS": 1053,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 1053,
+          "endS": 1580,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1580,
+          "endS": 2106,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "kt22_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 669,
+          "lengthM": 36,
+          "heightM": 0.92
+        },
+        {
+          "id": "kt22_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 870,
+          "lengthM": 28,
+          "heightM": 0.72
+        },
+        {
+          "id": "kt22_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1308,
+          "lengthM": 29,
+          "heightM": 0.67
+        },
+        {
+          "id": "kt22_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1588,
+          "lengthM": 41,
+          "heightM": 0.85
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1180,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 1180,
+          "endS": 2106,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2420,
+          "headingDeg": 116,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 0
+        },
+        {
+          "s": 259,
+          "elevationM": 2336,
+          "headingDeg": 88,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 7
+        },
+        {
+          "s": 465,
+          "elevationM": 2274,
+          "headingDeg": 71,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": -9
+        },
+        {
+          "s": 696,
+          "elevationM": 2205,
+          "headingDeg": 93,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -8
+        },
+        {
+          "s": 918,
+          "elevationM": 2154,
+          "headingDeg": 85,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 4
+        },
+        {
+          "s": 1190,
+          "elevationM": 2099,
+          "headingDeg": 105,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -9
+        },
+        {
+          "s": 1429,
+          "elevationM": 2038,
+          "headingDeg": 75,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": -6
+        },
+        {
+          "s": 1606,
+          "elevationM": 1982,
+          "headingDeg": 79,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 9
+        },
+        {
+          "s": 1856,
+          "elevationM": 1940,
+          "headingDeg": 61,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 8
+        },
+        {
+          "s": 2106,
+          "elevationM": 1890,
+          "headingDeg": 33,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

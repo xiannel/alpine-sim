@@ -260,6 +260,170 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "la_molina_sg",
+      "name": "Estadi — FIS Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 308,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 428,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 428,
+          "endS": 856,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 856,
+          "endS": 1284,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1284,
+          "endS": 1712,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "la_molina_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 635,
+          "lengthM": 44,
+          "heightM": 1.27
+        },
+        {
+          "id": "la_molina_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1003,
+          "lengthM": 32,
+          "heightM": 0.75
+        },
+        {
+          "id": "la_molina_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1238,
+          "lengthM": 43,
+          "heightM": 1.28
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 734,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 734,
+          "endS": 1712,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2090,
+          "headingDeg": 116,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 203,
+          "elevationM": 2035,
+          "headingDeg": 101,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": -7
+        },
+        {
+          "s": 406,
+          "elevationM": 1977,
+          "headingDeg": 111,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -6
+        },
+        {
+          "s": 562,
+          "elevationM": 1928,
+          "headingDeg": 101,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -9
+        },
+        {
+          "s": 735,
+          "elevationM": 1891,
+          "headingDeg": 92,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 967,
+          "elevationM": 1841,
+          "headingDeg": 107,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 1115,
+          "elevationM": 1797,
+          "headingDeg": 115,
+          "widthLeftM": 17,
+          "widthRightM": 16,
+          "camberDeg": -2
+        },
+        {
+          "s": 1333,
+          "elevationM": 1732,
+          "headingDeg": 91,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 1543,
+          "elevationM": 1696,
+          "headingDeg": 86,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 5
+        },
+        {
+          "s": 1712,
+          "elevationM": 1660,
+          "headingDeg": 63,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

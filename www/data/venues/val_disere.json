@@ -31,7 +31,7 @@
       "disciplines": [
         "DH"
       ],
-      "gender": "W",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "injected_ice",
       "nightRace": false,
@@ -249,7 +249,7 @@
       "disciplines": [
         "SG"
       ],
-      "gender": "W",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "injected_ice",
       "nightRace": false,

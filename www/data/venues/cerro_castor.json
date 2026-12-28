@@ -260,6 +260,178 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "halcon_sg",
+      "name": "Halcón — SAC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 324,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 451,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 451,
+          "endS": 901,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 901,
+          "endS": 1352,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1352,
+          "endS": 1802,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "halcon_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 659,
+          "lengthM": 37,
+          "heightM": 1.04
+        },
+        {
+          "id": "halcon_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 969,
+          "lengthM": 29,
+          "heightM": 0.77
+        },
+        {
+          "id": "halcon_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1237,
+          "lengthM": 35,
+          "heightM": 0.99
+        },
+        {
+          "id": "halcon_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1459,
+          "lengthM": 35,
+          "heightM": 0.64
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1056,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1056,
+          "endS": 1802,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 650,
+          "headingDeg": 71,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 222,
+          "elevationM": 583,
+          "headingDeg": 85,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 421,
+          "elevationM": 521,
+          "headingDeg": 69,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -8
+        },
+        {
+          "s": 584,
+          "elevationM": 470,
+          "headingDeg": 41,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 789,
+          "elevationM": 430,
+          "headingDeg": 35,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 6
+        },
+        {
+          "s": 988,
+          "elevationM": 384,
+          "headingDeg": 48,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 8
+        },
+        {
+          "s": 1197,
+          "elevationM": 329,
+          "headingDeg": 40,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 1382,
+          "elevationM": 280,
+          "headingDeg": 47,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -7
+        },
+        {
+          "s": 1576,
+          "elevationM": 245,
+          "headingDeg": 36,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 1802,
+          "elevationM": 200,
+          "headingDeg": 62,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

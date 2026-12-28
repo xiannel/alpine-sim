@@ -426,6 +426,231 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "higashidate_dh",
+      "name": "Higashidateyama — FEC Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "packed_powder",
+      "nightRace": false,
+      "reserveStartS": 522,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 522,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 522,
+          "endS": 1044,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1044,
+          "endS": 1566,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1566,
+          "endS": 2088,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2088,
+          "endS": 2610,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "higashidate_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 591,
+          "lengthM": 37,
+          "heightM": 0.98
+        },
+        {
+          "id": "higashidate_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 903,
+          "lengthM": 30,
+          "heightM": 0.74
+        },
+        {
+          "id": "higashidate_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1345,
+          "lengthM": 44,
+          "heightM": 1.26
+        },
+        {
+          "id": "higashidate_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1708,
+          "lengthM": 40,
+          "heightM": 0.66
+        },
+        {
+          "id": "higashidate_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1980,
+          "lengthM": 45,
+          "heightM": 1.18
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 940,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 940,
+          "endS": 1879,
+          "surface": "hard_packed",
+          "roughness": 0.11
+        },
+        {
+          "startS": 1879,
+          "endS": 2610,
+          "surface": "packed_powder",
+          "roughness": 0.19
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2210,
+          "headingDeg": 245,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 200,
+          "elevationM": 2154,
+          "headingDeg": 222,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 1
+        },
+        {
+          "s": 428,
+          "elevationM": 2087,
+          "headingDeg": 209,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 585,
+          "elevationM": 2040,
+          "headingDeg": 222,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 780,
+          "elevationM": 1984,
+          "headingDeg": 247,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": 3
+        },
+        {
+          "s": 1030,
+          "elevationM": 1914,
+          "headingDeg": 237,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 8
+        },
+        {
+          "s": 1207,
+          "elevationM": 1866,
+          "headingDeg": 241,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -8
+        },
+        {
+          "s": 1386,
+          "elevationM": 1839,
+          "headingDeg": 228,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 7
+        },
+        {
+          "s": 1605,
+          "elevationM": 1806,
+          "headingDeg": 248,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 1816,
+          "elevationM": 1742,
+          "headingDeg": 236,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 2025,
+          "elevationM": 1686,
+          "headingDeg": 261,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -8
+        },
+        {
+          "s": 2234,
+          "elevationM": 1627,
+          "headingDeg": 268,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 3
+        },
+        {
+          "s": 2418,
+          "elevationM": 1589,
+          "headingDeg": 246,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": 2
+        },
+        {
+          "s": 2610,
+          "elevationM": 1550,
+          "headingDeg": 261,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

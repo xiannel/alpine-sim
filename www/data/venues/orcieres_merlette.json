@@ -416,6 +416,139 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "camile_ricou_gs",
+      "name": "Camille Ricou — EC Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 167,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 371,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 371,
+          "endS": 741,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 741,
+          "endS": 1112,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "camile_ricou_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 589,
+          "lengthM": 35,
+          "heightM": 0.49
+        },
+        {
+          "id": "camile_ricou_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 781,
+          "lengthM": 41,
+          "heightM": 0.62
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 546,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 546,
+          "endS": 1112,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2225,
+          "headingDeg": 289,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 181,
+          "elevationM": 2172,
+          "headingDeg": 294,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 308,
+          "elevationM": 2139,
+          "headingDeg": 286,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 1
+        },
+        {
+          "s": 460,
+          "elevationM": 2085,
+          "headingDeg": 302,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 657,
+          "elevationM": 2009,
+          "headingDeg": 286,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": 0
+        },
+        {
+          "s": 794,
+          "elevationM": 1961,
+          "headingDeg": 296,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -2
+        },
+        {
+          "s": 967,
+          "elevationM": 1917,
+          "headingDeg": 302,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 1112,
+          "elevationM": 1880,
+          "headingDeg": 313,
+          "widthLeftM": 29,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

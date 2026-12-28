@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "counts": {
     "venues": 250,
-    "courses": 608,
+    "courses": 701,
     "byTier": {
       "WC": 54,
       "COC": 44,
@@ -20,10 +20,10 @@
       "ENL": 72
     },
     "byDiscipline": {
-      "DH": 83,
-      "SG": 120,
-      "GS": 217,
-      "SL": 188
+      "DH": 105,
+      "SG": 141,
+      "GS": 236,
+      "SL": 219
     }
   },
   "venues": [
@@ -195,7 +195,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -266,6 +267,26 @@
           "maxPitchDeg": 21.5,
           "jumpCount": 0,
           "reserveStartS": 189
+        },
+        {
+          "id": "rosis_run_sl",
+          "name": "Rosi's Run — Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 571,
+          "verticalDropM": 195,
+          "startAltitudeM": 3175,
+          "finishAltitudeM": 2980,
+          "avgPitchDeg": 20,
+          "maxPitchDeg": 28.4,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -432,7 +453,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -503,6 +525,26 @@
           "maxPitchDeg": 24.4,
           "jumpCount": 0,
           "reserveStartS": 194
+        },
+        {
+          "id": "birds_of_prey_sl",
+          "name": "Birds of Prey — Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 562,
+          "verticalDropM": 200,
+          "startAltitudeM": 2870,
+          "finishAltitudeM": 2670,
+          "avgPitchDeg": 20.8,
+          "maxPitchDeg": 26.6,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -533,7 +575,6 @@
         "SL"
       ],
       "genders": [
-        "W",
         "X"
       ],
       "climate": {
@@ -550,7 +591,7 @@
           "disciplines": [
             "DH"
           ],
-          "gender": "W",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "injected_ice",
           "nightRace": false,
@@ -570,7 +611,7 @@
           "disciplines": [
             "SG"
           ],
-          "gender": "W",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "injected_ice",
           "nightRace": false,
@@ -646,10 +687,10 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
-        "M",
         "X"
       ],
       "climate": {
@@ -666,7 +707,7 @@
           "disciplines": [
             "DH"
           ],
-          "gender": "M",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "hard_packed",
           "nightRace": false,
@@ -686,7 +727,7 @@
           "disciplines": [
             "SG"
           ],
-          "gender": "M",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "hard_packed",
           "nightRace": false,
@@ -718,6 +759,26 @@
           "maxPitchDeg": 22.7,
           "jumpCount": 0,
           "reserveStartS": 197
+        },
+        {
+          "id": "ciampinoi_sl",
+          "name": "Ciampinoi — Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 548,
+          "verticalDropM": 195,
+          "startAltitudeM": 1605,
+          "finishAltitudeM": 1410,
+          "avgPitchDeg": 20.8,
+          "maxPitchDeg": 29.3,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -746,10 +807,12 @@
       ],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS",
+        "SL"
       ],
       "genders": [
-        "W"
+        "X"
       ],
       "climate": {
         "typicalAirTempC": -8,
@@ -765,7 +828,7 @@
           "disciplines": [
             "DH"
           ],
-          "gender": "W",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "hard_packed",
           "nightRace": false,
@@ -785,7 +848,7 @@
           "disciplines": [
             "SG"
           ],
-          "gender": "W",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "hard_packed",
           "nightRace": false,
@@ -797,6 +860,46 @@
           "maxPitchDeg": 20.6,
           "jumpCount": 2,
           "reserveStartS": 412
+        },
+        {
+          "id": "corviglia_gs",
+          "name": "Corviglia — Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1235,
+          "verticalDropM": 375,
+          "startAltitudeM": 2405,
+          "finishAltitudeM": 2030,
+          "avgPitchDeg": 17.7,
+          "maxPitchDeg": 24.8,
+          "jumpCount": 0,
+          "reserveStartS": 185
+        },
+        {
+          "id": "corviglia_sl",
+          "name": "Corviglia — Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 560,
+          "verticalDropM": 195,
+          "startAltitudeM": 2225,
+          "finishAltitudeM": 2030,
+          "avgPitchDeg": 20.4,
+          "maxPitchDeg": 27.9,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -943,10 +1046,12 @@
       ],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS",
+        "SL"
       ],
       "genders": [
-        "M"
+        "X"
       ],
       "climate": {
         "typicalAirTempC": -6,
@@ -962,7 +1067,7 @@
           "disciplines": [
             "DH"
           ],
-          "gender": "M",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "injected_ice",
           "nightRace": false,
@@ -982,7 +1087,7 @@
           "disciplines": [
             "SG"
           ],
-          "gender": "M",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "injected_ice",
           "nightRace": false,
@@ -994,6 +1099,46 @@
           "maxPitchDeg": 24.1,
           "jumpCount": 1,
           "reserveStartS": 436
+        },
+        {
+          "id": "stelvio_gs",
+          "name": "Stelvio — Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 1322,
+          "verticalDropM": 405,
+          "startAltitudeM": 1650,
+          "finishAltitudeM": 1245,
+          "avgPitchDeg": 17.8,
+          "maxPitchDeg": 26.7,
+          "jumpCount": 0,
+          "reserveStartS": 198
+        },
+        {
+          "id": "stelvio_sl",
+          "name": "Stelvio — Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 584,
+          "verticalDropM": 205,
+          "startAltitudeM": 1450,
+          "finishAltitudeM": 1245,
+          "avgPitchDeg": 20.6,
+          "maxPitchDeg": 26.8,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -1155,7 +1300,8 @@
       "isWscHost": false,
       "wscYears": [],
       "disciplines": [
-        "SL"
+        "SL",
+        "GS"
       ],
       "genders": [
         "W"
@@ -1186,6 +1332,26 @@
           "maxPitchDeg": 27.5,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "hermann_maier_gs",
+          "name": "Hermann Maier Weltcupstrecke — Night Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "W",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": true,
+          "lengthM": 1169,
+          "verticalDropM": 350,
+          "startAltitudeM": 1315,
+          "finishAltitudeM": 965,
+          "avgPitchDeg": 17.4,
+          "maxPitchDeg": 27.5,
+          "jumpCount": 0,
+          "reserveStartS": 175
         }
       ]
     },
@@ -1199,17 +1365,19 @@
       "tier": "WC",
       "circuit": "WC",
       "baseAltitudeM": 1700,
-      "nightRace": false,
+      "nightRace": true,
       "isOlympicHost": false,
       "olympicYears": [],
       "isWscHost": false,
       "wscYears": [],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS",
+        "SL"
       ],
       "genders": [
-        "W"
+        "X"
       ],
       "climate": {
         "typicalAirTempC": -5,
@@ -1225,7 +1393,7 @@
           "disciplines": [
             "DH"
           ],
-          "gender": "W",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "hard_packed",
           "nightRace": false,
@@ -1245,7 +1413,7 @@
           "disciplines": [
             "SG"
           ],
-          "gender": "W",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "hard_packed",
           "nightRace": false,
@@ -1257,6 +1425,46 @@
           "maxPitchDeg": 22.4,
           "jumpCount": 2,
           "reserveStartS": 428
+        },
+        {
+          "id": "la_volata_gs",
+          "name": "La Volata — Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": true,
+          "lengthM": 1218,
+          "verticalDropM": 375,
+          "startAltitudeM": 2075,
+          "finishAltitudeM": 1700,
+          "avgPitchDeg": 17.9,
+          "maxPitchDeg": 29,
+          "jumpCount": 0,
+          "reserveStartS": 183
+        },
+        {
+          "id": "aloch_sl",
+          "name": "Ski Stadium Aloch — Night Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": true,
+          "lengthM": 562,
+          "verticalDropM": 195,
+          "startAltitudeM": 1895,
+          "finishAltitudeM": 1700,
+          "avgPitchDeg": 20.3,
+          "maxPitchDeg": 28.2,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -1356,10 +1564,11 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
-        "W"
+        "X"
       ],
       "climate": {
         "typicalAirTempC": -5,
@@ -1375,7 +1584,7 @@
           "disciplines": [
             "DH"
           ],
-          "gender": "W",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "hard_packed",
           "nightRace": false,
@@ -1395,7 +1604,7 @@
           "disciplines": [
             "SG"
           ],
-          "gender": "W",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "hard_packed",
           "nightRace": false,
@@ -1415,7 +1624,7 @@
           "disciplines": [
             "GS"
           ],
-          "gender": "W",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "hard_packed",
           "nightRace": false,
@@ -1427,6 +1636,26 @@
           "maxPitchDeg": 23.9,
           "jumpCount": 0,
           "reserveStartS": 194
+        },
+        {
+          "id": "col_druscie_sl",
+          "name": "Col Drusciè A — Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 588,
+          "verticalDropM": 200,
+          "startAltitudeM": 1760,
+          "finishAltitudeM": 1560,
+          "avgPitchDeg": 19.9,
+          "maxPitchDeg": 32.5,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -1755,10 +1984,14 @@
       ],
       "disciplines": [
         "SL",
-        "GS"
+        "GS",
+        "DH",
+        "SG"
       ],
       "genders": [
-        "M"
+        "M",
+        "X",
+        "W"
       ],
       "climate": {
         "typicalAirTempC": -4,
@@ -1806,6 +2039,86 @@
           "maxPitchDeg": 25.4,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "planai_dh",
+          "name": "Planai — Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 3472,
+          "verticalDropM": 865,
+          "startAltitudeM": 1610,
+          "finishAltitudeM": 745,
+          "avgPitchDeg": 14.4,
+          "maxPitchDeg": 21.5,
+          "jumpCount": 3,
+          "reserveStartS": 694
+        },
+        {
+          "id": "planai_sg",
+          "name": "Planai — Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 2210,
+          "verticalDropM": 560,
+          "startAltitudeM": 1305,
+          "finishAltitudeM": 745,
+          "avgPitchDeg": 14.7,
+          "maxPitchDeg": 22,
+          "jumpCount": 2,
+          "reserveStartS": 398
+        },
+        {
+          "id": "planai_women_gs",
+          "name": "Planai — Women's Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "W",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": true,
+          "lengthM": 1246,
+          "verticalDropM": 375,
+          "startAltitudeM": 1120,
+          "finishAltitudeM": 745,
+          "avgPitchDeg": 17.5,
+          "maxPitchDeg": 24.9,
+          "jumpCount": 0,
+          "reserveStartS": 187
+        },
+        {
+          "id": "planai_women_sl",
+          "name": "Planai — Women's Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "W",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": true,
+          "lengthM": 559,
+          "verticalDropM": 195,
+          "startAltitudeM": 940,
+          "finishAltitudeM": 745,
+          "avgPitchDeg": 20.4,
+          "maxPitchDeg": 26.7,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -1831,10 +2144,12 @@
       ],
       "disciplines": [
         "DH",
-        "SL"
+        "SL",
+        "SG",
+        "GS"
       ],
       "genders": [
-        "M"
+        "X"
       ],
       "climate": {
         "typicalAirTempC": -4,
@@ -1850,7 +2165,7 @@
           "disciplines": [
             "DH"
           ],
-          "gender": "M",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "injected_ice",
           "nightRace": false,
@@ -1870,7 +2185,7 @@
           "disciplines": [
             "SL"
           ],
-          "gender": "M",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "injected_ice",
           "nightRace": false,
@@ -1882,6 +2197,46 @@
           "maxPitchDeg": 26.6,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "verte_houches_sg",
+          "name": "La Verte des Houches — Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 2208,
+          "verticalDropM": 550,
+          "startAltitudeM": 1551,
+          "finishAltitudeM": 1001,
+          "avgPitchDeg": 14.4,
+          "maxPitchDeg": 22.1,
+          "jumpCount": 2,
+          "reserveStartS": 397
+        },
+        {
+          "id": "verte_houches_gs",
+          "name": "La Verte des Houches — Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 1263,
+          "verticalDropM": 385,
+          "startAltitudeM": 1386,
+          "finishAltitudeM": 1001,
+          "avgPitchDeg": 17.7,
+          "maxPitchDeg": 25.3,
+          "jumpCount": 0,
+          "reserveStartS": 189
         }
       ]
     },
@@ -2018,7 +2373,9 @@
       "wscYears": [],
       "disciplines": [
         "SG",
-        "GS"
+        "GS",
+        "DH",
+        "SL"
       ],
       "genders": [
         "X"
@@ -2069,6 +2426,46 @@
           "maxPitchDeg": 27.9,
           "jumpCount": 0,
           "reserveStartS": 198
+        },
+        {
+          "id": "beltrametti_dh",
+          "name": "Silvano Beltrametti — Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 3207,
+          "verticalDropM": 815,
+          "startAltitudeM": 2345,
+          "finishAltitudeM": 1530,
+          "avgPitchDeg": 14.7,
+          "maxPitchDeg": 22.5,
+          "jumpCount": 3,
+          "reserveStartS": 641
+        },
+        {
+          "id": "beltrametti_sl",
+          "name": "Silvano Beltrametti — Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 567,
+          "verticalDropM": 196,
+          "startAltitudeM": 1726,
+          "finishAltitudeM": 1530,
+          "avgPitchDeg": 20.2,
+          "maxPitchDeg": 26.8,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -2095,11 +2492,11 @@
       "disciplines": [
         "DH",
         "SG",
-        "SL"
+        "SL",
+        "GS"
       ],
       "genders": [
-        "X",
-        "M"
+        "X"
       ],
       "climate": {
         "typicalAirTempC": -3,
@@ -2155,7 +2552,7 @@
           "disciplines": [
             "SL"
           ],
-          "gender": "M",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "injected_ice",
           "nightRace": false,
@@ -2167,6 +2564,26 @@
           "maxPitchDeg": 30.7,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "kandahar_gs",
+          "name": "Kandahar — Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 1293,
+          "verticalDropM": 390,
+          "startAltitudeM": 1160,
+          "finishAltitudeM": 770,
+          "avgPitchDeg": 17.6,
+          "maxPitchDeg": 24,
+          "jumpCount": 0,
+          "reserveStartS": 194
         }
       ]
     },
@@ -2304,7 +2721,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -2375,6 +2793,26 @@
           "maxPitchDeg": 25,
           "jumpCount": 0,
           "reserveStartS": 198
+        },
+        {
+          "id": "avet_sl",
+          "name": "Avet — Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "granular_salted",
+          "nightRace": false,
+          "lengthM": 582,
+          "verticalDropM": 198,
+          "startAltitudeM": 1898,
+          "finishAltitudeM": 1700,
+          "avgPitchDeg": 19.9,
+          "maxPitchDeg": 26.3,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -2397,7 +2835,9 @@
       "wscYears": [],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -2448,6 +2888,46 @@
           "maxPitchDeg": 24.6,
           "jumpCount": 2,
           "reserveStartS": 421
+        },
+        {
+          "id": "olympiabakken_gs",
+          "name": "Olympiabakken — Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 1211,
+          "verticalDropM": 375,
+          "startAltitudeM": 557,
+          "finishAltitudeM": 182,
+          "avgPitchDeg": 18,
+          "maxPitchDeg": 27.9,
+          "jumpCount": 0,
+          "reserveStartS": 182
+        },
+        {
+          "id": "olympiabakken_sl",
+          "name": "Olympiabakken — Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 546,
+          "verticalDropM": 195,
+          "startAltitudeM": 377,
+          "finishAltitudeM": 182,
+          "avgPitchDeg": 20.9,
+          "maxPitchDeg": 28.4,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -2587,10 +3067,12 @@
       ],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "DH",
+        "SG"
       ],
       "genders": [
-        "W"
+        "X"
       ],
       "climate": {
         "typicalAirTempC": -5,
@@ -2606,7 +3088,7 @@
           "disciplines": [
             "GS"
           ],
-          "gender": "W",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "hard_packed",
           "nightRace": false,
@@ -2626,7 +3108,7 @@
           "disciplines": [
             "SL"
           ],
-          "gender": "W",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "hard_packed",
           "nightRace": false,
@@ -2638,6 +3120,46 @@
           "maxPitchDeg": 27.3,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "olympia_dh",
+          "name": "Olympia — Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 3374,
+          "verticalDropM": 830,
+          "startAltitudeM": 1226,
+          "finishAltitudeM": 396,
+          "avgPitchDeg": 14.2,
+          "maxPitchDeg": 20.4,
+          "jumpCount": 3,
+          "reserveStartS": 675
+        },
+        {
+          "id": "olympia_sg",
+          "name": "Olympia — Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 2144,
+          "verticalDropM": 540,
+          "startAltitudeM": 936,
+          "finishAltitudeM": 396,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 22.7,
+          "jumpCount": 2,
+          "reserveStartS": 386
         }
       ]
     },
@@ -2764,7 +3286,7 @@
       "tier": "WC",
       "circuit": "WC",
       "baseAltitudeM": 1290,
-      "nightRace": false,
+      "nightRace": true,
       "isOlympicHost": true,
       "olympicYears": [
         2030
@@ -2775,7 +3297,9 @@
       ],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -2826,6 +3350,46 @@
           "maxPitchDeg": 22.2,
           "jumpCount": 1,
           "reserveStartS": 430
+        },
+        {
+          "id": "emile_allais_gs",
+          "name": "Stade Émile-Allais — Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": true,
+          "lengthM": 1252,
+          "verticalDropM": 380,
+          "startAltitudeM": 1670,
+          "finishAltitudeM": 1290,
+          "avgPitchDeg": 17.7,
+          "maxPitchDeg": 26.4,
+          "jumpCount": 0,
+          "reserveStartS": 188
+        },
+        {
+          "id": "emile_allais_sl",
+          "name": "Stade Émile-Allais — Night Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": true,
+          "lengthM": 563,
+          "verticalDropM": 195,
+          "startAltitudeM": 1485,
+          "finishAltitudeM": 1290,
+          "avgPitchDeg": 20.3,
+          "maxPitchDeg": 30.3,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -3179,7 +3743,9 @@
       ],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "DH",
+        "SG"
       ],
       "genders": [
         "X"
@@ -3230,6 +3796,46 @@
           "maxPitchDeg": 27.4,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "kandahar_banchetta_dh",
+          "name": "Kandahar Banchetta — Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 3421,
+          "verticalDropM": 840,
+          "startAltitudeM": 2875,
+          "finishAltitudeM": 2035,
+          "avgPitchDeg": 14.2,
+          "maxPitchDeg": 23.3,
+          "jumpCount": 3,
+          "reserveStartS": 684
+        },
+        {
+          "id": "kandahar_banchetta_sg",
+          "name": "Kandahar Banchetta — Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 2240,
+          "verticalDropM": 550,
+          "startAltitudeM": 2585,
+          "finishAltitudeM": 2035,
+          "avgPitchDeg": 14.2,
+          "maxPitchDeg": 23.6,
+          "jumpCount": 2,
+          "reserveStartS": 403
         }
       ]
     },
@@ -3323,10 +3929,11 @@
       "wscYears": [],
       "disciplines": [
         "SG",
-        "GS"
+        "GS",
+        "DH",
+        "SL"
       ],
       "genders": [
-        "M",
         "X"
       ],
       "climate": {
@@ -3343,7 +3950,7 @@
           "disciplines": [
             "SG"
           ],
-          "gender": "M",
+          "gender": "X",
           "homologationTier": "WC",
           "defaultSurface": "hard_packed",
           "nightRace": false,
@@ -3375,6 +3982,46 @@
           "maxPitchDeg": 27.7,
           "jumpCount": 0,
           "reserveStartS": 189
+        },
+        {
+          "id": "li_zeta_dh",
+          "name": "Li Zeta — Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 3287,
+          "verticalDropM": 820,
+          "startAltitudeM": 2655,
+          "finishAltitudeM": 1835,
+          "avgPitchDeg": 14.4,
+          "maxPitchDeg": 21.8,
+          "jumpCount": 3,
+          "reserveStartS": 657
+        },
+        {
+          "id": "li_zeta_sl",
+          "name": "Li Zeta — Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 568,
+          "verticalDropM": 195,
+          "startAltitudeM": 2030,
+          "finishAltitudeM": 1835,
+          "avgPitchDeg": 20.1,
+          "maxPitchDeg": 31,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -3397,7 +4044,9 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "DH",
+        "SG"
       ],
       "genders": [
         "X"
@@ -3448,6 +4097,46 @@
           "maxPitchDeg": 26.5,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "olympialoypa_dh",
+          "name": "Olympialøypa — Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 3340,
+          "verticalDropM": 820,
+          "startAltitudeM": 1070,
+          "finishAltitudeM": 250,
+          "avgPitchDeg": 14.2,
+          "maxPitchDeg": 21.5,
+          "jumpCount": 3,
+          "reserveStartS": 668
+        },
+        {
+          "id": "olympialoypa_sg",
+          "name": "Olympialøypa — Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 2078,
+          "verticalDropM": 530,
+          "startAltitudeM": 780,
+          "finishAltitudeM": 250,
+          "avgPitchDeg": 14.8,
+          "maxPitchDeg": 20.9,
+          "jumpCount": 2,
+          "reserveStartS": 374
         }
       ]
     },
@@ -3470,7 +4159,9 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "DH",
+        "SG"
       ],
       "genders": [
         "X"
@@ -3521,6 +4212,46 @@
           "maxPitchDeg": 24.8,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "kt22_dh",
+          "name": "KT-22 Olympic — Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "granular_salted",
+          "nightRace": false,
+          "lengthM": 3307,
+          "verticalDropM": 825,
+          "startAltitudeM": 2715,
+          "finishAltitudeM": 1890,
+          "avgPitchDeg": 14.4,
+          "maxPitchDeg": 21.3,
+          "jumpCount": 3,
+          "reserveStartS": 661
+        },
+        {
+          "id": "kt22_sg",
+          "name": "KT-22 Olympic — Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "granular_salted",
+          "nightRace": false,
+          "lengthM": 2106,
+          "verticalDropM": 530,
+          "startAltitudeM": 2420,
+          "finishAltitudeM": 1890,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 20.6,
+          "jumpCount": 2,
+          "reserveStartS": 379
         }
       ]
     },
@@ -4251,7 +4982,9 @@
       "wscYears": [],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -4302,6 +5035,46 @@
           "maxPitchDeg": 22.3,
           "jumpCount": 2,
           "reserveStartS": 412
+        },
+        {
+          "id": "gariwangsan_gs",
+          "name": "Gariwangsan — Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 1231,
+          "verticalDropM": 370,
+          "startAltitudeM": 915,
+          "finishAltitudeM": 545,
+          "avgPitchDeg": 17.5,
+          "maxPitchDeg": 24.4,
+          "jumpCount": 0,
+          "reserveStartS": 185
+        },
+        {
+          "id": "gariwangsan_sl",
+          "name": "Gariwangsan — Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "WC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 541,
+          "verticalDropM": 192,
+          "startAltitudeM": 737,
+          "finishAltitudeM": 545,
+          "avgPitchDeg": 20.8,
+          "maxPitchDeg": 27.8,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -4326,7 +5099,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -4397,6 +5171,26 @@
           "maxPitchDeg": 27.3,
           "jumpCount": 0,
           "reserveStartS": 179
+        },
+        {
+          "id": "compagnoni_sl",
+          "name": "Deborah Compagnoni — EC Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 542,
+          "verticalDropM": 190,
+          "startAltitudeM": 1930,
+          "finishAltitudeM": 1740,
+          "avgPitchDeg": 20.5,
+          "maxPitchDeg": 28.3,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -4419,7 +5213,9 @@
       ],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -4470,6 +5266,46 @@
           "maxPitchDeg": 22.4,
           "jumpCount": 2,
           "reserveStartS": 367
+        },
+        {
+          "id": "karl_schranz_gs",
+          "name": "Karl Schranz — EC Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1210,
+          "verticalDropM": 365,
+          "startAltitudeM": 1685,
+          "finishAltitudeM": 1320,
+          "avgPitchDeg": 17.6,
+          "maxPitchDeg": 27.6,
+          "jumpCount": 0,
+          "reserveStartS": 182
+        },
+        {
+          "id": "karl_schranz_sl",
+          "name": "Karl Schranz — EC Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 552,
+          "verticalDropM": 190,
+          "startAltitudeM": 1510,
+          "finishAltitudeM": 1320,
+          "avgPitchDeg": 20.1,
+          "maxPitchDeg": 26.2,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -4490,7 +5326,8 @@
       "wscYears": [],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS"
       ],
       "genders": [
         "X"
@@ -4541,6 +5378,26 @@
           "maxPitchDeg": 22,
           "jumpCount": 2,
           "reserveStartS": 338
+        },
+        {
+          "id": "resterhoehe_gs",
+          "name": "Resterhöhe — EC Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1137,
+          "verticalDropM": 340,
+          "startAltitudeM": 1590,
+          "finishAltitudeM": 1250,
+          "avgPitchDeg": 17.4,
+          "maxPitchDeg": 25.9,
+          "jumpCount": 0,
+          "reserveStartS": 171
         }
       ]
     },
@@ -4561,7 +5418,8 @@
       "wscYears": [],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS"
       ],
       "genders": [
         "X"
@@ -4612,6 +5470,26 @@
           "maxPitchDeg": 20.5,
           "jumpCount": 2,
           "reserveStartS": 346
+        },
+        {
+          "id": "camile_ricou_gs",
+          "name": "Camille Ricou — EC Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1112,
+          "verticalDropM": 345,
+          "startAltitudeM": 2225,
+          "finishAltitudeM": 1880,
+          "avgPitchDeg": 18.1,
+          "maxPitchDeg": 25.7,
+          "jumpCount": 0,
+          "reserveStartS": 167
         }
       ]
     },
@@ -4632,7 +5510,9 @@
       "wscYears": [],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -4683,6 +5563,46 @@
           "maxPitchDeg": 23.9,
           "jumpCount": 2,
           "reserveStartS": 360
+        },
+        {
+          "id": "di_prampero_gs",
+          "name": "Di Prampero — EC Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 1179,
+          "verticalDropM": 355,
+          "startAltitudeM": 1155,
+          "finishAltitudeM": 800,
+          "avgPitchDeg": 17.5,
+          "maxPitchDeg": 24.4,
+          "jumpCount": 0,
+          "reserveStartS": 177
+        },
+        {
+          "id": "di_prampero_sl",
+          "name": "Di Prampero — EC Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 535,
+          "verticalDropM": 185,
+          "startAltitudeM": 985,
+          "finishAltitudeM": 800,
+          "avgPitchDeg": 20.2,
+          "maxPitchDeg": 26.1,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -5263,7 +6183,8 @@
       "wscYears": [],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS"
       ],
       "genders": [
         "X"
@@ -5314,6 +6235,26 @@
           "maxPitchDeg": 23.7,
           "jumpCount": 2,
           "reserveStartS": 338
+        },
+        {
+          "id": "dreadnaught_gs",
+          "name": "Dreadnaught — NAC Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1162,
+          "verticalDropM": 345,
+          "startAltitudeM": 1615,
+          "finishAltitudeM": 1270,
+          "avgPitchDeg": 17.3,
+          "maxPitchDeg": 23.1,
+          "jumpCount": 0,
+          "reserveStartS": 174
         }
       ]
     },
@@ -5613,7 +6554,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -5684,6 +6626,26 @@
           "maxPitchDeg": 27.4,
           "jumpCount": 0,
           "reserveStartS": 183
+        },
+        {
+          "id": "whiteface_sl",
+          "name": "Whiteface — NAC Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 539,
+          "verticalDropM": 190,
+          "startAltitudeM": 610,
+          "finishAltitudeM": 420,
+          "avgPitchDeg": 20.6,
+          "maxPitchDeg": 26.8,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -5706,7 +6668,9 @@
       ],
       "disciplines": [
         "DH",
-        "SL"
+        "SL",
+        "SG",
+        "GS"
       ],
       "genders": [
         "X"
@@ -5757,6 +6721,46 @@
           "maxPitchDeg": 26.6,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "ruthies_sg",
+          "name": "Ruthie's Run — NAC Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 2040,
+          "verticalDropM": 510,
+          "startAltitudeM": 2940,
+          "finishAltitudeM": 2430,
+          "avgPitchDeg": 14.5,
+          "maxPitchDeg": 22.2,
+          "jumpCount": 2,
+          "reserveStartS": 367
+        },
+        {
+          "id": "ruthies_gs",
+          "name": "Ruthie's Run — NAC Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1241,
+          "verticalDropM": 375,
+          "startAltitudeM": 2805,
+          "finishAltitudeM": 2430,
+          "avgPitchDeg": 17.6,
+          "maxPitchDeg": 27.7,
+          "jumpCount": 0,
+          "reserveStartS": 186
         }
       ]
     },
@@ -5779,7 +6783,9 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "DH",
+        "SG"
       ],
       "genders": [
         "X"
@@ -5830,6 +6836,46 @@
           "maxPitchDeg": 28.5,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "rainbow_dh",
+          "name": "Rainbow — FEC Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 2582,
+          "verticalDropM": 640,
+          "startAltitudeM": 1580,
+          "finishAltitudeM": 940,
+          "avgPitchDeg": 14.4,
+          "maxPitchDeg": 21.4,
+          "jumpCount": 3,
+          "reserveStartS": 516
+        },
+        {
+          "id": "rainbow_sg",
+          "name": "Rainbow — FEC Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 1912,
+          "verticalDropM": 470,
+          "startAltitudeM": 1410,
+          "finishAltitudeM": 940,
+          "avgPitchDeg": 14.2,
+          "maxPitchDeg": 22.8,
+          "jumpCount": 2,
+          "reserveStartS": 344
         }
       ]
     },
@@ -5924,7 +6970,8 @@
       "disciplines": [
         "SG",
         "GS",
-        "SL"
+        "SL",
+        "DH"
       ],
       "genders": [
         "X"
@@ -5995,6 +7042,26 @@
           "maxPitchDeg": 31.6,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "higashidate_dh",
+          "name": "Higashidateyama — FEC Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "packed_powder",
+          "nightRace": false,
+          "lengthM": 2610,
+          "verticalDropM": 660,
+          "startAltitudeM": 2210,
+          "finishAltitudeM": 1550,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 22.8,
+          "jumpCount": 3,
+          "reserveStartS": 522
         }
       ]
     },
@@ -6018,7 +7085,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -6089,6 +7157,26 @@
           "maxPitchDeg": 23.7,
           "jumpCount": 0,
           "reserveStartS": 179
+        },
+        {
+          "id": "ice_river_sl",
+          "name": "Ice River — FEC Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 565,
+          "verticalDropM": 192,
+          "startAltitudeM": 1542,
+          "finishAltitudeM": 1350,
+          "avgPitchDeg": 19.9,
+          "maxPitchDeg": 25.9,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -6109,7 +7197,8 @@
       "wscYears": [],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS"
       ],
       "genders": [
         "X"
@@ -6160,6 +7249,26 @@
           "maxPitchDeg": 22.3,
           "jumpCount": 2,
           "reserveStartS": 346
+        },
+        {
+          "id": "barros_negros_gs",
+          "name": "Barros Negros — SAC Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1147,
+          "verticalDropM": 350,
+          "startAltitudeM": 3120,
+          "finishAltitudeM": 2770,
+          "avgPitchDeg": 17.8,
+          "maxPitchDeg": 27.6,
+          "jumpCount": 0,
+          "reserveStartS": 172
         }
       ]
     },
@@ -6180,7 +7289,8 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "SG"
       ],
       "genders": [
         "X"
@@ -6231,6 +7341,26 @@
           "maxPitchDeg": 27,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "halcon_sg",
+          "name": "Halcón — SAC Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1802,
+          "verticalDropM": 450,
+          "startAltitudeM": 650,
+          "finishAltitudeM": 200,
+          "avgPitchDeg": 14.5,
+          "maxPitchDeg": 21.7,
+          "jumpCount": 2,
+          "reserveStartS": 324
         }
       ]
     },
@@ -6252,7 +7382,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "SL"
+        "SL",
+        "GS"
       ],
       "genders": [
         "X"
@@ -6323,6 +7454,26 @@
           "maxPitchDeg": 27.3,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "cornisa_gs",
+          "name": "Cornisa — SAC Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "granular_salted",
+          "nightRace": false,
+          "lengthM": 1159,
+          "verticalDropM": 345,
+          "startAltitudeM": 3015,
+          "finishAltitudeM": 2670,
+          "avgPitchDeg": 17.3,
+          "maxPitchDeg": 26.3,
+          "jumpCount": 0,
+          "reserveStartS": 174
         }
       ]
     },
@@ -6507,7 +7658,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -6578,6 +7730,26 @@
           "maxPitchDeg": 26.5,
           "jumpCount": 0,
           "reserveStartS": 174
+        },
+        {
+          "id": "linga_sl",
+          "name": "Linga — EC Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 515,
+          "verticalDropM": 180,
+          "startAltitudeM": 1380,
+          "finishAltitudeM": 1200,
+          "avgPitchDeg": 20.5,
+          "maxPitchDeg": 28.6,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -6988,7 +8160,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -7059,6 +8232,26 @@
           "maxPitchDeg": 24.2,
           "jumpCount": 0,
           "reserveStartS": 176
+        },
+        {
+          "id": "nancy_greene_sl",
+          "name": "Nancy Greene — NAC Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "packed_powder",
+          "nightRace": false,
+          "lengthM": 504,
+          "verticalDropM": 180,
+          "startAltitudeM": 1365,
+          "finishAltitudeM": 1185,
+          "avgPitchDeg": 20.9,
+          "maxPitchDeg": 27.4,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -7080,7 +8273,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -7151,6 +8345,26 @@
           "maxPitchDeg": 26.4,
           "jumpCount": 0,
           "reserveStartS": 183
+        },
+        {
+          "id": "lone_peak_sl",
+          "name": "Lone Peak — NAC Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "packed_powder",
+          "nightRace": false,
+          "lengthM": 531,
+          "verticalDropM": 185,
+          "startAltitudeM": 2470,
+          "finishAltitudeM": 2285,
+          "avgPitchDeg": 20.4,
+          "maxPitchDeg": 24.4,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -7243,7 +8457,8 @@
       "disciplines": [
         "SG",
         "GS",
-        "SL"
+        "SL",
+        "DH"
       ],
       "genders": [
         "X"
@@ -7314,6 +8529,26 @@
           "maxPitchDeg": 26,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "victoria_dh",
+          "name": "Victoria — FEC Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 2487,
+          "verticalDropM": 620,
+          "startAltitudeM": 1365,
+          "finishAltitudeM": 745,
+          "avgPitchDeg": 14.4,
+          "maxPitchDeg": 22.2,
+          "jumpCount": 3,
+          "reserveStartS": 497
         }
       ]
     },
@@ -7448,7 +8683,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -7519,6 +8755,26 @@
           "maxPitchDeg": 22.9,
           "jumpCount": 0,
           "reserveStartS": 172
+        },
+        {
+          "id": "lonquimay_sl",
+          "name": "Lonquimay — SAC Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 528,
+          "verticalDropM": 180,
+          "startAltitudeM": 1640,
+          "finishAltitudeM": 1460,
+          "avgPitchDeg": 19.9,
+          "maxPitchDeg": 23.9,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -7632,7 +8888,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -7703,6 +8960,26 @@
           "maxPitchDeg": 25.5,
           "jumpCount": 0,
           "reserveStartS": 185
+        },
+        {
+          "id": "marte_sl",
+          "name": "Marte — SAC Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 521,
+          "verticalDropM": 185,
+          "startAltitudeM": 2425,
+          "finishAltitudeM": 2240,
+          "avgPitchDeg": 20.8,
+          "maxPitchDeg": 28.7,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -7837,7 +9114,8 @@
       "disciplines": [
         "SG",
         "GS",
-        "SL"
+        "SL",
+        "DH"
       ],
       "genders": [
         "X"
@@ -7908,6 +9186,26 @@
           "maxPitchDeg": 27.3,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "world_cup_dh",
+          "name": "World Cup — ANC Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "granular_salted",
+          "nightRace": false,
+          "lengthM": 2212,
+          "verticalDropM": 560,
+          "startAltitudeM": 1925,
+          "finishAltitudeM": 1365,
+          "avgPitchDeg": 14.7,
+          "maxPitchDeg": 24.2,
+          "jumpCount": 3,
+          "reserveStartS": 442
         }
       ]
     },
@@ -7928,7 +9226,8 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "SG"
       ],
       "genders": [
         "X"
@@ -7979,6 +9278,26 @@
           "maxPitchDeg": 26.7,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "heavenly_valley_sg",
+          "name": "Heavenly Valley — ANC Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "granular_salted",
+          "nightRace": false,
+          "lengthM": 1701,
+          "verticalDropM": 430,
+          "startAltitudeM": 1880,
+          "finishAltitudeM": 1450,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 23.2,
+          "jumpCount": 2,
+          "reserveStartS": 306
         }
       ]
     },
@@ -8000,7 +9319,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -8071,6 +9391,26 @@
           "maxPitchDeg": 26.8,
           "jumpCount": 0,
           "reserveStartS": 171
+        },
+        {
+          "id": "home_basin_sl",
+          "name": "Home Basin — ANC Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "EC",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 540,
+          "verticalDropM": 185,
+          "startAltitudeM": 1445,
+          "finishAltitudeM": 1260,
+          "avgPitchDeg": 20,
+          "maxPitchDeg": 28.4,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -8632,7 +9972,9 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "DH",
+        "SG"
       ],
       "genders": [
         "X"
@@ -8683,6 +10025,46 @@
           "maxPitchDeg": 27.9,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "stade_menuires_dh",
+          "name": "La Masse — FIS Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 2345,
+          "verticalDropM": 590,
+          "startAltitudeM": 2440,
+          "finishAltitudeM": 1850,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 20.5,
+          "jumpCount": 3,
+          "reserveStartS": 469
+        },
+        {
+          "id": "stade_menuires_sg",
+          "name": "La Masse — FIS Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 1749,
+          "verticalDropM": 440,
+          "startAltitudeM": 2290,
+          "finishAltitudeM": 1850,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 20.7,
+          "jumpCount": 2,
+          "reserveStartS": 315
         }
       ]
     },
@@ -9223,7 +10605,9 @@
       ],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "DH",
+        "SG"
       ],
       "genders": [
         "X"
@@ -9274,6 +10658,46 @@
           "maxPitchDeg": 29.6,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "kasprowy_dh",
+          "name": "Kasprowy Wierch — FIS Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 2249,
+          "verticalDropM": 560,
+          "startAltitudeM": 1600,
+          "finishAltitudeM": 1040,
+          "avgPitchDeg": 14.4,
+          "maxPitchDeg": 21.3,
+          "jumpCount": 3,
+          "reserveStartS": 450
+        },
+        {
+          "id": "kasprowy_sg",
+          "name": "Kasprowy Wierch — FIS Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 1702,
+          "verticalDropM": 420,
+          "startAltitudeM": 1460,
+          "finishAltitudeM": 1040,
+          "avgPitchDeg": 14.3,
+          "maxPitchDeg": 24.8,
+          "jumpCount": 2,
+          "reserveStartS": 306
         }
       ]
     },
@@ -9530,7 +10954,9 @@
       "wscYears": [],
       "disciplines": [
         "DH",
-        "SG"
+        "SG",
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -9581,6 +11007,46 @@
           "maxPitchDeg": 24.8,
           "jumpCount": 2,
           "reserveStartS": 310
+        },
+        {
+          "id": "norefjell_gs",
+          "name": "Olympia — FIS Giant Slalom",
+          "discipline": "GS",
+          "disciplines": [
+            "GS"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1091,
+          "verticalDropM": 335,
+          "startAltitudeM": 655,
+          "finishAltitudeM": 320,
+          "avgPitchDeg": 17.9,
+          "maxPitchDeg": 25.7,
+          "jumpCount": 0,
+          "reserveStartS": 164
+        },
+        {
+          "id": "norefjell_sl",
+          "name": "Olympia — FIS Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 494,
+          "verticalDropM": 175,
+          "startAltitudeM": 495,
+          "finishAltitudeM": 320,
+          "avgPitchDeg": 20.7,
+          "maxPitchDeg": 28.7,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -9766,7 +11232,9 @@
       "wscYears": [],
       "disciplines": [
         "SG",
-        "GS"
+        "GS",
+        "DH",
+        "SL"
       ],
       "genders": [
         "X"
@@ -9817,6 +11285,46 @@
           "maxPitchDeg": 27.3,
           "jumpCount": 0,
           "reserveStartS": 158
+        },
+        {
+          "id": "nakiska_dh",
+          "name": "Olympic Downhill — FIS Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 2528,
+          "verticalDropM": 620,
+          "startAltitudeM": 2145,
+          "finishAltitudeM": 1525,
+          "avgPitchDeg": 14.2,
+          "maxPitchDeg": 24.7,
+          "jumpCount": 3,
+          "reserveStartS": 506
+        },
+        {
+          "id": "nakiska_sl",
+          "name": "Map Leaf — FIS Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 510,
+          "verticalDropM": 180,
+          "startAltitudeM": 1705,
+          "finishAltitudeM": 1525,
+          "avgPitchDeg": 20.7,
+          "maxPitchDeg": 25.7,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -11255,7 +12763,8 @@
       "disciplines": [
         "SG",
         "GS",
-        "SL"
+        "SL",
+        "DH"
       ],
       "genders": [
         "X"
@@ -11326,6 +12835,26 @@
           "maxPitchDeg": 25.8,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "formigal_dh",
+          "name": "Tres Hombres — FIS Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 2258,
+          "verticalDropM": 570,
+          "startAltitudeM": 2080,
+          "finishAltitudeM": 1510,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 22.9,
+          "jumpCount": 3,
+          "reserveStartS": 452
         }
       ]
     },
@@ -11346,7 +12875,8 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "SG"
       ],
       "genders": [
         "X"
@@ -11397,6 +12927,26 @@
           "maxPitchDeg": 28.4,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "la_molina_sg",
+          "name": "Estadi — FIS Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "granular_salted",
+          "nightRace": false,
+          "lengthM": 1712,
+          "verticalDropM": 430,
+          "startAltitudeM": 2090,
+          "finishAltitudeM": 1660,
+          "avgPitchDeg": 14.5,
+          "maxPitchDeg": 23.6,
+          "jumpCount": 2,
+          "reserveStartS": 308
         }
       ]
     },
@@ -11532,7 +13082,8 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "SG"
       ],
       "genders": [
         "X"
@@ -11583,6 +13134,26 @@
           "maxPitchDeg": 25.8,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "arcalis_sg",
+          "name": "La Coma — FIS Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1762,
+          "verticalDropM": 440,
+          "startAltitudeM": 2380,
+          "finishAltitudeM": 1940,
+          "avgPitchDeg": 14.5,
+          "maxPitchDeg": 23.9,
+          "jumpCount": 2,
+          "reserveStartS": 317
         }
       ]
     },
@@ -14053,7 +15624,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -14124,6 +15696,26 @@
           "maxPitchDeg": 25.9,
           "jumpCount": 0,
           "reserveStartS": 172
+        },
+        {
+          "id": "shizukuishi_sl",
+          "name": "Shizukuishi — FIS Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "packed_powder",
+          "nightRace": false,
+          "lengthM": 511,
+          "verticalDropM": 180,
+          "startAltitudeM": 700,
+          "finishAltitudeM": 520,
+          "avgPitchDeg": 20.6,
+          "maxPitchDeg": 28.4,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -14333,7 +15925,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -14404,6 +15997,26 @@
           "maxPitchDeg": 25.4,
           "jumpCount": 0,
           "reserveStartS": 178
+        },
+        {
+          "id": "roca_jack_sl",
+          "name": "Roca Jack — FIS Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 530,
+          "verticalDropM": 185,
+          "startAltitudeM": 2745,
+          "finishAltitudeM": 2560,
+          "avgPitchDeg": 20.4,
+          "maxPitchDeg": 26.2,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -14495,7 +16108,9 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "DH",
+        "SG"
       ],
       "genders": [
         "X"
@@ -14546,6 +16161,46 @@
           "maxPitchDeg": 27.5,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "falls_creek_dh",
+          "name": "Summit — FIS Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "granular_salted",
+          "nightRace": false,
+          "lengthM": 2110,
+          "verticalDropM": 520,
+          "startAltitudeM": 1970,
+          "finishAltitudeM": 1450,
+          "avgPitchDeg": 14.3,
+          "maxPitchDeg": 19,
+          "jumpCount": 3,
+          "reserveStartS": 422
+        },
+        {
+          "id": "falls_creek_sg",
+          "name": "Summit — FIS Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "FIS",
+          "defaultSurface": "granular_salted",
+          "nightRace": false,
+          "lengthM": 1543,
+          "verticalDropM": 390,
+          "startAltitudeM": 1840,
+          "finishAltitudeM": 1450,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 21.9,
+          "jumpCount": 2,
+          "reserveStartS": 278
         }
       ]
     },
@@ -14853,7 +16508,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -14924,6 +16580,26 @@
           "maxPitchDeg": 22.6,
           "jumpCount": 0,
           "reserveStartS": 119
+        },
+        {
+          "id": "recoin_sl",
+          "name": "Recoin — ENL Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 424,
+          "verticalDropM": 145,
+          "startAltitudeM": 1795,
+          "finishAltitudeM": 1650,
+          "avgPitchDeg": 20,
+          "maxPitchDeg": 27.1,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -15698,7 +17374,9 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "DH",
+        "SG"
       ],
       "genders": [
         "X"
@@ -15749,6 +17427,46 @@
           "maxPitchDeg": 24.7,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "cbs_run_dh",
+          "name": "C.B.'s Run — ENL Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1864,
+          "verticalDropM": 470,
+          "startAltitudeM": 2580,
+          "finishAltitudeM": 2110,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 21.8,
+          "jumpCount": 1,
+          "reserveStartS": 373
+        },
+        {
+          "id": "cbs_run_sg",
+          "name": "C.B.'s Run — ENL Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1375,
+          "verticalDropM": 350,
+          "startAltitudeM": 2460,
+          "finishAltitudeM": 2110,
+          "avgPitchDeg": 14.7,
+          "maxPitchDeg": 20.3,
+          "jumpCount": 1,
+          "reserveStartS": 248
         }
       ]
     },
@@ -15984,7 +17702,9 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "DH",
+        "SG"
       ],
       "genders": [
         "X"
@@ -16035,6 +17755,46 @@
           "maxPitchDeg": 25.2,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "teine_dh",
+          "name": "Teine Olympic — ENL Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "packed_powder",
+          "nightRace": false,
+          "lengthM": 1823,
+          "verticalDropM": 460,
+          "startAltitudeM": 1040,
+          "finishAltitudeM": 580,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 17.4,
+          "jumpCount": 1,
+          "reserveStartS": 365
+        },
+        {
+          "id": "teine_sg",
+          "name": "Teine Olympic — ENL Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "packed_powder",
+          "nightRace": false,
+          "lengthM": 1386,
+          "verticalDropM": 340,
+          "startAltitudeM": 920,
+          "finishAltitudeM": 580,
+          "avgPitchDeg": 14.2,
+          "maxPitchDeg": 19.3,
+          "jumpCount": 1,
+          "reserveStartS": 249
         }
       ]
     },
@@ -16851,7 +18611,8 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "SG"
       ],
       "genders": [
         "X"
@@ -16902,6 +18663,26 @@
           "maxPitchDeg": 21.9,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "autrans_sg",
+          "name": "La Sure — ENL Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1322,
+          "verticalDropM": 330,
+          "startAltitudeM": 1680,
+          "finishAltitudeM": 1350,
+          "avgPitchDeg": 14.5,
+          "maxPitchDeg": 19.8,
+          "jumpCount": 1,
+          "reserveStartS": 238
         }
       ]
     },
@@ -17156,7 +18937,8 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "SG"
       ],
       "genders": [
         "X"
@@ -17207,6 +18989,26 @@
           "maxPitchDeg": 24.1,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "feldberg_sg",
+          "name": "Seebuck — ENL Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "granular_salted",
+          "nightRace": false,
+          "lengthM": 1198,
+          "verticalDropM": 305,
+          "startAltitudeM": 1385,
+          "finishAltitudeM": 1080,
+          "avgPitchDeg": 14.7,
+          "maxPitchDeg": 19.3,
+          "jumpCount": 1,
+          "reserveStartS": 216
         }
       ]
     },
@@ -17227,7 +19029,9 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "DH",
+        "SG"
       ],
       "genders": [
         "X"
@@ -17278,6 +19082,46 @@
           "maxPitchDeg": 24.7,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "arber_dh",
+          "name": "Weltcupstrecke — ENL Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1625,
+          "verticalDropM": 410,
+          "startAltitudeM": 1465,
+          "finishAltitudeM": 1055,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 20.2,
+          "jumpCount": 1,
+          "reserveStartS": 325
+        },
+        {
+          "id": "arber_sg",
+          "name": "Weltcupstrecke — ENL Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1285,
+          "verticalDropM": 315,
+          "startAltitudeM": 1370,
+          "finishAltitudeM": 1055,
+          "avgPitchDeg": 14.2,
+          "maxPitchDeg": 20.3,
+          "jumpCount": 1,
+          "reserveStartS": 231
         }
       ]
     },
@@ -17370,7 +19214,8 @@
       "disciplines": [
         "SG",
         "GS",
-        "SL"
+        "SL",
+        "DH"
       ],
       "genders": [
         "X"
@@ -17441,6 +19286,26 @@
           "maxPitchDeg": 25.5,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "pas_de_la_casa_dh",
+          "name": "Directa — ENL Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1794,
+          "verticalDropM": 450,
+          "startAltitudeM": 2530,
+          "finishAltitudeM": 2080,
+          "avgPitchDeg": 14.5,
+          "maxPitchDeg": 20.8,
+          "jumpCount": 1,
+          "reserveStartS": 359
         }
       ]
     },
@@ -18492,7 +20357,8 @@
       "disciplines": [
         "DH",
         "SG",
-        "GS"
+        "GS",
+        "SL"
       ],
       "genders": [
         "X"
@@ -18563,6 +20429,26 @@
           "maxPitchDeg": 24.8,
           "jumpCount": 0,
           "reserveStartS": 131
+        },
+        {
+          "id": "bjelasnica_sl",
+          "name": "Olympic Stadium — ENL Slalom",
+          "discipline": "SL",
+          "disciplines": [
+            "SL"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 438,
+          "verticalDropM": 148,
+          "startAltitudeM": 1418,
+          "finishAltitudeM": 1270,
+          "avgPitchDeg": 19.7,
+          "maxPitchDeg": 24.5,
+          "jumpCount": 0,
+          "reserveStartS": null
         }
       ]
     },
@@ -19634,7 +21520,8 @@
       "wscYears": [],
       "disciplines": [
         "GS",
-        "SL"
+        "SL",
+        "SG"
       ],
       "genders": [
         "X"
@@ -19685,6 +21572,26 @@
           "maxPitchDeg": 24,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "phoenix_sg",
+          "name": "Panorama — ENL Super-G",
+          "discipline": "SG",
+          "disciplines": [
+            "SG"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "injected_ice",
+          "nightRace": false,
+          "lengthM": 1342,
+          "verticalDropM": 335,
+          "startAltitudeM": 1035,
+          "finishAltitudeM": 700,
+          "avgPitchDeg": 14.5,
+          "maxPitchDeg": 19.5,
+          "jumpCount": 1,
+          "reserveStartS": 242
         }
       ]
     },
@@ -19869,7 +21776,8 @@
       "disciplines": [
         "SG",
         "GS",
-        "SL"
+        "SL",
+        "DH"
       ],
       "genders": [
         "X"
@@ -19940,6 +21848,26 @@
           "maxPitchDeg": 23.8,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "valle_nevado_dh",
+          "name": "Andes Express — ENL Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1829,
+          "verticalDropM": 460,
+          "startAltitudeM": 3320,
+          "finishAltitudeM": 2860,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 19,
+          "jumpCount": 1,
+          "reserveStartS": 366
         }
       ]
     },
@@ -20103,7 +22031,8 @@
       "disciplines": [
         "SG",
         "GS",
-        "SL"
+        "SL",
+        "DH"
       ],
       "genders": [
         "X"
@@ -20174,6 +22103,26 @@
           "maxPitchDeg": 23.7,
           "jumpCount": 0,
           "reserveStartS": null
+        },
+        {
+          "id": "remarkables_dh",
+          "name": "Shadow Basin — ENL Downhill",
+          "discipline": "DH",
+          "disciplines": [
+            "DH"
+          ],
+          "gender": "X",
+          "homologationTier": "ENTRY",
+          "defaultSurface": "hard_packed",
+          "nightRace": false,
+          "lengthM": 1701,
+          "verticalDropM": 430,
+          "startAltitudeM": 2030,
+          "finishAltitudeM": 1600,
+          "avgPitchDeg": 14.6,
+          "maxPitchDeg": 18.9,
+          "jumpCount": 1,
+          "reserveStartS": 340
         }
       ]
     }

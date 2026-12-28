@@ -432,6 +432,231 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "formigal_dh",
+      "name": "Tres Hombres — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 452,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 452,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 452,
+          "endS": 903,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 903,
+          "endS": 1355,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1355,
+          "endS": 1806,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 1806,
+          "endS": 2258,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "formigal_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 629,
+          "lengthM": 37,
+          "heightM": 0.83
+        },
+        {
+          "id": "formigal_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1027,
+          "lengthM": 35,
+          "heightM": 0.75
+        },
+        {
+          "id": "formigal_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1245,
+          "lengthM": 43,
+          "heightM": 0.85
+        },
+        {
+          "id": "formigal_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1522,
+          "lengthM": 38,
+          "heightM": 0.6
+        },
+        {
+          "id": "formigal_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1792,
+          "lengthM": 45,
+          "heightM": 1.12
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 813,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 813,
+          "endS": 1626,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1626,
+          "endS": 2258,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2080,
+          "headingDeg": 335,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 0
+        },
+        {
+          "s": 169,
+          "elevationM": 2025,
+          "headingDeg": 310,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": 8
+        },
+        {
+          "s": 326,
+          "elevationM": 1977,
+          "headingDeg": 296,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 2
+        },
+        {
+          "s": 502,
+          "elevationM": 1922,
+          "headingDeg": 284,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 689,
+          "elevationM": 1871,
+          "headingDeg": 301,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": -7
+        },
+        {
+          "s": 855,
+          "elevationM": 1824,
+          "headingDeg": 314,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": -8
+        },
+        {
+          "s": 1061,
+          "elevationM": 1776,
+          "headingDeg": 289,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 8
+        },
+        {
+          "s": 1210,
+          "elevationM": 1752,
+          "headingDeg": 308,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 3
+        },
+        {
+          "s": 1390,
+          "elevationM": 1721,
+          "headingDeg": 293,
+          "widthLeftM": 17,
+          "widthRightM": 18,
+          "camberDeg": -2
+        },
+        {
+          "s": 1586,
+          "elevationM": 1673,
+          "headingDeg": 308,
+          "widthLeftM": 16,
+          "widthRightM": 15,
+          "camberDeg": 7
+        },
+        {
+          "s": 1723,
+          "elevationM": 1638,
+          "headingDeg": 285,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 1893,
+          "elevationM": 1588,
+          "headingDeg": 307,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": -6
+        },
+        {
+          "s": 2086,
+          "elevationM": 1547,
+          "headingDeg": 285,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 1
+        },
+        {
+          "s": 2258,
+          "elevationM": 1510,
+          "headingDeg": 311,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

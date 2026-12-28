@@ -29,7 +29,7 @@
       "disciplines": [
         "DH"
       ],
-      "gender": "M",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "hard_packed",
       "nightRace": false,
@@ -239,7 +239,7 @@
       "disciplines": [
         "SG"
       ],
-      "gender": "M",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "hard_packed",
       "nightRace": false,
@@ -534,6 +534,114 @@
           "headingDeg": 293,
           "widthLeftM": 29,
           "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "ciampinoi_sl",
+      "name": "Ciampinoi — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 183,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 183,
+          "endS": 365,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 365,
+          "endS": 548,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "ciampinoi_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 173,
+          "lengthM": 28,
+          "heightM": 0.53
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 304,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 304,
+          "endS": 548,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1605,
+          "headingDeg": 304,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 103,
+          "elevationM": 1561,
+          "headingDeg": 292,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -3
+        },
+        {
+          "s": 222,
+          "elevationM": 1526,
+          "headingDeg": 304,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -2
+        },
+        {
+          "s": 318,
+          "elevationM": 1500,
+          "headingDeg": 297,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -3
+        },
+        {
+          "s": 436,
+          "elevationM": 1456,
+          "headingDeg": 284,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 548,
+          "elevationM": 1410,
+          "headingDeg": 295,
+          "widthLeftM": 30,
+          "widthRightM": 28,
           "camberDeg": 0
         }
       ]

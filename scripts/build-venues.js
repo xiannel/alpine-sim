@@ -5,6 +5,7 @@ import { DISCIPLINE_RULES, SNOW_SURFACES } from '../www/js/engine/physics/consta
 import { createRng } from '../www/js/engine/physics/prng.js';
 import { loadCourseTerrain } from '../www/js/engine/physics/terrain.js';
 import { generateCourse, SETTER_PROFILES } from '../www/js/engine/physics/courseGenerator.js';
+import { applyCourseExpansions } from './data/venues/courseExpansions.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -698,7 +699,7 @@ async function main() {
     }
     seenVenueIds.add(bp.id);
 
-    const { venueJson, indexEntry } = compileVenue(bp);
+    const { venueJson, indexEntry } = compileVenue(applyCourseExpansions(bp));
     const outPath = path.join(OUT_DIR, `${venueJson.id}.json`);
     await fs.writeFile(outPath, `${JSON.stringify(venueJson, null, 2)}\n`, 'utf8');
 

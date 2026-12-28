@@ -8,7 +8,7 @@
   "tier": "WC",
   "circuit": "WC",
   "baseAltitudeM": 1290,
-  "nightRace": false,
+  "nightRace": true,
   "isOlympicHost": true,
   "olympicYears": [
     2030
@@ -409,6 +409,247 @@
           "headingDeg": 278,
           "widthLeftM": 25,
           "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "emile_allais_gs",
+      "name": "Stade Émile-Allais — Giant Slalom",
+      "disciplines": [
+        "GS"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "reserveStartS": 188,
+      "sectors": [
+        {
+          "id": "gs1",
+          "name": "Upper Approach Pitch",
+          "startS": 0,
+          "endS": 417,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "gs2",
+          "name": "Main Steep Wall",
+          "startS": 417,
+          "endS": 835,
+          "character": "technical_ice"
+        },
+        {
+          "id": "gs3",
+          "name": "Finish Stadium Run-Out",
+          "startS": 835,
+          "endS": 1252,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "emile_allais_gs_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 431,
+          "lengthM": 35,
+          "heightM": 0.61
+        },
+        {
+          "id": "emile_allais_gs_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 795,
+          "lengthM": 38,
+          "heightM": 0.62
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 674,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 674,
+          "endS": 1252,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1670,
+          "headingDeg": 131,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 200,
+          "elevationM": 1617,
+          "headingDeg": 126,
+          "widthLeftM": 24,
+          "widthRightM": 25,
+          "camberDeg": -2
+        },
+        {
+          "s": 369,
+          "elevationM": 1568,
+          "headingDeg": 138,
+          "widthLeftM": 25,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 546,
+          "elevationM": 1500,
+          "headingDeg": 128,
+          "widthLeftM": 26,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 738,
+          "elevationM": 1425,
+          "headingDeg": 121,
+          "widthLeftM": 26,
+          "widthRightM": 28,
+          "camberDeg": 1
+        },
+        {
+          "s": 895,
+          "elevationM": 1372,
+          "headingDeg": 114,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 3
+        },
+        {
+          "s": 1094,
+          "elevationM": 1329,
+          "headingDeg": 109,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 5
+        },
+        {
+          "s": 1252,
+          "elevationM": 1290,
+          "headingDeg": 123,
+          "widthLeftM": 28,
+          "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "emile_allais_sl",
+      "name": "Stade Émile-Allais — Night Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "injected_ice",
+      "nightRace": true,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Floodlit Start Pitch",
+          "startS": 0,
+          "endS": 188,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Mid Arena Transition",
+          "startS": 188,
+          "endS": 375,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Stadium Zielhang",
+          "startS": 375,
+          "endS": 563,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "emile_allais_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 257,
+          "lengthM": 38,
+          "heightM": 0.51
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 283,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 283,
+          "endS": 563,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1485,
+          "headingDeg": 229,
+          "widthLeftM": 25,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 100,
+          "elevationM": 1442,
+          "headingDeg": 217,
+          "widthLeftM": 28,
+          "widthRightM": 27,
+          "camberDeg": 1
+        },
+        {
+          "s": 227,
+          "elevationM": 1409,
+          "headingDeg": 226,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 332,
+          "elevationM": 1381,
+          "headingDeg": 215,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": -3
+        },
+        {
+          "s": 437,
+          "elevationM": 1339,
+          "headingDeg": 220,
+          "widthLeftM": 27,
+          "widthRightM": 25,
+          "camberDeg": -1
+        },
+        {
+          "s": 563,
+          "elevationM": 1290,
+          "headingDeg": 214,
+          "widthLeftM": 29,
+          "widthRightM": 29,
           "camberDeg": 0
         }
       ]

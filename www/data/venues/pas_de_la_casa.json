@@ -417,6 +417,201 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "pas_de_la_casa_dh",
+      "name": "Directa — ENL Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 359,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 598,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Mid Forest Corridor",
+          "startS": 598,
+          "endS": 1196,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "dh3",
+          "name": "Club Finish Slope",
+          "startS": 1196,
+          "endS": 1794,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "pas_de_la_casa_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 547,
+          "lengthM": 34,
+          "heightM": 0.67
+        },
+        {
+          "id": "pas_de_la_casa_dh_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1167,
+          "lengthM": 37,
+          "heightM": 1.17
+        },
+        {
+          "id": "pas_de_la_casa_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1403,
+          "lengthM": 28,
+          "heightM": 0.47
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 646,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 646,
+          "endS": 1292,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1292,
+          "endS": 1794,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2530,
+          "headingDeg": 273,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 138,
+          "elevationM": 2497,
+          "headingDeg": 288,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 1
+        },
+        {
+          "s": 280,
+          "elevationM": 2460,
+          "headingDeg": 275,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 404,
+          "elevationM": 2427,
+          "headingDeg": 292,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 553,
+          "elevationM": 2384,
+          "headingDeg": 272,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -7
+        },
+        {
+          "s": 691,
+          "elevationM": 2352,
+          "headingDeg": 296,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 2
+        },
+        {
+          "s": 815,
+          "elevationM": 2320,
+          "headingDeg": 290,
+          "widthLeftM": 19,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 970,
+          "elevationM": 2282,
+          "headingDeg": 310,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 1116,
+          "elevationM": 2246,
+          "headingDeg": 326,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -2
+        },
+        {
+          "s": 1255,
+          "elevationM": 2211,
+          "headingDeg": 304,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 2
+        },
+        {
+          "s": 1368,
+          "elevationM": 2185,
+          "headingDeg": 285,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -2
+        },
+        {
+          "s": 1528,
+          "elevationM": 2147,
+          "headingDeg": 273,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 1659,
+          "elevationM": 2112,
+          "headingDeg": 253,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": -1
+        },
+        {
+          "s": 1794,
+          "elevationM": 2080,
+          "headingDeg": 266,
+          "widthLeftM": 26,
+          "widthRightM": 25,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

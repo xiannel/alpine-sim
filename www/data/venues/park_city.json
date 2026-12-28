@@ -262,6 +262,358 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "cbs_run_dh",
+      "name": "C.B.'s Run — ENL Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 373,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 621,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Mid Forest Corridor",
+          "startS": 621,
+          "endS": 1243,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "dh3",
+          "name": "Club Finish Slope",
+          "startS": 1243,
+          "endS": 1864,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "cbs_run_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 536,
+          "lengthM": 35,
+          "heightM": 0.62
+        },
+        {
+          "id": "cbs_run_dh_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1178,
+          "lengthM": 37,
+          "heightM": 1.27
+        },
+        {
+          "id": "cbs_run_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1423,
+          "lengthM": 34,
+          "heightM": 0.62
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 671,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 671,
+          "endS": 1342,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 1342,
+          "endS": 1864,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2580,
+          "headingDeg": 192,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 159,
+          "elevationM": 2536,
+          "headingDeg": 208,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": -5
+        },
+        {
+          "s": 278,
+          "elevationM": 2505,
+          "headingDeg": 219,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 6
+        },
+        {
+          "s": 439,
+          "elevationM": 2467,
+          "headingDeg": 205,
+          "widthLeftM": 21,
+          "widthRightM": 19,
+          "camberDeg": -5
+        },
+        {
+          "s": 561,
+          "elevationM": 2436,
+          "headingDeg": 218,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 729,
+          "elevationM": 2392,
+          "headingDeg": 200,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 4
+        },
+        {
+          "s": 866,
+          "elevationM": 2358,
+          "headingDeg": 207,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 6
+        },
+        {
+          "s": 1007,
+          "elevationM": 2321,
+          "headingDeg": 199,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": -3
+        },
+        {
+          "s": 1137,
+          "elevationM": 2290,
+          "headingDeg": 192,
+          "widthLeftM": 16,
+          "widthRightM": 17,
+          "camberDeg": -6
+        },
+        {
+          "s": 1310,
+          "elevationM": 2244,
+          "headingDeg": 187,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 5
+        },
+        {
+          "s": 1418,
+          "elevationM": 2215,
+          "headingDeg": 206,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 1564,
+          "elevationM": 2180,
+          "headingDeg": 215,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": -4
+        },
+        {
+          "s": 1705,
+          "elevationM": 2149,
+          "headingDeg": 193,
+          "widthLeftM": 17,
+          "widthRightM": 17,
+          "camberDeg": 4
+        },
+        {
+          "s": 1864,
+          "elevationM": 2110,
+          "headingDeg": 208,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "cbs_run_sg",
+      "name": "C.B.'s Run — ENL Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "ENTRY",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 248,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Upper Club Pitch",
+          "startS": 0,
+          "endS": 458,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sg2",
+          "name": "Mid Forest Corridor",
+          "startS": 458,
+          "endS": 917,
+          "character": "flowing_camber"
+        },
+        {
+          "id": "sg3",
+          "name": "Club Finish Slope",
+          "startS": 917,
+          "endS": 1375,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "cbs_run_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 564,
+          "lengthM": 42,
+          "heightM": 0.55
+        },
+        {
+          "id": "cbs_run_sg_jump_1",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 828,
+          "lengthM": 38,
+          "heightM": 0.97
+        },
+        {
+          "id": "cbs_run_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1097,
+          "lengthM": 34,
+          "heightM": 0.68
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 609,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 609,
+          "endS": 1375,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2460,
+          "headingDeg": 188,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 137,
+          "elevationM": 2420,
+          "headingDeg": 182,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": 6
+        },
+        {
+          "s": 325,
+          "elevationM": 2371,
+          "headingDeg": 192,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 462,
+          "elevationM": 2336,
+          "headingDeg": 214,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 6
+        },
+        {
+          "s": 632,
+          "elevationM": 2296,
+          "headingDeg": 204,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -1
+        },
+        {
+          "s": 776,
+          "elevationM": 2264,
+          "headingDeg": 197,
+          "widthLeftM": 18,
+          "widthRightM": 19,
+          "camberDeg": 5
+        },
+        {
+          "s": 930,
+          "elevationM": 2224,
+          "headingDeg": 189,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 0
+        },
+        {
+          "s": 1051,
+          "elevationM": 2196,
+          "headingDeg": 209,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 6
+        },
+        {
+          "s": 1214,
+          "elevationM": 2153,
+          "headingDeg": 196,
+          "widthLeftM": 17,
+          "widthRightM": 19,
+          "camberDeg": -2
+        },
+        {
+          "s": 1375,
+          "elevationM": 2110,
+          "headingDeg": 214,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

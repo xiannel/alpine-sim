@@ -28,7 +28,7 @@
       "disciplines": [
         "SG"
       ],
-      "gender": "M",
+      "gender": "X",
       "homologationTier": "WC",
       "defaultSurface": "hard_packed",
       "nightRace": false,
@@ -316,6 +316,332 @@
           "headingDeg": 159,
           "widthLeftM": 30,
           "widthRightM": 30,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "li_zeta_dh",
+      "name": "Li Zeta — Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "reserveStartS": 657,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Start Ramp",
+          "startS": 0,
+          "endS": 822,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "dh2",
+          "name": "Long Gliding Flats",
+          "startS": 822,
+          "endS": 1644,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh3",
+          "name": "Rolling Speed Sweep",
+          "startS": 1644,
+          "endS": 2465,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh4",
+          "name": "Finish Schuss",
+          "startS": 2465,
+          "endS": 3287,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "li_zeta_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 996,
+          "lengthM": 44,
+          "heightM": 0.82
+        },
+        {
+          "id": "li_zeta_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 1303,
+          "lengthM": 29,
+          "heightM": 0.69
+        },
+        {
+          "id": "li_zeta_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1664,
+          "lengthM": 38,
+          "heightM": 1.13
+        },
+        {
+          "id": "li_zeta_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1932,
+          "lengthM": 36,
+          "heightM": 0.46
+        },
+        {
+          "id": "li_zeta_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 2374,
+          "lengthM": 45,
+          "heightM": 0.99
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 1183,
+          "surface": "hard_packed",
+          "roughness": 0.17
+        },
+        {
+          "startS": 1183,
+          "endS": 2367,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 2367,
+          "endS": 3287,
+          "surface": "hard_packed",
+          "roughness": 0.22
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2655,
+          "headingDeg": 143,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 225,
+          "elevationM": 2594,
+          "headingDeg": 153,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 4
+        },
+        {
+          "s": 491,
+          "elevationM": 2518,
+          "headingDeg": 139,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 0
+        },
+        {
+          "s": 741,
+          "elevationM": 2439,
+          "headingDeg": 154,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": -4
+        },
+        {
+          "s": 1047,
+          "elevationM": 2378,
+          "headingDeg": 146,
+          "widthLeftM": 18,
+          "widthRightM": 18,
+          "camberDeg": 5
+        },
+        {
+          "s": 1244,
+          "elevationM": 2339,
+          "headingDeg": 154,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 6
+        },
+        {
+          "s": 1526,
+          "elevationM": 2281,
+          "headingDeg": 163,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 4
+        },
+        {
+          "s": 1798,
+          "elevationM": 2224,
+          "headingDeg": 158,
+          "widthLeftM": 25,
+          "widthRightM": 25,
+          "camberDeg": -6
+        },
+        {
+          "s": 1990,
+          "elevationM": 2190,
+          "headingDeg": 163,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 5
+        },
+        {
+          "s": 2294,
+          "elevationM": 2098,
+          "headingDeg": 181,
+          "widthLeftM": 23,
+          "widthRightM": 21,
+          "camberDeg": 4
+        },
+        {
+          "s": 2555,
+          "elevationM": 2020,
+          "headingDeg": 191,
+          "widthLeftM": 23,
+          "widthRightM": 23,
+          "camberDeg": 6
+        },
+        {
+          "s": 2814,
+          "elevationM": 1949,
+          "headingDeg": 209,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 1
+        },
+        {
+          "s": 3012,
+          "elevationM": 1902,
+          "headingDeg": 227,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 1
+        },
+        {
+          "s": 3287,
+          "elevationM": 1835,
+          "headingDeg": 221,
+          "widthLeftM": 29,
+          "widthRightM": 29,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "li_zeta_sl",
+      "name": "Li Zeta — Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "WC",
+      "defaultSurface": "hard_packed",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 189,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 189,
+          "endS": 379,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 379,
+          "endS": 568,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "li_zeta_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 251,
+          "lengthM": 37,
+          "heightM": 0.65
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 259,
+          "surface": "packed_powder",
+          "roughness": 0.14
+        },
+        {
+          "startS": 259,
+          "endS": 568,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2030,
+          "headingDeg": 86,
+          "widthLeftM": 21,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 118,
+          "elevationM": 1977,
+          "headingDeg": 78,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 242,
+          "elevationM": 1938,
+          "headingDeg": 85,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 350,
+          "elevationM": 1912,
+          "headingDeg": 93,
+          "widthLeftM": 25,
+          "widthRightM": 27,
+          "camberDeg": 0
+        },
+        {
+          "s": 448,
+          "elevationM": 1876,
+          "headingDeg": 81,
+          "widthLeftM": 23,
+          "widthRightM": 24,
+          "camberDeg": -1
+        },
+        {
+          "s": 568,
+          "elevationM": 1835,
+          "headingDeg": 87,
+          "widthLeftM": 28,
+          "widthRightM": 28,
           "camberDeg": 0
         }
       ]

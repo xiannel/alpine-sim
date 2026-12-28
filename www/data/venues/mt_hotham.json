@@ -260,6 +260,178 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "heavenly_valley_sg",
+      "name": "Heavenly Valley — ANC Super-G",
+      "disciplines": [
+        "SG"
+      ],
+      "gender": "X",
+      "homologationTier": "EC",
+      "defaultSurface": "granular_salted",
+      "nightRace": false,
+      "reserveStartS": 306,
+      "sectors": [
+        {
+          "id": "sg1",
+          "name": "Steep Upper Chute",
+          "startS": 0,
+          "endS": 425,
+          "character": "steep_technical"
+        },
+        {
+          "id": "sg2",
+          "name": "Off-Camber Mid Traverse",
+          "startS": 425,
+          "endS": 851,
+          "character": "technical_ice"
+        },
+        {
+          "id": "sg3",
+          "name": "Fallaway Speed Wall",
+          "startS": 851,
+          "endS": 1276,
+          "character": "steep_jump"
+        },
+        {
+          "id": "sg4",
+          "name": "Arena Finish Turn",
+          "startS": 1276,
+          "endS": 1701,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "heavenly_valley_sg_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 492,
+          "lengthM": 45,
+          "heightM": 0.94
+        },
+        {
+          "id": "heavenly_valley_sg_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 831,
+          "lengthM": 29,
+          "heightM": 0.59
+        },
+        {
+          "id": "heavenly_valley_sg_jump_2",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1120,
+          "lengthM": 37,
+          "heightM": 0.83
+        },
+        {
+          "id": "heavenly_valley_sg_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1386,
+          "lengthM": 37,
+          "heightM": 0.58
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 971,
+          "surface": "hard_packed",
+          "roughness": 0.19
+        },
+        {
+          "startS": 971,
+          "endS": 1701,
+          "surface": "granular_salted",
+          "roughness": 0.25
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1880,
+          "headingDeg": 16,
+          "widthLeftM": 20,
+          "widthRightM": 19,
+          "camberDeg": 0
+        },
+        {
+          "s": 171,
+          "elevationM": 1830,
+          "headingDeg": 27,
+          "widthLeftM": 18,
+          "widthRightM": 17,
+          "camberDeg": -4
+        },
+        {
+          "s": 398,
+          "elevationM": 1770,
+          "headingDeg": 14,
+          "widthLeftM": 20,
+          "widthRightM": 22,
+          "camberDeg": -1
+        },
+        {
+          "s": 551,
+          "elevationM": 1726,
+          "headingDeg": 18,
+          "widthLeftM": 20,
+          "widthRightM": 20,
+          "camberDeg": 7
+        },
+        {
+          "s": 732,
+          "elevationM": 1683,
+          "headingDeg": 351,
+          "widthLeftM": 19,
+          "widthRightM": 18,
+          "camberDeg": 1
+        },
+        {
+          "s": 943,
+          "elevationM": 1639,
+          "headingDeg": 21,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 4
+        },
+        {
+          "s": 1147,
+          "elevationM": 1572,
+          "headingDeg": 35,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 1324,
+          "elevationM": 1521,
+          "headingDeg": 18,
+          "widthLeftM": 21,
+          "widthRightM": 20,
+          "camberDeg": 1
+        },
+        {
+          "s": 1493,
+          "elevationM": 1486,
+          "headingDeg": 351,
+          "widthLeftM": 19,
+          "widthRightM": 21,
+          "camberDeg": -4
+        },
+        {
+          "s": 1701,
+          "elevationM": 1450,
+          "headingDeg": 15,
+          "widthLeftM": 24,
+          "widthRightM": 24,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }

@@ -326,6 +326,339 @@
           "camberDeg": 0
         }
       ]
+    },
+    {
+      "id": "nakiska_dh",
+      "name": "Olympic Downhill — FIS Downhill",
+      "disciplines": [
+        "DH"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "reserveStartS": 506,
+      "sectors": [
+        {
+          "id": "dh1",
+          "name": "Upper Start Pitch",
+          "startS": 0,
+          "endS": 506,
+          "character": "steep_jump"
+        },
+        {
+          "id": "dh2",
+          "name": "Technical Upper Turns",
+          "startS": 506,
+          "endS": 1011,
+          "character": "technical_ice"
+        },
+        {
+          "id": "dh3",
+          "name": "Mid Gliding Flats",
+          "startS": 1011,
+          "endS": 1517,
+          "character": "gliding_flat"
+        },
+        {
+          "id": "dh4",
+          "name": "Flowing Speed Section",
+          "startS": 1517,
+          "endS": 2022,
+          "character": "flowing_speed"
+        },
+        {
+          "id": "dh5",
+          "name": "Final Pitch & Finish Sprint",
+          "startS": 2022,
+          "endS": 2528,
+          "character": "off_camber_sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "nakiska_dh_jump_1",
+          "name": "Terrain Jump 1",
+          "type": "jump",
+          "centerS": 596,
+          "lengthM": 44,
+          "heightM": 1.21
+        },
+        {
+          "id": "nakiska_dh_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 925,
+          "lengthM": 38,
+          "heightM": 0.54
+        },
+        {
+          "id": "nakiska_dh_roller_2",
+          "name": "Terrain Roller 2",
+          "type": "roller",
+          "centerS": 1118,
+          "lengthM": 31,
+          "heightM": 0.65
+        },
+        {
+          "id": "nakiska_dh_jump_2",
+          "name": "Terrain Jump 2",
+          "type": "jump",
+          "centerS": 1392,
+          "lengthM": 44,
+          "heightM": 1.21
+        },
+        {
+          "id": "nakiska_dh_jump_3",
+          "name": "Finish Jump",
+          "type": "jump",
+          "centerS": 1833,
+          "lengthM": 36,
+          "heightM": 1.24
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 910,
+          "surface": "injected_ice",
+          "roughness": 0.24
+        },
+        {
+          "startS": 910,
+          "endS": 1820,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 1820,
+          "endS": 2528,
+          "surface": "injected_ice",
+          "roughness": 0.29
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 2145,
+          "headingDeg": 46,
+          "widthLeftM": 22,
+          "widthRightM": 22,
+          "camberDeg": 0
+        },
+        {
+          "s": 191,
+          "elevationM": 2086,
+          "headingDeg": 30,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": -2
+        },
+        {
+          "s": 370,
+          "elevationM": 2035,
+          "headingDeg": 39,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": 2
+        },
+        {
+          "s": 566,
+          "elevationM": 1981,
+          "headingDeg": 13,
+          "widthLeftM": 24,
+          "widthRightM": 23,
+          "camberDeg": -3
+        },
+        {
+          "s": 760,
+          "elevationM": 1929,
+          "headingDeg": 1,
+          "widthLeftM": 22,
+          "widthRightM": 20,
+          "camberDeg": -6
+        },
+        {
+          "s": 951,
+          "elevationM": 1884,
+          "headingDeg": 7,
+          "widthLeftM": 16,
+          "widthRightM": 18,
+          "camberDeg": -8
+        },
+        {
+          "s": 1162,
+          "elevationM": 1831,
+          "headingDeg": 353,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 1370,
+          "elevationM": 1796,
+          "headingDeg": 337,
+          "widthLeftM": 18,
+          "widthRightM": 16,
+          "camberDeg": 6
+        },
+        {
+          "s": 1563,
+          "elevationM": 1763,
+          "headingDeg": 330,
+          "widthLeftM": 21,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 1775,
+          "elevationM": 1709,
+          "headingDeg": 357,
+          "widthLeftM": 20,
+          "widthRightM": 21,
+          "camberDeg": 2
+        },
+        {
+          "s": 1960,
+          "elevationM": 1653,
+          "headingDeg": 353,
+          "widthLeftM": 23,
+          "widthRightM": 22,
+          "camberDeg": -5
+        },
+        {
+          "s": 2129,
+          "elevationM": 1607,
+          "headingDeg": 12,
+          "widthLeftM": 21,
+          "widthRightM": 23,
+          "camberDeg": -8
+        },
+        {
+          "s": 2329,
+          "elevationM": 1566,
+          "headingDeg": 32,
+          "widthLeftM": 19,
+          "widthRightM": 19,
+          "camberDeg": 6
+        },
+        {
+          "s": 2528,
+          "elevationM": 1525,
+          "headingDeg": 43,
+          "widthLeftM": 26,
+          "widthRightM": 26,
+          "camberDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "nakiska_sl",
+      "name": "Map Leaf — FIS Slalom",
+      "disciplines": [
+        "SL"
+      ],
+      "gender": "X",
+      "homologationTier": "FIS",
+      "defaultSurface": "injected_ice",
+      "nightRace": false,
+      "sectors": [
+        {
+          "id": "sl1",
+          "name": "Opening Rhythm Pitch",
+          "startS": 0,
+          "endS": 170,
+          "character": "steep_rhythm"
+        },
+        {
+          "id": "sl2",
+          "name": "Rolling Terrain Mid",
+          "startS": 170,
+          "endS": 340,
+          "character": "rolling_fallaway"
+        },
+        {
+          "id": "sl3",
+          "name": "Final Pitch & Finish",
+          "startS": 340,
+          "endS": 510,
+          "character": "steep_ice_finish"
+        }
+      ],
+      "features": [
+        {
+          "id": "nakiska_sl_roller_1",
+          "name": "Terrain Roller 1",
+          "type": "roller",
+          "centerS": 230,
+          "lengthM": 39,
+          "heightM": 0.7
+        }
+      ],
+      "snowZones": [
+        {
+          "startS": 0,
+          "endS": 301,
+          "surface": "hard_packed",
+          "roughness": 0.2
+        },
+        {
+          "startS": 301,
+          "endS": 510,
+          "surface": "injected_ice",
+          "roughness": 0.27
+        }
+      ],
+      "waypoints": [
+        {
+          "s": 0,
+          "elevationM": 1705,
+          "headingDeg": 130,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 90,
+          "elevationM": 1672,
+          "headingDeg": 118,
+          "widthLeftM": 22,
+          "widthRightM": 21,
+          "camberDeg": 1
+        },
+        {
+          "s": 192,
+          "elevationM": 1634,
+          "headingDeg": 132,
+          "widthLeftM": 25,
+          "widthRightM": 26,
+          "camberDeg": 0
+        },
+        {
+          "s": 298,
+          "elevationM": 1607,
+          "headingDeg": 128,
+          "widthLeftM": 24,
+          "widthRightM": 26,
+          "camberDeg": -1
+        },
+        {
+          "s": 420,
+          "elevationM": 1558,
+          "headingDeg": 116,
+          "widthLeftM": 22,
+          "widthRightM": 23,
+          "camberDeg": 1
+        },
+        {
+          "s": 510,
+          "elevationM": 1525,
+          "headingDeg": 125,
+          "widthLeftM": 30,
+          "widthRightM": 28,
+          "camberDeg": 0
+        }
+      ]
     }
   ]
 }
