@@ -38,13 +38,17 @@ export const DISCIPLINE_RULES = Object.freeze({
     name: 'Downhill',
     category: 'speed',
     runs: 1,
+    verticalDropByGenderM: {
+      M: { WC: { min: 800, max: 1100 }, EC: { min: 500, max: 1100 }, FIS: { min: 450, max: 1100 }, ENTRY: { min: 350, max: 650 } },
+      W: { WC: { min: 450, max: 800 }, EC: { min: 450, max: 800 }, FIS: { min: 450, max: 800 }, ENTRY: { min: 350, max: 650 } },
+    },
     verticalDropM: {
       WC: { min: 800, max: 1100 },
       EC: { min: 500, max: 1100 },
       FIS: { min: 450, max: 1100 },
       ENTRY: { min: 350, max: 650 },
     },
-    gateSpacingM: { min: 45, max: 95 },
+    gateSpacingM: { min: 45, max: 155 },
     gateWidthM: { min: 8, max: 12 },
     typicalSpeedKmh: { min: 95, max: 148 },
     skiRegulations: {
@@ -57,13 +61,17 @@ export const DISCIPLINE_RULES = Object.freeze({
     name: 'Super-G',
     category: 'speed',
     runs: 1,
+    verticalDropByGenderM: {
+      M: { WC: { min: 400, max: 650 }, EC: { min: 350, max: 650 }, FIS: { min: 350, max: 650 }, ENTRY: { min: 250, max: 500 } },
+      W: { WC: { min: 400, max: 600 }, EC: { min: 350, max: 600 }, FIS: { min: 350, max: 600 }, ENTRY: { min: 250, max: 500 } },
+    },
     verticalDropM: {
       WC: { min: 400, max: 650 },
       EC: { min: 350, max: 650 },
       FIS: { min: 350, max: 650 },
       ENTRY: { min: 250, max: 500 },
     },
-    gateSpacingM: { min: 25, max: 55 },
+    gateSpacingM: { min: 25, max: 72 },
     gateWidthM: { min: 6, max: 8 },
     typicalSpeedKmh: { min: 75, max: 122 },
     skiRegulations: {
@@ -76,13 +84,17 @@ export const DISCIPLINE_RULES = Object.freeze({
     name: 'Giant Slalom',
     category: 'tech',
     runs: 2,
+    verticalDropByGenderM: {
+      M: { WC: { min: 250, max: 450 }, EC: { min: 250, max: 450 }, FIS: { min: 250, max: 450 }, ENTRY: { min: 180, max: 350 } },
+      W: { WC: { min: 250, max: 400 }, EC: { min: 250, max: 400 }, FIS: { min: 250, max: 400 }, ENTRY: { min: 180, max: 350 } },
+    },
     verticalDropM: {
       WC: { min: 250, max: 450 },
       EC: { min: 250, max: 450 },
       FIS: { min: 250, max: 450 },
       ENTRY: { min: 180, max: 350 },
     },
-    gateSpacingM: { min: 20, max: 32 },
+    gateSpacingM: { min: 18, max: 34 },
     gateWidthM: { min: 4, max: 8 },
     typicalSpeedKmh: { min: 52, max: 88 },
     skiRegulations: {
@@ -95,6 +107,10 @@ export const DISCIPLINE_RULES = Object.freeze({
     name: 'Slalom',
     category: 'tech',
     runs: 2,
+    verticalDropByGenderM: {
+      M: { WC: { min: 180, max: 220 }, EC: { min: 140, max: 220 }, FIS: { min: 140, max: 220 }, ENTRY: { min: 100, max: 180 } },
+      W: { WC: { min: 140, max: 220 }, EC: { min: 140, max: 220 }, FIS: { min: 140, max: 220 }, ENTRY: { min: 100, max: 180 } },
+    },
     verticalDropM: {
       WC: { min: 180, max: 220 },
       EC: { min: 140, max: 220 },

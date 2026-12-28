@@ -46,40 +46,40 @@ const DISCIPLINE_CONFIG = Object.freeze({
     startBufferM: 52,
     finishBufferM: 58,
     safetyMarginM: 4.0,
-    spacingMinM: 48,
-    spacingMaxM: 92,
+    spacingMinM: 50,
+    spacingMaxM: 145,
     widthMinM: 8.5,
     widthMaxM: 11.5,
-    baseOffsetM: 2.4,
-    minOffsetM: 1.0,
-    maxOffsetM: 4.2,
-    apexMarginM: 1.4,
+    baseOffsetM: 4.5,
+    minOffsetM: 1.6,
+    maxOffsetM: 7.4,
+    apexMarginM: 1.5,
   },
   SG: {
     startBufferM: 36,
     finishBufferM: 46,
     safetyMarginM: 3.5,
-    spacingMinM: 28,
-    spacingMaxM: 52,
+    spacingMinM: 32,
+    spacingMaxM: 70,
     widthMinM: 6.2,
     widthMaxM: 7.8,
-    baseOffsetM: 1.35,
-    minOffsetM: 0.55,
-    maxOffsetM: 2.50,
-    apexMarginM: 1.1,
+    baseOffsetM: 4.2,
+    minOffsetM: 1.8,
+    maxOffsetM: 6.6,
+    apexMarginM: 1.2,
   },
   GS: {
     startBufferM: 22,
     finishBufferM: 28,
     safetyMarginM: 2.5,
-    spacingMinM: 20.5,
-    spacingMaxM: 30.5,
+    spacingMinM: 19.5,
+    spacingMaxM: 31.5,
     widthMinM: 4.5,
     widthMaxM: 7.2,
-    baseOffsetM: 1.85,
-    minOffsetM: 0.90,
-    maxOffsetM: 2.85,
-    apexMarginM: 0.7,
+    baseOffsetM: 4.3,
+    minOffsetM: 2.0,
+    maxOffsetM: 6.2,
+    apexMarginM: 0.85,
   },
   SL: {
     startBufferM: 11,
@@ -89,10 +89,10 @@ const DISCIPLINE_CONFIG = Object.freeze({
     spacingMaxM: 12.6,
     widthMinM: 4.2,
     widthMaxM: 5.5,
-    baseOffsetM: 0.52,
-    minOffsetM: 0.22,
-    maxOffsetM: 1.05,
-    apexMarginM: 0.35,
+    baseOffsetM: 1.50,
+    minOffsetM: 0.75,
+    maxOffsetM: 2.55,
+    apexMarginM: 0.42,
   },
 });
 
@@ -226,23 +226,27 @@ function getTargetGateBand(discipline, terrain) {
     return { min, max };
   }
   if (discipline === 'SG') {
-    const min = Math.max(18, Math.ceil(drop * 0.07));
-    const max = Math.max(min + 6, Math.floor(usableLen / 28));
+    // FIS ICR SG: >=6-7% of vertical drop (~35-48 gates at WC, always fewer than GS)
+    const min = Math.max(16, Math.floor(drop * 0.062));
+    const max = Math.max(min + 6, Math.ceil(drop * 0.088));
     return { min, max };
   }
-  const min = Math.max(14, Math.floor(usableLen / 88));
-  const max = Math.max(min + 6, Math.ceil(usableLen / 50));
+  // FIS ICR DH: open gliding stretches + speed-control corners (~32-44 gates at WC)
+  const min = Math.max(14, Math.floor(usableLen / 112));
+  const max = Math.max(min + 8, Math.ceil(usableLen / 66));
   return { min, max };
 }
 
-function generateSlalomGates(terrain, rng, profile) {
+function generateSlalomGates(terrain, rng, profile, gender) {
   const cfg = DISCIPLINE_CONFIG.SL;
   const lengthM = terrain.course.lengthM;
   const endS = lengthM - cfg.finishBufferM;
   const usableLen = endS - cfg.startBufferM;
 
   const band = getTargetGateBand('SL', terrain);
-  const targetRatio = clamp(0.5 - profile.spacingBias * 0.35, 0.15, 0.85);
+  const genderShift = gender === 'W' ? -0.10 : 0.0;
+  const genderOffsetMult = gender === 'W' ? 0.94 : 1.0;
+  const targetRatio = clamp(0.5 - profile.spacingBias * 0.35 + genderShift, 0.15, 0.85);
   const targetGates = Math.round(band.min + (band.max - band.min) * targetRatio);
 
   const scaleFactor = clamp(usableLen / 550, 0.5, 1.2);
@@ -340,7 +344,7 @@ function generateSlalomGates(terrain, rng, profile) {
           const delayPt = terrain.sample(delayS, 0);
           const widthM = rng.range(cfg.widthMinM, cfg.widthMaxM);
           const bounds = getSafeInnerBounds(delayPt, turnDir, widthM, cfg.safetyMarginM);
-          const rawOffset = clamp(rng.range(0.95, 1.55) * profile.offsetScale, 0.8, 1.9);
+          const rawOffset = clamp(rng.range(1.65, 2.55) * profile.offsetScale * genderOffsetMult, 1.2, 2.85);
           const targetInner = turnDir === -1 ? rawOffset : -rawOffset;
           const dInner = clamp(targetInner, bounds.minInnerD, bounds.maxInnerD);
 
@@ -367,12 +371,12 @@ function generateSlalomGates(terrain, rng, profile) {
       }
     }
 
-    // Standard open Slalom gate: FIS lateral offset ~0.7-1.6m from fall line (1.4-3.2m pole-to-pole)
+    // Standard open Slalom gate: realistic FIS lateral swing ~2.4-4.5m pole-to-pole
     const widthM = rng.range(cfg.widthMinM, cfg.widthMaxM);
     const bounds = getSafeInnerBounds(pt, turnDir, widthM, cfg.safetyMarginM);
 
-    const baseLateral = (cfg.baseOffsetM + pitchFactor * 0.35) * profile.offsetScale;
-    const jitter = rng.range(-0.22, 0.25) * (1 + profile.tempoVariance);
+    const baseLateral = (cfg.baseOffsetM + pitchFactor * 0.65) * profile.offsetScale * genderOffsetMult;
+    const jitter = rng.range(-0.35, 0.40) * (1 + profile.tempoVariance);
     const desiredOffset = clamp(baseLateral + jitter, cfg.minOffsetM, cfg.maxOffsetM);
 
     const edgeFactor = gates.length === 0 || remainingDist < 22 ? 0.55 : 1.0;
@@ -412,20 +416,24 @@ function generateSlalomGates(terrain, rng, profile) {
   };
 }
 
-function generateFlowCourseGates(discipline, terrain, rng, profile) {
+function generateFlowCourseGates(discipline, terrain, rng, profile, gender) {
   const cfg = DISCIPLINE_CONFIG[discipline];
   const lengthM = terrain.course.lengthM;
   const endS = lengthM - cfg.finishBufferM;
   const features = terrain.course.features || [];
   const band = getTargetGateBand(discipline, terrain);
 
-  const targetRatio = clamp(0.5 - profile.spacingBias * 0.38, 0.12, 0.88);
+  const isSpeed = discipline === 'DH' || discipline === 'SG';
+  const genderShift = gender === 'W' ? (isSpeed ? 0.08 : -0.08) : 0.0;
+  const genderOffsetMult = gender === 'W' ? 0.94 : 1.0;
+
+  const targetRatio = clamp(0.5 - profile.spacingBias * 0.38 + genderShift, 0.12, 0.88);
   const targetGates = Math.round(band.min + (band.max - band.min) * targetRatio);
 
   const gates = [];
   let s = cfg.startBufferM;
   let turnDir = rng.chance(0.5) ? -1 : 1;
-  let color = rng.chance(0.5) ? 'red' : 'blue';
+  let color = discipline === 'DH' ? 'red' : (rng.chance(0.5) ? 'red' : 'blue');
 
   while (s <= endS) {
     let kind = 'open';
@@ -452,26 +460,34 @@ function generateFlowCourseGates(discipline, terrain, rng, profile) {
 
     const pitchNorm = clamp((pt.pitchDeg - 12) / 16, -0.35, 0.65);
 
-    let offsetM = cfg.baseOffsetM * profile.offsetScale * (0.90 + 0.25 * pitchNorm);
-    if (pt.pitchDeg < 9 && (discipline === 'DH' || discipline === 'SG')) {
-      offsetM *= 0.45;
+    let offsetM = cfg.baseOffsetM * profile.offsetScale * genderOffsetMult * (0.90 + 0.28 * pitchNorm);
+    if (pt.pitchDeg < 10 && discipline === 'DH') {
+      offsetM *= 0.36; // Straight gliding tuck through flats
+    } else if (pt.pitchDeg < 10 && discipline === 'SG') {
+      offsetM *= 0.55;
     }
     if (kind === 'jump_control' || gates.length === 0 || remainingDist < cfg.spacingMinM * 1.3) {
       offsetM *= 0.35;
     }
 
-    const jitterM = rng.range(-0.55, 0.55) * (1 + profile.tempoVariance);
+    const jitterM = rng.range(-0.85, 0.85) * (1 + profile.tempoVariance);
     const clampedOffsetM = clamp(offsetM + jitterM, cfg.minOffsetM, cfg.maxOffsetM);
 
     // Subtle corridor shift following natural mountain bends
-    const curveShiftM = clamp(pt.curvatureH * 180, -2.0, 2.0);
+    const curveShiftM = clamp(pt.curvatureH * 220, -3.2, 3.2);
     const rawTarget = (-turnDir) * clampedOffsetM + curveShiftM;
     const dInner = clamp(rawTarget, bounds.minInnerD, bounds.maxInnerD);
+
+    // Authentic FIS DH gate coloring: predominantly RED, with BLUE only for contrast on steep off-camber or jump markers
+    const gateColor =
+      discipline === 'DH'
+        ? (kind === 'jump_control' || Math.abs(pt.camberDeg) >= 9 ? 'blue' : 'red')
+        : color;
 
     gates.push(
       makeOpenGate(terrain, {
         index: gates.length + 1,
-        color,
+        color: gateColor,
         kind,
         s,
         turnDir,
@@ -482,17 +498,30 @@ function generateFlowCourseGates(discipline, terrain, rng, profile) {
       })
     );
 
-    color = color === 'red' ? 'blue' : 'red';
+    if (discipline !== 'DH') {
+      color = color === 'red' ? 'blue' : 'red';
+    }
     turnDir = -turnDir;
 
-    const baseStep = clamp(
-      remainingDist / Math.max(1, remainingTarget - 0.5),
-      cfg.spacingMinM,
-      cfg.spacingMaxM
-    );
-    const flatBonus =
-      pt.pitchDeg < 9 && discipline === 'DH' ? 12 : pt.pitchDeg < 11 && discipline === 'SG' ? 6 : 0;
-    const steepTrim = pt.pitchDeg > 24 && discipline === 'GS' ? -1.5 : 0;
+    const idealStep = remainingDist / Math.max(1, remainingTarget - 0.5);
+    const baseStep = clamp(idealStep, cfg.spacingMinM, cfg.spacingMaxM);
+
+    // Gliding flats open up (especially DH), while steeps tighten for speed control
+    const hasSlack = remainingDist / Math.max(1, remainingTarget) > cfg.spacingMinM * 1.12;
+    let flatBonus = 0;
+    if (hasSlack) {
+      if (discipline === 'DH' && pt.pitchDeg < 10.5) {
+        flatBonus = gender === 'W' ? 24 : 32;
+      } else if (discipline === 'SG' && pt.pitchDeg < 11) {
+        flatBonus = 8;
+      }
+    }
+
+    const steepTrim =
+      discipline === 'DH' && pt.pitchDeg > 20 ? -12 :
+      discipline === 'SG' && pt.pitchDeg > 21 ? -5 :
+      discipline === 'GS' && pt.pitchDeg > 24 ? -1.8 : 0;
+
     const variance = rng.range(-profile.tempoVariance, profile.tempoVariance) * baseStep;
 
     const nextStep = clamp(
@@ -562,7 +591,7 @@ export function validateCoursePlan(coursePlan, terrain) {
 
       if (disc === 'SL') {
         const minOk = isComboStep ? 3.8 : 5.8;
-        const maxOk = isDelay ? 18.5 : 15.0;
+        const maxOk = isDelay ? 18.5 : 15.8;
         if (sp < minOk || sp > maxOk) {
           violations.push(`SL Gate #${g.index} (${g.kind}) spacing ${sp.toFixed(2)}m outside [${minOk}, ${maxOk}]`);
         }
@@ -596,17 +625,21 @@ export function generateCourse(terrain, options = {}) {
 
   const profile = SETTER_PROFILES[options.setterProfile] || SETTER_PROFILES.classic;
   const runNumber = options.runNumber || 1;
-  const seedKey = `${options.seed ?? 'default'}:${terrain.venue.id}:${terrain.course.id}:${discipline}:R${runNumber}:${profile.id}`;
+  const rawGender = String(options.gender || terrain.course.gender || 'M').toUpperCase();
+  const gender = rawGender === 'W' ? 'W' : 'M';
+  const genderTag = options.gender ? `:${gender}` : '';
+  const seedKey = `${options.seed ?? 'default'}:${terrain.venue.id}:${terrain.course.id}:${discipline}:R${runNumber}:${profile.id}${genderTag}`;
   const rng = createRng(seedKey);
 
   const result =
     discipline === 'SL'
-      ? generateSlalomGates(terrain, rng, profile)
-      : generateFlowCourseGates(discipline, terrain, rng, profile);
+      ? generateSlalomGates(terrain, rng, profile, gender)
+      : generateFlowCourseGates(discipline, terrain, rng, profile, gender);
 
   const coursePlan = {
     seed: seedKey,
     discipline,
+    gender,
     setterProfile: profile.id,
     runNumber,
     venueId: terrain.venue.id,

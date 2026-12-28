@@ -212,9 +212,8 @@ export class FisCourseSvg {
     svg.appendChild(beamG);
 
     const gates = Array.isArray(coursePlan?.gates) ? coursePlan.gates : [];
-    const gateStep = discipline === 'SL' && gates.length > 42 ? 2 : 1;
     const gateG = el('g');
-    for (let i = 0; i < gates.length; i += gateStep) {
+    for (let i = 0; i < gates.length; i += 1) {
       const g = gates[i];
       const gS = Number.isFinite(g?.s) ? g.s : g?.innerPole?.s;
       if (!Number.isFinite(gS) || gS <= 8 || gS >= finishS - 8) continue;
@@ -222,14 +221,15 @@ export class FisCourseSvg {
       const wp = sampleWorld(terrain, gS, innerD);
       const pt = this.proj(wp.x, wp.y);
       const isRed = g.color ? String(g.color).toLowerCase() === 'red' : (i % 2 === 0);
+      const isClosed = g.orientation === 'closed';
       gateG.appendChild(el('circle', {
         cx: pt.px.toFixed(1),
         cy: pt.py.toFixed(1),
-        r: discipline === 'SL' ? '2.2' : '2.8',
+        r: discipline === 'SL' ? (isClosed ? '2.2' : '1.9') : '2.8',
         fill: isRed ? '#D61A2E' : '#004C97',
-        stroke: '#FFFFFF',
-        'stroke-width': '0.8',
-        opacity: '0.92',
+        stroke: isClosed ? '#FACC15' : '#FFFFFF',
+        'stroke-width': discipline === 'SL' ? '0.65' : '0.8',
+        opacity: '0.94',
       }));
     }
     svg.appendChild(gateG);
