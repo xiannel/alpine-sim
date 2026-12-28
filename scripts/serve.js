@@ -22,6 +22,7 @@ const MIME_TYPES = {
 const server = http.createServer(async (req, res) => {
   try {
     const urlPath = new URL(req.url || '/', `http://${HOST}:${PORT}`).pathname;
+    if (urlPath === '/favicon.ico') { res.writeHead(204); res.end(); return; }
     const relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
     const filePath = path.resolve(WWW_DIR, relPath);
 
@@ -40,6 +41,7 @@ const server = http.createServer(async (req, res) => {
     res.end(data);
   } catch (err) {
     const code = err.code === 'ENOENT' ? 404 : 500;
+    console.warn("[serve]", code, req.url, err.message);
     res.writeHead(code, { 'Content-Type': 'text/plain' });
     res.end(code === 404 ? 'Not Found' : 'Server Error');
   }
