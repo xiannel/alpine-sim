@@ -502,10 +502,10 @@ export class HubWorldTab {
             ${shownNews.length === 0
               ? '<div style="font-size:12px; color:var(--fis-ink-muted);">No news stories recorded yet.</div>'
               : shownNews.slice(0, 80).map((n) => `
-                  <div class="hub-inbox-item">
+                  <div class="hub-inbox-item" ${n.eventId && state.raceResultsByEventId?.[n.eventId] ? `data-world-race-result="${escapeHtml(n.eventId)}" style="cursor:pointer;" title="Open Official FIS Results Sheet"` : ''}>
                     <div style="display:flex; justify-content:space-between; gap:6px; font-size:10px; color:var(--fis-ink-muted);">
                       <strong class="fis-display" style="color:var(--fis-navy-900);">${escapeHtml(String(n.type || 'FIS WIRE').replace(/_/g, ' '))}</strong>
-                      <span class="fis-mono">${escapeHtml(n.date || '')}</span>
+                      <span class="fis-mono">${n.eventId && state.raceResultsByEventId?.[n.eventId] ? '<span class="fis-badge fis-badge-blue" style="font-size:9px; margin-right:5px;">📊 Sheet</span>' : ''}${escapeHtml(n.date || '')}</span>
                     </div>
                     <div style="font-size:12px; margin-top:2px;">${escapeHtml(n.headline || '')}</div>
                   </div>
@@ -533,15 +533,16 @@ export class HubWorldTab {
                 ${results.length === 0
                   ? '<tr><td colspan="5" style="text-align:center; padding:16px; color:var(--fis-ink-muted);">No completed races yet this season.</td></tr>'
                   : results.map((r) => {
+                  const hasSheet = Boolean(r.eventId && state.raceResultsByEventId?.[r.eventId]);
                       const resLabel = r.status === 'FINISHED' && r.rank != null ? `P${r.rank}` : (r.status || 'DNS');
                       const earned = (r.prizeEur || 0) + (r.sponsorBonusEur || 0);
                       const isPod = r.status === 'FINISHED' && r.rank != null && r.rank <= 3;
                       return `
-                        <tr>
+                        <tr ${hasSheet ? `data-world-race-result="${escapeHtml(r.eventId)}" style="cursor:pointer;" title="Open Official FIS Results Sheet"` : ''}>
                           <td class="fis-mono">${escapeHtml(r.date || '—')}</td>
                           <td style="white-space:normal;"><strong>${escapeHtml(r.name || r.eventId)}</strong></td>
                           <td class="fis-mono">${escapeHtml(r.category || '')} ${escapeHtml(r.discipline || '')}</td>
-                          <td class="fis-mono" style="text-align:right; font-weight:800; color:${isPod ? '#047857' : (r.status === 'DNF' || r.status === 'DSQ' ? '#be123c' : 'var(--fis-navy-950)')};">${escapeHtml(resLabel)}</td>
+                          <td class="fis-mono" style="text-align:right; font-weight:800; color:${isPod ? '#047857' : (r.status === 'DNF' || r.status === 'DSQ' ? '#be123c' : 'var(--fis-navy-950)')};">${escapeHtml(resLabel)}${hasSheet ? ' <span class="fis-badge fis-badge-blue" style="margin-left:4px; font-size:9px;">📊</span>' : ''}</td>
                           <td class="fis-mono" style="text-align:right; color:${earned > 0 ? '#047857' : 'var(--fis-ink-muted)'};">${earned > 0 ? `+${fmtEur(earned)}` : '—'}</td>
                         </tr>
                       `;
@@ -776,6 +777,13 @@ export class HubWorldTab {
         audioHaptics.playClick();
         this.newsFilter = btn.getAttribute('data-news-type');
         this.render(container, state);
+      });
+    });
+
+    container.querySelectorAll('[data-world-race-result]').forEach((el) => {
+      el.addEventListener('click', () => {
+        audioHaptics.playClick();
+        this.callbacks.onOpenRaceResults?.(el.getAttribute('data-world-race-result'));
       });
     });
 

@@ -619,8 +619,184 @@ export async function preparePlayerRaceWeekend(state, event, { venueLoader = loa
  * Commits a completed race (either background macro race or finalized player raceWeekend)
  * into fisRegistry, economy, athlete condition/wear/scouting, and career stats.
  */
-export function commitRaceOutcome(state, event, raceResult, { includesPlayer = false } = {}) {
-  const standings = normalizeStandingRows(extractStandingsArray(raceResult), raceResult);
+export 
+function round2OrNull(v) {
+  if (v == null || v === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.round(n * 100) / 100 : null;
+}
+
+function roundTimeOrNull(v) {
+  const n = round2OrNull(v);
+  return n != null && n > 0 ? n : null;
+}
+
+function resolveSnapshotStatus(rawStatus, normStatus, hasR1, isTwoRun) {
+  const s = String(rawStatus || normStatus || 'DNS').toUpperCase();
+  if (s === 'FINISHED' || s === 'DNQ' || s === 'DNF1' || s === 'DNF2' || s === 'DSQ' || s === 'DNS') return s;
+  if (s === 'DNF') {
+    if (isTwoRun) return hasR1 ? 'DNF2' : 'DNF1';
+    return 'DNF';
+  }
+  return s;
+}
+
+function buildOfficialRaceResultSnapshot(state, event, rawRows = [], standings = [], raceResult = null, fisUpdate = null, includesPlayer = false) {
+  const isTwoRun = event.discipline === 'GS' || event.discipline === 'SL';
+  const cancelled = Boolean(raceResult?.cancelled || raceResult?.status === 'CANCELLED');
+  const player = includesPlayer ? getPlayerAthlete(state) : null;
+  const playerId = player?.id || null;
+
+  const athMap = new Map();
+  for (const a of (state.athletes || [])) athMap.set(a.id, a);
+
+  const rawById = new Map();
+  for (const r of (Array.isArray(rawRows) ? rawRows : [])) {
+    const id = r?.athleteId || r?.id;
+    if (id && !rawById.has(id)) rawById.set(id, r);
+  }
+
+  // Pull official FIS & Cup points awarded by fisRegistry if present
+  const fisById = new Map();
+  const cupById = new Map();
+  const scoredList = fisUpdate?.scoredStandings || fisUpdate?.standings || fisUpdate?.results || [];
+  if (Array.isArray(scoredList)) {
+    for (const s of scoredList) {
+      const id = s?.athleteId || s?.id;
+      if (!id) continue;
+      const fp = s?.fisResultPoints ?? s?.raceFisPoints ?? s?.fisRacePoints ?? s?.resultFisPoints ?? s?.earnedFisPoints ?? s?.racePoints;
+      if (fp != null && fp !== '' && Number.isFinite(Number(fp))) fisById.set(id, round2OrNull(fp));
+      const cp = s?.wcPoints ?? s?.cocPoints ?? s?.cupPoints ?? s?.pointsAwarded ?? s?.points;
+      if (cp != null && cp !== '' && Number.isFinite(Number(cp)) && Number(cp) > 0) cupById.set(id, Math.round(Number(cp)));
+    }
+  }
+
+  const official = raceResult?.officialResults || raceResult || {};
+  const penObj = (fisUpdate?.penalty && typeof fisUpdate.penalty === 'object')
+    ? fisUpdate.penalty
+    : ((official?.penalty && typeof official.penalty === 'object') ? official.penalty : null);
+  const penaltyRaw = penObj
+    ? (penObj.validForFisPoints === false ? null : (penObj.finalPenalty ?? penObj.penalty ?? null))
+    : (fisUpdate?.penalty ?? fisUpdate?.racePenalty ?? official?.racePenalty ?? official?.penalty ?? null);
+  const penalty = round2OrNull(penaltyRaw);
+
+  const merged = [];
+  const seen = new Set();
+  const baseRows = standings.length > 0 ? standings : (Array.isArray(rawRows) ? rawRows : []);
+
+  for (const st of baseRows) {
+    const id = st?.athleteId || st?.id;
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    const raw = rawById.get(id) || {};
+    const ath = athMap.get(id);
+
+    const r1 = roundTimeOrNull(raw.run1TimeSec ?? raw.run1Time ?? st.run1TimeSec ?? null);
+    const r2Raw = roundTimeOrNull(raw.run2TimeSec ?? raw.run2Time ?? st.run2TimeSec ?? null);
+    const total = roundTimeOrNull(st.timeSec ?? raw.timeSec ?? raw.totalTimeSec ?? (r1 != null && r2Raw != null ? r1 + r2Raw : null));
+    const status = resolveSnapshotStatus(raw.status, st.status, r1 != null, isTwoRun);
+    const r2 = (isTwoRun && (status === 'FINISHED' || status === 'DSQ')) ? r2Raw : null;
+
+    const bibRaw = raw.bibNumber ?? raw.bib ?? st.bibNumber ?? st.bib;
+    const bib = (bibRaw != null && bibRaw !== '' && Number.isFinite(Number(bibRaw)) && Number(bibRaw) > 0)
+      ? Number(bibRaw)
+      : null;
+
+    const rankRaw = st.rank ?? raw.rank;
+    const rank = (status === 'FINISHED' && rankRaw != null && rankRaw !== '' && Number.isFinite(Number(rankRaw)) && Number(rankRaw) > 0)
+      ? Number(rankRaw)
+      : null;
+
+    const r1rRaw = raw.run1Rank ?? st.run1Rank;
+    const r1r = (r1rRaw != null && r1rRaw !== '' && Number.isFinite(Number(r1rRaw)) && Number(r1rRaw) > 0)
+      ? Number(r1rRaw)
+      : null;
+
+    const rawFp = fisById.get(id)
+      ?? round2OrNull(raw.fisResultPoints ?? st.fisResultPoints ?? raw.raceFisPoints ?? raw.fisRacePoints ?? raw.resultFisPoints ?? raw.racePoints ?? st.raceFisPoints ?? st.fisRacePoints ?? st.racePoints);
+    const rawCp = cupById.get(id)
+      ?? Math.round(Number(raw.wcPoints ?? raw.cocPoints ?? raw.cupPoints ?? st.wcPoints ?? st.cocPoints ?? st.cupPoints ?? 0) || 0);
+
+    const entry = {
+      id,
+      n: raw.name || st.name || ath?.name || id,
+      c: String(raw.country || raw.nationality || st.country || st.nationality || ath?.nationality || 'FIS').toUpperCase(),
+      b: bib,
+      r: rank,
+      s: status,
+      t: status === 'FINISHED' ? total : null,
+      r1,
+      r2,
+      r1r,
+      fp: status === 'FINISHED' ? rawFp : null,
+      cp: (status === 'FINISHED' && ['WC', 'WC_FINALS', 'COC'].includes(String(event?.category || '').toUpperCase())) ? rawCp : 0,
+    };
+    if (id === playerId || raw.isPlayer || st.isPlayer) entry.p = 1;
+    merged.push(entry);
+  }
+
+  // Compute Run 1 rank (if missing) & Run 1 -> Final climb delta for two-run tech events
+  if (isTwoRun) {
+    const r1List = merged.filter((x) => Number.isFinite(x.r1)).sort((a, b) => a.r1 - b.r1 || (a.b || 999) - (b.b || 999));
+    let prevT = null;
+    let prevRank = 0;
+    r1List.forEach((row, idx) => {
+      const t = Math.round(row.r1 * 100);
+      const rk = (prevT !== null && t === prevT) ? prevRank : (idx + 1);
+      prevT = t;
+      prevRank = rk;
+      if (row.r1r == null) row.r1r = rk;
+    });
+    for (const row of merged) {
+      if (row.s === 'FINISHED' && row.r != null && row.r1r != null) {
+        row.m = row.r1r - row.r;
+      }
+    }
+  }
+
+  // Clean official FIS ordering: FINISHED (by rank/time) -> DNQ (by r1) -> DNF2 (by r1) -> DNF1/DNF -> DSQ -> DNS
+  const STATUS_ORDER = { FINISHED: 0, DNQ: 1, DNF2: 2, DNF1: 3, DNF: 3, DSQ: 4, DNS: 5 };
+  merged.sort((a, b) => {
+    const oa = STATUS_ORDER[a.s] ?? 6;
+    const ob = STATUS_ORDER[b.s] ?? 6;
+    if (oa !== ob) return oa - ob;
+    if (oa === 0) return (a.r ?? 9999) - (b.r ?? 9999) || (a.t ?? 9999) - (b.t ?? 9999);
+    if (oa === 1 || oa === 2) return (a.r1 ?? 9999) - (b.r1 ?? 9999) || (a.b ?? 9999) - (b.b ?? 9999);
+    return (a.b ?? 9999) - (b.b ?? 9999);
+  });
+
+  const finishers = merged.filter((x) => x.s === 'FINISHED');
+  const dnqCount = merged.filter((x) => x.s === 'DNQ').length;
+  const dnfCount = merged.filter((x) => x.s === 'DNF' || x.s === 'DNF1' || x.s === 'DNF2' || x.s === 'DSQ').length;
+
+  return {
+    eventId: event.id,
+    name: event.name,
+    venueName: event.venueName || event.name,
+    venueId: event.venueId || null,
+    country: String(event.country || raceResult?.country || 'SUI').toUpperCase(),
+    date: event.date,
+    category: event.category,
+    tour: event.tour || null,
+    discipline: event.discipline,
+    gender: event.gender,
+    isTwoRun,
+    nightRace: Boolean(event.nightRace),
+    cancelled,
+    penalty,
+    includesPlayer: Boolean(includesPlayer),
+    playerId,
+    starterCount: merged.filter((x) => x.s !== 'DNS').length,
+    finisherCount: finishers.length,
+    dnqCount,
+    dnfCount,
+    rows: merged,
+  };
+}
+
+function commitRaceOutcome(state, event, raceResult, { includesPlayer = false } = {}) {
+  const rawStandingsRows = extractStandingsArray(raceResult);
+  const standings = normalizeStandingRows(rawStandingsRows, raceResult);
 
   const fisUpdate = recordRaceResults(state.fisRegistry, {
     raceId: event.id,
@@ -770,6 +946,7 @@ export function commitRaceOutcome(state, event, raceResult, { includesPlayer = f
         addNewsItem(state, {
           date: event.date,
           type: 'BREAKOUT_BUZZ',
+          eventId: event.id,
           headline: player.name + ' turns heads with P' + pRow.rank + bibTag + ' at ' + venueLabel + ' (+' + hypeDelta.toFixed(1) + ' Hype)!',
         });
       }
@@ -793,6 +970,7 @@ export function commitRaceOutcome(state, event, raceResult, { includesPlayer = f
       addNewsItem(state, {
         date: event.date,
         type: "PLAYER_PODIUM",
+        eventId: event.id,
         headline: `${player.name} finishes P${pRow.rank} in ${event.name}!`,
       });
     }
@@ -818,11 +996,42 @@ export function commitRaceOutcome(state, event, raceResult, { includesPlayer = f
     state.activeRaceWeekend = null;
   }
 
+  if (!state.raceResultsByEventId) state.raceResultsByEventId = {};
+  const resultSnapshot = buildOfficialRaceResultSnapshot(
+    state,
+    event,
+    rawStandingsRows,
+    standings,
+    raceResult,
+    fisUpdate,
+    includesPlayer
+  );
+  state.raceResultsByEventId[event.id] = resultSnapshot;
+
+  if (playerOutcome && resultSnapshot) {
+    const winRow = resultSnapshot.rows.find((r) => r.s === 'FINISHED');
+    const pSnapRow = resultSnapshot.rows.find((r) => r.p === 1);
+    if (winRow) {
+      playerOutcome.winnerName = winRow.n;
+      playerOutcome.winnerCountry = winRow.c;
+      playerOutcome.winnerTimeSec = winRow.t;
+    }
+    if (pSnapRow) {
+      playerOutcome.timeSec = pSnapRow.t;
+      playerOutcome.gapSec = (pSnapRow.s === 'FINISHED' && winRow?.t != null && pSnapRow.t != null)
+        ? round2OrNull(pSnapRow.t - winRow.t)
+        : null;
+      playerOutcome.fisPoints = pSnapRow.fp;
+      playerOutcome.cupPoints = pSnapRow.cp || 0;
+    }
+  }
+
   return {
     eventId: event.id,
     standingsCount: standings.length,
     fisUpdate,
     playerOutcome,
+    resultSnapshot,
   };
 }
 

@@ -22,6 +22,7 @@ import { HubGearEconomyTab } from './hubGearEconomy.js';
 import { HubWorldTab } from './hubWorld.js';
 import { HubRaceBridge } from './hubRaceBridge.js';
 import { RacersHandbookModal } from './racersHandbookModal.js';
+import { RaceResultsModal } from './raceResultsModal.js';
 import { ActionTelemetry } from './actionTelemetry.js';
 import { getNationInfo } from './nationCatalog.js';
 import { escapeHtml, flagImgHtml, formatAthleteNameHtml } from './fisFormat.js';
@@ -73,6 +74,7 @@ export class CareerHub {
     this.modalHost = null;
     this.telemetryHost = null;
     this.handbook = null;
+    this.resultsModal = null;
     this.raceBridge = null;
     this.telemetry = new ActionTelemetry();
 
@@ -86,6 +88,7 @@ export class CareerHub {
       onBusy: (on, t, s) => this.callbacks.onBusy?.(on, t, s),
       onSwitchTab: (tab) => this.switchTab(tab),
       onOpenHandbook: (topic) => this.openHandbook(topic),
+      onOpenRaceResults: (eventId, opts) => this.openRaceResults(eventId, opts),
       onOpenRaceBriefing: (ev) => this.handleOpenTodayBriefing(ev),
     };
 
@@ -139,6 +142,30 @@ export class CareerHub {
     this.handbook?.open(topicId);
   }
 
+  openRaceResults(eventId, opts = {}) {
+    if (!eventId || !this.state) return;
+    const snap = this.state.raceResultsByEventId?.[eventId];
+    if (!snap) {
+      const evt = getEventById(this.state, eventId);
+      const label = evt?.name ? `"${evt.name}"` : 'this race';
+      this.callbacks.onToast?.(`Official FIS results sheet is not archived for ${label}.`, true);
+      opts?.onClose?.();
+      return;
+    }
+    if (!this.resultsModal && this.modalHost) {
+      this.resultsModal = new RaceResultsModal(this.modalHost);
+    }
+    if (!this.resultsModal) return;
+    const playerOutcome = opts?.playerOutcome
+      ?? (this.state.playerSchedule?.completedPlayerEvents || []).find((e) => e.eventId === eventId)
+      ?? null;
+    this.resultsModal.open(snap, {
+      playerOutcome,
+      closeLabel: opts?.closeLabel || 'CLOSE',
+      onClose: opts?.onClose || null,
+    });
+  }
+
   async openRaceBriefing(event, existingWeekend = null) {
     if (!this.raceBridge && this.modalHost) {
       this.raceBridge = new HubRaceBridge({
@@ -147,10 +174,21 @@ export class CareerHub {
         callbacks: {
           onToast: (m, e) => this.callbacks.onToast?.(m, e),
           onBusy: (on, t, s) => this.callbacks.onBusy?.(on, t, s),
-          onRaceFinished: async () => {
-            await this.onStateMutated({ persist: true });
-            if (this.state?.phase && this.state.phase !== 'IN_SEASON') {
-              this._openOffSeasonModal();
+          onRaceFinished: async (outcome = null, opts = {}) => {
+            const wantsSheet = Boolean(opts?.showResultsModal && outcome?.eventId && this.state?.raceResultsByEventId?.[outcome.eventId]);
+            await this.onStateMutated({ persist: true, suppressPopup: wantsSheet });
+            const maybeOffSeason = () => {
+              if (this.state?.phase && this.state.phase !== 'IN_SEASON') {
+                this._openOffSeasonModal();
+              }
+            };
+            if (wantsSheet) {
+              this.openRaceResults(outcome.eventId, {
+                closeLabel: opts?.closeLabel || 'CONTINUE TO HUB',
+                onClose: maybeOffSeason,
+              });
+            } else {
+              maybeOffSeason();
             }
           },
         },
@@ -499,6 +537,7 @@ export class CareerHub {
     this.telemetry.hostEl = this.telemetryHost;
     // Rebind modal host on helper instances when hub shell re-renders
     if (this.handbook) this.handbook.hostEl = this.modalHost;
+    if (this.resultsModal) this.resultsModal.hostEl = this.modalHost;
     if (this.raceBridge) this.raceBridge.modalHost = this.modalHost;
 
     // Render active tab into workspace

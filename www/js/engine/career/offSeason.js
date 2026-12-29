@@ -913,6 +913,7 @@ export function runOffSeasonPhase4(state, {
   state.currentDate = launchDate;
   state.phase = 'IN_SEASON';
   state.completedEventIds = [];
+  state.raceResultsByEventId = {};
   state.publishedListDates = [launchDate];
   state.olympicDelegationsByGender = {};
   state.playerSchedule = {

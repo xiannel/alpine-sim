@@ -1798,7 +1798,7 @@ export class FisBroadcastView {
     this.overlay.showPodium(resultsList.slice(0, 3));
 
     if (typeof this.onExitRace === 'function') {
-      this.overlay.showPodiumReturnButton?.('CONTINUE TO HUB', () => {
+      this.overlay.showPodiumReturnButton?.('EXIT TO HUB', () => {
         this._finalizedViaPodium = true;
         this.handleSimAndExitToMenu();
       });

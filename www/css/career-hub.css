@@ -1026,3 +1026,736 @@
   border-top: 1px solid var(--fis-glass-divider);
   flex-wrap: wrap;
 }
+
+
+/* --- Official FIS Broadcast Results Modal --- */
+.hub6b-res-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: radial-gradient(circle at 22% 18%, rgba(12, 34, 68, 0.78), rgba(4, 11, 24, 0.88));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 2vh, 18px) clamp(10px, 2vw, 22px);
+  animation: hub6bResFade 160ms ease-out both;
+}
+
+@keyframes hub6bResFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hub6b-res-stage {
+  width: min(1120px, 100%);
+  height: min(640px, 94vh);
+  display: grid;
+  grid-template-columns: minmax(225px, 278px) 1fr;
+  gap: 10px;
+  min-height: 0;
+}
+
+/* Left Tall Broadcast Winner Strip */
+.hub6b-res-winner-strip {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 13px 10px;
+  border-top: 3px solid var(--fis-tier-accent, #00a3e0);
+  color: var(--fis-ink-navy, #0a1628);
+  min-height: 0;
+}
+
+.hub6b-res-winner-strip > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hub6b-res-winner-strip .fis-globe-watermark {
+  position: absolute;
+  right: -28px;
+  bottom: -24px;
+  width: 150px;
+  height: 150px;
+  color: rgba(10, 22, 40, 0.055);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hub6b-res-tour-lockup {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  margin-bottom: 4px;
+}
+
+.hub6b-res-tour-brand {
+  font-family: var(--fis-font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--fis-tier-accent, #0072ce);
+}
+
+.hub6b-res-tour-name {
+  font-family: var(--fis-font-display);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--fis-navy-950, #071426);
+}
+
+.hub6b-res-event-sub {
+  font-family: var(--fis-font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #1e3a5f;
+  margin-top: 2px;
+}
+
+.hub6b-res-venue-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fis-navy-900, #0f2442);
+  margin-top: 3px;
+}
+
+.hub6b-res-date-line {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--fis-ink-muted, #52657c);
+  margin-top: 2px;
+}
+
+.hub6b-res-winner-hero {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.04));
+  border-left: 3px solid #10b981;
+  border-radius: 3px;
+  padding: 7px 9px;
+}
+
+.hub6b-res-winner-eyebrow {
+  font-family: var(--fis-font-display);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #047857;
+  margin-bottom: 4px;
+}
+
+.hub6b-res-winner-id {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hub6b-res-winner-id .fis-name-first {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: #1e3a5f;
+}
+
+.hub6b-res-winner-id .fis-name-last {
+  font-family: var(--fis-font-display);
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  color: #071426;
+}
+
+.hub6b-res-podium-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hub6b-res-pod-row {
+  display: grid;
+  grid-template-columns: 18px 20px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  background: rgba(10, 22, 40, 0.045);
+  font-size: 11px;
+}
+
+.hub6b-res-pod-row.is-player {
+  background: rgba(0, 163, 224, 0.16);
+  box-shadow: inset 2px 0 0 #0284c7;
+}
+
+.hub6b-res-pod-medal {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fis-font-display);
+  font-weight: 900;
+  font-size: 11px;
+  color: #fff;
+  background: #64748b;
+}
+
+.hub6b-res-pod-row.is-r1 .hub6b-res-pod-medal { background: #d97706; }
+.hub6b-res-pod-row.is-r2 .hub6b-res-pod-medal { background: #64748b; }
+.hub6b-res-pod-row.is-r3 .hub6b-res-pod-medal { background: #b45309; }
+
+.hub6b-res-pod-name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub6b-res-pod-time {
+  font-weight: 800;
+  font-size: 11px;
+  color: var(--fis-navy-950, #071426);
+}
+
+/* Player Result Callout Card */
+.hub6b-res-player-card {
+  background: linear-gradient(135deg, rgba(8, 28, 56, 0.94), rgba(13, 47, 90, 0.92));
+  color: #fff;
+  border-radius: 4px;
+  padding: 8px 10px;
+  border-left: 3px solid #38bdf8;
+  box-shadow: 0 4px 12px rgba(7, 20, 38, 0.22);
+}
+
+.hub6b-res-player-card.is-podium {
+  border-left-color: #fbbf24;
+  background: linear-gradient(135deg, rgba(16, 48, 38, 0.96), rgba(12, 68, 54, 0.92));
+}
+
+.hub6b-res-player-card.is-dnf {
+  border-left-color: #fb7185;
+}
+
+.hub6b-res-player-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.hub6b-res-player-eyebrow {
+  font-family: var(--fis-font-display);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hub6b-res-jump-btn {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.hub6b-res-jump-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.hub6b-res-player-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.hub6b-res-player-rank {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+}
+
+.hub6b-res-player-gap {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+
+.hub6b-res-player-card.is-podium .hub6b-res-player-gap {
+  color: #fde68a;
+}
+
+.hub6b-res-player-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.hub6b-res-player-pills span {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.hub6b-res-tech-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(10, 22, 40, 0.12);
+  font-size: 10.5px;
+  color: var(--fis-ink-muted, #52657c);
+}
+
+/* Right Results Sheet Column */
+.hub6b-res-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.hub6b-res-sheet {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px 12px 8px;
+  border-top: 3px solid var(--fis-tier-accent, #00a3e0);
+}
+
+.hub6b-res-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--fis-tier-accent, #00a3e0);
+  flex-wrap: wrap;
+}
+
+.hub6b-res-sheet-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hub6b-res-sheet-title {
+  font-family: var(--fis-font-display);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--fis-navy-950, #071426);
+}
+
+.hub6b-res-count-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: rgba(10, 22, 40, 0.08);
+  color: var(--fis-navy-900, #0f2442);
+}
+
+.hub6b-res-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hub6b-res-seg {
+  display: inline-flex;
+  background: rgba(10, 22, 40, 0.08);
+  border-radius: 3px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.hub6b-res-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--fis-navy-900, #0f2442);
+  font-family: var(--fis-font-display);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 4px 9px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.hub6b-res-seg button.is-active {
+  background: var(--fis-navy-950, #071426);
+  color: #fff;
+}
+
+.hub6b-res-close-btn {
+  border: 1px solid rgba(10, 22, 40, 0.2);
+  background: linear-gradient(135deg, #0072ce, #004b8d);
+  color: #fff;
+  font-family: var(--fis-font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hub6b-res-close-btn:hover {
+  filter: brightness(1.08);
+}
+
+.hub6b-res-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  flex-wrap: wrap;
+}
+
+.hub6b-res-search {
+  flex: 1 1 180px;
+  max-width: 280px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  border-radius: 3px;
+  border: 1px solid rgba(10, 22, 40, 0.18);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--fis-navy-950, #071426);
+}
+
+.hub6b-res-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border-radius: 2px;
+}
+
+.hub6b-res-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: var(--fis-navy-950, #071426);
+}
+
+.hub6b-res-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(240, 245, 252, 0.96);
+  border-bottom: 1.5px solid rgba(10, 22, 40, 0.16);
+  font-family: var(--fis-font-display);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--fis-ink-muted, #52657c);
+  padding: 5px 6px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.hub6b-res-tr td {
+  padding: 5px 6px;
+  border-bottom: 1px solid rgba(10, 22, 40, 0.075);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.hub6b-res-tr:nth-child(even) {
+  background: rgba(10, 22, 40, 0.025);
+}
+
+.hub6b-res-tr:hover {
+  background: rgba(0, 114, 206, 0.08);
+}
+
+.hub6b-res-tr.is-p1 {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(16, 185, 129, 0.08));
+}
+
+.hub6b-res-tr.is-player {
+  background: linear-gradient(90deg, rgba(2, 132, 199, 0.24), rgba(56, 189, 248, 0.09)) !important;
+  box-shadow: inset 3px 0 0 #0284c7;
+}
+
+.hub6b-res-tr.is-player.is-pulse {
+  animation: hub6bResPulse 1.1s ease-out;
+}
+
+@keyframes hub6bResPulse {
+  0% { background: rgba(251, 191, 36, 0.55); }
+  100% { background: rgba(2, 132, 199, 0.24); }
+}
+
+.hub6b-res-tr.is-out {
+  opacity: 0.72;
+}
+
+.hub6b-res-col-rank {
+  text-align: center;
+  font-weight: 800;
+}
+
+.hub6b-res-rank-num {
+  display: inline-flex;
+  min-width: 22px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  font-weight: 900;
+}
+
+.hub6b-res-rank-num.is-top1 { background: #10b981; color: #fff; }
+.hub6b-res-rank-num.is-top2 { background: #64748b; color: #fff; }
+.hub6b-res-rank-num.is-top3 { background: #b45309; color: #fff; }
+
+.hub6b-res-status-tag {
+  display: inline-block;
+  font-family: var(--fis-font-display);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(100, 116, 139, 0.16);
+  color: #334155;
+}
+
+.hub6b-res-status-tag.is-dnf1,
+.hub6b-res-status-tag.is-dnf2,
+.hub6b-res-status-tag.is-dnf,
+.hub6b-res-status-tag.is-dsq {
+  background: rgba(225, 29, 72, 0.14);
+  color: #be123c;
+}
+
+.hub6b-res-status-tag.is-dnq {
+  background: rgba(245, 158, 11, 0.18);
+  color: #92400e;
+}
+
+.hub6b-res-col-move {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.hub6b-res-move.is-up { color: #059669; }
+.hub6b-res-move.is-down { color: #dc2626; }
+.hub6b-res-move.is-flat { color: #94a3b8; }
+
+.hub6b-res-col-nat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hub6b-res-ioc {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--fis-ink-muted, #52657c);
+}
+
+.hub6b-res-col-name {
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub6b-res-first {
+  font-weight: 500;
+  color: #334155;
+  margin-right: 4px;
+}
+
+.hub6b-res-last {
+  font-family: var(--fis-font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--fis-navy-950, #071426);
+}
+
+.hub6b-res-you-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: #0284c7;
+  color: #fff;
+  font-family: var(--fis-font-display);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+
+.hub6b-res-col-bib {
+  text-align: center;
+}
+
+.hub6b-res-col-split {
+  text-align: right;
+  font-size: 11px;
+  color: #475569;
+}
+
+.hub6b-res-col-time {
+  text-align: right;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.hub6b-res-col-time.is-leader {
+  color: #047857;
+}
+
+.hub6b-res-col-pts {
+  text-align: right;
+}
+
+.hub6b-res-cup-pill {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(212, 160, 23, 0.2);
+  color: #854d0e;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.hub6b-res-col-fis {
+  text-align: right;
+  font-size: 11px;
+  color: #475569;
+}
+
+.hub6b-res-cut-row td {
+  padding: 4px 8px;
+  text-align: center;
+  background: rgba(16, 185, 129, 0.1);
+  border-top: 1.5px dashed #10b981;
+  border-bottom: 1.5px dashed #10b981;
+  font-family: var(--fis-font-display);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #047857;
+}
+
+.hub6b-res-empty {
+  padding: 28px 14px;
+  text-align: center;
+  color: var(--fis-ink-muted, #52657c);
+  font-size: 12.5px;
+}
+
+/* Standalone Dark-Navy LONGINES Footer Bar */
+.hub6b-res-longines {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #061327, #0c2244);
+  color: #fff;
+  border-top: 2px solid var(--fis-tier-accent, #00a3e0);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.hub6b-res-longines-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hub6b-res-longines-word {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.hub6b-res-longines-tag {
+  font-family: var(--fis-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* Compact Landscape Mobile Responsiveness */
+@media (max-height: 460px), (max-width: 780px) {
+  .hub6b-res-stage {
+    grid-template-columns: minmax(195px, 232px) 1fr;
+    height: 96vh;
+    gap: 7px;
+  }
+  .hub6b-res-winner-strip {
+    padding: 8px 9px;
+    gap: 5px;
+    overflow-y: auto;
+  }
+  .hub6b-res-tour-name { font-size: 15px; }
+  .hub6b-res-winner-id .fis-name-last { font-size: 16px; }
+  .hub6b-res-player-rank { font-size: 20px; }
+  .hub6b-res-sheet { padding: 7px 9px 6px; }
+  .hub6b-res-tr td { padding: 3.5px 5px; font-size: 11px; }
+  .hub6b-res-longines { padding: 5px 10px; }
+}
+
+
+/* Keep NAT <td> as a real table-cell so it never floats above sibling cells in WebView */
+.hub6b-res-table td {
+  vertical-align: middle;
+}
+.hub6b-res-table td.hub6b-res-col-nat {
+  display: table-cell;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.hub6b-res-nat-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1;
+  vertical-align: middle;
+}
+.hub6b-res-nat-wrap .fis-flag {
+  display: block;
+  width: 18px;
+  height: 12px;
+  flex-shrink: 0;
+  margin: 0;
+}
+.hub6b-res-nat-wrap .hub6b-res-ioc {
+  line-height: 1;
+}

@@ -206,7 +206,12 @@ export class HubCalendarTab {
             : '';
 
           let btnHtml = '';
-          if (isDone) {
+          const resSnap = state.raceResultsByEventId?.[evt.id] || null;
+          const winRow = resSnap?.rows?.find((r) => r.s === 'FINISHED') || null;
+          const pSnapRow = resSnap?.rows?.find((r) => r.p === 1) || null;
+          if (isDone && resSnap) {
+            btnHtml = `<button type="button" class="fis-btn fis-btn-navy fis-btn-sm" data-cal-results="${escapeHtml(evt.id)}">📊 Results</button>`;
+          } else if (isDone) {
             btnHtml = '<span class="fis-badge" style="background:#cbd5e1; color:#1e293b;">COMPLETED</span>';
           } else if (isPast) {
             btnHtml = '<span class="fis-badge" style="background:#e2e8f0; color:#475569;">PASSED</span>';
@@ -242,7 +247,11 @@ export class HubCalendarTab {
                 Region: <strong>${escapeHtml(evt.macroRegion || 'ALPS')}</strong>
                 ${evt.nightRace ? ' · 🌙 Night Race' : ''}
                 ${evt.run2Format && evt.run2Format !== 'STANDARD_30' ? ` · ${escapeHtml(evt.run2Format)}` : ''}<br/>
-                <span style="color:${elig.eligible ? '#047857' : '#be123c'}; font-weight:600;">${elig.eligible ? '✓ ' : '🔒 '}${escapeHtml(elig.note)}</span>
+                ${isDone && resSnap
+                  ? (resSnap.cancelled
+                      ? '<span style="color:#be123c; font-weight:700;">✕ Cancelled by FIS Jury</span>'
+                      : `<span style="color:#0f2442; font-weight:700;">🏆 ${escapeHtml(winRow ? `${winRow.n} (${winRow.c})` : 'Official Result')}${pSnapRow ? ` · You: ${pSnapRow.s === 'FINISHED' && pSnapRow.r != null ? `P${pSnapRow.r}` : pSnapRow.s}` : ''}</span>`)
+                  : `<span style="color:${elig.eligible ? '#047857' : '#be123c'}; font-weight:600;">${elig.eligible ? '✓ ' : '🔒 '}${escapeHtml(elig.note)}</span>`}
                 ${dateConflict ? `<br/><span style="color:#92400e; font-weight:600;">⚠ Already entered in ${escapeHtml(dateConflict.venueName || dateConflict.name)} on this date.</span>` : ''}
               </div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; padding-top:4px; border-top:1px solid var(--fis-glass-divider);">
@@ -410,5 +419,12 @@ export class HubCalendarTab {
         this.callbacks.onOpenRaceBriefing?.(ev);
       });
     });
+
+      container.querySelectorAll('[data-cal-results]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          audioHaptics.playClick();
+          this.callbacks.onOpenRaceResults?.(btn.getAttribute('data-cal-results'));
+        });
+      });
   }
 }

@@ -1773,30 +1773,14 @@ export class BroadcastOverlay {
     if (ds) this.setDrawerState(ds);
   }
 
-  showPodiumReturnButton(label = 'CONTINUE TO HUB', onClick = null) {
+  showPodiumReturnButton(label = 'EXIT TO HUB', onClick = null) {
     if (!this.stageEl) return;
     this.stageEl.querySelector('[data-role="podium-return"]')?.remove();
     const btn = document.createElement('button');
     btn.type = 'button';
+    btn.className = 'fis-podium-exit-btn';
     btn.dataset.role = 'podium-return';
     btn.textContent = label;
-    btn.style.cssText = [
-      'position:fixed',
-      'right:20px',
-      'bottom:22px',
-      'z-index:60',
-      'pointer-events:auto',
-      'padding:12px 20px',
-      'border:1px solid rgba(255,255,255,0.35)',
-      'border-radius:10px',
-      'background:linear-gradient(135deg,#0072CE,#004B8D)',
-      'color:#fff',
-      'font-weight:800',
-      'font-size:13px',
-      'letter-spacing:0.08em',
-      'box-shadow:0 8px 24px rgba(0,0,0,0.45)',
-      'cursor:pointer',
-    ].join(';');
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       btn.disabled = true;

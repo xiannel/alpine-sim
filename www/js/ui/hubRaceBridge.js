@@ -533,7 +533,7 @@ export class HubRaceBridge {
       const outcome = commitCompletedPlayerRace(this.state, finalized);
       audioHaptics.playFinish(true);
       this._notifyOutcome(outcome);
-      await this.callbacks.onRaceFinished?.(outcome);
+      await this.callbacks.onRaceFinished?.(outcome, { showResultsModal: true, closeLabel: 'CONTINUE TO HUB' });
     } catch (err) {
       console.error('QuickSim race error:', err);
       this.callbacks.onToast?.(`Race simulation error: ${err.message}`, true);
@@ -624,7 +624,8 @@ export class HubRaceBridge {
         const outcome = commitCompletedPlayerRace(this.state, finalObj);
         audioHaptics.playFinish(true);
         this._notifyOutcome(outcome);
-        await this.callbacks.onRaceFinished?.(outcome);
+        const showResultsModal = Boolean(maybeFinalized?.reason === 'exit-sim-rest');
+        await this.callbacks.onRaceFinished?.(outcome, { showResultsModal, closeLabel: 'CONTINUE TO HUB' });
       } catch (err) {
         console.error('Commit race after broadcast error:', err);
         this.callbacks.onToast?.(`Result commit error: ${err.message}`, true);

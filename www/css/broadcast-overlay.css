@@ -2084,3 +2084,44 @@
   stroke-width: 3px;
   stroke-linejoin: round;
 }
+
+
+/* Podium Exit Button — top-right beside hamburger drawer, clear of lower-third podium */
+.fis-podium-exit-btn {
+  position: fixed;
+  top: var(--fis-safe-top, 12px);
+  right: calc(var(--fis-safe-right, 14px) + 40px);
+  z-index: var(--fis-z-drawer, 60);
+  pointer-events: auto;
+  height: 32px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-left: 3px solid var(--fis-tier-accent, #00a3e0);
+  border-radius: var(--fis-radius-xs, 2px);
+  background: rgba(10, 22, 40, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--fis-font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(4, 12, 26, 0.35);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.fis-podium-exit-btn:hover,
+.fis-podium-exit-btn:focus-visible {
+  background: var(--fis-tier-accent, #0072ce);
+  border-color: rgba(255, 255, 255, 0.5);
+  outline: none;
+}
+.fis-podium-exit-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

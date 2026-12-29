@@ -340,6 +340,7 @@ export function createNewCareer({
     },
 
     completedEventIds: [],
+    raceResultsByEventId: {},
     publishedListDates: [anchorDate],
     settledMonths: [`${seasonYear}-10`],
     olympicDelegationsByGender: {},
