@@ -36,6 +36,7 @@ import {
 } from './fisRegistry.js';
 import {
   assignNationalSquads,
+  isActionableSquadOffer,
   applyPlayerSquadDecision,
   selectRaceStartField,
   getFundingPolicy,
@@ -600,7 +601,9 @@ export function runOffSeasonPhase1(state, {
     playerId: state.playerId,
     applyToAi: true,
   });
-  state.pendingSquadOffer = squadResult?.playerOffer || squadResult?.offersByAthleteId?.[state.playerId] || null;
+  const rawSquadOffer = squadResult?.playerOffer || squadResult?.offersByAthleteId?.[state.playerId] || null;
+  state.playerSquadStatus = squadResult?.playerSquadStatus || rawSquadOffer || null;
+  state.pendingSquadOffer = isActionableSquadOffer(rawSquadOffer) ? rawSquadOffer : null;
 
   // Keep player funding tier synced on May 1 settlement
   settleMonthlyFinances(state.economy, player, { date: rolloverDate, registry: state.fisRegistry });

@@ -205,6 +205,11 @@ function computeSquadMeritScore(athlete, registry, seasonYear) {
  * - Updates AI athletes' `finances.fundingTier` directly (`national_a_team` | `national_b_team` | `national_c_team` | `self_funded`).
  * - Returns a structured `playerOffer` if a player athlete is present (so the player can accept OR toggle `privateer_pro`).
  */
+export function isActionableSquadOffer(offer) {
+  if (!offer || typeof offer !== 'object') return false;
+  return offer.offeredTier !== 'self_funded' || Boolean(offer.canTogglePrivateer);
+}
+
 export function assignNationalSquads(athletes, registry, {
   seasonYear = 2026,
   playerId = null,
@@ -220,6 +225,7 @@ export function assignNationalSquads(athletes, registry, {
 
   const rosters = {};
   let playerOffer = null;
+  let playerSquadStatus = null;
 
   for (const [key, group] of byNationGender.entries()) {
     const [nation] = key.split(':');
@@ -267,15 +273,28 @@ export function assignNationalSquads(athletes, registry, {
 
       if (playerId && a.id === playerId) {
         const policy = getFundingPolicy(offeredTier, nation);
-        playerOffer = {
+        const canTogglePrivateer = offeredTier !== 'self_funded' || item.bestFis <= 60;
+        const isActionable = offeredTier !== 'self_funded' || canTogglePrivateer;
+        const statusObj = {
           athleteId: a.id,
           nation,
           federationTier: fedSpec.id,
           offeredTier,
-          canTogglePrivateer: offeredTier !== 'self_funded' || item.bestFis <= 60,
+          canTogglePrivateer,
+          isActionable,
+          nationRank: ranked.indexOf(item) + 1,
+          nationTotal: ranked.length,
+          squadCaps: { ...fedSpec.squadCaps },
+          bestFis: item.bestFis,
           squadPolicy: policy,
           privateerPolicy: getFundingPolicy('privateer_pro', nation),
         };
+        playerSquadStatus = statusObj;
+        playerOffer = statusObj;
+        if (!isActionable && applyToAi) {
+          if (!a.finances) a.finances = { balanceEur: 10000, monthlyExpenseEur: 2000, fundingTier: 'self_funded', sponsors: [] };
+          a.finances.fundingTier = 'self_funded';
+        }
       } else if (applyToAi) {
         // Unfunded AI simply hold 'self_funded' (never 'privateer_pro')
         if (!a.finances) a.finances = { balanceEur: 15000, monthlyExpenseEur: 2500, fundingTier: 'self_funded', sponsors: [] };
@@ -286,7 +305,7 @@ export function assignNationalSquads(athletes, registry, {
     rosters[key] = { nation, federationTier: fedSpec.id, A: squadA, B: squadB, C: squadC };
   }
 
-  return { rosters, playerOffer };
+  return { rosters, playerOffer, playerSquadStatus };
 }
 
 /**
@@ -300,6 +319,22 @@ export function applyPlayerSquadDecision(playerAthlete, offer, { goPrivateer = f
   const nextTier = goPrivateer ? 'privateer_pro' : (offer?.offeredTier || 'self_funded');
   playerAthlete.finances.fundingTier = nextTier;
   const policy = getFundingPolicy(nextTier, playerAthlete.nationality);
+  if (!playerAthlete.equipmentSlots) {
+    playerAthlete.equipmentSlots = {
+      quiverIds: [],
+      activeByDiscipline: { DH: null, SG: null, GS: null, SL: null },
+      skiTechTier: policy.defaultSkiTechTier || 'self_tuned',
+      gearTier: 'used_club',
+    };
+  }
+  if (!policy.techFreedom) {
+    playerAthlete.equipmentSlots.skiTechTier = policy.defaultSkiTechTier;
+  } else if (!playerAthlete.equipmentSlots.skiTechTier) {
+    playerAthlete.equipmentSlots.skiTechTier = policy.defaultSkiTechTier;
+  }
+  if (playerAthlete.quiver) {
+    playerAthlete.quiver.skiTechTier = playerAthlete.equipmentSlots.skiTechTier;
+  }
   return {
     athleteId: playerAthlete.id,
     fundingTier: nextTier,
@@ -620,7 +655,7 @@ export function selectRaceStartField({
   }
 
   // 5. JUNIOR WORLD SKI CHAMPIONSHIPS (JWSC) — Strict U21, max 4/nation
-  if (cat === 'JWSC') {
+  if (cat === 'JWSC' || cat === 'WJC') {
     const byNation = new Map();
     for (const a of activePool) {
       if (!isU21Eligible(a, seasonYear)) continue;
@@ -755,4 +790,306 @@ export function selectRaceStartField({
     playerQualified: includePlayerId ? field.some((a) => a.id === includePlayerId) : false,
     quotaReport: { hostCountry, count: field.length },
   };
+}
+
+
+/**
+ * Canonical player eligibility evaluator for any calendar event.
+ * Enforces official FIS point gates, U21 age limits, WC Finals, WSC/OWG selection,
+ * and National Quotas (WC & COC) so Calendar UI, Auto-Plan, and enterPlayerInEvent
+ * all share a single source of truth.
+ */
+export function evaluatePlayerEventEligibility({
+  athletes = [],
+  registry,
+  player,
+  event,
+  seasonYear = 2026,
+  olympicDelegations = null,
+  cache = null,
+} = {}) {
+  if (!player || !event) {
+    return { eligible: false, code: 'INVALID', reason: 'Invalid player or event.' };
+  }
+  if (event.gender && player.gender && event.gender !== player.gender) {
+    return { eligible: false, code: 'GENDER', reason: 'Different gender event' };
+  }
+
+  const d = assertDiscipline(event.discipline);
+  const gender = player.gender === 'W' ? 'W' : 'M';
+  const nat = (player.nationality || 'AUT').toUpperCase();
+  const cat = String(event.category || 'FIS').toUpperCase();
+  const isSpeed = d === 'DH' || d === 'SG';
+  const fisPts = getPublishedFisPoints(registry, player.id, d);
+  const fisLabel = fisPts >= 999 ? '999.0' : fisPts.toFixed(1);
+
+  const getCached = (key, builder) => {
+    if (cache && cache.has(key)) return cache.get(key);
+    const val = builder();
+    if (cache) cache.set(key, val);
+    return val;
+  };
+
+  const activePool = getCached(`pool:${gender}`, () =>
+    athletes.filter((a) => a && a.gender === gender && !a.health?.retired)
+  );
+
+  const sortStrength = (list) =>
+    [...list].sort((a, b) => {
+      const wb = getPublishedWcslPoints(registry, b.id, d) - getPublishedWcslPoints(registry, a.id, d);
+      if (wb !== 0) return wb;
+      const fb = getPublishedFisPoints(registry, a.id, d) - getPublishedFisPoints(registry, b.id, d);
+      if (fb !== 0) return fb;
+      return String(a.id).localeCompare(String(b.id));
+    });
+
+  // 1. National Championships
+  if (cat === 'NC') {
+    if (event.nationalTitleCountry && event.nationalTitleCountry !== nat) {
+      return {
+        eligible: false,
+        code: 'NC_NATION',
+        reason: `Restricted to ${event.nationalTitleCountry} nationals`,
+      };
+    }
+    return { eligible: true, code: 'OK', reason: `Eligible · ${nat} National Champs (${d} FIS: ${fisLabel})` };
+  }
+
+  // 2. U21 Junior events (JWSC / NJC / NJR)
+  if (cat === 'JWSC' || cat === 'WJC' || cat === 'NJC' || cat === 'NJR') {
+    if (!isU21Eligible(player, seasonYear)) {
+      return {
+        eligible: false,
+        code: 'AGE_U21',
+        reason: `U21 only (must be ≤20 for ${seasonYear}/${String(seasonYear + 1).slice(-2)} season)`,
+      };
+    }
+    if (cat === 'JWSC' || cat === 'WJC') {
+      const rankedU21 = getCached(`jwsc:${gender}:${d}:${nat}:${seasonYear}`, () =>
+        sortStrength(activePool.filter((a) => a.nationality === nat && isU21Eligible(a, seasonYear)))
+      );
+      const rank = rankedU21.findIndex((a) => a.id === player.id) + 1;
+      if (rank <= 0 || rank > 4) {
+        return {
+          eligible: false,
+          code: 'JWSC_QUOTA',
+          reason: `${nat} JWSC Quota: Top 4 U21 in ${d} (you are #${rank || '—'} in ${nat})`,
+        };
+      }
+      return { eligible: true, code: 'OK', reason: `Qualified · ${nat} U21 #${rank} of 4 (${d} FIS: ${fisLabel})` };
+    }
+    return { eligible: true, code: 'OK', reason: `Eligible · U21 Junior (${d} FIS: ${fisLabel})` };
+  }
+
+  // 3. World Cup Finals
+  if (cat === 'WC_FINALS' || event.isFinals) {
+    const eligSet = getCached(`wc_finals:${gender}:${d}`, () =>
+      getWcFinalsEligibleIds(registry, gender, d)
+    );
+    if (!eligSet.has(player.id)) {
+      return {
+        eligible: false,
+        code: 'WC_FINALS',
+        reason: `WC Finals: Top-25 ${d} WCSL, ≥500 Overall WCSL, or reigning JWSC champ required`,
+      };
+    }
+    return { eligible: true, code: 'OK', reason: `Qualified for WC Finals (${d} FIS: ${fisLabel})` };
+  }
+
+  // 4. World Cup (FIS Gate + National Quota)
+  if (cat === 'WC') {
+    const gate = WC_POINT_GATES[d] ?? 140;
+    if (fisPts > gate) {
+      return {
+        eligible: false,
+        code: 'WC_FIS_GATE',
+        reason: `WC FIS Gate: Need ≤ ${gate} ${d} FIS pts (currently ${fisLabel})`,
+      };
+    }
+    const wcInfo = getCached(`wc_quota:${gender}:${d}:${nat}`, () => {
+      const quotas = computeWcNationQuotas(activePool, registry, gender, d);
+      const q = quotas[nat] || { nationQuota: 0, personalSpotIds: [], totalQuota: 0 };
+      const personalSet = new Set(q.personalSpotIds || []);
+      const gateEligible = sortStrength(
+        activePool.filter((a) => a.nationality === nat && getPublishedFisPoints(registry, a.id, d) <= gate)
+      );
+      const nonPersonal = gateEligible.filter((a) => !personalSet.has(a.id));
+      return { q, personalSet, gateEligible, nonPersonal };
+    });
+
+    if (wcInfo.personalSet.has(player.id)) {
+      return { eligible: true, code: 'OK', reason: `Qualified · Personal COC World Cup spot (${d} FIS: ${fisLabel})` };
+    }
+    const natRank = wcInfo.nonPersonal.findIndex((a) => a.id === player.id) + 1;
+    const cap = wcInfo.q.nationQuota || 0;
+    if (cap <= 0 || natRank <= 0 || natRank > cap) {
+      const fullRank = wcInfo.gateEligible.findIndex((a) => a.id === player.id) + 1;
+      return {
+        eligible: false,
+        code: 'WC_QUOTA',
+        reason: `${nat} WC Quota: Top ${cap} in ${d} (you are #${fullRank || natRank || '—'} in ${nat})`,
+      };
+    }
+    return {
+      eligible: true,
+      code: 'OK',
+      reason: `Qualified · ${nat} WC Quota #${natRank}/${cap} (${d} FIS: ${fisLabel})`,
+    };
+  }
+
+  // 5. World Ski Championships (WSC)
+  if (cat === 'WSC') {
+    if (isSpeed && fisPts >= CHAMPIONSHIP_POINT_GATES.SPEED_MAX_FIS) {
+      return {
+        eligible: false,
+        code: 'WSC_GATE',
+        reason: `WSC Speed Gate: Need < ${CHAMPIONSHIP_POINT_GATES.SPEED_MAX_FIS} ${d} FIS pts (currently ${fisLabel})`,
+      };
+    }
+    const wscInfo = getCached(`wsc:${gender}:${d}:${nat}`, () => {
+      const defendingId = registry?.honors?.defendingWscChampions?.[gender]?.[d] || null;
+      const cap = CHAMPIONSHIP_POINT_GATES.MAX_STARTERS_PER_EVENT_NATION;
+      const pool = activePool.filter((a) => {
+        if (a.nationality !== nat) return false;
+        const fp = getPublishedFisPoints(registry, a.id, d);
+        if (isSpeed && fp >= CHAMPIONSHIP_POINT_GATES.SPEED_MAX_FIS) return false;
+        return true;
+      });
+      const ranked = sortStrength(pool);
+      const picked = [];
+      const pickedIds = new Set();
+      const def = defendingId ? ranked.find((a) => a.id === defendingId) : null;
+      if (def) {
+        picked.push(def);
+        pickedIds.add(def.id);
+      }
+      const maxForNation = def ? cap + 1 : cap;
+      for (const a of ranked) {
+        if (picked.length >= maxForNation) break;
+        if (pickedIds.has(a.id)) continue;
+        const fp = getPublishedFisPoints(registry, a.id, d);
+        if (!isSpeed && fp >= CHAMPIONSHIP_POINT_GATES.TECH_B_QUOTA_MAX_FIS && picked.length >= 1) continue;
+        picked.push(a);
+        pickedIds.add(a.id);
+      }
+      return { ranked, pickedIds, maxForNation };
+    });
+
+    if (!wscInfo.pickedIds.has(player.id)) {
+      const rank = wscInfo.ranked.findIndex((a) => a.id === player.id) + 1;
+      if (!isSpeed && fisPts >= CHAMPIONSHIP_POINT_GATES.TECH_B_QUOTA_MAX_FIS && rank > 1) {
+        return {
+          eligible: false,
+          code: 'WSC_GATE',
+          reason: `WSC Tech Gate: Need < ${CHAMPIONSHIP_POINT_GATES.TECH_B_QUOTA_MAX_FIS} ${d} FIS pts or #1 in ${nat}`,
+        };
+      }
+      return {
+        eligible: false,
+        code: 'WSC_QUOTA',
+        reason: `${nat} WSC Selection: Top ${wscInfo.maxForNation} in ${d} (you are #${rank || '—'} in ${nat})`,
+      };
+    }
+    return { eligible: true, code: 'OK', reason: `Selected for ${nat} WSC ${d} Team (${d} FIS: ${fisLabel})` };
+  }
+
+  // 6. Olympic Winter Games (OWG)
+  if (cat === 'OWG') {
+    if (isSpeed && fisPts >= CHAMPIONSHIP_POINT_GATES.SPEED_MAX_FIS) {
+      return {
+        eligible: false,
+        code: 'OWG_GATE',
+        reason: `OWG Speed Gate: Need < ${CHAMPIONSHIP_POINT_GATES.SPEED_MAX_FIS} ${d} FIS pts (currently ${fisLabel})`,
+      };
+    }
+    const owgInfo = getCached(`owg:${gender}:${d}:${nat}`, () => {
+      const delegations = olympicDelegations || getCached(`owg_del:${gender}`, () =>
+        selectOlympicDelegations(activePool, registry, gender)
+      );
+      const del = delegations[nat] || new Set();
+      const natPool = activePool.filter((a) => {
+        if (a.nationality !== nat || !del.has(a.id)) return false;
+        const fp = getPublishedFisPoints(registry, a.id, d);
+        if (isSpeed && fp >= CHAMPIONSHIP_POINT_GATES.SPEED_MAX_FIS) return false;
+        return true;
+      });
+      const picked = sortStrength(natPool).slice(0, CHAMPIONSHIP_POINT_GATES.MAX_STARTERS_PER_EVENT_NATION);
+      return { del, pickedIds: new Set(picked.map((a) => a.id)) };
+    });
+
+    if (!owgInfo.del.has(player.id)) {
+      return {
+        eligible: false,
+        code: 'OWG_DELEGATION',
+        reason: `${nat} Olympic Team: Not selected in ${nat}'s IOC 11-skier delegation`,
+      };
+    }
+    if (!owgInfo.pickedIds.has(player.id)) {
+      return {
+        eligible: false,
+        code: 'OWG_QUOTA',
+        reason: `${nat} Olympic ${d} Quota: Top 4 of ${nat} delegation required`,
+      };
+    }
+    return { eligible: true, code: 'OK', reason: `Selected for ${nat} Olympic ${d} Team (${d} FIS: ${fisLabel})` };
+  }
+
+  // 7. Continental Cup (EC / NAC / FEC / SAC / ANC)
+  if (cat === 'COC' || COC_TOURS.includes(cat)) {
+    const activeTour = COC_TOURS.includes(cat) ? cat : (event.tour || 'EC');
+    const cocGate = isSpeed ? 140 : 180;
+    if (fisPts > cocGate) {
+      return {
+        eligible: false,
+        code: 'COC_FIS_GATE',
+        reason: `${activeTour} FIS Gate: Need ≤ ${cocGate} ${d} FIS pts (currently ${fisLabel})`,
+      };
+    }
+    const isHost = Boolean(event.hostCountry && nat === event.hostCountry);
+    const homeSet = COC_HOME_NATIONS[activeTour] || COC_HOME_NATIONS.EC;
+    const isHomeRegion = homeSet.has(nat);
+    const fedTier = getFederationTier(nat);
+    let cap = isHomeRegion ? (fedTier === 'powerhouse' ? 10 : 8) : 4;
+    if (isHost) cap += 4;
+    const isSouthern = activeTour === 'SAC' || activeTour === 'ANC';
+
+    const rankedCoc = getCached(`coc:${gender}:${d}:${nat}:${isSouthern ? 'SH' : 'NH'}`, () =>
+      sortStrength(
+        activePool.filter((a) => {
+          if (a.nationality !== nat) return false;
+          const wcsl = getPublishedWcslPoints(registry, a.id, d);
+          if (!isSouthern && wcsl >= 160 && a.id !== player.id) return false;
+          return getPublishedFisPoints(registry, a.id, d) <= cocGate;
+        })
+      )
+    );
+    const rank = rankedCoc.findIndex((a) => a.id === player.id) + 1;
+    if (rank <= 0 || rank > cap) {
+      return {
+        eligible: false,
+        code: 'COC_QUOTA',
+        reason: `${nat} ${activeTour} Quota: Top ${cap} eligible in ${d} (you are #${rank || '—'} in ${nat})`,
+      };
+    }
+    return {
+      eligible: true,
+      code: 'OK',
+      reason: `Qualified · ${nat} ${activeTour} Quota #${rank}/${cap} (${d} FIS: ${fisLabel})`,
+    };
+  }
+
+  // 8. Entry League (ENL)
+  if (cat === 'ENL') {
+    if (fisPts < 45 && player.tier !== 'entry') {
+      return {
+        eligible: false,
+        code: 'ENL_CAP',
+        reason: `ENL is for developing racers (≥ 45 ${d} FIS pts; yours: ${fisLabel})`,
+      };
+    }
+    return { eligible: true, code: 'OK', reason: `Eligible · Entry League (${d} FIS: ${fisLabel})` };
+  }
+
+  // 9. Standard Open FIS / UNI / CIT
+  return { eligible: true, code: 'OK', reason: `Eligible · Open FIS (${d} FIS: ${fisLabel})` };
 }

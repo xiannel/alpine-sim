@@ -29,7 +29,8 @@ import {
   selectRaceStartField,
   selectOlympicDelegations,
   getFundingPolicy,
-  } from './federations.js';
+  evaluatePlayerEventEligibility,
+} from './federations.js';
 import {
   computeTravelPlan,
   executeDailyAction,
@@ -44,6 +45,7 @@ import {
   buildRaceEquipmentForAthlete,
   settleMonthlyFinances,
   settleSponsorRaceBonuses,
+  recordBreakoutHighlight,
   getActiveSponsorsList,
   } from './economy.js';
 import { runCompleteOffSeason } from './offSeason.js';
@@ -216,25 +218,24 @@ export function getEligibleEventsForPlayer(state, {
   const end = toDate || state.calendar?.inSeasonEndDate || `${state.seasonYear + 1}-04-15`;
   const all = state.calendar?.inSeasonEvents || [];
 
+  const completedSet = new Set(state.completedEventIds || []);
+  const eligCache = new Map();
   const eligible = [];
   for (const evt of all) {
     if (evt.date < start || evt.date > end) continue;
     if (evt.gender !== player.gender) continue;
-    if (state.completedEventIds.includes(evt.id)) continue;
+    if (completedSet.has(evt.id)) continue;
 
-    // National Championships restricted to player's nation (or shared NC host)
-    if (evt.category === 'NC' && evt.nationalTitleCountry && evt.nationalTitleCountry !== player.nationality) {
-      continue;
-    }
-
-    const fisPts = getPublishedFisPoints(state.fisRegistry, player.id, evt.discipline);
-    // Rough eligibility screen (exact quotas enforced by federations.selectRaceStartField)
-    if ((evt.category === 'WC' || evt.category === 'WC_FINALS') && fisPts > 140 && player.tier === 'entry') {
-      continue;
-    }
-    if (evt.category === 'COC' && fisPts > 160 && player.tier === 'entry') {
-      continue;
-    }
+    const elig = evaluatePlayerEventEligibility({
+      athletes: state.athletes,
+      registry: state.fisRegistry,
+      player,
+      event: evt,
+      seasonYear: state.seasonYear,
+      olympicDelegations: state.olympicDelegationsByGender?.[evt.gender] || state.olympicDelegations || null,
+      cache: eligCache,
+    });
+    if (!elig.eligible) continue;
 
     eligible.push(evt);
     if (eligible.length >= maxCount) break;
@@ -245,6 +246,37 @@ export function getEligibleEventsForPlayer(state, {
 /**
  * Enters the player into a scheduled event, calculating travel cost & travel days if changing region.
  */
+/**
+ * Single source of truth for travel origin, travel days, and net player travel deposit.
+ * Shared by enterPlayerInEvent() and HubCalendarTab so previewed euros always match charges.
+ */
+export function previewEventTravelCost(state, evt) {
+  const player = getPlayerAthlete(state);
+  const completedSet = new Set(state?.completedEventIds || []);
+  const priorEvt = (state?.playerSchedule?.enteredEventIds || [])
+    .map((id) => getEventById(state, id))
+    .filter((e) => e && e.id !== evt?.id && !completedSet.has(e.id) && e.date < evt.date)
+    .sort((a, b) => b.date.localeCompare(a.date))[0] || null;
+  const fromRegion = priorEvt?.macroRegion || state?.travel?.currentRegion || 'ALPS';
+  const toRegion = evt?.macroRegion || 'ALPS';
+  const travelPlan = computeTravelPlan(fromRegion, toRegion);
+  const policy = getFundingPolicy(player?.finances?.fundingTier, player?.nationality);
+  const covPct = clamp(policy?.costCoveragePct || 0, 0, 1);
+  const playerTravelCostEur = Math.round((travelPlan.grossCostEur || 0) * (1 - covPct));
+  const paidMap = state?.playerSchedule?.paidTravelByEventId || {};
+  const hasPaidRecord = Boolean(evt?.id && Object.prototype.hasOwnProperty.call(paidMap, evt.id));
+  const paidDepositEur = hasPaidRecord ? Number(paidMap[evt.id] || 0) : null;
+  return {
+    fromRegion,
+    toRegion,
+    priorEvent: priorEvt,
+    travelPlan,
+    covPct,
+    playerTravelCostEur,
+    paidDepositEur,
+  };
+}
+
 export function enterPlayerInEvent(state, eventId) {
   const player = getPlayerAthlete(state);
   const evt = getEventById(state, eventId);
@@ -253,6 +285,9 @@ export function enterPlayerInEvent(state, eventId) {
   }
   if (evt.gender !== player.gender) {
     return { entered: false, reason: 'Event gender does not match player.' };
+  }
+  if (state.completedEventIds?.includes(eventId) || (state.currentDate && evt.date < state.currentDate)) {
+    return { entered: false, reason: 'Cannot enter a past or already completed event.' };
   }
   if (state.playerSchedule.enteredEventIds.includes(eventId)) {
     return { entered: true, alreadyEntered: true, event: evt };
@@ -266,12 +301,26 @@ export function enterPlayerInEvent(state, eventId) {
     return { entered: false, reason: `Schedule conflict with ${conflict.name} on ${evt.date}.` };
   }
 
-  const travelPlan = computeTravelPlan(state.travel?.currentRegion || 'ALPS', evt.macroRegion || 'ALPS');
-  const policy = getFundingPolicy(player.finances?.fundingTier, player.nationality);
-  const playerTravelCostEur = Math.round(travelPlan.grossCostEur * (1 - clamp(policy.costCoveragePct || 0, 0, 1)));
+  const elig = evaluatePlayerEventEligibility({
+    athletes: state.athletes,
+    registry: state.fisRegistry,
+    player,
+    event: evt,
+    seasonYear: state.seasonYear,
+    olympicDelegations: state.olympicDelegationsByGender?.[evt.gender] || state.olympicDelegations || null,
+  });
+  if (!elig.eligible) {
+    return { entered: false, reason: elig.reason || "Not eligible for this event.", code: elig.code };
+  }
+
+  const { travelPlan, playerTravelCostEur } = previewEventTravelCost(state, evt);
 
   state.playerSchedule.enteredEventIds.push(eventId);
-  if (player.finances) {
+  if (!state.playerSchedule.paidTravelByEventId) {
+    state.playerSchedule.paidTravelByEventId = {};
+  }
+  state.playerSchedule.paidTravelByEventId[eventId] = playerTravelCostEur;
+  if (player.finances && playerTravelCostEur > 0) {
     player.finances.balanceEur = Math.round((player.finances.balanceEur || 0) - playerTravelCostEur);
   }
 
@@ -287,6 +336,39 @@ export function enterPlayerInEvent(state, eventId) {
  * Auto-enters the player into a sensible slate of upcoming races for their current tier
  * (used by fast-forward testing or assistant-managed scheduling).
  */
+/**
+ * Withdraws the player from an entered upcoming event.
+ */
+export function withdrawPlayerFromEvent(state, eventId) {
+  const evt = getEventById(state, eventId);
+  if (!evt) return { withdrawn: false, reason: 'Event not found.' };
+  if (state.completedEventIds.includes(eventId)) {
+    return { withdrawn: false, reason: 'Cannot withdraw from a completed event.' };
+  }
+  const entered = state.playerSchedule?.enteredEventIds || [];
+  if (!entered.includes(eventId)) {
+    return { withdrawn: false, reason: 'Player is not entered in this event.' };
+  }
+  state.playerSchedule.enteredEventIds = entered.filter((id) => id !== eventId);
+  if (Array.isArray(state.playerSchedule.painkillerEventIds)) {
+    state.playerSchedule.painkillerEventIds = state.playerSchedule.painkillerEventIds.filter((id) => id !== eventId);
+  }
+  const paidMap = state.playerSchedule.paidTravelByEventId || {};
+  const refundedEur = Number(paidMap[eventId] || 0);
+  const player = getPlayerAthlete(state);
+  if (refundedEur > 0 && player?.finances) {
+    player.finances.balanceEur = Math.round((player.finances.balanceEur || 0) + refundedEur);
+  }
+  if (Object.prototype.hasOwnProperty.call(paidMap, eventId)) {
+    delete paidMap[eventId];
+  }
+  if (state.activeRaceEventId === eventId) {
+    state.activeRaceEventId = null;
+    state.activeRaceWeekend = null;
+  }
+  return { withdrawn: true, event: evt, refundedEur };
+}
+
 export function autoPlanPlayerSchedule(state, { maxEvents = 18 } = {}) {
   const player = getPlayerAthlete(state);
   if (!player) return [];
@@ -299,25 +381,45 @@ export function autoPlanPlayerSchedule(state, { maxEvents = 18 } = {}) {
     wc: ['WC', 'WC_FINALS', 'WSC', 'OWG', 'NC', 'COC'],
   }[player.tier] || ['FIS', 'COC', 'WC'];
 
-  const bookedDates = new Set(
-    state.playerSchedule.enteredEventIds
-      .map((id) => getEventById(state, id)?.date)
-      .filter(Boolean)
-  );
+  const completedSet = new Set(state.completedEventIds || []);
+  const today = state.currentDate || '2026-10-01';
+  const upcomingBookedDates = state.playerSchedule.enteredEventIds
+    .map((id) => getEventById(state, id))
+    .filter((e) => e && !completedSet.has(e.id) && e.date >= today)
+    .map((e) => e.date);
+  let upcomingCount = upcomingBookedDates.length;
+  const bookedDates = new Set(upcomingBookedDates);
 
+  const isLowerTier = player.tier === 'entry' || player.tier === 'fis';
   const newlyEntered = [];
-  let lastBookedDate = null;
 
   for (const evt of candidates) {
-    if (state.playerSchedule.enteredEventIds.length >= maxEvents) break;
+    if (upcomingCount >= maxEvents) break;
     if (bookedDates.has(evt.date)) continue;
     if (!tierPreference.includes(evt.category)) continue;
-    if (lastBookedDate && diffDaysIso(lastBookedDate, evt.date) < 5) continue;
+    // Keep at least 5 days between booked upcoming races (existing or newly added)
+    let tooClose = false;
+    for (const bd of bookedDates) {
+      if (Math.abs(diffDaysIso(bd, evt.date)) < 5) {
+        tooClose = true;
+        break;
+      }
+    }
+    if (tooClose) continue;
+
+    const preview = previewEventTravelCost(state, evt);
+    const estCost = preview.playerTravelCostEur;
+    const bal = Number(player.finances?.balanceEur || 0);
+
+    // Keep entry/FIS skiers regional instead of flying across oceans every week
+    if (isLowerTier && preview.travelPlan.interContinental && estCost > 350) continue;
+    // Never let Coach Auto-Plan spend below a sensible cash reserve
+    if (estCost > 0 && (bal - estCost) < 1500) continue;
 
     const res = enterPlayerInEvent(state, evt.id);
     if (res.entered && !res.alreadyEntered) {
       bookedDates.add(evt.date);
-      lastBookedDate = evt.date;
+      upcomingCount += 1;
       newlyEntered.push(evt);
     }
   }
@@ -641,6 +743,37 @@ export function commitRaceOutcome(state, event, raceResult, { includesPlayer = f
       category: event.category,
       date: event.date,
     });
+
+    // 2. Breakout Hype highlights (giant-killer high-bib runs, maiden WC points, JWSC medals, podiums)
+    if (pRow?.status === "FINISHED" && pRow.rank != null) {
+      const pBib = pRow.bib ?? pRow.bibNumber ?? null;
+      const isJwsc = event.category === 'WJC' || event.category === 'JWSC';
+      const isWcPts = (event.category === 'WC' || event.category === 'WC_FINALS') && pRow.rank <= 30;
+      const prevWcPts = Number(player.careerStats?.wcPoints || 0);
+      const bType = isJwsc && pRow.rank <= 3
+        ? 'JWSC_MEDAL'
+        : (isWcPts && prevWcPts <= 100 && Number(state.currentSeasonStats?.wcPoints || 0) <= 100 && (player.careerStats?.wcStarts || 0) <= 5)
+          ? 'FIRST_WC_POINTS'
+          : (pBib != null && pBib >= 45 && pRow.rank <= 15)
+            ? 'GIANT_KILLER'
+            : 'BREAKOUT';
+      const hypeDelta = recordBreakoutHighlight(state.economy, player, {
+        type: bType,
+        rank: pRow.rank,
+        bib: pBib,
+        category: isJwsc ? 'JWSC' : event.category,
+        date: event.date,
+      });
+      if (hypeDelta >= 3.0) {
+        const bibTag = pBib ? (' from Bib ' + pBib) : '';
+        const venueLabel = event.venueName || event.name;
+        addNewsItem(state, {
+          date: event.date,
+          type: 'BREAKOUT_BUZZ',
+          headline: player.name + ' turns heads with P' + pRow.rank + bibTag + ' at ' + venueLabel + ' (+' + hypeDelta.toFixed(1) + ' Hype)!',
+        });
+      }
+    }
 
     // 3. Fog-of-War rival scouting exposure from racing head-to-head against top-5 finishers
     for (const topRow of standings.slice(0, 5)) {

@@ -275,7 +275,10 @@ export function computePrestigeBreakdown(athlete, registry = null, { economyStat
   const mediaPts = Math.min(2.0, totalMediaDays * 0.4);
 
   const g = athlete.genetics || athlete.intrinsic || {};
-  const starAura = ((Number(g.bigStageNerve ?? 55) + Number(g.ambition ?? 55)) / 2 - 60) / 20;
+  const dna = athlete.intrinsic?.careerDna || {};
+  const bigStage = Number(dna.bigStageNerve ?? g.bigStageNerve ?? 55);
+  const ambition = Number(dna.ambition ?? g.ambition ?? 55);
+  const starAura = ((bigStage + ambition) / 2 - 60) / 20;
   const auraPts = clamp(starAura, 0, 2.0);
   const iconReachPts = pedigree >= 46 ? clamp((pedigree - 46) / 19, 0, 1) * 5.2 : 0;
   const privateerPts = isPrivateer && (wcsl >= 20 || bestFis <= 20) ? 1.5 : 0;
@@ -403,18 +406,69 @@ export function buildRaceEquipmentForAthlete(athlete, economyState = null) {
     ? resolveEffectiveGearTier(economyState, athlete)
     : (athlete?.equipmentSlots?.gearTier || GEAR_TIER_BY_COMPETITIVE_TIER[athlete?.tier] || 'retail_race');
 
-  const quiver = createStarterQuiver(athlete, gearTier);
-  const skiTechTier = athlete?.equipmentSlots?.skiTechTier || quiver.skiTechTier || 'self_tuned';
-  quiver.skiTechTier = skiTechTier;
+  const starter = createStarterQuiver(athlete, gearTier);
+  const skiTechTier = athlete?.equipmentSlots?.skiTechTier || starter.skiTechTier || 'self_tuned';
+  const skiBrand = economyState?.sponsorSlots?.skis?.brandName || null;
+  const spec = GEAR_TIER_SPECS[gearTier] || GEAR_TIER_SPECS.retail_race;
 
-  if ((athlete?.condition?.equipmentPrep || 0) > 0 && quiver.skis) {
-    const maxEdge = GEAR_TIER_SPECS[gearTier]?.maxEdgeSharpness ?? 0.92;
-    for (const ski of Object.values(quiver.skis)) {
-      if (ski) ski.edgeSharpness = Math.max(ski.edgeSharpness || 0, maxEdge);
+  if (athlete) {
+    if (!athlete.equipmentSlots) {
+      athlete.equipmentSlots = {
+        quiverIds: [],
+        activeByDiscipline: { DH: null, SG: null, GS: null, SL: null },
+        skiTechTier,
+        gearTier,
+      };
     }
+    athlete.equipmentSlots.gearTier = gearTier;
+    athlete.equipmentSlots.skiTechTier = skiTechTier;
+
+    if (!athlete.equipmentSlots.quiverByDiscipline) {
+      athlete.equipmentSlots.quiverByDiscipline = {};
+    }
+    const q = athlete.equipmentSlots.quiverByDiscipline;
+    for (const d of ['DH', 'SG', 'GS', 'SL']) {
+      const fresh = starter.skis?.[d];
+      if (!q[d] && fresh) {
+        q[d] = { ...fresh, brand: skiBrand || fresh.brand || 'Atomic' };
+      } else if (q[d]) {
+        if (q[d].tier !== gearTier) {
+          q[d].tier = gearTier;
+          q[d].tierLabel = spec.label;
+          q[d].stiffness = spec.baseStiffness;
+          q[d].baseGlideFactor = spec.baseGlideFactor;
+          q[d].edgeSharpness = Math.max(q[d].edgeSharpness || 0.8, spec.maxEdgeSharpness - 0.03);
+          q[d].baseWear = 0;
+          q[d].runsLogged = 0;
+          if (fresh) {
+            q[d].skiLengthM = fresh.skiLengthM;
+            q[d].skiRadiusM = fresh.skiRadiusM;
+            q[d].dinSetting = fresh.dinSetting;
+          }
+        }
+        if (skiBrand) q[d].brand = skiBrand;
+      }
+    }
+
+    if ((athlete?.condition?.equipmentPrep || 0) > 0) {
+      const maxEdge = spec.maxEdgeSharpness ?? 0.92;
+      for (const ski of Object.values(q)) {
+        if (ski) ski.edgeSharpness = Math.max(ski.edgeSharpness || 0, maxEdge);
+      }
+    }
+
+    const quiver = {
+      ...starter,
+      gearTier,
+      skiTechTier,
+      skis: q,
+    };
+    athlete.quiver = quiver;
+    return quiver;
   }
 
-  return quiver;
+  starter.skiTechTier = skiTechTier;
+  return starter;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -840,33 +894,76 @@ export function applyBankruptcyGuardrail(economyState, athlete, date = null) {
   };
 }
 
-export function settleMonthlyFinances(economyState, athlete, {
-  date = '2026-11-01',
-  registry = null,
-} = {}) {
-  const fundingTier = athlete.finances?.fundingTier || 'self_funded';
-  const policy = getFundingPolicy(fundingTier, athlete.nationality);
+export function computeMonthlyCashflowProjection(economyState, athlete, { registry = null } = {}) {
+  const fundingTier = athlete?.finances?.fundingTier || 'self_funded';
+  const policy = getFundingPolicy(fundingTier, athlete?.nationality);
   const marketTier = inferCommercialTier(athlete, registry);
 
   const stipendEur = policy.monthlyStipendEur || 0;
   const activeSponsors = getActiveSponsorsList(economyState);
   let grossSponsorRetainerEur = 0;
+  let lowSatSponsorsCount = 0;
   for (const sp of activeSponsors) {
-    const satMult = (sp.satisfaction ?? 70) < 35 ? 0.75 : 1.0;
+    const lowSat = (sp.satisfaction ?? 70) < 35;
+    if (lowSat) lowSatSponsorsCount++;
+    const satMult = lowSat ? 0.75 : 1.0;
     grossSponsorRetainerEur += Math.round((sp.monthlyRetainerEur || Math.round((sp.annualEur || 0) / 12)) * satMult);
   }
-  const fedSponsorCutEur = Math.round(grossSponsorRetainerEur * policy.fedSponsorCutPct);
+  const fedSponsorCutPct = policy.fedSponsorCutPct || 0;
+  const fedSponsorCutEur = Math.round(grossSponsorRetainerEur * fedSponsorCutPct);
   const netSponsorRetainerEur = grossSponsorRetainerEur - fedSponsorCutEur;
 
-  const skiTechTier = athlete.equipmentSlots?.skiTechTier || policy.defaultSkiTechTier || 'self_tuned';
+  const skiTechTier = athlete?.equipmentSlots?.skiTechTier || policy.defaultSkiTechTier || 'self_tuned';
   const grossLivingEur = BASE_MONTHLY_LIVING_COST_EUR[marketTier] ?? 1450;
   const grossTechEur = SKI_TECH_MONTHLY_COST_EUR[skiTechTier] ?? 0;
   const grossGearProgramEur = computeOutOfPocketGearMonthlyEur(economyState, athlete);
   const grossExpensesEur = grossLivingEur + grossTechEur + grossGearProgramEur;
-  const coveredExpensesEur = Math.round(grossExpensesEur * policy.costCoveragePct);
+  const costCoveragePct = policy.costCoveragePct || 0;
+  const coveredExpensesEur = Math.round(grossExpensesEur * costCoveragePct);
   const playerExpensesEur = grossExpensesEur - coveredExpensesEur;
 
   const netMonthlyEur = stipendEur + netSponsorRetainerEur - playerExpensesEur;
+  return {
+    fundingTier,
+    marketTier,
+    effectiveGearTier: resolveEffectiveGearTier(economyState, athlete),
+    skiTechTier,
+    stipendEur,
+    grossSponsorRetainerEur,
+    fedSponsorCutPct,
+    fedSponsorCutEur,
+    netSponsorRetainerEur,
+    lowSatSponsorsCount,
+    grossLivingEur,
+    grossTechEur,
+    grossGearProgramEur,
+    grossExpensesEur,
+    costCoveragePct,
+    coveredExpensesEur,
+    playerExpensesEur,
+    netMonthlyEur,
+  };
+}
+
+export function settleMonthlyFinances(economyState, athlete, {
+  date = '2026-11-01',
+  registry = null,
+} = {}) {
+  const proj = computeMonthlyCashflowProjection(economyState, athlete, { registry });
+  const {
+    fundingTier,
+    effectiveGearTier,
+    stipendEur,
+    grossSponsorRetainerEur,
+    fedSponsorCutEur,
+    netSponsorRetainerEur,
+    grossExpensesEur,
+    grossGearProgramEur,
+    coveredExpensesEur,
+    playerExpensesEur,
+    netMonthlyEur,
+  } = proj;
+
   if (!athlete.finances) {
     athlete.finances = { balanceEur: 10000, monthlyExpenseEur: playerExpensesEur, fundingTier, sponsors: [] };
   }
@@ -877,7 +974,7 @@ export function settleMonthlyFinances(economyState, athlete, {
     date,
     type: 'MONTHLY_SETTLEMENT',
     fundingTier,
-    effectiveGearTier: resolveEffectiveGearTier(economyState, athlete),
+    effectiveGearTier,
     stipendEur,
     grossSponsorRetainerEur,
     fedSponsorCutEur,

@@ -1192,7 +1192,7 @@ function simSingleFast(comp, ctx, runStartOrder, tacticsRisk, familiarityBonus, 
   };
 }
 function refreshCompEdge(comp) {
-  const edgeSharpness = comp.ski?.edgeSharpness ?? (GEAR_TIER_SPECS[comp.gearTier]?.edgeSharpnessCap ?? 0.92);
+  const edgeSharpness = comp.ski?.edgeSharpness ?? (GEAR_TIER_SPECS[comp.gearTier]?.maxEdgeSharpness ?? 0.92);
   comp.edgeDeficit = Math.max(0, 0.92 - edgeSharpness);
   comp.edgeDnfMult = 1.0 + Math.max(0, 0.85 - edgeSharpness) * 0.45;
 }
@@ -1235,8 +1235,8 @@ function inferMacroComp(entry, discipline, isPlayer, isDh) {
   const athlete = entry.athlete;
   const raw = entry.rawEntry;
   let quiver = raw?.quiver || athlete?.quiver || null;
-  let existingSki = raw?.ski || quiver?.skis?.[discipline] || null;
-  let existingTech = raw?.skiTechTier || quiver?.skiTechTier || null;
+  let existingSki = raw?.ski || quiver?.skis?.[discipline] || athlete?.equipmentSlots?.quiverByDiscipline?.[discipline] || null;
+  let existingTech = raw?.skiTechTier || quiver?.skiTechTier || athlete?.equipmentSlots?.skiTechTier || null;
   if (!existingSki && athlete) {
     quiver = createStarterQuiver(athlete);
     existingSki = quiver?.skis?.[discipline] || null;
@@ -1268,7 +1268,7 @@ function inferMacroComp(entry, discipline, isPlayer, isDh) {
           ? 'club_tech'
           : 'self_tuned'
   );
-  const edgeSharpness = existingSki?.edgeSharpness ?? (GEAR_TIER_SPECS[gearTier]?.edgeSharpnessCap ?? 0.92);
+  const edgeSharpness = existingSki?.edgeSharpness ?? (GEAR_TIER_SPECS[gearTier]?.maxEdgeSharpness ?? 0.92);
 
   return {
     athleteId: entry.athleteId,

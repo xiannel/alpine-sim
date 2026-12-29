@@ -14,7 +14,7 @@ import {
   getPublishedFisPoints,
   getPublishedWcslOverall,
 } from './fisRegistry.js';
-import { assignNationalSquads, getFundingPolicy } from './federations.js';
+import { assignNationalSquads, getFundingPolicy, isActionableSquadOffer } from './federations.js';
 import { generateSeasonCalendar } from './calendarGenerator.js';
 import {
   createPlayerEconomyState,
@@ -280,7 +280,9 @@ export function createNewCareer({
     playerId: player.id,
     applyToAi: true,
   });
-  const pendingSquadOffer = squadInit?.playerOffer || squadInit?.offersByAthleteId?.[player.id] || null;
+  const rawSquadOffer = squadInit?.playerOffer || squadInit?.offersByAthleteId?.[player.id] || null;
+  const playerSquadStatus = squadInit?.playerSquadStatus || rawSquadOffer || null;
+  const pendingSquadOffer = isActionableSquadOffer(rawSquadOffer) ? rawSquadOffer : null;
 
   // 5. Initialize Streamlined Option B Economy & 3-Slot Sponsor Offers
   const economy = createPlayerEconomyState(player, { seasonYear });
@@ -322,6 +324,7 @@ export function createNewCareer({
     calendar,
 
     pendingSquadOffer,
+    playerSquadStatus,
     pendingSponsorOffers,
 
     travel: {

@@ -25,6 +25,63 @@ export const ACTION_IDS = Object.freeze([
 export const TRAVEL_ALLOWED_ACTIONS = Object.freeze(['active_rest', 'film_mental']);
 export const SPONSOR_MEDIA_COOLDOWN_DAYS = 14;
 
+/**
+ * Single source of truth for daily action workloads & overnight baseline recovery.
+ * Consumed by applyDailyBaselineTick(), executeDailyAction(), and getDailyActionPreview().
+ */
+export const DAILY_ACTION_TUNING = Object.freeze({
+  sleepRecoveryNormal: 5.0,
+  sleepRecoveryJetLag: 2.5,
+  illnessSleepMult: 0.55,
+  chronicDecayMult: 0.985,
+  active_rest: Object.freeze({
+    fatigueDelta: -9.0,    // Net w/ normal sleep: -14.0%
+    chronicDelta: -2.0,
+    moraleDelta: 2.5,
+    wearHeal: 0.35,
+  }),
+  on_snow: Object.freeze({
+    fatigueDelta: 12.0,    // Net w/ normal sleep: +7.0%
+    chronicDelta: 3.4,
+    sharpnessDelta: 4.5,
+    formDelta: 2.2,
+    kneeWearDelta: -0.18,
+    backWearDelta: -0.10,
+  }),
+  gym_dryland: Object.freeze({
+    fatigueDelta: 10.5,    // Net w/ normal sleep: +5.5%
+    chronicDelta: 4.2,
+    sharpnessDelta: -0.8,
+    moraleDelta: 0.6,
+  }),
+  film_mental: Object.freeze({
+    fatigueDelta: 1.5,     // Net w/ normal sleep: -3.5% (light off-feet recovery only)
+    chronicDelta: 0.0,
+    moraleDelta: 3.0,
+  }),
+  ski_testing: Object.freeze({
+    fatigueDelta: 7.5,     // Net w/ normal sleep: +2.5% (light on-snow test laps)
+    chronicDelta: 1.4,
+    sharpnessDelta: 3.2,
+    formDelta: 1.8,
+    prepDelta: 1,
+    prepCap: 2,
+  }),
+  physio_rehab: Object.freeze({
+    fatigueDelta: -6.0,    // Net w/ normal sleep: -11.0%
+    chronicDelta: 0.0,
+    moraleDelta: 1.5,
+    wearHeal: 1.4,
+  }),
+  sponsor_media: Object.freeze({
+    fatigueDelta: 7.0,     // Net w/ normal sleep: +2.0%
+    chronicDelta: 0.0,
+    sharpnessDelta: -1.5,
+    moraleDelta: 1.0,
+    satisfactionDelta: 12,
+  }),
+});
+
 export const ACTION_CATALOG = Object.freeze({
   active_rest: Object.freeze({
     id: 'active_rest',
@@ -287,10 +344,12 @@ export function applyDailyBaselineTick(athlete, { jetLagDays = 0, dateIso = null
   const ill = athlete.health.illness;
   const illBefore = Boolean(ill?.active && (ill.daysRemaining || 0) > 0);
 
-  let sleepRecovery = jetLagDays > 0 ? 4.5 : 8.5;
-  if (illBefore) sleepRecovery *= 0.55;
+  let sleepRecovery = jetLagDays > 0
+    ? DAILY_ACTION_TUNING.sleepRecoveryJetLag
+    : DAILY_ACTION_TUNING.sleepRecoveryNormal;
+  if (illBefore) sleepRecovery *= DAILY_ACTION_TUNING.illnessSleepMult;
   c.acuteFatigue = round2(clamp(c.acuteFatigue - sleepRecovery, 0, 100));
-  c.chronicLoad = round2(clamp(c.chronicLoad * 0.985, 0, 100));
+  c.chronicLoad = round2(clamp(c.chronicLoad * DAILY_ACTION_TUNING.chronicDecayMult, 0, 100));
 
   if (jetLagDays > 0) {
     c.sharpness = round2(clamp(c.sharpness - 1.2, 0, 100));
@@ -434,13 +493,14 @@ export function executeDailyAction(athlete, {
 
   switch (actionId) {
     case 'active_rest': {
-      c.acuteFatigue = round2(clamp(c.acuteFatigue - 16, 0, 100));
-      c.chronicLoad = round2(clamp(c.chronicLoad - 2.0, 0, 100));
-      c.morale = round2(clamp(c.morale + 2.5, 0, 100));
+      const t = DAILY_ACTION_TUNING.active_rest;
+      c.acuteFatigue = round2(clamp(c.acuteFatigue + t.fatigueDelta, 0, 100));
+      c.chronicLoad = round2(clamp(c.chronicLoad + t.chronicDelta, 0, 100));
+      c.morale = round2(clamp(c.morale + t.moraleDelta, 0, 100));
       c.form = round2(clamp(c.form + (c.acuteFatigue < 25 ? 1.0 : 0.3), 0, 100));
       for (const zone of HEALTH_WEAR_ZONES) {
         const cap = 100 - (athlete.health.permanentScars?.[zone] || 0);
-        athlete.health.wear[zone] = round2(Math.min(cap, (athlete.health.wear[zone] ?? cap) + 0.35));
+        athlete.health.wear[zone] = round2(Math.min(cap, (athlete.health.wear[zone] ?? cap) + t.wearHeal));
       }
       break;
     }
@@ -471,12 +531,13 @@ export function executeDailyAction(athlete, {
         if (delta > 0) statDeltas[k] = delta;
       }
 
-      c.acuteFatigue = round2(clamp(c.acuteFatigue + 13.5, 0, 100));
-      c.chronicLoad = round2(clamp(c.chronicLoad + 3.4, 0, 100));
-      c.sharpness = round2(clamp(c.sharpness + 4.5 * jetLagPenalty, 0, 100));
-      c.form = round2(clamp(c.form + 2.2 * fatigueDrag, 0, 100));
-      athlete.health.wear.knees = round2(clamp((athlete.health.wear.knees ?? 90) - 0.18, 25, 100));
-      athlete.health.wear.back = round2(clamp((athlete.health.wear.back ?? 90) - 0.10, 25, 100));
+      const t = DAILY_ACTION_TUNING.on_snow;
+      c.acuteFatigue = round2(clamp(c.acuteFatigue + t.fatigueDelta, 0, 100));
+      c.chronicLoad = round2(clamp(c.chronicLoad + t.chronicDelta, 0, 100));
+      c.sharpness = round2(clamp(c.sharpness + t.sharpnessDelta * jetLagPenalty, 0, 100));
+      c.form = round2(clamp(c.form + t.formDelta * fatigueDrag, 0, 100));
+      athlete.health.wear.knees = round2(clamp((athlete.health.wear.knees ?? 90) + t.kneeWearDelta, 25, 100));
+      athlete.health.wear.back = round2(clamp((athlete.health.wear.back ?? 90) + t.backWearDelta, 25, 100));
       break;
     }
 
@@ -487,10 +548,11 @@ export function executeDailyAction(athlete, {
         const delta = trainExtrinsicStat(athlete, k, 0.30 * gainScale, ceilings);
         if (delta > 0) statDeltas[k] = delta;
       }
-      c.acuteFatigue = round2(clamp(c.acuteFatigue + 12.0, 0, 100));
-      c.chronicLoad = round2(clamp(c.chronicLoad + 4.2, 0, 100));
-      c.sharpness = round2(clamp(c.sharpness - 0.8, 0, 100));
-      c.morale = round2(clamp(c.morale + 0.6, 0, 100));
+      const t = DAILY_ACTION_TUNING.gym_dryland;
+      c.acuteFatigue = round2(clamp(c.acuteFatigue + t.fatigueDelta, 0, 100));
+      c.chronicLoad = round2(clamp(c.chronicLoad + t.chronicDelta, 0, 100));
+      c.sharpness = round2(clamp(c.sharpness + t.sharpnessDelta, 0, 100));
+      c.morale = round2(clamp(c.morale + t.moraleDelta, 0, 100));
       break;
     }
 
@@ -505,8 +567,9 @@ export function executeDailyAction(athlete, {
         if (delta > 0) statDeltas[k] = delta;
       }
 
-      c.acuteFatigue = round2(clamp(c.acuteFatigue - 4.0, 0, 100));
-      c.morale = round2(clamp(c.morale + 3.0, 0, 100));
+      const t = DAILY_ACTION_TUNING.film_mental;
+      c.acuteFatigue = round2(clamp(c.acuteFatigue + t.fatigueDelta, 0, 100));
+      c.morale = round2(clamp(c.morale + t.moraleDelta, 0, 100));
 
       const targets = Array.isArray(scoutTargets) ? scoutTargets.slice(0, 3) : [];
       for (const rival of targets) {
@@ -529,8 +592,9 @@ export function executeDailyAction(athlete, {
 
     case 'ski_testing': {
       // Option B streamlined setup: dials in next-race setup confidence & sharpens tech feel without per-ski wear tracking
+      const t = DAILY_ACTION_TUNING.ski_testing;
       const prevPrep = c.equipmentPrep || 0;
-      c.equipmentPrep = clamp(prevPrep + 1, 0, 2);
+      c.equipmentPrep = clamp(prevPrep + t.prepDelta, 0, t.prepCap);
       equipmentPrepDelta = c.equipmentPrep - prevPrep;
       if (equipmentPrepDelta > 0) statDeltas.equipmentPrep = equipmentPrepDelta;
 
@@ -538,9 +602,10 @@ export function executeDailyAction(athlete, {
         const delta = trainExtrinsicStat(athlete, k, 0.18 * effortMult, ceilings);
         if (delta > 0) statDeltas[k] = delta;
       }
-      c.acuteFatigue = round2(clamp(c.acuteFatigue + 5.0, 0, 100));
-      c.sharpness = round2(clamp(c.sharpness + 3.2, 0, 100));
-      c.form = round2(clamp(c.form + 1.8, 0, 100));
+      c.acuteFatigue = round2(clamp(c.acuteFatigue + t.fatigueDelta, 0, 100));
+      c.chronicLoad = round2(clamp(c.chronicLoad + t.chronicDelta, 0, 100));
+      c.sharpness = round2(clamp(c.sharpness + t.sharpnessDelta, 0, 100));
+      c.form = round2(clamp(c.form + t.formDelta, 0, 100));
       break;
     }
 
@@ -554,21 +619,23 @@ export function executeDailyAction(athlete, {
           athlete.health.injury.severity = null;
         }
       }
+      const t = DAILY_ACTION_TUNING.physio_rehab;
       for (const zone of HEALTH_WEAR_ZONES) {
         const cap = 100 - (athlete.health.permanentScars?.[zone] || 0);
         const before = athlete.health.wear[zone] ?? cap;
-        const after = round2(Math.min(cap, before + 1.4));
+        const after = round2(Math.min(cap, before + t.wearHeal));
         athlete.health.wear[zone] = after;
         if (after > before) statDeltas[`wear.${zone}`] = round2(after - before);
       }
-      c.acuteFatigue = round2(clamp(c.acuteFatigue - 12.5, 0, 100));
-      c.morale = round2(clamp(c.morale + 1.5, 0, 100));
+      c.acuteFatigue = round2(clamp(c.acuteFatigue + t.fatigueDelta, 0, 100));
+      c.morale = round2(clamp(c.morale + t.moraleDelta, 0, 100));
       break;
     }
 
     case 'sponsor_media': {
       mediaDayExecuted = true;
-      sponsorSatisfactionDelta = 12;
+      const t = DAILY_ACTION_TUNING.sponsor_media;
+      sponsorSatisfactionDelta = t.satisfactionDelta;
       const activeSponsors = sponsorContext?.activeSponsors || [];
       const fedCutPct = sponsorContext?.fedSponsorCutPct ?? 0;
 
@@ -581,9 +648,9 @@ export function executeDailyAction(athlete, {
       }
 
       cashEarnedEur = Math.round(grossAppearance * (1 - clamp(fedCutPct, 0, 0.5)));
-      c.acuteFatigue = round2(clamp(c.acuteFatigue + 6.0, 0, 100));
-      c.sharpness = round2(clamp(c.sharpness - 1.5, 0, 100));
-      c.morale = round2(clamp(c.morale + 1.0, 0, 100));
+      c.acuteFatigue = round2(clamp(c.acuteFatigue + t.fatigueDelta, 0, 100));
+      c.sharpness = round2(clamp(c.sharpness + t.sharpnessDelta, 0, 100));
+      c.morale = round2(clamp(c.morale + t.moraleDelta, 0, 100));
       break;
     }
   }
@@ -622,6 +689,119 @@ export function executeDailyAction(athlete, {
  * Lightweight heuristic action picker used when fast-forwarding the player
  * across quiet days between races or camps.
  */
+/**
+ * Computes exact net end-of-day preview chips (action + overnight sleep/decay)
+ * directly from DAILY_ACTION_TUNING so UI cards stay 100% synced with the engine.
+ */
+export function getDailyActionPreview(actionId, athlete = null, { jetLagDays = 0 } = {}) {
+  const c = athlete?.condition || {};
+  const illActive = Boolean(athlete?.health?.illness?.active && (athlete?.health?.illness?.daysRemaining || 0) > 0);
+  let sleep = jetLagDays > 0 ? DAILY_ACTION_TUNING.sleepRecoveryJetLag : DAILY_ACTION_TUNING.sleepRecoveryNormal;
+  if (illActive) sleep *= DAILY_ACTION_TUNING.illnessSleepMult;
+
+  const curLoad = Number(c.chronicLoad ?? 45);
+  const curFat = Number(c.acuteFatigue ?? 0);
+  const jetPen = jetLagDays > 0 ? 0.72 : 1.0;
+  const fmt1 = (n) => {
+    const r = Math.round(n * 10) / 10;
+    return `${r > 0 ? '+' : ''}${r.toFixed(1)}`;
+  };
+  const netFat = (actionDelta) => Math.round((actionDelta - sleep) * 10) / 10;
+  const netLoad = (actionDelta) => {
+    const next = clamp(curLoad + actionDelta, 0, 100) * DAILY_ACTION_TUNING.chronicDecayMult;
+    return Math.round((next - curLoad) * 10) / 10;
+  };
+  const fatChip = (nf, tag = '') => ({
+    text: `Fatigue ${fmt1(nf)}%${tag}`,
+    cls: nf <= 0 ? 'pos' : 'neg',
+  });
+
+  switch (actionId) {
+    case 'active_rest': {
+      const t = DAILY_ACTION_TUNING.active_rest;
+      const nf = netFat(t.fatigueDelta);
+      const nl = netLoad(t.chronicDelta);
+      return [
+        fatChip(nf),
+        { text: `Load ${fmt1(nl)} · Wear +${t.wearHeal.toFixed(1)}%`, cls: 'pos' },
+        { text: `Morale ${fmt1(t.moraleDelta)} · Taper`, cls: 'pos' },
+      ];
+    }
+    case 'on_snow': {
+      const t = DAILY_ACTION_TUNING.on_snow;
+      const fatigueDrag = curFat > 70 ? 0.55 : (curFat > 50 ? 0.8 : 1.0);
+      const nf = netFat(t.fatigueDelta);
+      const nl = netLoad(t.chronicDelta);
+      const sharp = Math.round((t.sharpnessDelta * jetPen - (jetLagDays > 0 ? 1.2 : 0)) * 10) / 10;
+      const form = Math.round(t.formDelta * fatigueDrag * 10) / 10;
+      return [
+        { text: `Sharp ${fmt1(sharp)} · Form ${fmt1(form)}`, cls: 'pos' },
+        { text: `Craft + · Load ${fmt1(nl)}`, cls: 'pos' },
+        fatChip(nf),
+      ];
+    }
+    case 'gym_dryland': {
+      const t = DAILY_ACTION_TUNING.gym_dryland;
+      const nf = netFat(t.fatigueDelta);
+      const nl = netLoad(t.chronicDelta);
+      const sharp = Math.round((t.sharpnessDelta - (jetLagDays > 0 ? 1.2 : 0)) * 10) / 10;
+      return [
+        { text: `Load ${fmt1(nl)} · Phys +`, cls: 'pos' },
+        { text: `Sharp ${fmt1(sharp)} · Morale ${fmt1(t.moraleDelta)}`, cls: 'neg' },
+        fatChip(nf),
+      ];
+    }
+    case 'film_mental': {
+      const t = DAILY_ACTION_TUNING.film_mental;
+      const resilience = athlete?.intrinsic?.careerDna?.mentalResilience ?? 65;
+      const yipsClear = Math.round(18 + (resilience / 100) * 12);
+      const nf = netFat(t.fatigueDelta);
+      return [
+        { text: `Yips -${yipsClear} · Scout 3`, cls: 'pos' },
+        { text: `Morale ${fmt1(t.moraleDelta)} · IQ +`, cls: 'pos' },
+        fatChip(nf, ' (off-feet)'),
+      ];
+    }
+    case 'ski_testing': {
+      const t = DAILY_ACTION_TUNING.ski_testing;
+      const curPrep = Number(c.equipmentPrep || 0);
+      const nextPrep = Math.min(t.prepCap, curPrep + t.prepDelta);
+      const nf = netFat(t.fatigueDelta);
+      const nl = netLoad(t.chronicDelta);
+      const sharp = Math.round((t.sharpnessDelta - (jetLagDays > 0 ? 1.2 : 0)) * 10) / 10;
+      return [
+        {
+          text: curPrep >= t.prepCap ? `Setup Prep MAX (${t.prepCap}/${t.prepCap})` : `Setup Prep +1 (${nextPrep}/${t.prepCap})`,
+          cls: 'pos',
+        },
+        { text: `Sharp ${fmt1(sharp)} · Form ${fmt1(t.formDelta)}`, cls: 'pos' },
+        { text: `Fatigue ${fmt1(nf)}% · Load ${fmt1(nl)}`, cls: nf > 0 ? 'neg' : 'pos' },
+      ];
+    }
+    case 'physio_rehab': {
+      const t = DAILY_ACTION_TUNING.physio_rehab;
+      const nf = netFat(t.fatigueDelta);
+      return [
+        { text: '2x Injury Heal', cls: 'pos' },
+        { text: `4-Zone Wear +${t.wearHeal.toFixed(1)}%`, cls: 'pos' },
+        fatChip(nf),
+      ];
+    }
+    case 'sponsor_media': {
+      const t = DAILY_ACTION_TUNING.sponsor_media;
+      const nf = netFat(t.fatigueDelta);
+      const sharp = Math.round((t.sharpnessDelta - (jetLagDays > 0 ? 1.2 : 0)) * 10) / 10;
+      return [
+        { text: `Cash +€ · Sat +${t.satisfactionDelta}`, cls: 'pos' },
+        { text: `Sharp ${fmt1(sharp)} · Morale ${fmt1(t.moraleDelta)}`, cls: 'neg' },
+        fatChip(nf),
+      ];
+    }
+    default:
+      return [];
+  }
+}
+
 export function chooseAutoDailyAction(athlete, {
   currentDate,
   isTravelDay = false,
@@ -634,8 +814,26 @@ export function chooseAutoDailyAction(athlete, {
   if (isAthleteInjured(athlete)) {
     return 'physio_rehab';
   }
+  if (isAthleteIll(athlete)) {
+    return 'active_rest';
+  }
   const c = athlete?.condition || {};
-  if ((c.acuteFatigue || 0) >= 58 || daysUntilNextRace === 1) {
+  const fat = Number(c.acuteFatigue || 0);
+  const load = Number(c.chronicLoad || 0);
+  const prep = Number(c.equipmentPrep || 0);
+
+  // Pre-race taper: arrive in the supercomp sweet spot (acuteFatigue <= 22, load 42–74)
+  if (daysUntilNextRace === 1) {
+    return 'active_rest';
+  }
+  if (daysUntilNextRace <= 3) {
+    if (fat > 18 || load > 68) return 'active_rest';
+    if (prep < 2 && fat <= 16) return 'ski_testing';
+    return fat > 10 ? 'active_rest' : 'film_mental';
+  }
+
+  // Prevent chronic overload & runaway fatigue during multi-week fast-forwards
+  if (fat >= 34 || load >= 66) {
     return 'active_rest';
   }
   if ((c.crashYips || 0) >= 12) {
@@ -645,18 +843,19 @@ export function chooseAutoDailyAction(athlete, {
     athlete?.health?.wear?.knees ?? 90,
     athlete?.health?.wear?.back ?? 90
   );
-  if (minWear < 72) {
+  if (minWear < 78) {
     return 'physio_rehab';
-  }
-  if (daysUntilNextRace === 2 && (c.equipmentPrep || 0) < 1) {
-    return 'ski_testing';
-  }
-  if ((c.sharpness || 50) < 62) {
-    return 'on_snow';
   }
   const daysSinceMedia = lastSponsorMediaDate ? diffDaysIso(lastSponsorMediaDate, currentDate) : 99;
   if (daysSinceMedia >= SPONSOR_MEDIA_COOLDOWN_DAYS && (athlete?.finances?.balanceEur ?? 10000) < 3500) {
     return 'sponsor_media';
   }
-  return daysUntilNextRace <= 4 ? 'on_snow' : 'gym_dryland';
+  if (load >= 58) {
+    if ((c.sharpness || 50) < 70 && fat <= 20) return 'on_snow';
+    return prep < 2 && fat <= 18 ? 'ski_testing' : 'film_mental';
+  }
+  if ((c.sharpness || 50) < 64) {
+    return 'on_snow';
+  }
+  return daysUntilNextRace <= 5 ? 'on_snow' : 'gym_dryland';
 }

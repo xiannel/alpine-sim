@@ -14,6 +14,7 @@ import {
 import { getNationInfo } from './nationCatalog.js';
 import { SaveManagerModal } from './saveManagerModal.js';
 import { CharacterCreator } from './characterCreator.js';
+import { CareerHub } from './careerHub.js';
 import { audioHaptics } from './audioHaptics.js';
 
 const ACTIVE_SLOT_KEY = 'alpine_sim_active_slot_v1';
@@ -129,6 +130,7 @@ class CareerApp {
     this.titleEl = document.getElementById('viewTitle');
     this.creatorEl = document.getElementById('viewCreator');
     this.hubEl = document.getElementById('viewHub');
+    this.broadcastEl = document.getElementById('viewBroadcast');
     this.modalEl = document.getElementById('saveModalRoot');
     this.busyEl = document.getElementById('busyOverlay');
     this.busyTitleEl = document.getElementById('busyTitle');
@@ -145,6 +147,44 @@ class CareerApp {
       },
       onToast: (msg, isError) => this.showToast(msg, isError),
       onBusy: (on, title, sub) => this.setBusy(on, title, sub),
+    });
+
+    this.careerHub = new CareerHub(this.hubEl, {
+      broadcastEl: this.broadcastEl,
+      callbacks: {
+        onToast: (msg, isError) => this.showToast(msg, isError),
+        onBusy: (on, title, sub) => this.setBusy(on, title, sub),
+        onAutosave: async (state, slotId) => {
+          try {
+            await this.store.saveCareer(state, { slotId });
+          } catch (err) {
+            console.warn('Autosave warning:', err);
+          }
+        },
+        onManualSave: async (state, slotId) => {
+          this.setBusy(true, 'Saving Career...', `Writing ${slotId} to IndexedDB`);
+          try {
+            await this.store.saveCareer(state, { slotId });
+            await this.refreshSavesList();
+            audioHaptics.playFinish(true);
+            this.showToast(`Saved "${slotId}" to IndexedDB.`);
+          } catch (err) {
+            this.showToast(`Save failed: ${err.message}`, true);
+          } finally {
+            this.setBusy(false);
+          }
+        },
+        onOpenSaves: async () => {
+          await this.saveModal.open();
+        },
+        onExitToTitle: async () => {
+          if (this.activeCareer && this.activeSlotId) {
+            try { await this.store.saveCareer(this.activeCareer, { slotId: this.activeSlotId }); } catch {}
+          }
+          await this.refreshSavesList();
+          this.showView('title');
+        },
+      },
     });
 
     this.creator = new CharacterCreator(this.creatorEl, {
@@ -400,166 +440,8 @@ class CareerApp {
   }
 
   renderHubShell() {
-    const state = this.activeCareer;
-    if (!state) return;
-
-    const player = getPlayerAthlete(state);
-    const summary = buildCareerSummary(state);
-    const nat = getNationInfo(player?.nationality || 'AUT');
-    const accent = state.playerCustomization?.helmetColor || '#0072CE';
-    const tierTag = TIER_LABELS[player?.tier] || String(player?.tier || 'ENL').toUpperCase();
-
-    const fatigue = Math.round(Number(player?.condition?.acuteFatigue ?? 0));
-    const fatigueClass = fatigue >= 65 ? 'kpi-red' : fatigue >= 35 ? 'kpi-amber' : 'kpi-green';
-    const balance = player?.finances?.balanceEur ?? 0;
-    const unreadCount = countUnreadInbox(state);
-    const inboxItems = buildInboxPreview(state);
-    const nextRaceInfo = findNextRace(state);
-
-    const fisPts = summary?.player?.fisPoints || player?.fis?.points || {};
-    const visLabel = String(state.visibilityMode || 'authentic').replace('_', ' ').toUpperCase();
-
-    const nextRaceHtml = nextRaceInfo?.event
-      ? `
-        <div class="hub-next-race-box">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <span class="fis-badge fis-badge-blue">${escapeHtml(nextRaceInfo.event.category || 'FIS')} ·${escapeHtml(nextRaceInfo.event.discipline || 'GS')}</span>
-            <span class="fis-mono" style="font-size:12px; font-weight:700;">${escapeHtml(formatShortDate(nextRaceInfo.event.date))}</span>
-          </div>
-          <div class="fis-display" style="font-size:17px; margin-top:4px; color:var(--fis-navy-950);">
-            ${escapeHtml(nextRaceInfo.event.venueName || nextRaceInfo.event.name || nextRaceInfo.event.venueId || 'Scheduled Race')}
-          </div>
-          <div style="font-size:11.5px; color:var(--fis-ink-muted); margin-top:2px;">
-            ${nextRaceInfo.entered ? '✓ Confirmed on your race schedule' : 'Next eligible calendar event · Entry opens in Step 6B Calendar'}
-          </div>
-        </div>
-      `
-      : `
-        <div class="hub-next-race-box">
-          <div class="fis-display" style="font-size:15px;">No Upcoming Race Scheduled</div>
-          <div style="font-size:11.5px; color:var(--fis-ink-muted);">Calendar scheduling activates in Step 6B.</div>
-        </div>
-      `;
-
-    this.hubEl.innerHTML = `
-      <div class="hub-shell">
-        <!-- Step 6B Hub Header Shell -->
-        <header class="hub-header-bar fis-navy-bar" style="border-bottom-color:${accent};">
-          <div class="hub-id-block">
-            <div class="hub-accent-pip" style="background:${accent};"></div>
-            ${flagImgHtml(player?.nationality || 'AUT', 'fis-flag fis-flag-lg')}
-            <div style="min-width:0;">
-              <div class="hub-athlete-name">${formatAthleteNameHtml(player || { name: 'Racer' })}</div>
-              <div class="hub-athlete-sub">
-                <span>${escapeHtml(nat.code)} · ${player?.gender === 'W' ? 'Women' : 'Men'} · Age ${player?.age ?? 17}</span>
-                <span class="fis-badge fis-badge-blue">${escapeHtml(tierTag)}</span>
-                <span class="fis-badge" style="background:rgba(255,255,255,0.14);">${escapeHtml(visLabel)}</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hub-telemetry">
-            <div class="hub-kpi">
-              <small>${escapeHtml(summary.seasonLabel || '2026/27')}</small>
-              <strong>${escapeHtml(formatShortDate(state.currentDate))}</strong>
-            </div>
-            <div class="hub-kpi">
-              <small>Balance</small>
-              <strong class="kpi-green">${formatEur(balance)}</strong>
-            </div>
-            <div class="hub-kpi">
-              <small>Fatigue</small>
-              <strong class="${fatigueClass}">${fatigue}%</strong>
-            </div>
-            <div class="hub-kpi">
-              <small>Inbox</small>
-              <strong>${unreadCount} Unread</strong>
-            </div>
-          </div>
-        </header>
-
-        <!-- Minimal Verification Body (Ready for Step 6B Hub Modules) -->
-        <div class="hub-body-grid">
-          <section class="hub-card fis-panel-strong fis-panel-dual">
-            <div class="creator-section-title">
-              <span>Next Scheduled Race</span>
-              <span class="fis-mono" style="font-size:11px; color:var(--fis-ink-muted);">Slot: ${escapeHtml(this.activeSlotId)}</span>
-            </div>
-            ${nextRaceHtml}
-
-            <div class="creator-section-title" style="margin-top:2px;">
-              <span>Current FIS Points (Published List)</span>
-              <span style="font-size:11px; color:var(--fis-ink-muted);">${summary.activeRosterCount.toLocaleString()} Active Skiers</span>
-            </div>
-            <div class="fis-grid-4">
-              ${['DH', 'SG', 'GS', 'SL'].map((d) => {
-                const v = Number(fisPts[d] ?? 999.99);
-                return `
-                  <div class="fis-disc-cell">
-                    <small>${d}</small>
-                    <strong>${v >= 999 ? '999.0' : v.toFixed(2)}</strong>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-
-            <div style="margin-top:auto; display:flex; flex-wrap:wrap; gap:8px; padding-top:6px; border-top:1px solid var(--fis-glass-divider);">
-              <button type="button" id="hubBtnSaveNow" class="fis-btn fis-btn-primary fis-btn-sm">💾 Save Now</button>
-              <button type="button" id="hubBtnSaves" class="fis-btn fis-btn-sm">📂 Manage Saves</button>
-              <a href="./broadcast.html" class="fis-btn fis-btn-navy fis-btn-sm">📺 Quick Broadcast</a>
-              <button type="button" id="hubBtnTitle" class="fis-btn fis-btn-sm" style="margin-left:auto;">← Title Screen</button>
-            </div>
-          </section>
-
-          <aside class="hub-card fis-panel-strong">
-            <div class="creator-section-title">
-              <span>Career Inbox &amp; Persistence Check</span>
-              <span class="fis-badge fis-badge-green">${unreadCount} New</span>
-            </div>
-            <div class="hub-inbox-list">
-              ${inboxItems.map((it) => `
-                <div class="hub-inbox-item">
-                  <div style="display:flex; justify-content:space-between; gap:6px; margin-bottom:2px;">
-                    <strong class="fis-display" style="font-size:12px; color:var(--fis-longines-navy);">${escapeHtml(it.tag)}</strong>
-                    <span style="font-size:10.5px; color:var(--fis-ink-muted);">${escapeHtml(it.detail)}</span>
-                  </div>
-                  <div style="font-weight:600;">${escapeHtml(it.title)}</div>
-                </div>
-              `).join('')}
-            </div>
-            <div style="margin-top:auto; font-size:11.5px; color:var(--fis-ink-muted); background:rgba(10,22,40,0.05); padding:7px 9px; border-radius:2px;">
-              <strong>Step 6A Ready:</strong> Reload this page now to confirm automatic IndexedDB reload straight back into this Hub shell. Step 6B will mount the Day Loop, Training, Sponsors &amp; Calendar directly inside this workspace.
-            </div>
-          </aside>
-        </div>
-      </div>
-    `;
-
-    this.hubEl.querySelector('#hubBtnSaveNow')?.addEventListener('click', async () => {
-      audioHaptics.playClick();
-      this.setBusy(true, 'Saving Career...', `Writing ${this.activeSlotId} to IndexedDB`);
-      try {
-        await this.store.saveCareer(this.activeCareer, { slotId: this.activeSlotId });
-        await this.refreshSavesList();
-        audioHaptics.playFinish(true);
-        this.showToast(`Saved "${this.activeSlotId}" to IndexedDB.`);
-      } catch (err) {
-        this.showToast(`Save failed: ${err.message}`, true);
-      } finally {
-        this.setBusy(false);
-      }
-    });
-
-    this.hubEl.querySelector('#hubBtnSaves')?.addEventListener('click', async () => {
-      audioHaptics.playClick();
-      await this.saveModal.open();
-    });
-
-    this.hubEl.querySelector('#hubBtnTitle')?.addEventListener('click', async () => {
-      audioHaptics.playClick();
-      await this.refreshSavesList();
-      this.showView('title');
-    });
+    if (!this.activeCareer) return;
+    this.careerHub.mount(this.activeCareer, this.activeSlotId);
   }
 }
 
