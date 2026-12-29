@@ -61,14 +61,16 @@ function fmtSignedNum(v, decimals = 0, suffix = '') {
 
 function formatInjury(h) {
   const inj = h?.injury;
-  if (!inj?.active) return 'Healthy';
-  return `${String(inj.active).replace(/_/g, ' ')} (${inj.recoveryDays || 0}d)`;
+  const days = Number(inj?.recoveryDays || 0);
+  if (!inj?.active || days <= 0) return 'Healthy';
+  return `${String(inj.active).replace(/_/g, ' ')} (${days}d)`;
 }
 
 function formatIllness(h) {
   const ill = h?.illness;
-  if (!ill?.active) return 'Healthy';
-  return `${String(ill.active).replace(/_/g, ' ')} (${ill.recoveryDays || 0}d)`;
+  const days = Number(ill?.daysRemaining ?? ill?.recoveryDays ?? 0);
+  if (!ill?.active || days <= 0) return 'Healthy';
+  return `${String(ill.active).replace(/_/g, ' ')} (${days}d)`;
 }
 
 export function captureTelemetrySnapshot(state) {

@@ -18,7 +18,7 @@ import {
   commitCompletedPlayerRace,
   withdrawPlayerFromEvent,
 } from '../engine/career/careerLoop.js';
-import { isAthleteInjured, isAthleteIll } from '../engine/career/dailyActions.js';
+import { isAthleteInjured, isAthleteIll, canRaceHurt, applyPainkillerRaceDecision } from '../engine/career/dailyActions.js';
 import { FisBroadcastView } from './fisBroadcastView.js';
 import { escapeHtml } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
@@ -30,10 +30,19 @@ const TACTIC_CHOICES = [
   { id: 'all_out', label: 'Full Send', desc: 'Maximum commitment · podium pace or crash' },
 ];
 
+const TACTIC_PRESETS = {
+  conservative: { riskLevel: 0.30, lineChoice: 'round',    tuckAggression: 0.44, jumpAbsorption: 0.78 },
+  safe:         { riskLevel: 0.30, lineChoice: 'round',    tuckAggression: 0.44, jumpAbsorption: 0.78 },
+  balanced:     { riskLevel: 0.54, lineChoice: 'balanced', tuckAggression: 0.62, jumpAbsorption: 0.56 },
+  attack:       { riskLevel: 0.72, lineChoice: 'tight',    tuckAggression: 0.78, jumpAbsorption: 0.44 },
+  all_out:      { riskLevel: 0.84, lineChoice: 'tight',    tuckAggression: 0.88, jumpAbsorption: 0.34 },
+  'full-send':  { riskLevel: 0.84, lineChoice: 'tight',    tuckAggression: 0.88, jumpAbsorption: 0.34 },
+};
+
 const DH_EFFORTS = [
-  { id: 'cruise', label: 'Course Inspect (Cruise)', desc: 'Low fatigue · learns terrain cleanly' },
+  { id: 'cruise_learn', label: 'Course Inspect (Cruise)', desc: 'Low fatigue · learns terrain cleanly' },
   { id: 'test_gear', label: 'Test Gliders (Standard)', desc: 'Balanced pace · tests wax & ski speed' },
-  { id: 'push_line', label: 'Push Full Line', desc: 'Best benchmark · higher fatigue & risk' },
+  { id: 'push_lines', label: 'Push Full Line', desc: 'Best benchmark · higher fatigue & risk' },
 ];
 
 const COUNTRY_NAMES = {
@@ -108,7 +117,7 @@ function checkMedicalClearance(player) {
     };
   }
 
-  const allowed = inj?.severity !== 'severe' && inj?.severity !== 'season_ending' && Number(inj?.recoveryDays || 0) <= 45;
+  const allowed = canRaceHurt(player);
 
   if (!allowed) {
     return {
@@ -116,7 +125,7 @@ function checkMedicalClearance(player) {
       canStart: false,
       needsPainkiller: false,
       isConcussion: false,
-      reason: `Severe ${inj?.label || bodyPart} injury — medically barred from starting (${inj?.recoveryDays || 0}d left).`,
+      reason: `${inj?.severity ? String(inj.severity).toUpperCase() : 'Major'} ${inj?.label || bodyPart} injury — medically barred from starting (${inj?.recoveryDays || 0}d left; painkillers only allowed for minor injuries <= 10d).`,
     };
   }
 
@@ -165,21 +174,36 @@ export class HubRaceBridge {
         wk = prep.weekend;
         this.fieldSize = prep.fieldSize;
       } else {
-        this.fieldSize = wk.athletes?.length || wk.run1?.startList?.length || 30;
+        this.fieldSize = wk.startList?.entries?.length || wk.competitors?.size || wk.athletes?.length || 30;
       }
       this.weekend = wk;
       this.venueJson = wk.venueJson || await loadVenue(event.venueId);
 
       // Check if DH training already completed
-      this.dhTrainingDone = !wk.isDh || Boolean((wk.dhTraining?.sessions?.length || wk.dhTrainingSessionsCompleted || 0) > 0);
+      this.dhTrainingDone = !wk.isDh || Boolean((wk.dhTrainingSessions?.length || wk.dhTraining?.sessions?.length || wk.dhTrainingSessionsCompleted || 0) > 0);
 
-      // Pull recommended wax/tactic
+      // Restore painkiller flag if already opted in for this event
+      const pkIds = state.playerSchedule?.painkillerEventIds || [];
+      if (pkIds.includes(event.id)) this.painkillerApproved = true;
+
+      // Pull recommended wax/tactic using real suggestRaceSetup signature
       const waxOpts = getWaxOptions();
       try {
-        const sug = suggestRaceSetup(wk);
-        this.selectedWaxId = sug?.waxId || sug?.recommendedWaxId || waxOpts[0]?.id || 'universal';
+        const player = getPlayerAthlete(state);
+        const comp = wk.competitors?.get?.(wk.playerAthleteId || player?.id);
+        const rawWx = wk.run1?.weather || wk.run1?.baseWeather || wk.weather || {};
+        const sug = suggestRaceSetup({
+          skiTechTier: comp?.quiver?.skiTechTier || comp?.skiTechTier || player?.equipmentSlots?.skiTechTier || 'self_tuned',
+          forecast: rawWx.forecast || rawWx.actual || rawWx,
+          discipline: wk.discipline || event.discipline,
+          athlete: comp?.athlete || player,
+          ski: comp?.ski,
+          budgetEur: player?.finances?.balanceEur ?? 10000,
+          seed: `${wk.seed || event.id}:briefing`,
+        });
+        this.selectedWaxId = sug?.recommendedWaxId || sug?.waxId || waxOpts[0]?.id || 'ff_universal_bulk';
       } catch {
-        this.selectedWaxId = waxOpts[0]?.id || 'universal';
+        this.selectedWaxId = waxOpts[0]?.id || 'ff_universal_bulk';
       }
       this.selectedTacticId = 'balanced';
     } catch (err) {
@@ -206,17 +230,18 @@ export class HubRaceBridge {
     const ill = isAthleteIll(player);
     const waxOpts = getWaxOptions();
 
-    const weather = wk.weather || wk.conditions || {};
-    const tempC = weather.snowTempC ?? weather.airTempC ?? -4;
-    const surface = String(weather.surface || weather.snowSurface || 'hard_packed').replace(/_/g, ' ');
-    const sky = String(weather.sky || weather.presetLabel || weather.label || 'Alpine Clear').replace(/_/g, ' ');
+    const rawWx = wk.run1?.weather || wk.run1?.baseWeather || wk.weather || wk.conditions || {};
+    const weather = rawWx.forecast || rawWx.actual || rawWx;
+    const tempC = weather.snowTempC ?? weather.airTempC ?? rawWx.snowTempC ?? rawWx.airTempC ?? -4;
+    const surface = String(weather.surface || weather.snowSurface || rawWx.surface || 'hard_packed').replace(/_/g, ' ');
+    const sky = String(weather.sky || weather.presetLabel || weather.label || rawWx.sky || rawWx.label || 'Alpine Clear').replace(/_/g, ' ');
 
     const isDh = Boolean(wk.isDh || ev.discipline === 'DH');
     const trainingSatisfied = !isDh || this.dhTrainingDone;
     const medicalSatisfied = med.canStart && (!med.needsPainkiller || this.painkillerApproved);
     const canLaunch = trainingSatisfied && medicalSatisfied;
 
-    const playerEntry = (wk.athletes || []).find((a) => a.id === player.id) || player;
+    const playerEntry = wk.competitors?.get?.(player.id)?.athlete || (wk.athletes || []).find((a) => a.id === player.id) || player;
     const fatigue = Math.round(player.condition?.acuteFatigue ?? 0);
 
     this.modalHost.innerHTML = `
@@ -295,8 +320,8 @@ export class HubRaceBridge {
             <div class="hub6b-brief-grid">
               <div class="hub6b-wear-card" style="display:flex; flex-direction:column; gap:5px;">
                 <div class="fis-display" style="font-size:12.5px; color:var(--fis-navy-950);">🧪 SKI WAX SELECTION</div>
-                <div style="display:flex; flex-direction:column; gap:4px;">
-                  ${waxOpts.slice(0, 5).map((w) => `
+                <div style="display:flex; flex-direction:column; gap:4px; max-height:230px; overflow-y:auto;">
+                  ${waxOpts.map((w) => `
                     <button type="button" class="hub6b-action-card ${this.selectedWaxId === w.id ? 'is-selected' : ''}" data-brief-wax="${escapeHtml(w.id)}">
                       <div class="hub6b-action-title">${escapeHtml(w.label)}</div>
                       <div class="hub6b-action-desc">${escapeHtml(w.desc)}</div>
@@ -367,8 +392,9 @@ export class HubRaceBridge {
       });
     });
 
-    root.querySelector('[data-brief-run-dh="1"]')?.addEventListener('click', () => {
+    root.querySelector('[data-brief-run-dh="1"]')?.addEventListener('click', async () => {
       audioHaptics.playClick();
+      await this._ensurePainkillerStartList(player);
       try {
         const res = runDhTrainingSession(this.weekend, {
           playerEffort: this.dhEffort,
@@ -417,23 +443,45 @@ export class HubRaceBridge {
 
     root.querySelector('[data-brief-quicksim="1"]')?.addEventListener('click', async () => {
       audioHaptics.playClick();
-      this._applyBriefingChoices(player);
+      await this._applyBriefingChoices(player);
       this.closeBriefing();
       await this._quickSimAndCommit();
     });
 
-    root.querySelector('[data-brief-launch="1"]')?.addEventListener('click', () => {
+    root.querySelector('[data-brief-launch="1"]')?.addEventListener('click', async () => {
       audioHaptics.playClick();
-      this._applyBriefingChoices(player);
+      await this._applyBriefingChoices(player);
       this.closeBriefing();
       this._launchLiveBroadcast();
     });
   }
 
-  _applyBriefingChoices(player) {
-    if (this.painkillerApproved && player?.health) {
-      player.health.painkillerActive = true;
-      player.health.racePainkillerGamble = true;
+  async _ensurePainkillerStartList(player) {
+    if (!this.painkillerApproved || !player || !this.event || !this.state) return;
+    if (!this.state.playerSchedule) this.state.playerSchedule = {};
+    if (!Array.isArray(this.state.playerSchedule.painkillerEventIds)) {
+      this.state.playerSchedule.painkillerEventIds = [];
+    }
+    if (!this.state.playerSchedule.painkillerEventIds.includes(this.event.id)) {
+      this.state.playerSchedule.painkillerEventIds.push(this.event.id);
+    }
+    applyPainkillerRaceDecision(player, { eventId: this.event.id, date: this.event.date });
+
+    const inField = Boolean(
+      this.weekend?.competitors?.has?.(player.id) ||
+      (this.weekend?.startList?.entries || []).some((e) => e.athleteId === player.id)
+    );
+    if (!inField) {
+      const prep = await preparePlayerRaceWeekend(this.state, this.event, { venueLoader: loadVenue });
+      this.weekend = prep.weekend;
+      this.fieldSize = prep.fieldSize;
+      this.dhTrainingDone = !this.weekend.isDh || Boolean((this.weekend.dhTrainingSessions?.length || 0) > 0);
+    }
+  }
+
+  async _applyBriefingChoices(player) {
+    if (this.painkillerApproved) {
+      await this._ensurePainkillerStartList(player);
     }
     if (this.weekend) {
       this.weekend.playerWaxId = this.selectedWaxId;
@@ -448,11 +496,15 @@ export class HubRaceBridge {
       const player = getPlayerAthlete(this.state);
       const pCfg = {
         waxId: this.selectedWaxId,
-        preRunTactics: this.selectedTacticId,
+        preRunTactics: { ...(TACTIC_PRESETS[this.selectedTacticId] || TACTIC_PRESETS.balanced) },
         skiTechTier: player?.equipmentSlots?.skiTechTier || 'self_tuned',
       };
-      if (wk.phase === 'DH_TRAINING' && (!wk.dhTraining || !wk.dhTraining.completed)) {
-        runDhTrainingSession(wk, { effort: 'balanced' });
+      if (wk.phase === 'DH_TRAINING' && (wk.dhTrainingSessions?.length || 0) === 0) {
+        runDhTrainingSession(wk, {
+          playerEffort: this.dhEffort || 'test_gear',
+          playerWaxId: this.selectedWaxId,
+          playerTuneAfter: true,
+        });
       }
       if (wk.phase === 'RUN1_READY' || !wk.run1?.coursePlan) {
         prepareRun1(wk);
@@ -492,8 +544,8 @@ export class HubRaceBridge {
     const ev = this.event;
     const venueJson = this.venueJson || wk.venueJson || {};
 
-    if (!wk.run1?.startList?.length) {
-      prepareRun1(wk, { playerWaxId: this.selectedWaxId, playerTacticId: this.selectedTacticId });
+    if (!wk.run1?.coursePlan) {
+      prepareRun1(wk);
     }
 
     // Show full-screen broadcast stage
@@ -517,8 +569,9 @@ export class HubRaceBridge {
 
       this.callbacks.onBusy?.(true, 'Recording Official FIS Results...', 'Updating FIS Points, WCSL & Saving Career');
       try {
-        const finalObj = maybeFinalized && (maybeFinalized.officialResults || maybeFinalized.standings || maybeFinalized.status === 'FINALIZED')
-          ? maybeFinalized
+        const unwrapped = maybeFinalized?.result || maybeFinalized;
+        const finalObj = unwrapped && (unwrapped.officialResults || unwrapped.standings || unwrapped.finalStandings || unwrapped.status === 'FINALIZED')
+          ? unwrapped
           : finalizeRaceWeekend(this.broadcastView?.state || wk);
         const outcome = commitCompletedPlayerRace(this.state, finalObj);
         this.broadcastHost.classList.add('hidden');
@@ -544,6 +597,7 @@ export class HubRaceBridge {
       onExitRace: handleExit,
     });
     this.broadcastView.playerTacticId = this.selectedTacticId;
+    this.broadcastView.playerWaxId = this.selectedWaxId;
 
     this.broadcastView.loadWeekend(wk, {
       sex: sexCode === 'W' ? "WOMEN'S" : "MEN'S",

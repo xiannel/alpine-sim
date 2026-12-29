@@ -203,9 +203,12 @@ function extractSpeedTrapSample(simResult) {
 }
 
 const TACTIC_MAP = Object.freeze({
-  safe:        { riskLevel: 0.30, lineChoice: 'safe',       tuckAggression: 0.42, jumpAbsorption: 0.78 },
-  balanced:    { riskLevel: 0.54, lineChoice: 'balanced',   tuckAggression: 0.62, jumpAbsorption: 0.56 },
-  'full-send': { riskLevel: 0.80, lineChoice: 'aggressive', tuckAggression: 0.86, jumpAbsorption: 0.34 },
+  safe:         { riskLevel: 0.30, lineChoice: 'round',    tuckAggression: 0.44, jumpAbsorption: 0.78 },
+  conservative: { riskLevel: 0.30, lineChoice: 'round',    tuckAggression: 0.44, jumpAbsorption: 0.78 },
+  balanced:     { riskLevel: 0.54, lineChoice: 'balanced', tuckAggression: 0.62, jumpAbsorption: 0.56 },
+  attack:       { riskLevel: 0.72, lineChoice: 'tight',    tuckAggression: 0.78, jumpAbsorption: 0.44 },
+  all_out:      { riskLevel: 0.84, lineChoice: 'tight',    tuckAggression: 0.88, jumpAbsorption: 0.34 },
+  'full-send':  { riskLevel: 0.84, lineChoice: 'tight',    tuckAggression: 0.88, jumpAbsorption: 0.34 },
 });
 
 const SETTER_NAMES = [
@@ -514,8 +517,9 @@ export class FisBroadcastView {
   }
 
   getPlayerConfig() {
-    let waxId = 'ff_universal_bulk';
-    try {
+    const explicitWax = this.playerWaxId || this.state?.playerWaxId || null;
+    let waxId = explicitWax || 'ff_universal_bulk';
+    if (!explicitWax) try {
       const comp = this.state?.competitors?.get(this.state.playerAthleteId);
       const runObj = this.getActiveRunObj();
       const wx = runObj?.weather || runObj?.baseWeather;
