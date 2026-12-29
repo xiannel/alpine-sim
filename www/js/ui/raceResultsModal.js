@@ -159,7 +159,7 @@ export class RaceResultsModal {
     this.onClose = null;
     if (this.hostEl) {
       const existing = this.hostEl.querySelector('[data-race-results-modal="1"]');
-      if (existing) existing.remove();
+      if (existing) { if (typeof existing.remove === 'function') existing.remove(); else existing.parentNode?.removeChild?.(existing); }
     }
     if (cb) cb();
   }
@@ -472,7 +472,7 @@ export class RaceResultsModal {
     }
 
     const existing = this.hostEl.querySelector('[data-race-results-modal="1"]');
-    if (existing) existing.remove();
+    if (existing) { if (typeof existing.remove === 'function') existing.remove(); else existing.parentNode?.removeChild?.(existing); }
 
     const overlay = document.createElement('div');
     overlay.className = 'hub6b-res-backdrop';

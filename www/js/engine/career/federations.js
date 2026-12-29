@@ -749,19 +749,24 @@ export function selectRaceStartField({
     };
   }
 
-  // 8. NJC / NJR (U21 junior circuit), UNI, FIS, ENL
+  // 8. NJC / NJR (U21 junior circuit), UNI, CIT, FIS, ENL
   const isJunior = cat === 'NJC' || cat === 'NJR';
   const isEnl = cat === 'ENL';
   const filtered = activePool.filter((a) => {
     if (isJunior && !isU21Eligible(a, seasonYear)) return false;
+    if (a.id === includePlayerId) return true;
     const fis = getPublishedFisPoints(registry, a.id, d);
+    const wcslOverall = getPublishedWcslOverall(registry, a.id);
+    const wcslDisc = getPublishedWcslPoints(registry, a.id, d);
     if (isEnl) {
-      // ENL is entry league: skiers with >= 45 FIS pts (or player)
-      return fis >= 45 || a.tier === 'entry' || a.id === includePlayerId;
+      // ENL is strictly developing racers (>= 45 FIS pts, no WC-tier or active WCSL skiers)
+      if (a.tier === 'wc' || wcslOverall > 0 || wcslDisc > 0) return false;
+      return fis >= 45;
     }
-    // FIS/UNI/NJC/NJR: exclude top WC elite (WCSL >= 100) so fields have realistic penalty
-    const wcsl = getPublishedWcslPoints(registry, a.id, d);
-    if (wcsl >= 100 && a.id !== includePlayerId) return false;
+    // FIS / UNI / CIT / NJC / NJR: exclude WC-tier & active WC regulars (and sub-20pt specialists
+    // who gain zero upside from a 23.00 min penalty floor) so AI fields stay realistic
+    if (a.tier === 'wc' || wcslOverall >= 100 || wcslDisc >= 20) return false;
+    if (!isJunior && fis < 20) return false;
     return true;
   });
 
@@ -822,6 +827,12 @@ export function evaluatePlayerEventEligibility({
   const isSpeed = d === 'DH' || d === 'SG';
   const fisPts = getPublishedFisPoints(registry, player.id, d);
   const fisLabel = fisPts >= 999 ? '999.0' : fisPts.toFixed(1);
+  const wcslOverall = getPublishedWcslOverall(registry, player.id);
+  const wcslDisc = getPublishedWcslPoints(registry, player.id, d);
+  const isWcRacer = player.tier === 'wc' || wcslOverall > 0 || wcslDisc > 0;
+  const wcslBlockReason = player.tier === 'wc'
+    ? 'WC-tier racers cannot enter'
+    : `Active WCSL skiers (${Math.round(Math.max(wcslOverall, wcslDisc))} pts) cannot enter`;
 
   const getCached = (key, builder) => {
     if (cache && cache.has(key)) return cache.get(key);
@@ -1080,7 +1091,14 @@ export function evaluatePlayerEventEligibility({
 
   // 8. Entry League (ENL)
   if (cat === 'ENL') {
-    if (fisPts < 45 && player.tier !== 'entry') {
+    if (isWcRacer) {
+      return {
+        eligible: false,
+        code: 'WC_BLOCKED_ENL',
+        reason: `${wcslBlockReason} ENL events`,
+      };
+    }
+    if (fisPts < 45) {
       return {
         eligible: false,
         code: 'ENL_CAP',
@@ -1090,6 +1108,6 @@ export function evaluatePlayerEventEligibility({
     return { eligible: true, code: 'OK', reason: `Eligible · Entry League (${d} FIS: ${fisLabel})` };
   }
 
-  // 9. Standard Open FIS / UNI / CIT
+  // 9. Standard Open FIS / UNI / CIT (open to all licensed FIS racers per real FIS rules)
   return { eligible: true, code: 'OK', reason: `Eligible · Open FIS (${d} FIS: ${fisLabel})` };
 }
