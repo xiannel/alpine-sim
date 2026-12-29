@@ -177,9 +177,9 @@ class CareerApp {
         onOpenSaves: async () => {
           await this.saveModal.open();
         },
-        onExitToTitle: async () => {
+        onExitToTitle: async ({ save = true } = {}) => {
           if (this.activeCareer && this.activeSlotId) {
-            try { await this.store.saveCareer(this.activeCareer, { slotId: this.activeSlotId }); } catch {}
+            if (save) { try { await this.store.saveCareer(this.activeCareer, { slotId: this.activeSlotId }); } catch {} }
           }
           await this.refreshSavesList();
           this.showView('title');

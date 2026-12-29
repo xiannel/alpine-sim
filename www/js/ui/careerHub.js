@@ -35,6 +35,26 @@ const TIER_LABELS = {
   wc: 'WC',
 };
 
+const AUTOSAVE_PREF_KEY = 'alpine_sim_autosave_enabled';
+
+function readAutosavePref() {
+  try {
+    const raw = globalThis?.localStorage?.getItem(AUTOSAVE_PREF_KEY);
+    if (raw === '0' || raw === 'false') return false;
+    return true;
+  } catch {
+    return true;
+  }
+}
+
+function writeAutosavePref(enabled) {
+  try {
+    globalThis?.localStorage?.setItem(AUTOSAVE_PREF_KEY, enabled ? '1' : '0');
+  } catch {
+    // Ignore restricted/headless storage
+  }
+}
+
 function fmtEur(val) {
   const n = Math.round(Number(val) || 0);
   return `${n < 0 ? '-' : ''}€${Math.abs(n).toLocaleString()}`;
@@ -77,6 +97,8 @@ export class CareerHub {
     this.resultsModal = null;
     this.raceBridge = null;
     this.telemetry = new ActionTelemetry();
+    this.autosaveEnabled = readAutosavePref();
+    this.hasUnsavedChanges = false;
 
     // Off-season choices
     this.drylandFocus = 'balanced';
@@ -111,6 +133,7 @@ export class CareerHub {
     this.state = state;
     this.slotId = slotId || state.slotId || 'slot_1';
     this.activeTab = 'dashboard';
+    this.hasUnsavedChanges = false;
     this.telemetry.attachClickTracker(this.hubEl);
     this.telemetry.syncBaseline(this.state);
     this.render();
@@ -123,6 +146,9 @@ export class CareerHub {
   }
 
   async onStateMutated({ persist = true, telemetryTitle = null, telemetrySubtitle = null, suppressPopup = false, forcePopup = false } = {}) {
+    if (persist && this.state && this.slotId) {
+      this.hasUnsavedChanges = !this.autosaveEnabled;
+    }
     this.render();
     this.telemetry.recordMutation(this.state, {
       title: telemetryTitle,
@@ -130,8 +156,9 @@ export class CareerHub {
       suppressPopup,
       forcePopup,
     });
-    if (persist && this.state && this.slotId) {
+    if (persist && this.autosaveEnabled && this.state && this.slotId) {
       await this.callbacks.onAutosave?.(this.state, this.slotId);
+      this.hasUnsavedChanges = false;
     }
   }
 
@@ -516,7 +543,8 @@ export class CareerHub {
             ${isOffSeason ? '<button type="button" class="fis-btn fis-btn-primary fis-btn-sm" data-hub-offseason="1">☀ Start Off-Season</button>' : ''}
             <button type="button" class="fis-btn fis-btn-sm" data-hub-log="1">🧾 Log</button>
             <button type="button" class="fis-btn fis-btn-sm" data-hub-handbook="1">📘 Handbook</button>
-            <button type="button" class="fis-btn fis-btn-sm" data-hub-save="1">💾 Save</button>
+            <button type="button" class="fis-btn ${this.hasUnsavedChanges ? 'fis-btn-primary ' : ''}fis-btn-sm" data-hub-save="1">${this.hasUnsavedChanges ? '💾 Save*' : '💾 Save'}</button>
+          <button type="button" class="fis-btn fis-btn-sm" data-hub-autosave="1" title="Toggle automatic saving after actions &amp; races">${this.autosaveEnabled ? '🔄 Auto: ON' : '⏸ Auto: OFF'}</button>
             <button type="button" class="fis-btn fis-btn-sm" data-hub-saves="1">📂 Saves</button>
             <button type="button" class="fis-btn fis-btn-sm" data-hub-title="1">← Title</button>
           </div>
@@ -570,6 +598,20 @@ export class CareerHub {
     this.hubEl.querySelector('[data-hub-save="1"]')?.addEventListener('click', async () => {
       audioHaptics.playClick();
       await this.callbacks.onManualSave?.(this.state, this.slotId);
+      this.hasUnsavedChanges = false;
+      this.render();
+    });
+
+    this.hubEl.querySelector('[data-hub-autosave="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this.autosaveEnabled = !this.autosaveEnabled;
+      writeAutosavePref(this.autosaveEnabled);
+      this.callbacks.onToast?.(
+        this.autosaveEnabled
+          ? 'Auto-Save ON — progress saves automatically.'
+          : 'Auto-Save OFF — use 💾 Save manually (reload to undo mistakes).'
+      );
+      this.render();
     });
 
     this.hubEl.querySelector('[data-hub-saves="1"]')?.addEventListener('click', async () => {
@@ -579,7 +621,7 @@ export class CareerHub {
 
     this.hubEl.querySelector('[data-hub-title="1"]')?.addEventListener('click', async () => {
       audioHaptics.playClick();
-      await this.callbacks.onExitToTitle?.();
+      await this.callbacks.onExitToTitle?.({ save: this.autosaveEnabled });
     });
   }
 }
