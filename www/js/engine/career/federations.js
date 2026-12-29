@@ -682,13 +682,17 @@ export function selectRaceStartField({
     const activeTour = COC_TOURS.includes(cat) ? cat : (tour || 'EC');
     const homeSet = COC_HOME_NATIONS[activeTour] || COC_HOME_NATIONS.EC;
 
-    // COC fields draw primarily from B/C/EC/FIS skiers plus lower-ranked WC skiers (exclude top-15 WCSL during winter unless SH off-season)
+    // COC fields draw primarily from EC/B/C/FIS skiers plus fringe WC racers (keep established WC regulars on WC during NH winter; SH summer stays open)
     const isSouthern = activeTour === 'SAC' || activeTour === 'ANC';
     const eligible = activePool.filter((a) => {
-      const wcsl = getPublishedWcslPoints(registry, a.id, d);
-      if (!isSouthern && wcsl >= 160 && a.id !== includePlayerId) return false;
       const fis = getPublishedFisPoints(registry, a.id, d);
-      return fis <= (isSpeed ? 140 : 180) || a.id === includePlayerId;
+      if (a.id === includePlayerId) return true;
+      if (!isSouthern) {
+        const wcslDisc = getPublishedWcslPoints(registry, a.id, d);
+        const wcslOverall = getPublishedWcslOverall(registry, a.id);
+        if (wcslDisc >= 45 || wcslOverall >= 200 || fis < 10) return false;
+      }
+      return fis <= (isSpeed ? 140 : 180);
     });
 
     const byNation = new Map();
