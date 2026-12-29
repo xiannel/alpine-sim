@@ -339,6 +339,7 @@ export class BroadcastOverlay {
 
   destroy() {
     this._clearAllTimers();
+    this.cancelPlayerTactics?.();
     clearTimeout(this._exitArmTimer);
     if (this._outsideClickHandler) {
       document.removeEventListener('click', this._outsideClickHandler);
@@ -1724,7 +1725,7 @@ export class BroadcastOverlay {
     const exitBtn = this.drawerEl?.querySelector('[data-action="exit-race"]');
     if (exitBtn) {
       exitBtn.classList.remove('is-armed');
-      exitBtn.textContent = 'SIM & EXIT TO MENU';
+      exitBtn.textContent = this._drawerState?.exitLabel || 'SIM & EXIT TO MENU';
     }
   }
 
@@ -1745,6 +1746,63 @@ export class BroadcastOverlay {
       pill.textContent = `${this.simSpeed}x`;
       pill.classList.toggle('is-boosted', this.simSpeed > 1);
     }
+  }
+
+  setDrawerState(ds = {}) {
+    this._drawerState = { ...ds };
+    const skipBtn = this.drawerEl?.querySelector('[data-action="skip-my-bib"]');
+    if (skipBtn) {
+      if (typeof ds.skipLabel === 'string') skipBtn.textContent = ds.skipLabel;
+      skipBtn.disabled = Boolean(ds.skipDisabled);
+      skipBtn.style.opacity = skipBtn.disabled ? '0.45' : '';
+    }
+    const simBtn = this.drawerEl?.querySelector('[data-action="sim-rest"]');
+    if (simBtn) {
+      if (typeof ds.simLabel === 'string') simBtn.textContent = ds.simLabel;
+      simBtn.disabled = Boolean(ds.simDisabled);
+      simBtn.style.opacity = simBtn.disabled ? '0.45' : '';
+    }
+    const exitBtn = this.drawerEl?.querySelector('[data-action="exit-race"]');
+    if (exitBtn && !this._exitArmed && typeof ds.exitLabel === 'string') {
+      exitBtn.textContent = ds.exitLabel;
+    }
+  }
+
+  refreshDrawerState() {
+    const ds = this.callbacks?.onQueryDrawerState?.();
+    if (ds) this.setDrawerState(ds);
+  }
+
+  showPodiumReturnButton(label = 'CONTINUE TO HUB', onClick = null) {
+    if (!this.stageEl) return;
+    this.stageEl.querySelector('[data-role="podium-return"]')?.remove();
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.role = 'podium-return';
+    btn.textContent = label;
+    btn.style.cssText = [
+      'position:fixed',
+      'right:20px',
+      'bottom:22px',
+      'z-index:60',
+      'pointer-events:auto',
+      'padding:12px 20px',
+      'border:1px solid rgba(255,255,255,0.35)',
+      'border-radius:10px',
+      'background:linear-gradient(135deg,#0072CE,#004B8D)',
+      'color:#fff',
+      'font-weight:800',
+      'font-size:13px',
+      'letter-spacing:0.08em',
+      'box-shadow:0 8px 24px rgba(0,0,0,0.45)',
+      'cursor:pointer',
+    ].join(';');
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      btn.disabled = true;
+      onClick?.();
+    });
+    this.stageEl.appendChild(btn);
   }
 
   _bindDrawerEvents() {
@@ -1779,6 +1837,7 @@ export class BroadcastOverlay {
         return;
       }
 
+      if (btn.disabled) return;
       switch (btn.dataset.action) {
         case 'pause':
           this.setPausedState(!this.paused);
@@ -1816,6 +1875,12 @@ export class BroadcastOverlay {
           this.callbacks.onSwitchVenue?.();
           break;
         case 'exit-race':
+          if (this._drawerState?.skipConfirmExit) {
+            this.drawerEl.classList.remove('is-open');
+            this._disarmExitButton();
+            this.callbacks.onExitRace?.();
+            break;
+          }
           if (!this._exitArmed) {
             this._exitArmed = true;
             btn.classList.add('is-armed');
@@ -1840,10 +1905,23 @@ export class BroadcastOverlay {
    * Opens only when the player's own bib enters the Start House.
    * Resolves with `{ aggression, line }` when the player pushes out of the gate.
    */
-  showPlayerTactics(playerSkier) {
+  showPlayerTactics(playerSkier, opts = {}) {
+    this.cancelPlayerTactics?.();
     return new Promise((resolve) => {
-      let selected = 'balanced';
+      this._pendingTacticsResolve = resolve;
+      const rawInit = opts?.initialTactic || null;
+      const highlightMap = {
+        conservative: 'safe',
+        safe: 'safe',
+        balanced: 'balanced',
+        attack: 'full-send',
+        all_out: 'full-send',
+        'full-send': 'full-send',
+      };
+      let selected = highlightMap[rawInit] || 'balanced';
+      let userPicked = false;
       const { first, last } = splitAthleteName(playerSkier.name, playerSkier.firstName, playerSkier.lastName);
+      const runTag = opts?.runNumber ? `RUN ${esc(opts.runNumber)} — ` : '';
 
       const presets = [
         { id: 'safe',       name: 'CONTROLLED',  desc: 'Clean round line. Lowest DNF risk; protects solid World Cup points.' },
@@ -1855,7 +1933,7 @@ export class BroadcastOverlay {
         <div class="fis-tactics-backdrop fis-anim-fade">
           <div class="fis-tactics-modal fis-glass">
             <div class="fis-tactics-head">
-              <span>START HOUSE — BIB ${esc(playerSkier.bibNumber)} ${esc(first)} ${esc(last)}</span>
+              <span>START HOUSE — ${runTag}BIB ${esc(playerSkier.bibNumber)} ${esc(first)} ${esc(last)}</span>
               <span>${esc(this._eventTitleLine())}</span>
             </div>
             <div class="fis-tactics-body">
@@ -1875,6 +1953,7 @@ export class BroadcastOverlay {
 
       this.tacticsEl.querySelectorAll('[data-tactic]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          userPicked = true;
           selected = btn.dataset.tactic;
           this.tacticsEl.querySelectorAll('[data-tactic]').forEach((b) => {
             b.classList.toggle('is-selected', b.dataset.tactic === selected);
@@ -1884,8 +1963,16 @@ export class BroadcastOverlay {
 
       this.tacticsEl.querySelector('[data-launch]')?.addEventListener('click', () => {
         this.tacticsEl.innerHTML = '';
-        resolve({ tactic: selected });
+        this._pendingTacticsResolve = null;
+        resolve({ tactic: userPicked ? selected : (rawInit || selected) });
       });
     });
+  }
+
+  cancelPlayerTactics() {
+    if (this.tacticsEl) this.tacticsEl.innerHTML = '';
+    const fn = this._pendingTacticsResolve;
+    this._pendingTacticsResolve = null;
+    if (typeof fn === 'function') fn({ cancelled: true });
   }
 }

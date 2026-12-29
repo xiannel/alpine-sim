@@ -475,7 +475,7 @@ export class HubRaceBridge {
       const prep = await preparePlayerRaceWeekend(this.state, this.event, { venueLoader: loadVenue });
       this.weekend = prep.weekend;
       this.fieldSize = prep.fieldSize;
-      this.dhTrainingDone = !this.weekend.isDh || Boolean((this.weekend.dhTrainingSessions?.length || 0) > 0);
+      this.dhTrainingDone = !this.weekend.isDh || Boolean((this.weekend.dhTrainingSessions || []).some((s) => !s.cancelled && s.results?.length > 0));
     }
   }
 
@@ -486,6 +486,7 @@ export class HubRaceBridge {
     if (this.weekend) {
       this.weekend.playerWaxId = this.selectedWaxId;
       this.weekend.playerTacticId = this.selectedTacticId;
+      this.weekend.playerSkiTechTier = player?.equipmentSlots?.skiTechTier || 'self_tuned';
     }
   }
 
@@ -494,12 +495,18 @@ export class HubRaceBridge {
     try {
       const wk = this.weekend;
       const player = getPlayerAthlete(this.state);
+      const skiTechTier = player?.equipmentSlots?.skiTechTier || 'self_tuned';
+      wk.playerWaxId = this.selectedWaxId;
+      wk.playerTacticId = this.selectedTacticId;
+      wk.playerSkiTechTier = skiTechTier;
+
       const pCfg = {
         waxId: this.selectedWaxId,
         preRunTactics: { ...(TACTIC_PRESETS[this.selectedTacticId] || TACTIC_PRESETS.balanced) },
-        skiTechTier: player?.equipmentSlots?.skiTechTier || 'self_tuned',
+        skiTechTier,
       };
-      if (wk.phase === 'DH_TRAINING' && (wk.dhTrainingSessions?.length || 0) === 0) {
+      const hasValidDhTraining = (wk.dhTrainingSessions || []).some((s) => !s.cancelled && s.results?.length > 0);
+      if (wk.phase === 'DH_TRAINING' && !hasValidDhTraining) {
         runDhTrainingSession(wk, {
           playerEffort: this.dhEffort || 'test_gear',
           playerWaxId: this.selectedWaxId,
@@ -510,19 +517,19 @@ export class HubRaceBridge {
         prepareRun1(wk);
       }
       const r1Total = wk.startList?.entries?.length || 0;
-      if (r1Total > 0 && wk.phase === 'RUN1_ACTIVE') {
+      if (!wk.cancelled && wk.phase !== 'CANCELLED' && r1Total > 0 && wk.phase === 'RUN1_ACTIVE') {
         stepRun1Next(wk, { count: r1Total + 5, playerConfig: pCfg });
       }
-      if (wk.isTwoRun && !wk.cancelled) {
+      if (wk.isTwoRun && !wk.cancelled && wk.phase !== 'CANCELLED') {
         if (wk.phase === 'RUN1_DONE' || wk.phase === 'RUN2_READY' || !wk.run2?.startListMeta) {
           prepareRun2(wk);
         }
         const r2Total = wk.run2?.startListMeta?.startList?.length || 0;
-        if (r2Total > 0 && wk.phase === 'RUN2_ACTIVE') {
+        if (!wk.cancelled && wk.phase !== 'CANCELLED' && r2Total > 0 && wk.phase === 'RUN2_ACTIVE') {
           stepRun2Next(wk, { count: r2Total + 5, playerConfig: pCfg });
         }
       }
-      const finalized = finalizeRaceWeekend(wk);
+      const finalized = wk.phase === 'FINALIZED' ? wk : finalizeRaceWeekend(wk);
       const outcome = commitCompletedPlayerRace(this.state, finalized);
       audioHaptics.playFinish(true);
       this._notifyOutcome(outcome);
@@ -542,11 +549,47 @@ export class HubRaceBridge {
     }
     const wk = this.weekend;
     const ev = this.event;
+    const player = getPlayerAthlete(this.state);
+    const skiTechTier = player?.equipmentSlots?.skiTechTier || 'self_tuned';
     const venueJson = this.venueJson || wk.venueJson || {};
 
-    if (!wk.run1?.coursePlan) {
+    wk.playerWaxId = this.selectedWaxId;
+    wk.playerTacticId = this.selectedTacticId;
+    wk.playerSkiTechTier = skiTechTier;
+
+    const hasValidDhTraining = (wk.dhTrainingSessions || []).some((s) => !s.cancelled && s.results?.length > 0);
+    if (wk.phase === 'DH_TRAINING' && !hasValidDhTraining) {
+      runDhTrainingSession(wk, {
+        playerEffort: this.dhEffort || 'test_gear',
+        playerWaxId: this.selectedWaxId,
+        playerTuneAfter: true,
+      });
+    }
+    if (wk.phase === 'RUN1_READY' || !wk.run1?.coursePlan) {
       prepareRun1(wk);
     }
+
+    // If Jury cancelled the race before Run 1 starts, finalize/commit immediately (QuickSim parity)
+    if (wk.cancelled || wk.phase === 'CANCELLED') {
+      this.callbacks.onToast?.(`${ev.name} cancelled by FIS Jury — committing official cancellation.`, true);
+      this._quickSimAndCommit();
+      return;
+    }
+
+    const cleanupBroadcastStage = () => {
+      try {
+        if (typeof this.broadcastView?.destroy === 'function') this.broadcastView.destroy();
+        else {
+          this.broadcastView?.stopAllTimers?.();
+          this.broadcastView?.overlay?.destroy?.();
+        }
+      } catch {}
+      this.broadcastHost.classList.add('hidden');
+      this.broadcastHost.classList.remove('fis-stage-night', 'fis-stage-day');
+      document.body.classList.remove('fis-stage-night', 'fis-stage-day');
+      this.broadcastHost.innerHTML = '';
+      this.broadcastView = null;
+    };
 
     // Show full-screen broadcast stage
     this.broadcastHost.classList.remove('hidden');
@@ -563,28 +606,27 @@ export class HubRaceBridge {
     const handleExit = async (maybeFinalized) => {
       if (exited) return;
       exited = true;
-      try {
-        this.broadcastView?.stopAllTimers?.();
-      } catch {}
+
+      const activeState = this.broadcastView?.state || wk;
+      cleanupBroadcastStage();
 
       this.callbacks.onBusy?.(true, 'Recording Official FIS Results...', 'Updating FIS Points, WCSL & Saving Career');
       try {
         const unwrapped = maybeFinalized?.result || maybeFinalized;
-        const finalObj = unwrapped && (unwrapped.officialResults || unwrapped.standings || unwrapped.finalStandings || unwrapped.status === 'FINALIZED')
-          ? unwrapped
-          : finalizeRaceWeekend(this.broadcastView?.state || wk);
+        const alreadyFinal = unwrapped && (
+          unwrapped.officialResults ||
+          unwrapped.standings ||
+          unwrapped.finalStandings ||
+          unwrapped.status === 'FINALIZED' ||
+          unwrapped.phase === 'FINALIZED'
+        );
+        const finalObj = alreadyFinal ? unwrapped : finalizeRaceWeekend(activeState);
         const outcome = commitCompletedPlayerRace(this.state, finalObj);
-        this.broadcastHost.classList.add('hidden');
-        this.broadcastHost.innerHTML = '';
-        this.broadcastView = null;
         audioHaptics.playFinish(true);
         this._notifyOutcome(outcome);
         await this.callbacks.onRaceFinished?.(outcome);
       } catch (err) {
         console.error('Commit race after broadcast error:', err);
-        this.broadcastHost.classList.add('hidden');
-        this.broadcastHost.innerHTML = '';
-        this.broadcastView = null;
         this.callbacks.onToast?.(`Result commit error: ${err.message}`, true);
         await this.callbacks.onRaceFinished?.(null);
       } finally {
@@ -598,6 +640,7 @@ export class HubRaceBridge {
     });
     this.broadcastView.playerTacticId = this.selectedTacticId;
     this.broadcastView.playerWaxId = this.selectedWaxId;
+    this.broadcastView.playerSkiTechTier = skiTechTier;
 
     this.broadcastView.loadWeekend(wk, {
       sex: sexCode === 'W' ? "WOMEN'S" : "MEN'S",

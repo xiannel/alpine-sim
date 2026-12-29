@@ -203,8 +203,8 @@ function extractSpeedTrapSample(simResult) {
 }
 
 const TACTIC_MAP = Object.freeze({
-  safe:         { riskLevel: 0.30, lineChoice: 'round',    tuckAggression: 0.44, jumpAbsorption: 0.78 },
   conservative: { riskLevel: 0.30, lineChoice: 'round',    tuckAggression: 0.44, jumpAbsorption: 0.78 },
+  safe:         { riskLevel: 0.30, lineChoice: 'round',    tuckAggression: 0.44, jumpAbsorption: 0.78 },
   balanced:     { riskLevel: 0.54, lineChoice: 'balanced', tuckAggression: 0.62, jumpAbsorption: 0.56 },
   attack:       { riskLevel: 0.72, lineChoice: 'tight',    tuckAggression: 0.78, jumpAbsorption: 0.44 },
   all_out:      { riskLevel: 0.84, lineChoice: 'tight',    tuckAggression: 0.88, jumpAbsorption: 0.34 },
@@ -235,6 +235,15 @@ export class FisBroadcastView {
     this.isPaused = false;
     this.camMode = 'follow';
     this.playerTacticId = 'balanced';
+    this.playerSkiTechTier = null;
+    this._flowToken = 0;
+    this._tacticsOpen = false;
+    this._awaitingRun2Transition = false;
+    this._awaitingPodiumTransition = false;
+    this._raceFinalized = false;
+    this._finalizedResult = null;
+    this._finalizedViaPodium = false;
+    this._exiting = false;
 
     this.activeRun = null;
     this.rafId = null;
@@ -286,6 +295,7 @@ export class FisBroadcastView {
         onOpenInspector: () => this.openInspectorModal(),
         onSwitchVenue: () => this.openVenueSwitcherModal(),
         onExitRace: () => this.handleSimAndExitToMenu(),
+        onQueryDrawerState: () => this.getDrawerState(),
       },
     });
 
@@ -517,30 +527,39 @@ export class FisBroadcastView {
   }
 
   getPlayerConfig() {
-    const explicitWax = this.playerWaxId || this.state?.playerWaxId || null;
-    let waxId = explicitWax || 'ff_universal_bulk';
-    if (!explicitWax) try {
-      const comp = this.state?.competitors?.get(this.state.playerAthleteId);
-      const runObj = this.getActiveRunObj();
-      const wx = runObj?.weather || runObj?.baseWeather;
-      if (comp && wx) {
-        const advice = suggestRaceSetup({
-          skiTechTier: comp.quiver?.skiTechTier || comp.skiTechTier || 'wc_tech',
-          forecast: wx.forecast || wx.actual || wx,
-          discipline: this.state.discipline,
-          athlete: comp.athlete,
-          ski: comp.ski,
-          budgetEur: comp.athlete?.finances?.balanceEur ?? 10000,
-          seed: `${this.state.seed}:bc-tech:${this.getActiveRunNumber()}`,
-        });
-        if (advice?.recommendedWaxId || advice?.waxId) {
-          waxId = advice.recommendedWaxId || advice.waxId;
+    const comp = this.state?.competitors?.get(this.state.playerAthleteId);
+    const skiTechTier =
+      this.playerSkiTechTier ||
+      this.state?.playerSkiTechTier ||
+      comp?.quiver?.skiTechTier ||
+      comp?.skiTechTier ||
+      'self_tuned';
+
+    let waxId = this.playerWaxId || this.state?.playerWaxId || comp?.waxId || null;
+    if (!waxId) {
+      waxId = 'ff_universal_bulk';
+      try {
+        const runObj = this.getActiveRunObj();
+        const wx = runObj?.weather || runObj?.baseWeather;
+        if (comp && wx) {
+          const advice = suggestRaceSetup({
+            skiTechTier,
+            forecast: wx.forecast || wx.actual || wx,
+            discipline: this.state.discipline,
+            athlete: comp.athlete,
+            ski: comp.ski,
+            budgetEur: comp.athlete?.finances?.balanceEur ?? 10000,
+            seed: `${this.state.seed}:bc-tech:${this.getActiveRunNumber()}`,
+          });
+          if (advice?.recommendedWaxId || advice?.waxId) {
+            waxId = advice.recommendedWaxId || advice.waxId;
+          }
         }
-      }
-    } catch (_) {}
+      } catch (_) {}
+    }
 
     const tactics = TACTIC_MAP[this.playerTacticId] || TACTIC_MAP.balanced;
-    return { waxId, preRunTactics: { ...tactics } };
+    return { waxId, skiTechTier, preRunTactics: { ...tactics } };
   }
 
   getSortedStandings(runNumber = this.getActiveRunNumber()) {
@@ -609,6 +628,13 @@ export class FisBroadcastView {
     this.overlay?.setPausedState?.(false);
     this.sectorHistoryByRun = { 1: [], 2: [] };
     this.speedTrapHistory = [];
+    this._abortPendingFlow();
+    this._awaitingRun2Transition = false;
+    this._awaitingPodiumTransition = false;
+    this._raceFinalized = false;
+    this._finalizedResult = null;
+    this._finalizedViaPodium = false;
+    this._exiting = false;
 
     const isNight = Boolean(meta.isNightRace || state.isNightRace);
     document.body.classList.toggle('fis-stage-night', isNight);
@@ -898,8 +924,18 @@ export class FisBroadcastView {
 
     // If Player's own bib -> pause in Start House for Pre-Run Tactics
     if (nextEntry.athleteId === this.state.playerAthleteId) {
-      const { tactic } = await this.overlay.showPlayerTactics(skierMeta);
-      this.playerTacticId = tactic || 'balanced';
+      const hasBriefingTactic = runNum === 1 && Boolean(this.state?.playerTacticId);
+      if (!hasBriefingTactic) {
+        const myToken = this._flowToken;
+        this._tacticsOpen = true;
+        const res = await this.overlay.showPlayerTactics(skierMeta, {
+          initialTactic: this.playerTacticId,
+          runNumber: runNum,
+        });
+        this._tacticsOpen = false;
+        if (myToken !== this._flowToken || res?.cancelled || !this.state) return;
+        if (res?.tactic) this.playerTacticId = res.tactic;
+      }
       this._enterStartGateAndRun(nextEntry, skierMeta, runNum, st.leader);
       return;
     }
@@ -1286,42 +1322,288 @@ export class FisBroadcastView {
 
   // --- Drawer Actions: Skip to My Bib / Sim Rest / End-of-Run / Results / Podium ---
 
+  _abortPendingFlow() {
+    this._flowToken = (this._flowToken || 0) + 1;
+    this._tacticsOpen = false;
+    this._pendingSeqFn = null;
+    try { this.overlay?.cancelPlayerTactics?.(); } catch (_) {}
+  }
+
+  _unpauseSilently() {
+    this.isPaused = false;
+    try { this.overlay?.setPausedState?.(false); } catch (_) {}
+  }
+
+  _isTwoRunRace() {
+    if (!this.state) return false;
+    return this.state.isTwoRun !== undefined
+      ? Boolean(this.state.isTwoRun)
+      : !isSpeedDiscipline(this.state.discipline);
+  }
+
+  _isWeekendFinalized() {
+    if (!this.state) return false;
+    return Boolean(
+      this._raceFinalized ||
+      this.state.phase === 'FINALIZED' ||
+      this.state.status === 'FINALIZED' ||
+      this.state.cancelled ||
+      this.state.phase === 'CANCELLED'
+    );
+  }
+
+  _resolveSafeRunNumber(explicitRunNum = null) {
+    if (explicitRunNum === 1 || explicitRunNum === 2) return explicitRunNum;
+    if (!this.state) return 1;
+    const phase = String(this.state.phase || '');
+    if (
+      phase.startsWith('RUN2') ||
+      Boolean(this.state.run2?.startListMeta) ||
+      (Array.isArray(this.state.run2?.results) && this.state.run2.results.length > 0)
+    ) {
+      return 2;
+    }
+    const raw = this.getActiveRunNumber();
+    return raw === 2 ? 2 : 1;
+  }
+
+  _getStartListEntries(runNum) {
+    if (!this.state) return [];
+    if (runNum === 2) {
+      if (Array.isArray(this.state.run2?.startListMeta?.startList)) return this.state.run2.startListMeta.startList;
+      if (Array.isArray(this.state.run2?.startList)) return this.state.run2.startList;
+      return [];
+    }
+    if (Array.isArray(this.state.startList?.entries)) return this.state.startList.entries;
+    if (Array.isArray(this.state.run1?.startList)) return this.state.run1.startList;
+    return [];
+  }
+
+  _getPlayerBibStatus(runNum = this._resolveSafeRunNumber()) {
+    if (!this.state) return 'FINALIZED';
+    if (this._isWeekendFinalized()) return 'FINALIZED';
+
+    const pid = this.state.playerAthleteId;
+    if (!pid) return 'NOT_IN_FIELD';
+
+    const next = this.getNextStartEntry(runNum);
+    if (!next) return 'RUN_DONE';
+
+    if (
+      this.activeRun &&
+      !this.activeRun.finished &&
+      this.activeRun.runNumber === runNum &&
+      this.activeRun.record?.athleteId === pid
+    ) {
+      return 'ON_COURSE';
+    }
+
+    const entries = this._getStartListEntries(runNum);
+    const playerIdx = entries.findIndex((e) => e?.athleteId === pid);
+    if (playerIdx === -1) return runNum === 2 ? 'DNQ_RUN2' : 'NOT_IN_FIELD';
+
+    const nextIdx = entries.findIndex((e) => e?.athleteId === next.athleteId);
+    if (nextIdx !== -1 && playerIdx === nextIdx) return 'IN_START_HOUSE';
+    if (nextIdx !== -1 && playerIdx > nextIdx) return 'AHEAD';
+
+    const results = this.getActiveRunObj(runNum)?.results || [];
+    if (results.some((r) => r?.athleteId === pid)) return 'ALREADY_RACED';
+    return 'ALREADY_RACED';
+  }
+
+  getDrawerState() {
+    if (!this.state) {
+      return {
+        skipLabel: 'SKIP TO MY BIB',
+        skipDisabled: true,
+        simLabel: 'SIM REST OF RUN',
+        simDisabled: true,
+        exitLabel: 'EXIT',
+        skipConfirmExit: true,
+      };
+    }
+
+    const isCareer = typeof this.onExitRace === 'function';
+    if (this._isWeekendFinalized()) {
+      return {
+        skipLabel: 'RACE FINISHED',
+        skipDisabled: true,
+        simLabel: 'RACE FINISHED',
+        simDisabled: true,
+        exitLabel: isCareer ? 'RETURN TO HUB' : 'RACE COMPLETE',
+        skipConfirmExit: true,
+      };
+    }
+
+    const runNum = this._resolveSafeRunNumber();
+    if (this._awaitingRun2Transition) {
+      return {
+        skipLabel: 'RUN 1 DONE',
+        skipDisabled: true,
+        simLabel: 'START RUN 2 NOW',
+        simDisabled: false,
+        exitLabel: isCareer ? 'SIM & EXIT TO HUB' : 'SIM TO FINAL',
+        skipConfirmExit: false,
+      };
+    }
+
+    if (this._awaitingPodiumTransition) {
+      return {
+        skipLabel: 'RUN FINISHED',
+        skipDisabled: true,
+        simLabel: 'SHOW PODIUM NOW',
+        simDisabled: false,
+        exitLabel: isCareer ? 'SIM & EXIT TO HUB' : 'SIM TO FINAL',
+        skipConfirmExit: false,
+      };
+    }
+
+    const bibStatus = this._getPlayerBibStatus(runNum);
+    let skipLabel = 'SKIP TO MY BIB';
+    let skipDisabled = false;
+    let simLabel = 'SIM REST OF RUN';
+    let simDisabled = false;
+
+    switch (bibStatus) {
+      case 'AHEAD':
+        skipLabel = 'SKIP TO MY BIB';
+        skipDisabled = false;
+        break;
+      case 'IN_START_HOUSE':
+        skipLabel = this._tacticsOpen ? 'AT START GATE' : 'SKIP TO MY BIB';
+        skipDisabled = Boolean(this._tacticsOpen);
+        break;
+      case 'ON_COURSE':
+        skipLabel = 'ON COURSE';
+        skipDisabled = true;
+        break;
+      case 'ALREADY_RACED':
+        skipLabel = 'BIB FINISHED';
+        skipDisabled = true;
+        break;
+      case 'DNQ_RUN2':
+        skipLabel = 'MISSED CUT';
+        skipDisabled = true;
+        break;
+      case 'NOT_IN_FIELD':
+        skipLabel = 'SPECTATING';
+        skipDisabled = true;
+        break;
+      case 'RUN_DONE':
+        skipLabel = `RUN ${runNum} DONE`;
+        skipDisabled = true;
+        simLabel = (this._isTwoRunRace() && runNum === 1) ? 'START RUN 2 NOW' : 'SHOW PODIUM NOW';
+        break;
+      default:
+        break;
+    }
+
+    return {
+      skipLabel,
+      skipDisabled,
+      simLabel,
+      simDisabled,
+      exitLabel: isCareer ? 'SIM & EXIT TO HUB' : 'SIM TO FINAL',
+      skipConfirmExit: false,
+    };
+  }
+
+  destroy() {
+    this._abortPendingFlow();
+    this.stopAllTimers();
+    try { this.overlay?.destroy?.(); } catch (_) {}
+  }
+
   handleSkipToPlayer() {
     if (!this.state) return;
+    if (this._isWeekendFinalized() || this._awaitingRun2Transition || this._awaitingPodiumTransition) return;
+
+    const runNum = this._resolveSafeRunNumber();
+    const bibStatus = this._getPlayerBibStatus(runNum);
+    if (
+      bibStatus === 'FINALIZED' ||
+      bibStatus === 'ON_COURSE' ||
+      bibStatus === 'ALREADY_RACED' ||
+      bibStatus === 'DNQ_RUN2' ||
+      bibStatus === 'NOT_IN_FIELD' ||
+      (bibStatus === 'IN_START_HOUSE' && this._tacticsOpen)
+    ) {
+      return;
+    }
+
+    this._abortPendingFlow();
     this.stopAllTimers();
+    this._unpauseSilently();
     this.activeRun = null;
 
-    const runNum = this.getActiveRunNumber();
-    let safety = 120;
+    if (bibStatus === 'RUN_DONE') {
+      this.handleEndOfRunTransition(runNum);
+      return;
+    }
+
+    const pCfg = this.getPlayerConfig();
+    let safety = Math.max(200, this._getStartListEntries(runNum).length + 10);
     while (safety-- > 0) {
       const next = this.getNextStartEntry(runNum);
       if (!next) {
-        this.handleEndOfRunTransition();
+        this.handleEndOfRunTransition(runNum);
         return;
       }
       if (next.athleteId === this.state.playerAthleteId) {
         this.advanceToNextBib();
         return;
       }
-      if (runNum === 2) stepRun2Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
-      else stepRun1Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
+      if (runNum === 2) stepRun2Next(this.state, { count: 1, playerConfig: pCfg });
+      else stepRun1Next(this.state, { count: 1, playerConfig: pCfg });
+
       this._ingestSilentResult(next.athleteId, runNum);
+
+      const afterNext = this.getNextStartEntry(runNum);
+      if (afterNext && afterNext.athleteId === next.athleteId) break;
     }
+    this.handleEndOfRunTransition(runNum);
   }
 
   handleSimRestOfRun() {
     if (!this.state) return;
+
+    if (this._isWeekendFinalized()) {
+      this._showFinalPodium(this._resolveSafeRunNumber());
+      return;
+    }
+    if (this._awaitingRun2Transition) {
+      this._abortPendingFlow();
+      this.stopAllTimers();
+      this._unpauseSilently();
+      this._startRun2Now();
+      return;
+    }
+    if (this._awaitingPodiumTransition) {
+      this._abortPendingFlow();
+      this.stopAllTimers();
+      this._unpauseSilently();
+      this._showFinalPodium(this._resolveSafeRunNumber());
+      return;
+    }
+
+    this._abortPendingFlow();
     this.stopAllTimers();
+    this._unpauseSilently();
     this.activeRun = null;
 
-    const runNum = this.getActiveRunNumber();
-    let safety = 120;
+    const runNum = this._resolveSafeRunNumber();
+    const pCfg = this.getPlayerConfig();
+    let safety = Math.max(200, this._getStartListEntries(runNum).length + 10);
     while (safety-- > 0) {
       const next = this.getNextStartEntry(runNum);
       if (!next) break;
-      if (runNum === 2) stepRun2Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
-      else stepRun1Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
+      if (runNum === 2) stepRun2Next(this.state, { count: 1, playerConfig: pCfg });
+      else stepRun1Next(this.state, { count: 1, playerConfig: pCfg });
+
       this._ingestSilentResult(next.athleteId, runNum);
+
+      const afterNext = this.getNextStartEntry(runNum);
+      if (afterNext && afterNext.athleteId === next.athleteId) break;
     }
     this.handleEndOfRunTransition(runNum);
   }
@@ -1352,80 +1634,175 @@ export class FisBroadcastView {
   }
 
   handleSimAndExitToMenu() {
-    if (!this.state) return;
+    if (!this.state || this._exiting) return;
+    this._exiting = true;
+    this._abortPendingFlow();
     this.stopAllTimers();
+    this._unpauseSilently();
     this.activeRun = null;
 
-    let runNum = this.getActiveRunNumber();
-    const runLoop = (rn) => {
-      let safety = 140;
-      while (safety-- > 0) {
+    const isCareer = typeof this.onExitRace === 'function';
+    let runNum = this._resolveSafeRunNumber();
+
+    if (!this._isWeekendFinalized()) {
+      const pCfg = this.getPlayerConfig();
+      const finishRun = (rn) => {
         const next = this.getNextStartEntry(rn);
-        if (!next) break;
-        if (rn === 2) stepRun2Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
-        else stepRun1Next(this.state, { count: 1, playerConfig: this.getPlayerConfig() });
-        this._ingestSilentResult(next.athleteId, rn);
+        if (!next) return;
+        if (isCareer) {
+          const total = Math.max(140, this._getStartListEntries(rn).length + 5);
+          if (rn === 2) stepRun2Next(this.state, { count: total, playerConfig: pCfg });
+          else stepRun1Next(this.state, { count: total, playerConfig: pCfg });
+          return;
+        }
+        let safety = Math.max(200, this._getStartListEntries(rn).length + 10);
+        while (safety-- > 0) {
+          const cur = this.getNextStartEntry(rn);
+          if (!cur) break;
+          if (rn === 2) stepRun2Next(this.state, { count: 1, playerConfig: pCfg });
+          else stepRun1Next(this.state, { count: 1, playerConfig: pCfg });
+          this._ingestSilentResult(cur.athleteId, rn);
+          const afterCur = this.getNextStartEntry(rn);
+          if (afterCur && afterCur.athleteId === cur.athleteId) break;
+        }
+      };
+
+      finishRun(runNum);
+
+      const canPrepRun2 =
+        this._isTwoRunRace() &&
+        runNum === 1 &&
+        !this.state.cancelled &&
+        this.state.phase !== 'CANCELLED' &&
+        this.state.phase !== 'FINALIZED';
+
+      if (canPrepRun2) {
+        if (!this.state.run2?.startListMeta) {
+          try { prepareRun2(this.state); } catch (_) {}
+        }
+        if (!this.state.cancelled && this.state.phase === 'RUN2_ACTIVE') {
+          this.sectorHistoryByRun[2] = [];
+          runNum = 2;
+          finishRun(2);
+        }
       }
-    };
 
-    runLoop(runNum);
-
-    if (!isSpeedDiscipline(this.state.discipline) && runNum === 1) {
-      try { prepareRun2(this.state); } catch (_) {}
-      this.sectorHistoryByRun[2] = [];
-      runNum = 2;
-      runLoop(2);
+      if (!this._finalizedResult) {
+        try { this._finalizedResult = finalizeRaceWeekend(this.state); } catch (_) {}
+      }
+      this._raceFinalized = true;
     }
 
-    let result = null;
-    try { result = finalizeRaceWeekend(this.state); } catch (_) {}
-
-    if (typeof this.onExitRace === 'function') {
-      this.onExitRace({ state: this.state, result, finalized: true, reason: 'exit-sim-rest' });
+    if (isCareer) {
+      this.onExitRace({
+        state: this.state,
+        result: this._finalizedResult,
+        finalized: true,
+        reason: this._finalizedViaPodium ? 'completed' : 'exit-sim-rest',
+      });
       return;
     }
 
-    this._resetCameraFullCourse();
-    const st = this.getSortedStandings(runNum);
-    const resultsList = st.finished.map((r) => ({ ...r, isDisciplineLeader: r.bibNumber === 1 }));
-    this.overlay.showOfficialResults(resultsList, 0);
+    this._exiting = false;
+    this._showFinalPodium(this._resolveSafeRunNumber(runNum));
   }
 
   handleEndOfRunTransition(explicitRunNum = null) {
+    this._abortPendingFlow();
     this.stopAllTimers();
+    this._unpauseSilently();
     this._resetCameraFullCourse();
 
-    const runNum = Number.isInteger(explicitRunNum) ? explicitRunNum : this.getActiveRunNumber();
+    const runNum = this._resolveSafeRunNumber(explicitRunNum);
     const st = this.getSortedStandings(runNum);
     const resultsList = st.finished.map((r) => ({
       ...r,
       isDisciplineLeader: r.bibNumber === 1,
     }));
 
-    // Ensure overlay header context matches the run whose standings we show
-    if (this.overlay?.race) this.overlay.race.runNumber = runNum;
-
-    // State 7A: Official Results 10-Row Sheet
-    this.overlay.showOfficialResults(resultsList, 0);
-
-    const needsRun2 = !isSpeedDiscipline(this.state.discipline) && runNum === 1;
-    if (needsRun2) {
-      this._scheduleSeq(() => {
-        prepareRun2(this.state);
-        this.sectorHistoryByRun[2] = [];
-        this._syncCourseBackground(2);
-        this._syncOverlayRaceContext(2);
-        this.overlay.showIntroSlate();
-        this._scheduleSeq(() => this.advanceToNextBib(), 3000);
-      }, 5500);
+    if (this._isWeekendFinalized()) {
+      this._showFinalPodium(runNum, resultsList);
       return;
     }
 
-    // Final Results -> Podium Lower-Third (2nd Left, 1st Center Elevated, 3rd Right)
-    this._scheduleSeq(() => {
-      try { finalizeRaceWeekend(this.state); } catch (_) {}
-      this.overlay.showPodium(resultsList.slice(0, 3));
-    }, 6000);
+    if (this.overlay?.race) this.overlay.race.runNumber = runNum;
+    this.overlay.showOfficialResults(resultsList, 0);
+
+    const hasRun2Started =
+      Boolean(this.state.run2?.startListMeta) ||
+      (Array.isArray(this.state.run2?.results) && this.state.run2.results.length > 0);
+
+    const needsRun2 =
+      this._isTwoRunRace() &&
+      runNum === 1 &&
+      !hasRun2Started &&
+      !this.state.cancelled &&
+      this.state.phase !== 'CANCELLED';
+
+    if (needsRun2) {
+      this._awaitingRun2Transition = true;
+      this._awaitingPodiumTransition = false;
+      this._scheduleSeq(() => this._startRun2Now(), 5500);
+      return;
+    }
+
+    this._awaitingRun2Transition = false;
+    this._awaitingPodiumTransition = true;
+    this._scheduleSeq(() => this._showFinalPodium(runNum, resultsList), 6000);
+  }
+
+  _startRun2Now() {
+    this._awaitingRun2Transition = false;
+    if (!this.state || this._isWeekendFinalized()) {
+      this._showFinalPodium(this._resolveSafeRunNumber());
+      return;
+    }
+    if (!this.state.run2?.startListMeta) {
+      try {
+        prepareRun2(this.state);
+      } catch (_) {
+        this._showFinalPodium(1);
+        return;
+      }
+    }
+    if (this.state.cancelled || this.state.phase === 'CANCELLED' || !this.getNextStartEntry(2)) {
+      const hasR2 = Array.isArray(this.state.run2?.results) && this.state.run2.results.length > 0;
+      this._showFinalPodium(hasR2 ? 2 : 1);
+      return;
+    }
+    this.sectorHistoryByRun[2] = [];
+    this._syncCourseBackground(2);
+    this._syncOverlayRaceContext(2);
+    this.overlay.showIntroSlate();
+    this._scheduleSeq(() => this.advanceToNextBib(), 3000);
+  }
+
+  _showFinalPodium(runNum = this._resolveSafeRunNumber(), explicitResults = null) {
+    this._awaitingRun2Transition = false;
+    this._awaitingPodiumTransition = false;
+    if (!this.state) return;
+
+    if (!this._raceFinalized) {
+      try { this._finalizedResult = finalizeRaceWeekend(this.state); } catch (_) {}
+      this._raceFinalized = true;
+    }
+
+    const resultsList = Array.isArray(explicitResults)
+      ? explicitResults
+      : this.getSortedStandings(runNum).finished.map((r) => ({
+          ...r,
+          isDisciplineLeader: r.bibNumber === 1,
+        }));
+
+    if (this.overlay?.race) this.overlay.race.runNumber = runNum;
+    this.overlay.showPodium(resultsList.slice(0, 3));
+
+    if (typeof this.onExitRace === 'function') {
+      this.overlay.showPodiumReturnButton?.('CONTINUE TO HUB', () => {
+        this._finalizedViaPodium = true;
+        this.handleSimAndExitToMenu();
+      });
+    }
   }
 
   // --- Drawer Modals ---
