@@ -146,18 +146,8 @@ export class HubProfileTab {
     }
 
     container.innerHTML = `
-      <div style="height:100%; display:grid; grid-template-rows:auto 1fr; gap:8px; min-height:0;">
-        <div class="fis-panel-strong" style="padding:5px 8px; border-radius:3px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <div class="hub6b-tabs">
-            <button type="button" class="hub6b-tab-btn ${this.subTab === 'overview' ? 'is-active' : ''}" data-prof-tab="overview">👤 Bio, Health &amp; Wear</button>
-            <button type="button" class="hub6b-tab-btn ${this.subTab === 'attributes' ? 'is-active' : ''}" data-prof-tab="attributes">📊 Skills &amp; Genetics (${escapeHtml(visMode.replace('_', ' '))})</button>
-            <button type="button" class="hub6b-tab-btn ${this.subTab === 'sponsors' ? 'is-active' : ''}" data-prof-tab="sponsors">🏆 Prestige &amp; Sponsor Wall (${activeSponsors.length})</button>
-          </div>
-          <button type="button" class="hub6b-chip" data-prof-handbook="natures">📘 Nature &amp; Wear Guide</button>
-        </div>
-        <div style="min-height:0; overflow:hidden;">
-          ${contentHtml}
-        </div>
+      <div class="hub6b-subview-wrap">
+        ${contentHtml}
       </div>
     `;
 

@@ -134,20 +134,8 @@ export class HubGearEconomyTab {
     else bodyHtml = this._renderFinances(state, player);
 
     container.innerHTML = `
-      <div style="height:100%; display:grid; grid-template-rows:auto 1fr; gap:8px; min-height:0;">
-        <div class="fis-panel-strong" style="padding:5px 8px; border-radius:3px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <div class="hub6b-tabs">
-            <button type="button" class="hub6b-tab-btn ${this.subTab === 'quiver' ? 'is-active' : ''}" data-ge-tab="quiver">🎿 Ski Quiver &amp; Tech</button>
-            <button type="button" class="hub6b-tab-btn ${this.subTab === 'sponsors' ? 'is-active' : ''}" data-ge-tab="sponsors">
-              🤝 Sponsors &amp; Squads ${hasSquadOffer ? '<span class="hub6b-tab-badge">!</span>' : ''}
-            </button>
-            <button type="button" class="hub6b-tab-btn ${this.subTab === 'finances' ? 'is-active' : ''}" data-ge-tab="finances">💶 Finances &amp; Ledger</button>
-          </div>
-          <button type="button" class="hub6b-chip" data-ge-handbook="gear">📘 Ski Flex &amp; Gear Guide</button>
-        </div>
-        <div style="min-height:0; overflow:hidden;">
-          ${bodyHtml}
-        </div>
+      <div class="hub6b-subview-wrap">
+        ${bodyHtml}
       </div>
     `;
 

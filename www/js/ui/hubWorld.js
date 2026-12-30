@@ -154,21 +154,7 @@ export class HubWorldTab {
 
     container.innerHTML = `
       <div class="hub6b-world-shell">
-        <div class="fis-panel-strong hub6b-world-subbar">
-          <div class="hub6b-tabs">
-            <button type="button" class="hub6b-tab-btn ${this.subTab === 'standings' ? 'is-active' : ''}" data-world-tab="standings">🏆 WC / WCSL / COC</button>
-            <button type="button" class="hub6b-tab-btn ${this.subTab === 'fislist' ? 'is-active' : ''}" data-world-tab="fislist">📋 FIS Points List</button>
-            <button type="button" class="hub6b-tab-btn ${this.subTab === 'scouting' ? 'is-active' : ''}" data-world-tab="scouting">🔎 Scouting (${totalActive.toLocaleString()})</button>
-            <button type="button" class="hub6b-tab-btn ${this.subTab === 'news' ? 'is-active' : ''}" data-world-tab="news">📰 Wire &amp; Results (${newsCount})</button>
-          </div>
-          ${this.subTab !== 'news' ? `
-            <div class="hub6b-chip-row">
-              <button type="button" class="hub6b-chip ${this.gender === 'M' ? 'is-active' : ''}" data-world-gender="M">Men</button>
-              <button type="button" class="hub6b-chip ${this.gender === 'W' ? 'is-active' : ''}" data-world-gender="W">Women</button>
-            </div>
-          ` : ''}
-        </div>
-        <div style="min-height:0; overflow:hidden;">
+        <div class="hub6b-world-body ${this.subTab === 'news' ? 'is-scroll' : ''}">
           ${bodyHtml}
         </div>
         <div data-world-inspector-host="1"></div>
@@ -179,6 +165,15 @@ export class HubWorldTab {
     if (this.inspectedAthleteId) {
       this._renderInspectorModal(container, state, athleteMap.get(this.inspectedAthleteId));
     }
+  }
+
+  _renderGenderToggleHtml() {
+    return `
+      <div class="hub6b-chip-row hub6b-gender-toggle" style="flex-wrap:nowrap;">
+        <button type="button" class="hub6b-chip ${this.gender === 'M' ? 'is-active' : ''}" data-world-gender="M">Men</button>
+        <button type="button" class="hub6b-chip ${this.gender === 'W' ? 'is-active' : ''}" data-world-gender="W">Women</button>
+      </div>
+    `;
   }
 
   _fetchStandingsRows(state) {
@@ -235,6 +230,7 @@ export class HubWorldTab {
     return `
       <section class="hub6b-panel hub6b-world-panel fis-panel-strong fis-panel-dual">
         <div class="hub6b-world-toolbar">
+          ${this._renderGenderToggleHtml()}
           <select class="fis-select" style="width:auto; padding:3px 8px; font-size:11.5px; font-weight:700;" data-st-circuit-select="1">
             ${CIRCUITS.map((c) => `<option value="${c.id}" ${this.circuit === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('')}
           </select>
@@ -324,6 +320,7 @@ export class HubWorldTab {
     return `
       <section class="hub6b-panel hub6b-world-panel fis-panel-strong fis-panel-dual">
         <div class="hub6b-world-toolbar">
+          ${this._renderGenderToggleHtml()}
           <div class="hub6b-chip-row" style="flex-wrap:nowrap;">
             ${DISCIPLINES.map((d) => `
               <button type="button" class="hub6b-chip ${this.fisDisc === d ? 'is-active' : ''}" data-fis-disc="${d}">${d}</button>
@@ -424,6 +421,7 @@ export class HubWorldTab {
     return `
       <section class="hub6b-panel hub6b-world-panel fis-panel-strong fis-panel-dual">
         <div class="hub6b-world-toolbar">
+          ${this._renderGenderToggleHtml()}
           <div class="hub6b-chip-row">
             <input
               type="search"

@@ -31,6 +31,18 @@ function fmtMonthTitle(ym) {
   return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
+function fmtModalDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(`${iso}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).toUpperCase();
+}
 function shiftMonth(ym, delta) {
   const [y, m] = ym.split('-').map(Number);
   const d = new Date(Date.UTC(y, (m || 1) - 1 + delta, 1));
@@ -71,6 +83,15 @@ export class HubCalendarTab {
     this.selectedDate = null;
     this.tierFilter = 'ALL';
     this.discFilter = 'ALL';
+    this.dayModalOpen = false;
+    this._historyPushed = false;
+    this._ignoringOwnBack = false;
+    this._listenersAttached = false;
+    this._boundKeyDown = null;
+    this._boundPopState = null;
+    this._lastContainer = null;
+    this._lastState = null;
+    this._lastSeasonYear = null;
     this.showAllOnSelectedDay = false;
     this._lastSeasonYear = null;
   }
@@ -78,20 +99,98 @@ export class HubCalendarTab {
   _syncDefaults(state) {
     const today = state.currentDate || '2026-10-01';
     const seasonYear = state.seasonYear ?? null;
-    if (this._lastSeasonYear !== null && seasonYear !== this._lastSeasonYear) {
+    if (this._lastSeasonYear != null && seasonYear != null && this._lastSeasonYear !== seasonYear) {
       this.viewMonth = today.slice(0, 7);
       this.selectedDate = today;
-      this.showAllOnSelectedDay = false;
+      this.dayModalOpen = false;
     }
     this._lastSeasonYear = seasonYear;
     if (!this.viewMonth) this.viewMonth = today.slice(0, 7);
     if (!this.selectedDate) this.selectedDate = today;
   }
 
+  _ensureListeners() {
+    if (typeof window === 'undefined' || this._listenersAttached) return;
+    this._boundKeyDown = (e) => {
+      if (e.key === 'Escape' && this.dayModalOpen) {
+        this.closeDayModal();
+      }
+    };
+    this._boundPopState = () => {
+      if (this._ignoringOwnBack) {
+        this._ignoringOwnBack = false;
+        return;
+      }
+      if (this.dayModalOpen) {
+        this.closeDayModal({ fromPopState: true });
+      }
+    };
+    window.addEventListener('keydown', this._boundKeyDown);
+    window.addEventListener('popstate', this._boundPopState);
+    this._listenersAttached = true;
+  }
+
+  _removeListeners() {
+    if (typeof window === 'undefined' || !this._listenersAttached) return;
+    window.removeEventListener('keydown', this._boundKeyDown);
+    window.removeEventListener('popstate', this._boundPopState);
+    this._listenersAttached = false;
+  }
+
+  openDayModal(iso) {
+    if (!iso) return;
+    this.selectedDate = iso;
+    this.showAllOnSelectedDay = false;
+    this.dayModalOpen = true;
+    if (!this._historyPushed && typeof window !== 'undefined' && typeof window.history?.pushState === 'function') {
+      try {
+        window.history.pushState({ ...(window.history.state || {}), alpineCalDayModal: true }, '');
+        this._historyPushed = true;
+      } catch {}
+    }
+    if (this._lastContainer && this._lastState) {
+      this.render(this._lastContainer, this._lastState);
+    }
+  }
+
+  closeDayModal({ fromPopState = false, silentHistory = false } = {}) {
+    if (!this.dayModalOpen && !silentHistory) return;
+    const wasOpen = this.dayModalOpen;
+    this.dayModalOpen = false;
+    if (silentHistory) {
+      this._removeListeners();
+      if (this._historyPushed && typeof window !== "undefined" && typeof window.history?.replaceState === "function") {
+        try {
+          const nextState = { ...(window.history.state || {}) };
+          delete nextState.alpineCalDayModal;
+          window.history.replaceState(nextState, '');
+        } catch {}
+      }
+      this._historyPushed = false;
+      this._ignoringOwnBack = false;
+    } else if (!fromPopState && this._historyPushed && typeof window !== 'undefined' && typeof window.history?.back === 'function') {
+      this._historyPushed = false;
+      this._ignoringOwnBack = true;
+      try {
+        window.history.back();
+      } catch {
+        this._ignoringOwnBack = false;
+      }
+    } else if (fromPopState) {
+      this._historyPushed = false;
+    }
+    if (wasOpen && !silentHistory && this._lastContainer && this._lastState) {
+      this.render(this._lastContainer, this._lastState);
+    }
+  }
+
   render(container, state) {
     const player = getPlayerAthlete(state);
     if (!player) return;
     this._syncDefaults(state);
+    this._lastContainer = container;
+    this._lastState = state;
+    this._ensureListeners();
 
     const today = state.currentDate;
     const allEvents = (state.calendar?.inSeasonEvents || state.calendar?.events || [])
@@ -121,6 +220,8 @@ export class HubCalendarTab {
     const daysInMonth = new Date(Date.UTC(yearNum, monthNum, 0)).getUTCDate();
     const startOffset = (firstUtc.getUTCDay() + 6) % 7;
 
+    const numRows = Math.ceil((startOffset + daysInMonth) / 7);
+    const trailingEmpty = numRows * 7 - (startOffset + daysInMonth);
     const cells = [];
     for (let i = 0; i < startOffset; i++) {
       cells.push('<div class="hub6b-cal-cell is-empty"></div>');
@@ -130,35 +231,43 @@ export class HubCalendarTab {
       const dayEvents = eventsByDate.get(iso) || [];
       const isToday = iso === today;
       const isPast = iso < today;
-      const isSelected = iso === this.selectedDate;
+      const isSelected = this.dayModalOpen && iso === this.selectedDate;
       const isFisPub = fisPubDates.has(iso);
+      const hasEntered = dayEvents.some((e) => enteredSet.has(e.id) && !completedSet.has(e.id));
 
-      const shown = dayEvents.slice(0, 2);
-      const moreCount = dayEvents.length - shown.length;
+      const ordered = [...dayEvents].sort((a, b) => Number(enteredSet.has(b.id)) - Number(enteredSet.has(a.id)));
+      const shown = ordered.slice(0, 2);
+      const moreCount = ordered.length - shown.length;
 
       const pillsHtml = shown.map((evt) => {
         const isEntered = enteredSet.has(evt.id);
         const tag = `${evt.category === 'WC_FINALS' ? 'WCF' : evt.category} ${evt.discipline}`;
-        return `
-          <div class="hub6b-cal-evt-pill hub6b-cat-${escapeHtml(evt.category)} ${isEntered ? 'is-entered' : ''}" title="${escapeHtml(evt.venueName || evt.name)}">
-            ${isEntered ? '✓ ' : ''}${escapeHtml(tag)}
-          </div>
-        `;
+        return `<div class="hub6b-cal-evt-pill hub6b-cat-${escapeHtml(evt.category)} ${isEntered ? 'is-entered' : ''}" title="${escapeHtml(evt.venueName || evt.name)}">${isEntered ? '✓ ' : ''}${escapeHtml(tag)}</div>`;
       }).join('');
 
+      const cellClasses = [
+        'hub6b-cal-cell',
+        isToday ? 'is-today' : '',
+        isPast ? 'is-past' : '',
+        hasEntered ? 'is-entered-day' : '',
+        isSelected ? 'is-selected' : '',
+      ].filter(Boolean).join(' ');
+
       cells.push(`
-        <div
-          class="hub6b-cal-cell ${isToday ? 'is-today' : ''} ${isPast ? 'is-past' : ''} ${isSelected ? 'is-selected' : ''}"
-          data-cal-date="${iso}"
-        >
+        <div class="${cellClasses}" data-cal-date="${iso}" role="button" tabindex="0">
           <div class="hub6b-cal-daynum">
             <span>${day}</span>
-            ${isFisPub ? '<span title="Weekly FIS Points List Published" style="font-size:9px; color:#0369a1;">FIS</span>' : ''}
+            <span class="hub6b-cal-cell-meta">
+              ${moreCount > 0 ? `<span class="hub6b-cal-more">+${moreCount}</span>` : ''}
+              ${isFisPub ? '<span class="hub6b-cal-fis-tag" title="Weekly FIS Points List Published">FIS</span>' : ''}
+            </span>
           </div>
-          ${pillsHtml}
-          ${moreCount > 0 ? `<div style="font-size:9px; font-weight:700; color:var(--fis-navy-900);">+${moreCount} more</div>` : ''}
+          ${shown.length > 0 ? `<div class="hub6b-cal-pills ${shown.length === 1 ? 'is-single' : ''}">${pillsHtml}</div>` : ''}
         </div>
       `);
+    }
+    for (let i = 0; i < trailingEmpty; i++) {
+      cells.push('<div class="hub6b-cal-cell is-empty"></div>');
     }
 
     // Selected Day Inspector (respects active Tier/Disc filters while always surfacing entered races)
@@ -232,92 +341,95 @@ export class HubCalendarTab {
             : `Travel: ${tp.travelDays > 0 ? `${tp.travelDays}d` : 'Local'}${originTag} · ${netTravel > 0 ? `€${netTravel.toLocaleString()}` : '€0'}`;
 
           return `
-            <div class="hub-inbox-item" style="display:flex; flex-direction:column; gap:5px; ${isEntered ? 'border-left:3px solid #10b981;' : ''}">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-                <span class="hub6b-cal-evt-pill hub6b-cat-${escapeHtml(evt.category)}" style="padding:2px 6px; font-size:10.5px;">
+          <div class="hub6b-cal-evt-row ${isEntered ? 'is-entered' : ''}">
+            <div class="hub6b-cal-evt-main">
+              <div class="hub6b-cal-evt-top">
+                <span class="hub6b-cal-evt-pill hub6b-cat-${escapeHtml(evt.category)}" style="padding:2px 6px; font-size:10px;">
                   ${escapeHtml(evt.category)} · ${escapeHtml(evt.discipline)}${evt.tour ? ` (${escapeHtml(evt.tour)})` : ''}
                 </span>
+                <strong class="fis-display hub6b-cal-evt-venue">${escapeHtml(evt.venueName || evt.name)}</strong>
                 ${isEntered ? '<span class="fis-badge fis-badge-green">ENTERED</span>' : ''}
               </div>
-              <div class="fis-display" style="font-size:15px; color:var(--fis-navy-950);">
-                ${escapeHtml(evt.venueName || evt.name)}
-              </div>
-              <div style="font-size:11px; color:var(--fis-ink-muted); line-height:1.35;">
-                ${escapeHtml(evt.name)}<br/>
-                Region: <strong>${escapeHtml(evt.macroRegion || 'ALPS')}</strong>
+              <div class="hub6b-cal-evt-meta">
+                ${escapeHtml(evt.name)} · Region: <strong>${escapeHtml(evt.macroRegion || 'ALPS')}</strong>
                 ${evt.nightRace ? ' · 🌙 Night Race' : ''}
-                ${evt.run2Format && evt.run2Format !== 'STANDARD_30' ? ` · ${escapeHtml(evt.run2Format)}` : ''}<br/>
+                ${evt.run2Format && evt.run2Format !== 'STANDARD_30' ? ` · ${escapeHtml(evt.run2Format)}` : ''}
+              </div>
+              <div class="hub6b-cal-evt-status">
                 ${isDone && resSnap
                   ? (resSnap.cancelled
                       ? '<span style="color:#be123c; font-weight:700;">✕ Cancelled by FIS Jury</span>'
                       : `<span style="color:#0f2442; font-weight:700;">🏆 ${escapeHtml(winRow ? `${winRow.n} (${winRow.c})` : 'Official Result')}${pSnapRow ? ` · You: ${pSnapRow.s === 'FINISHED' && pSnapRow.r != null ? `P${pSnapRow.r}` : pSnapRow.s}` : ''}</span>`)
                   : `<span style="color:${elig.eligible ? '#047857' : '#be123c'}; font-weight:600;">${elig.eligible ? '✓ ' : '🔒 '}${escapeHtml(elig.note)}</span>`}
-                ${dateConflict ? `<br/><span style="color:#92400e; font-weight:600;">⚠ Already entered in ${escapeHtml(dateConflict.venueName || dateConflict.name)} on this date.</span>` : ''}
-              </div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; padding-top:4px; border-top:1px solid var(--fis-glass-divider);">
-                <span class="fis-mono" style="font-size:10.5px; color:var(--fis-ink-muted);">
-                  ${escapeHtml(travelReadout)}
-                </span>
-                ${btnHtml}
+                ${dateConflict ? ` · <span style="color:#92400e; font-weight:600;">⚠ Conflict: ${escapeHtml(dateConflict.venueName || dateConflict.name)}</span>` : ''}
               </div>
             </div>
-          `;
-        }).join('');
+            <div class="hub6b-cal-evt-side">
+              <span class="fis-mono hub6b-cal-evt-travel">${escapeHtml(travelReadout)}</span>
+              ${btnHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
 
     const enteredCount = (state.playerSchedule?.enteredEventIds || [])
       .filter((id) => !completedSet.has(id)).length;
 
-    container.innerHTML = `
-      <div class="hub6b-grid-cal">
-        <!-- Left: 7-Column Interactive Month Grid -->
-        <section class="hub6b-panel fis-panel-strong fis-panel-dual">
-          <div class="hub6b-cal-toolbar">
-            <div style="display:flex; align-items:center; gap:5px;">
-              <button type="button" class="fis-btn fis-btn-sm" data-cal-month="-1">◀</button>
-              <strong class="fis-display" style="font-size:16px; min-width:136px; text-align:center; color:var(--fis-navy-950);">
-                ${escapeHtml(fmtMonthTitle(this.viewMonth))}
-              </strong>
-              <button type="button" class="fis-btn fis-btn-sm" data-cal-month="1">▶</button>
-              <button type="button" class="hub6b-chip" data-cal-today="1">Today</button>
+    const modalHtml = this.dayModalOpen ? `
+      <div class="hub6b-cal-modal-backdrop" data-cal-modal-backdrop="1">
+        <div class="hub6b-cal-modal" role="dialog" aria-modal="true" aria-label="Schedule for ${escapeHtml(this.selectedDate)}">
+          <div class="hub6b-cal-modal-head">
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+              <span class="fis-display" style="font-size:15px; letter-spacing:0.06em; font-weight:800;">${escapeHtml(fmtModalDate(this.selectedDate))}</span>
+              <span class="hub6b-cal-modal-count fis-mono">${selectedDayEvents.length} EVENT${selectedDayEvents.length === 1 ? '' : 'S'}</span>
             </div>
-            <div style="display:flex; align-items:center; gap:5px;">
-              <span class="fis-badge fis-badge-green">${enteredCount} Scheduled</span>
-              <button type="button" class="fis-btn fis-btn-navy fis-btn-sm" data-cal-autoplan="1">⚡ Auto-Plan</button>
-            </div>
+            <button type="button" class="hub6b-cal-modal-close" data-cal-modal-close="1" aria-label="Close day schedule">✕</button>
           </div>
-
-          <div class="hub6b-cal-toolbar" style="padding-bottom:4px; border-bottom:1px solid var(--fis-glass-divider);">
-            <div class="hub6b-chip-row">
-              ${TIER_FILTERS.map((t) => `
-                <button type="button" class="hub6b-chip ${this.tierFilter === t.id ? 'is-active' : ''}" data-cal-tier="${t.id}">${escapeHtml(t.label)}</button>
-              `).join('')}
-            </div>
-            <div class="hub6b-chip-row">
-              ${DISC_FILTERS.map((d) => `
-                <button type="button" class="hub6b-chip ${this.discFilter === d ? 'is-active' : ''}" data-cal-disc="${d}">${d}</button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="hub6b-cal-weekdays">
-            ${WEEKDAYS.map((w) => `<div>${w}</div>`).join('')}
-          </div>
-          <div class="hub6b-cal-grid">
-            ${cells.join('')}
-          </div>
-        </section>
-
-        <!-- Right: Selected Day Event Inspector -->
-        <aside class="hub6b-panel fis-panel-strong">
-          <div class="hub6b-section-head">
-            <span>Schedule · ${escapeHtml(this.selectedDate)}</span>
-            <span class="fis-mono" style="font-size:11px; color:var(--fis-ink-muted);">${selectedDayEvents.length} Event${selectedDayEvents.length === 1 ? '' : 's'}</span>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:7px;">
+          <div class="hub6b-cal-modal-body">
             ${inspectorListHtml}
           </div>
-        </aside>
+        </div>
       </div>
+    ` : '';
+
+    container.innerHTML = `
+      <section class="hub6b-cal-screen fis-panel-strong fis-panel-dual">
+        <div class="hub6b-cal-topbar">
+          <div class="hub6b-cal-navgroup">
+            <button type="button" class="fis-btn fis-btn-sm hub6b-cal-navbtn" data-cal-month="-1" aria-label="Previous month">◀</button>
+            <strong class="fis-display hub6b-cal-monthtitle">${escapeHtml(fmtMonthTitle(this.viewMonth))}</strong>
+            <button type="button" class="fis-btn fis-btn-sm hub6b-cal-navbtn" data-cal-month="1" aria-label="Next month">▶</button>
+            <button type="button" class="hub6b-chip" data-cal-today="1">Today</button>
+          </div>
+          <div class="hub6b-cal-navgroup">
+            <span class="fis-badge fis-badge-green">${enteredCount} Scheduled</span>
+            <button type="button" class="fis-btn fis-btn-navy fis-btn-sm hub6b-cal-navbtn" data-cal-autoplan="1">⚡ Auto-Plan</button>
+          </div>
+        </div>
+
+        <div class="hub6b-cal-weekdays">
+          ${WEEKDAYS.map((w) => `<div>${w}</div>`).join('')}
+        </div>
+
+        <div class="hub6b-cal-grid" style="--cal-rows:${numRows};">
+          ${cells.join('')}
+        </div>
+
+        <div class="hub6b-cal-filterbar">
+          <div class="hub6b-chip-row">
+            ${TIER_FILTERS.map((t) => `
+              <button type="button" class="hub6b-chip ${this.tierFilter === t.id ? 'is-active' : ''}" data-cal-tier="${t.id}">${escapeHtml(t.label)}</button>
+            `).join('')}
+          </div>
+          <span class="hub6b-cal-filter-sep" aria-hidden="true"></span>
+          <div class="hub6b-chip-row">
+            ${DISC_FILTERS.map((d) => `
+              <button type="button" class="hub6b-chip ${this.discFilter === d ? 'is-active' : ''}" data-cal-disc="${d}">${d}</button>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+      ${modalHtml}
     `;
 
     // Wire month nav & filters
@@ -355,11 +467,31 @@ export class HubCalendarTab {
     container.querySelectorAll('[data-cal-date]').forEach((cell) => {
       cell.addEventListener('click', () => {
         audioHaptics.playClick();
-        this.selectedDate = cell.getAttribute('data-cal-date');
-        this.showAllOnSelectedDay = false;
-        this.render(container, state);
+        this.openDayModal(cell.getAttribute('data-cal-date'));
+      });
+      cell.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          audioHaptics.playClick();
+          this.openDayModal(cell.getAttribute('data-cal-date'));
+        }
       });
     });
+
+    container.querySelector('[data-cal-modal-close="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this.closeDayModal();
+    });
+
+    const modalBackdrop = container.querySelector('[data-cal-modal-backdrop="1"]');
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) {
+          audioHaptics.playClick();
+          this.closeDayModal();
+        }
+      });
+    }
 
     container.querySelectorAll('[data-cal-show-all]').forEach((btn) => {
       btn.addEventListener('click', () => {

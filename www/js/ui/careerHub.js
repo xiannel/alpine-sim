@@ -91,6 +91,10 @@ export class CareerHub {
     this.state = null;
     this.slotId = null;
     this.activeTab = 'dashboard'; // 'dashboard' | 'calendar' | 'profile' | 'gear' | 'world'
+    this.drawerOpen = false;
+    this._onDrawerKeyDown = (e) => {
+      if (e.key === 'Escape' && this.drawerOpen) this._setDrawerOpen(false);
+    };
     this.modalHost = null;
     this.telemetryHost = null;
     this.handbook = null;
@@ -108,7 +112,7 @@ export class CareerHub {
       onStateMutated: () => this.onStateMutated(),
       onToast: (msg, err) => this.callbacks.onToast?.(msg, err),
       onBusy: (on, t, s) => this.callbacks.onBusy?.(on, t, s),
-      onSwitchTab: (tab) => this.switchTab(tab),
+      onSwitchTab: (tab, subTab = null) => this.switchTab(tab, subTab),
       onOpenHandbook: (topic) => this.openHandbook(topic),
       onOpenRaceResults: (eventId, opts) => this.openRaceResults(eventId, opts),
       onOpenRaceBriefing: (ev) => this.handleOpenTodayBriefing(ev),
@@ -139,10 +143,226 @@ export class CareerHub {
     this.render();
   }
 
-  switchTab(tabName) {
+  switchTab(tabName, subTab = null) {
     if (!this.tabs[tabName]) return;
+    if (this.activeTab === 'calendar' && tabName !== 'calendar') {
+      this.tabs.calendar?.closeDayModal?.({ silentHistory: true });
+    }
     this.activeTab = tabName;
+    if (subTab && this.tabs[tabName]) {
+      this.tabs[tabName].subTab = subTab;
+    }
+    this.drawerOpen = false;
+    this._detachDrawerKey();
     this.render();
+  }
+
+  _detachDrawerKey() {
+    if (typeof window !== 'undefined' && this._onDrawerKeyDown) {
+      window.removeEventListener('keydown', this._onDrawerKeyDown);
+    }
+  }
+
+  _getContextualHandbookTopic() {
+    if (this.activeTab === 'profile') return 'natures';
+    if (this.activeTab === 'gear') return 'gear';
+    if (this.activeTab === 'world') return 'fis_points';
+    return 'calendar';
+  }
+
+  _getActiveSectionLabel() {
+    if (this.activeTab === 'dashboard') return 'Dashboard';
+    if (this.activeTab === 'calendar') return 'Calendar';
+    if (this.activeTab === 'profile') {
+      const sub = this.tabs.profile?.subTab || 'overview';
+      const map = { overview: 'Bio & Wear', attributes: 'Skills', sponsors: 'Sponsors' };
+      return `Profile · ${map[sub] || 'Overview'}`;
+    }
+    if (this.activeTab === 'gear') {
+      const sub = this.tabs.gear?.subTab || 'quiver';
+      const map = { quiver: 'Ski Quiver', sponsors: 'Sponsors', finances: 'Finances' };
+      return `Gear · ${map[sub] || 'Quiver'}`;
+    }
+    if (this.activeTab === 'world') {
+      const sub = this.tabs.world?.subTab || 'standings';
+      const map = { standings: 'Standings', fislist: 'FIS List', scouting: 'Scouting', news: 'Wire' };
+      return `World · ${map[sub] || 'Standings'}`;
+    }
+    return 'Hub';
+  }
+
+  _setDrawerOpen(open) {
+    this.drawerOpen = Boolean(open);
+    const host = this.hubEl?.querySelector('[data-hub-drawer-host="1"]');
+    const trigger = this.hubEl?.querySelector('[data-hub-menu-open="1"]');
+    if (trigger) trigger.setAttribute('aria-expanded', this.drawerOpen ? 'true' : 'false');
+    if (this.drawerOpen) {
+      if (typeof window !== 'undefined') {
+        window.addEventListener('keydown', this._onDrawerKeyDown);
+      }
+      this._renderDrawer(host);
+    } else {
+      this._detachDrawerKey();
+      if (host) host.innerHTML = '';
+    }
+  }
+
+  _renderDrawer(host) {
+    if (!host || !this.state) return;
+    const state = this.state;
+    const player = getPlayerAthlete(state);
+    const nat = getNationInfo(player?.nationality || 'AUT');
+    const accent = state.playerCustomization?.helmetColor || '#0072CE';
+    const tierTag = TIER_LABELS[player?.tier] || String(player?.tier || 'ENL').toUpperCase();
+    const isOffSeason = state.phase !== 'IN_SEASON';
+    const hasSquadOffer = isActionableSquadOffer(state?.pendingSquadOffer);
+    const activeSponsorCount = Object.values(state.economy?.sponsorSlots || {}).filter(Boolean).length
+      + (Array.isArray(state.economy?.otherSponsors) ? state.economy.otherSponsors.length : 0);
+    const totalActive = (state.athletes || []).filter((a) => a && !a.retired).length;
+    const newsCount = (state.newsFeed || []).length;
+    const visMode = String(state.visibilityMode || 'authentic').replace('_', ' ').toUpperCase();
+
+    const profSub = this.tabs.profile?.subTab || 'overview';
+    const gearSub = this.tabs.gear?.subTab || 'quiver';
+    const worldSub = this.tabs.world?.subTab || 'standings';
+
+    const subItem = (tab, sub, label, badgeHtml = '') => {
+      const active = this.activeTab === tab && (
+        (tab === 'profile' && profSub === sub) ||
+        (tab === 'gear' && gearSub === sub) ||
+        (tab === 'world' && worldSub === sub)
+      );
+      return `
+        <button type="button" class="hub6b-drawer-subitem ${active ? 'is-active' : ''}" data-drawer-nav="${tab}" data-drawer-sub="${sub}">
+          <span>${label}</span>
+          ${badgeHtml}
+        </button>
+      `;
+    };
+
+    host.innerHTML = `
+      <div class="hub6b-drawer-backdrop" data-drawer-backdrop="1">
+        <aside class="hub6b-drawer-panel fis-panel-strong" role="dialog" aria-modal="true" aria-label="Career Hub Navigation">
+          <div class="hub6b-drawer-head" style="border-bottom-color:${accent};">
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+              ${flagImgHtml(player?.nationality || 'AUT', 'fis-flag')}
+              <div style="min-width:0;">
+                <div class="hub6b-drawer-name">${formatAthleteNameHtml(player || { name: 'Racer' })}</div>
+                <div class="hub6b-drawer-sub">${escapeHtml(nat.code)} · ${escapeHtml(tierTag)} · ${escapeHtml(String(state.travel?.currentRegion || 'ALPS').toUpperCase())}</div>
+              </div>
+            </div>
+            <button type="button" class="hub6b-drawer-close" data-drawer-close="1" aria-label="Close Menu">✕</button>
+          </div>
+
+          <div class="hub6b-drawer-body">
+            <div class="hub6b-drawer-section-label">Navigation</div>
+
+            <button type="button" class="hub6b-drawer-item ${this.activeTab === 'dashboard' ? 'is-active' : ''}" data-drawer-nav="dashboard">
+              <span>🏠 Dashboard</span>
+            </button>
+            <button type="button" class="hub6b-drawer-item ${this.activeTab === 'calendar' ? 'is-active' : ''}" data-drawer-nav="calendar">
+              <span>📅 Calendar</span>
+            </button>
+
+            <div class="hub6b-drawer-group">
+              <div class="hub6b-drawer-group-title ${this.activeTab === 'profile' ? 'is-active' : ''}">⛷ Profile</div>
+              <div class="hub6b-drawer-sublist">
+                ${subItem('profile', 'overview', '👤 Bio, Health &amp; Wear')}
+                ${subItem('profile', 'attributes', '📊 Skills &amp; Genetics', `<span class="hub6b-drawer-meta">${escapeHtml(visMode)}</span>`)}
+                ${subItem('profile', 'sponsors', '🏆 Prestige &amp; Sponsor Wall', `<span class="hub6b-drawer-meta">${activeSponsorCount}</span>`)}
+              </div>
+            </div>
+
+            <div class="hub6b-drawer-group">
+              <div class="hub6b-drawer-group-title ${this.activeTab === 'gear' ? 'is-active' : ''}">
+                <span>🎿 Gear &amp; Finances</span>
+                ${hasSquadOffer ? '<span class="hub6b-tab-badge">!</span>' : ''}
+              </div>
+              <div class="hub6b-drawer-sublist">
+                ${subItem('gear', 'quiver', '🎿 Ski Quiver &amp; Tech')}
+                ${subItem('gear', 'sponsors', '🤝 Sponsors &amp; Squads', hasSquadOffer ? '<span class="hub6b-tab-badge">!</span>' : '')}
+                ${subItem('gear', 'finances', '💶 Finances &amp; Ledger')}
+              </div>
+            </div>
+
+            <div class="hub6b-drawer-group">
+              <div class="hub6b-drawer-group-title ${this.activeTab === 'world' ? 'is-active' : ''}">🌍 World &amp; Wire</div>
+              <div class="hub6b-drawer-sublist">
+                ${subItem('world', 'standings', '🏆 WC / WCSL / COC')}
+                ${subItem('world', 'fislist', '📋 FIS Points List')}
+                ${subItem('world', 'scouting', '🔎 Scouting', `<span class="hub6b-drawer-meta">${totalActive.toLocaleString()}</span>`)}
+                ${subItem('world', 'news', '📰 Wire &amp; Results', `<span class="hub6b-drawer-meta">${newsCount}</span>`)}
+              </div>
+            </div>
+
+            <div class="hub6b-drawer-section-label" style="margin-top:6px;">Utilities &amp; System</div>
+            <div class="hub6b-drawer-utils">
+              ${isOffSeason ? '<button type="button" class="fis-btn fis-btn-primary fis-btn-sm" style="grid-column:1/-1;" data-hub-offseason="1">☀ Start Off-Season</button>' : ''}
+              <button type="button" class="fis-btn fis-btn-sm" data-hub-autosave="1" title="Toggle automatic saving after actions &amp; races">${this.autosaveEnabled ? '🔄 Auto: ON' : '⏸ Auto: OFF'}</button>
+              <button type="button" class="fis-btn fis-btn-sm" data-hub-saves="1">📂 Saves</button>
+              <button type="button" class="fis-btn fis-btn-sm" data-hub-log="1">🧾 Activity Log</button>
+              <button type="button" class="fis-btn fis-btn-sm" data-hub-handbook="1">📘 Handbook</button>
+              <button type="button" class="fis-btn fis-btn-sm hub6b-drawer-exit" style="grid-column:1/-1;" data-hub-title="1">← Return to Title Screen</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    host.querySelector('[data-drawer-backdrop="1"]')?.addEventListener('click', (e) => {
+      if (e.target?.getAttribute('data-drawer-backdrop') === '1') {
+        audioHaptics.playClick();
+        this._setDrawerOpen(false);
+      }
+    });
+    host.querySelector('[data-drawer-close="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this._setDrawerOpen(false);
+    });
+    host.querySelectorAll('[data-drawer-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        audioHaptics.playClick();
+        const tab = btn.getAttribute('data-drawer-nav');
+        const sub = btn.getAttribute('data-drawer-sub') || null;
+        this.switchTab(tab, sub);
+      });
+    });
+    host.querySelector('[data-hub-offseason="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this._setDrawerOpen(false);
+      this._openOffSeasonModal();
+    });
+    host.querySelector('[data-hub-log="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this._setDrawerOpen(false);
+      this.telemetry.openHistoryModal((m, e) => this.callbacks.onToast?.(m, e));
+    });
+    host.querySelector('[data-hub-handbook="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this._setDrawerOpen(false);
+      this.openHandbook(this._getContextualHandbookTopic());
+    });
+    host.querySelector('[data-hub-autosave="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this.autosaveEnabled = !this.autosaveEnabled;
+      writeAutosavePref(this.autosaveEnabled);
+      this.callbacks.onToast?.(
+        this.autosaveEnabled
+          ? 'Auto-Save ON — progress saves automatically.'
+          : 'Auto-Save OFF — use 💾 Save manually (reload to undo mistakes).'
+      );
+      this._renderDrawer(host);
+    });
+    host.querySelector('[data-hub-saves="1"]')?.addEventListener('click', async () => {
+      audioHaptics.playClick();
+      this._setDrawerOpen(false);
+      await this.callbacks.onOpenSaves?.();
+    });
+    host.querySelector('[data-hub-title="1"]')?.addEventListener('click', async () => {
+      audioHaptics.playClick();
+      this._setDrawerOpen(false);
+      await this.callbacks.onExitToTitle?.({ save: this.autosaveEnabled });
+    });
   }
 
   async onStateMutated({ persist = true, telemetryTitle = null, telemetrySubtitle = null, suppressPopup = false, forcePopup = false } = {}) {
@@ -489,20 +709,37 @@ export class CareerHub {
     const balance = player?.finances?.balanceEur ?? 0;
     const unread = countUnread(state);
     const isOffSeason = state.phase !== 'IN_SEASON';
+    const hasSquadOffer = isActionableSquadOffer(state?.pendingSquadOffer);
+    const hasMenuAlert = hasSquadOffer || isOffSeason;
+    const locLabel = this._getActiveSectionLabel();
 
     this.hubEl.innerHTML = `
       <div class="hub6b-shell">
-        <!-- 1. Persistent Broadcast Header -->
+        <!-- 1. Single-Row Persistent Broadcast Header -->
         <header class="hub-header-bar fis-navy-bar" style="border-bottom-color:${accent};">
           <div class="hub-id-block">
+            <button
+              type="button"
+              class="hub6b-menu-trigger"
+              data-hub-menu-open="1"
+              aria-label="Open Career Navigation Menu"
+              aria-expanded="${this.drawerOpen ? 'true' : 'false'}"
+              title="Navigation &amp; Utilities"
+            >
+              <span class="hub6b-hamburger-icon" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+              ${hasMenuAlert ? '<span class="hub6b-menu-dot" aria-hidden="true"></span>' : ''}
+            </button>
             <div class="hub-accent-pip" style="background:${accent};"></div>
             ${flagImgHtml(player?.nationality || 'AUT', 'fis-flag fis-flag-lg')}
             <div style="min-width:0;">
               <div class="hub-athlete-name">${formatAthleteNameHtml(player || { name: 'Racer' })}</div>
               <div class="hub-athlete-sub">
-                <span>${escapeHtml(nat.code)} · ${player?.gender === 'W' ? 'Women' : 'Men'} · Age ${player?.age ?? 17}</span>
+                <span>${escapeHtml(nat.code)} · ${player?.gender === 'W' ? 'W' : 'M'} · ${player?.age ?? 17}y</span>
                 <span class="fis-badge fis-badge-blue">${escapeHtml(tierTag)}</span>
-                <span class="fis-badge" style="background:rgba(255,255,255,0.14);">${escapeHtml(String(state.travel?.currentRegion || 'EUROPE').toUpperCase())}</span>
+                <span class="fis-badge hub6b-region-badge" style="background:rgba(255,255,255,0.14);">${escapeHtml(String(state.travel?.currentRegion || 'ALPS').toUpperCase())}</span>
+                <span class="hub6b-loc-pill">${escapeHtml(locLabel)}</span>
               </div>
             </div>
           </div>
@@ -520,41 +757,27 @@ export class CareerHub {
               <small>Fatigue</small>
               <strong class="${fatigueClass}">${fatigue}%</strong>
             </div>
-            <div class="hub-kpi">
+            <button type="button" class="hub-kpi hub-kpi-btn" data-hub-inbox="1" title="Open Wire &amp; Results">
               <small>Inbox</small>
               <strong>${unread}</strong>
+            </button>
+
+            <div class="hub6b-header-actions">
+              ${isOffSeason ? '<button type="button" class="fis-btn fis-btn-primary fis-btn-sm" data-hub-offseason="1">☀ Off-Season</button>' : ''}
+              <button type="button" class="fis-btn ${this.hasUnsavedChanges ? 'fis-btn-primary ' : 'hub6b-btn-header '}fis-btn-sm" data-hub-save="1">${this.hasUnsavedChanges ? '💾 Save*' : '💾 Save'}</button>
             </div>
           </div>
         </header>
 
-        <!-- 2. Main Tab & Utility Bar -->
-        <nav class="hub6b-nav-bar fis-panel-strong" aria-label="Career Hub Sections">
-          <div class="hub6b-tabs">
-            <button type="button" class="hub6b-tab-btn ${this.activeTab === 'dashboard' ? 'is-active' : ''}" data-hub-tab="dashboard">🏠 Dashboard</button>
-            <button type="button" class="hub6b-tab-btn ${this.activeTab === 'calendar' ? 'is-active' : ''}" data-hub-tab="calendar">📅 Calendar</button>
-            <button type="button" class="hub6b-tab-btn ${this.activeTab === 'profile' ? 'is-active' : ''}" data-hub-tab="profile">⛷ Profile</button>
-            <button type="button" class="hub6b-tab-btn ${this.activeTab === 'gear' ? 'is-active' : ''}" data-hub-tab="gear">
-              🎿 Gear &amp; Finances ${isActionableSquadOffer(state?.pendingSquadOffer) ? '<span class="hub6b-tab-badge">!</span>' : ''}
-            </button>
-            <button type="button" class="hub6b-tab-btn ${this.activeTab === 'world' ? 'is-active' : ''}" data-hub-tab="world">🌍 World &amp; Wire</button>
-          </div>
-
-          <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-            ${isOffSeason ? '<button type="button" class="fis-btn fis-btn-primary fis-btn-sm" data-hub-offseason="1">☀ Start Off-Season</button>' : ''}
-            <button type="button" class="fis-btn fis-btn-sm" data-hub-log="1">🧾 Log</button>
-            <button type="button" class="fis-btn fis-btn-sm" data-hub-handbook="1">📘 Handbook</button>
-            <button type="button" class="fis-btn ${this.hasUnsavedChanges ? 'fis-btn-primary ' : ''}fis-btn-sm" data-hub-save="1">${this.hasUnsavedChanges ? '💾 Save*' : '💾 Save'}</button>
-          <button type="button" class="fis-btn fis-btn-sm" data-hub-autosave="1" title="Toggle automatic saving after actions &amp; races">${this.autosaveEnabled ? '🔄 Auto: ON' : '⏸ Auto: OFF'}</button>
-            <button type="button" class="fis-btn fis-btn-sm" data-hub-saves="1">📂 Saves</button>
-            <button type="button" class="fis-btn fis-btn-sm" data-hub-title="1">← Title</button>
-          </div>
-        </nav>
-
-        <!-- 3. Active Tab Workspace -->
+        <!-- 2. Active Tab Workspace -->
         <div class="hub6b-workspace" data-hub-workspace="1"></div>
+
+        <!-- 3. Slide-Over Navigation & Utility Drawer Host -->
+        <div data-hub-drawer-host="1"></div>
 
         <!-- 4. Modal Host (Handbook, Briefing, Off-Season) -->
         <div data-hub-modal-host="1"></div>
+
         <!-- 5. Action Receipt Telemetry Host -->
         <div data-hub-telemetry-host="1"></div>
       </div>
@@ -572,12 +795,20 @@ export class CareerHub {
     const workspace = this.hubEl.querySelector('[data-hub-workspace="1"]');
     this.tabs[this.activeTab]?.render(workspace, state);
 
-    // Wire shell chrome
-    this.hubEl.querySelectorAll('[data-hub-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        audioHaptics.playClick();
-        this.switchTab(btn.getAttribute('data-hub-tab'));
-      });
+    // Sync drawer if currently open
+    if (this.drawerOpen) {
+      this._renderDrawer(this.hubEl.querySelector('[data-hub-drawer-host="1"]'));
+    }
+
+    // Wire single-header chrome
+    this.hubEl.querySelector('[data-hub-menu-open="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this._setDrawerOpen(!this.drawerOpen);
+    });
+
+    this.hubEl.querySelector('[data-hub-inbox="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this.switchTab('world', 'news');
     });
 
     this.hubEl.querySelector('[data-hub-offseason="1"]')?.addEventListener('click', () => {
@@ -585,43 +816,11 @@ export class CareerHub {
       this._openOffSeasonModal();
     });
 
-    this.hubEl.querySelector('[data-hub-log="1"]')?.addEventListener('click', () => {
-      audioHaptics.playClick();
-      this.telemetry.openHistoryModal((m, e) => this.callbacks.onToast?.(m, e));
-    });
-
-    this.hubEl.querySelector('[data-hub-handbook="1"]')?.addEventListener('click', () => {
-      audioHaptics.playClick();
-      this.openHandbook('calendar');
-    });
-
     this.hubEl.querySelector('[data-hub-save="1"]')?.addEventListener('click', async () => {
       audioHaptics.playClick();
       await this.callbacks.onManualSave?.(this.state, this.slotId);
       this.hasUnsavedChanges = false;
       this.render();
-    });
-
-    this.hubEl.querySelector('[data-hub-autosave="1"]')?.addEventListener('click', () => {
-      audioHaptics.playClick();
-      this.autosaveEnabled = !this.autosaveEnabled;
-      writeAutosavePref(this.autosaveEnabled);
-      this.callbacks.onToast?.(
-        this.autosaveEnabled
-          ? 'Auto-Save ON — progress saves automatically.'
-          : 'Auto-Save OFF — use 💾 Save manually (reload to undo mistakes).'
-      );
-      this.render();
-    });
-
-    this.hubEl.querySelector('[data-hub-saves="1"]')?.addEventListener('click', async () => {
-      audioHaptics.playClick();
-      await this.callbacks.onOpenSaves?.();
-    });
-
-    this.hubEl.querySelector('[data-hub-title="1"]')?.addEventListener('click', async () => {
-      audioHaptics.playClick();
-      await this.callbacks.onExitToTitle?.({ save: this.autosaveEnabled });
     });
   }
 }
