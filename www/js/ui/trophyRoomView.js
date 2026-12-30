@@ -14,6 +14,14 @@ const DISC_NAMES = {
   SL: 'Slalom',
 };
 
+const COC_TOUR_NAMES = {
+  EC: 'Europa Cup',
+  NAC: 'Nor-Am Cup',
+  FEC: 'Far East Cup',
+  SAC: 'South American Cup',
+  ANC: 'Australia/NZ Cup',
+};
+
 const SPARK_METRICS = [
   { id: 'wcsl', label: 'WCSL Pts', invert: false },
   { id: 'bestFis', label: 'Best FIS', invert: true },
@@ -45,39 +53,73 @@ function buildHardwareCatalog(state, player) {
     });
   });
 
-  // 2. Earned Olympic & World Championship Medals
+  // 2. Earned Olympic, World Championship & Junior World Medals
   (cs.medals || []).forEach((m, idx) => {
-    const isOwg = m.category === 'OWG';
+    const cat = String(m.category || 'WSC').toUpperCase();
+    const isOwg = cat === 'OWG';
+    const isJwsc = cat === 'JWSC' || cat === 'WJC';
     const med = String(m.medal || 'GOLD').toUpperCase();
+    const medNice = med[0] + med.slice(1).toLowerCase();
     const emoji = med === 'GOLD' ? '🥇' : med === 'SILVER' ? '🥈' : '🥉';
+    const kind = isOwg ? 'medal_owg' : (isJwsc ? 'medal_jwsc' : 'medal_wsc');
+    const titlePrefix = isOwg ? 'Olympic' : (isJwsc ? 'Junior World' : 'World Champ');
+    const plaqueOrg = isOwg
+      ? 'OLYMPIC WINTER GAMES'
+      : (isJwsc ? 'FIS JUNIOR WORLD CHAMPIONSHIPS' : 'FIS WORLD SKI CHAMPIONSHIPS');
     earned.push({
       id: `earned_medal_${idx}`,
-      kind: isOwg ? 'medal_owg' : 'medal_wsc',
+      kind,
       medal: med,
       discipline: m.discipline,
-      title: `${isOwg ? 'Olympic' : 'World Champ'} ${med[0] + med.slice(1).toLowerCase()}`,
-      subtitle: `${m.seasonYear} · ${m.discipline || ''} ${m.venue ? '· ' + m.venue : ''}`,
-      plaque: `${isOwg ? 'OLYMPIC WINTER GAMES' : 'FIS WORLD SKI CHAMPIONSHIPS'} · ${med}`,
+      title: `${titlePrefix} ${medNice}`,
+      subtitle: `${Number.isFinite(Number(m.year)) ? Number(m.year) : (Number.isFinite(Number(m.seasonYear)) ? Number(m.seasonYear) + 1 : '')} · ${m.discipline || ''}${m.venue ? ' · ' + m.venue : ''}`,
+      plaque: `${plaqueOrg} · ${med}`,
       icon: emoji,
       earned: true,
     });
   });
 
-  // 3. Earned Continental Cup Titles (scanned from seasonArchives)
+  // 3. Earned Tour-Specific Continental Cup Titles (Overall + Discipline)
+  const cocSeen = new Set();
+  const pushCocHardware = (seasonYear, tourRaw, discRaw, points, idxKey) => {
+    const tour = String(tourRaw || 'EC').toUpperCase();
+    const disc = String(discRaw || 'overall');
+    const isOvr = disc.toLowerCase() === 'overall';
+    const dedupeKey = `${seasonYear}:${tour}:${isOvr ? 'overall' : disc.toUpperCase()}`;
+    if (cocSeen.has(dedupeKey)) return;
+    cocSeen.add(dedupeKey);
+    const tourName = COC_TOUR_NAMES[tour] || `${tour} Cup`;
+    const discLabel = isOvr ? 'Overall' : (DISC_NAMES[disc.toUpperCase()] || disc.toUpperCase());
+    earned.push({
+      id: `earned_coc_${idxKey}`,
+      kind: isOvr ? 'trophy_coc_overall' : 'trophy_coc_discipline',
+      tour,
+      discipline: isOvr ? 'overall' : disc.toUpperCase(),
+      title: `${tourName} ${discLabel}`,
+      subtitle: `${seasonLbl(seasonYear)} · ${tour}${points ? ` · ${Math.round(points)} pts` : ''}`,
+      plaque: `${tourName.toUpperCase()} · ${isOvr ? 'OVERALL CHAMPION' : `${disc.toUpperCase()} DISCIPLINE CHAMPION`}`,
+      icon: isOvr ? '🏆' : '🏅',
+      earned: true,
+    });
+  };
+
+  (cs.cocTitles || []).forEach((c, idx) => {
+    pushCocHardware(c.seasonYear, c.tour, c.discipline, c.points, `cs_${idx}`);
+  });
+
+  // Legacy save fallback: also scan seasonArchives for any COC overall/discipline wins
   (state?.seasonArchives || []).forEach((arch, aIdx) => {
     const g = player?.gender === 'W' ? 'W' : 'M';
-    const titles = arch?.cocTitles?.[g] || {};
-    for (const [tour, winner] of Object.entries(titles)) {
+    for (const [tour, winner] of Object.entries(arch?.cocTitles?.[g] || {})) {
       if (winner?.athleteId === player?.id) {
-        earned.push({
-          id: `earned_coc_${aIdx}_${tour}`,
-          kind: 'trophy_coc',
-          title: `${tour} Overall Champion`,
-          subtitle: `${arch.seasonLabel} · ${Math.round(winner.points || 0)} pts`,
-          plaque: `CONTINENTAL CUP (${tour}) OVERALL TITLE`,
-          icon: '🏆',
-          earned: true,
-        });
+        pushCocHardware(arch.seasonYear, tour, 'overall', winner.points, `arch_ovr_${aIdx}_${tour}`);
+      }
+    }
+    for (const [tour, discMap] of Object.entries(arch?.cocDisciplineTitles?.[g] || {})) {
+      for (const [disc, winner] of Object.entries(discMap || {})) {
+        if (winner?.athleteId === player?.id) {
+          pushCocHardware(arch.seasonYear, tour, disc, winner.points, `arch_disc_${aIdx}_${tour}_${disc}`);
+        }
       }
     }
   });
@@ -134,6 +176,38 @@ function buildHardwareCatalog(state, player) {
       title: 'World Championships Gold',
       subtitle: 'Win Gold at the FIS World Championships',
       plaque: 'CAREER TARGET · WORLD CHAMPION',
+      icon: '🏅',
+      earned: false,
+    },
+    {
+      id: 'target_jwsc_gold',
+      kind: 'medal_jwsc',
+      medal: 'GOLD',
+      title: 'Junior Worlds Gold',
+      subtitle: 'Win Gold at the U21 Junior World Championships',
+      plaque: 'CAREER TARGET · JUNIOR WORLD CHAMPION',
+      icon: '🥇',
+      earned: false,
+    },
+    {
+      id: 'target_coc_ec_overall',
+      kind: 'trophy_coc_overall',
+      tour: 'EC',
+      discipline: 'overall',
+      title: 'Europa Cup Overall',
+      subtitle: 'Win a Continental Cup Overall Title (EC/NAC/FEC/SAC/ANC)',
+      plaque: 'CAREER TARGET · EUROPA CUP OVERALL',
+      icon: '🏆',
+      earned: false,
+    },
+    {
+      id: 'target_coc_nac_disc',
+      kind: 'trophy_coc_discipline',
+      tour: 'NAC',
+      discipline: 'SL',
+      title: 'Nor-Am Discipline Cup',
+      subtitle: 'Top a Continental Cup Discipline Standing',
+      plaque: 'CAREER TARGET · NOR-AM CUP DISCIPLINE',
       icon: '🏅',
       earned: false,
     },

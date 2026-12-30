@@ -560,14 +560,69 @@ export class HubWorldTab {
     const pub = getPublicProfile(athlete, { visibilityMode: visMode });
     const wcsl = Math.round(getPublishedWcslOverall(state.fisRegistry, athlete.id));
     const cs = athlete.careerStats || {};
-    const wcWins = Math.max(Number(athlete.fis?.careerWins || 0), Number(cs.wcWins || 0));
-    const wcPodiums = Math.max(Number(athlete.fis?.careerPodiums || 0), Number(cs.wcPodiums || 0));
+    const wcStarts = Number(cs.wcStarts || 0);
+    const wcWins = cs._palmaresSeeded
+      ? Number(cs.wcWins || 0)
+      : Math.max(Number(athlete.fis?.careerWins || 0), Number(cs.wcWins || 0));
+    const wcPodiums = cs._palmaresSeeded
+      ? Number(cs.wcPodiums || 0)
+      : Math.max(Number(athlete.fis?.careerPodiums || 0), Number(cs.wcPodiums || 0));
     const totalWins = wcWins + Math.max(0, Number(cs.wins || 0) - Number(cs.wcWins || 0));
     const totalPodiums = wcPodiums + Math.max(0, Number(cs.podiums || 0) - Number(cs.wcPodiums || 0));
-    const globesCount = Array.isArray(cs.globesWon) ? cs.globesWon.length : 0;
-    const medalsCount = Array.isArray(cs.medals) ? cs.medals.length : 0;
+    const globes = Array.isArray(cs.globesWon) ? cs.globesWon : [];
+    const medals = Array.isArray(cs.medals) ? cs.medals : [];
+    const cocTitles = Array.isArray(cs.cocTitles) ? cs.cocTitles : [];
+    const globesCount = globes.length;
+    const medalsCount = medals.length;
     const honorsStr = (globesCount > 0 || medalsCount > 0)
-      ? ` · ${globesCount > 0 ? `🏆${globesCount}` : ''}${globesCount > 0 && medalsCount > 0 ? ' ' : ''}${medalsCount > 0 ? `🏅${medalsCount}` : ''}`
+      ? ` · ${globesCount > 0 ? `🌐${globesCount}` : ''}${globesCount > 0 && medalsCount > 0 ? ' ' : ''}${medalsCount > 0 ? `🏅${medalsCount}` : ''}`
+      : '';
+
+    const fmtMedalTally = (arr) => {
+      if (!arr.length) return '';
+      const g = arr.filter((m) => m.medal === 'GOLD').length;
+      const s = arr.filter((m) => m.medal === 'SILVER').length;
+      const b = arr.filter((m) => m.medal === 'BRONZE').length;
+      return [g ? `🥇${g}` : '', s ? `🥈${s}` : '', b ? `🥉${b}` : ''].filter(Boolean).join(' ');
+    };
+    const bigGlobes = globes.filter((g) => String(g.discipline || '').toLowerCase() === 'overall').length;
+    const discGlobes = globes.length - bigGlobes;
+    const owgM = medals.filter((m) => String(m.category).toUpperCase() === 'OWG');
+    const wscM = medals.filter((m) => String(m.category).toUpperCase() === 'WSC');
+    const jwscM = medals.filter((m) => ['JWSC', 'WJC'].includes(String(m.category).toUpperCase()));
+    const palmaresChips = [];
+    if (wcStarts > 0 || wcWins > 0 || wcPodiums > 0) {
+      palmaresChips.push(`<span class="fis-badge" style="background:rgba(10,22,40,0.08); color:var(--fis-navy-950);">WC: ${wcStarts} Starts · ${wcWins}W · ${wcPodiums}P</span>`);
+    }
+    if (bigGlobes > 0) {
+      palmaresChips.push(`<span class="fis-badge" style="background:rgba(234,179,8,0.18); color:#854d0e;">🌐 Big Globe ×${bigGlobes}</span>`);
+    }
+    if (discGlobes > 0) {
+      palmaresChips.push(`<span class="fis-badge" style="background:rgba(14,165,233,0.15); color:#075985;">🔮 Disc. Globe ×${discGlobes}</span>`);
+    }
+    if (owgM.length > 0) {
+      palmaresChips.push(`<span class="fis-badge" style="background:rgba(0,114,206,0.14); color:#004a8f;">OWG ${fmtMedalTally(owgM)}</span>`);
+    }
+    if (wscM.length > 0) {
+      palmaresChips.push(`<span class="fis-badge" style="background:rgba(220,38,38,0.12); color:#991b1b;">WSC ${fmtMedalTally(wscM)}</span>`);
+    }
+    if (jwscM.length > 0) {
+      palmaresChips.push(`<span class="fis-badge" style="background:rgba(16,185,129,0.14); color:#065f46;">JWSC ${fmtMedalTally(jwscM)}</span>`);
+    }
+    if (cocTitles.length > 0) {
+      const byTour = {};
+      for (const c of cocTitles) {
+        const t = String(c.tour || 'EC').toUpperCase();
+        byTour[t] = (byTour[t] || 0) + 1;
+      }
+      const cocLabel = Object.entries(byTour).map(([t, n]) => `${t} ×${n}`).join(', ');
+      palmaresChips.push(`<span class="fis-badge" style="background:rgba(100,116,139,0.14); color:#334155;">🏆 COC: ${escapeHtml(cocLabel)}</span>`);
+    }
+    const palmaresHtml = palmaresChips.length > 0
+      ? `<div class="hub6b-wear-card" style="display:flex; flex-direction:column; gap:5px;">
+           <div class="fis-display" style="font-size:11.5px; color:var(--fis-navy-950);">CAREER PALMARÈS &amp; HARDWARE</div>
+           <div style="display:flex; flex-wrap:wrap; gap:5px;">${palmaresChips.join('')}</div>
+         </div>`
       : '';
     const heightCm = (Number(pub.body?.currentHeightM || 1.75) * 100).toFixed(0);
     const massKg = Number(pub.body?.massKg || 72).toFixed(0);
@@ -629,6 +684,8 @@ export class HubWorldTab {
             </div>
 
             <div class="fis-grid-4">${fisCells}</div>
+
+            ${palmaresHtml}
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
               <div class="hub6b-wear-card" style="display:flex; flex-direction:column; gap:4px;">

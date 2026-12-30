@@ -6,6 +6,7 @@
  * Pure headless ES Module (zero DOM dependencies).
  */
 
+import { HISTORICAL_PALMARES } from '../../../data/career/historicalPalmares.js';
 import { createPlayerAthlete } from '../models/athlete.js';
 import { VALID_DISCIPLINES } from '../race/fisPoints.js';
 import {
@@ -58,6 +59,7 @@ export function createEmptyCareerStats(fisRegistry = null, athleteId = null) {
     prizeEur: 0,
     globesWon: [],
     medals: [],
+    cocTitles: [],
     bestFisByDisc,
   };
 }
@@ -72,9 +74,42 @@ export function ensureAthleteCareerStats(athlete, fisRegistry = null) {
     if (typeof cs.dnqs !== "number") cs.dnqs = 0;
     if (!Array.isArray(cs.globesWon)) cs.globesWon = [];
     if (!Array.isArray(cs.medals)) cs.medals = [];
+    if (!Array.isArray(cs.cocTitles)) cs.cocTitles = [];
     if (!cs.bestFisByDisc) cs.bestFisByDisc = createEmptyCareerStats(fisRegistry, athlete.id).bestFisByDisc;
   }
   return athlete.careerStats;
+}
+
+
+export function seedHistoricalPalmares(athlete) {
+  if (!athlete || athlete.isPlayer) return false;
+  const hist = HISTORICAL_PALMARES[athlete.id];
+  if (!hist) return false;
+  const cs = ensureAthleteCareerStats(athlete);
+  if (!cs || cs._palmaresSeeded) return false;
+
+  const wcStarts = Number(hist.wcStarts || 0);
+  const wcWins = Number(hist.wcWins || 0);
+  const wcPodiums = Number(hist.wcPodiums || 0);
+
+  cs.wcStarts = Math.max(cs.wcStarts || 0, wcStarts);
+  cs.wcWins = Math.max(cs.wcWins || 0, wcWins);
+  cs.wcPodiums = Math.max(cs.wcPodiums || 0, wcPodiums);
+  cs.racesStarted = Math.max(cs.racesStarted || 0, cs.wcStarts);
+  cs.wins = Math.max(cs.wins || 0, cs.wcWins);
+  cs.podiums = Math.max(cs.podiums || 0, cs.wcPodiums);
+
+  if (Array.isArray(hist.globesWon) && hist.globesWon.length) {
+    cs.globesWon = hist.globesWon.map((g) => ({ ...g }));
+  }
+  if (Array.isArray(hist.medals) && hist.medals.length) {
+    cs.medals = hist.medals.map((m) => ({ ...m }));
+  }
+  if (Array.isArray(hist.cocTitles) && hist.cocTitles.length) {
+    cs.cocTitles = hist.cocTitles.map((c) => ({ ...c }));
+  }
+  cs._palmaresSeeded = true;
+  return true;
 }
 
 export function syncBestFisForAllAthletes(state) {
@@ -107,7 +142,8 @@ export function recordStandingsCareerStats(state, event, standings = [], {
   if (rowById.size === 0) return;
 
   const isWc = event.category === "WC" || event.category === "WC_FINALS";
-  const isMajor = event.category === "WSC" || event.category === "OWG";
+  const isJuniorMajor = event.category === "JWSC" || event.category === "WJC";
+  const isMajor = event.category === "WSC" || event.category === "OWG" || isJuniorMajor;
   const year = seasonYear ?? state.seasonYear;
 
   if (state.currentSeasonStats) {
@@ -155,7 +191,7 @@ export function recordStandingsCareerStats(state, event, standings = [], {
         if (isMajor) {
           cs.medals.push({
             seasonYear: year,
-            category: event.category,
+            category: isJuniorMajor ? "JWSC" : event.category,
             discipline: event.discipline,
             rank: row.rank,
             medal: row.rank === 1 ? "GOLD" : (row.rank === 2 ? "SILVER" : "BRONZE"),
@@ -187,6 +223,7 @@ export function recordStandingsCareerStats(state, event, standings = [], {
         ...cs,
         globesWon: cs.globesWon.map((g) => ({ ...g })),
         medals: cs.medals.map((m) => ({ ...m })),
+        cocTitles: (cs.cocTitles || []).map((c) => ({ ...c })),
         bestFisByDisc: { ...cs.bestFisByDisc },
       };
     }
@@ -272,6 +309,7 @@ export function createNewCareer({
   syncPublishedListToAthletes(fisRegistry, athletes);
   for (const a of athletes) {
     ensureAthleteCareerStats(a, fisRegistry);
+    seedHistoricalPalmares(a);
   }
 
   // 4. Initial National Squads (apply to AI immediately; capture offer for Player)

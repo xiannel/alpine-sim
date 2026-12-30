@@ -3,3 +3,4 @@ android/
 *.apk
 *.log
 .DS_Store
+scripts/.cache/

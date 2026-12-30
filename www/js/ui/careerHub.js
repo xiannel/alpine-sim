@@ -156,7 +156,7 @@ export class CareerHub {
 
   _detachDrawerKey() {
     if (typeof window !== 'undefined' && this._onDrawerKeyDown) {
-      window.removeEventListener('keydown', this._onDrawerKeyDown);
+      if (typeof window !== "undefined" && typeof window.removeEventListener === "function") window.removeEventListener('keydown', this._onDrawerKeyDown);
     }
   }
 
