@@ -81,6 +81,19 @@ export function ensureAthleteCareerStats(athlete, fisRegistry = null) {
 }
 
 
+function mergeUniqueRecords(existing = [], incoming = [], keyFn) {
+  const out = [];
+  const seen = new Set();
+  for (const item of [...(Array.isArray(incoming) ? incoming : []), ...(Array.isArray(existing) ? existing : [])]) {
+    if (!item) continue;
+    const k = keyFn(item);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push({ ...item });
+  }
+  return out;
+}
+
 export function seedHistoricalPalmares(athlete) {
   if (!athlete || athlete.isPlayer) return false;
   const hist = HISTORICAL_PALMARES[athlete.id];
@@ -92,24 +105,48 @@ export function seedHistoricalPalmares(athlete) {
   const wcWins = Number(hist.wcWins || 0);
   const wcPodiums = Number(hist.wcPodiums || 0);
 
-  cs.wcStarts = Math.max(cs.wcStarts || 0, wcStarts);
-  cs.wcWins = Math.max(cs.wcWins || 0, wcWins);
-  cs.wcPodiums = Math.max(cs.wcPodiums || 0, wcPodiums);
-  cs.racesStarted = Math.max(cs.racesStarted || 0, cs.wcStarts);
-  cs.wins = Math.max(cs.wins || 0, cs.wcWins);
-  cs.podiums = Math.max(cs.podiums || 0, cs.wcPodiums);
+  // Additive so in-progress pre-palmarès saves keep races already simulated this season.
+  // On brand new careers all existing counts are 0 so 0 + hist === hist.
+  cs.wcStarts = Number(cs.wcStarts || 0) + wcStarts;
+  cs.wcWins = Number(cs.wcWins || 0) + wcWins;
+  cs.wcPodiums = Number(cs.wcPodiums || 0) + wcPodiums;
+  cs.racesStarted = Math.max(Number(cs.racesStarted || 0) + wcStarts, cs.wcStarts);
+  cs.wins = Math.max(Number(cs.wins || 0) + wcWins, cs.wcWins);
+  cs.podiums = Math.max(Number(cs.podiums || 0) + wcPodiums, cs.wcPodiums);
 
   if (Array.isArray(hist.globesWon) && hist.globesWon.length) {
-    cs.globesWon = hist.globesWon.map((g) => ({ ...g }));
+    cs.globesWon = mergeUniqueRecords(
+      cs.globesWon,
+      hist.globesWon,
+      (g) => `${g.seasonYear}:${String(g.discipline || '').toLowerCase()}`
+    );
   }
   if (Array.isArray(hist.medals) && hist.medals.length) {
-    cs.medals = hist.medals.map((m) => ({ ...m }));
+    cs.medals = mergeUniqueRecords(
+      cs.medals,
+      hist.medals,
+      (m) => `${m.seasonYear ?? m.year}:${String(m.category || '').toUpperCase()}:${String(m.discipline || '').toUpperCase()}:${String(m.medal || '').toUpperCase()}`
+    );
   }
   if (Array.isArray(hist.cocTitles) && hist.cocTitles.length) {
-    cs.cocTitles = hist.cocTitles.map((c) => ({ ...c }));
+    cs.cocTitles = mergeUniqueRecords(
+      cs.cocTitles,
+      hist.cocTitles,
+      (c) => `${c.seasonYear}:${String(c.tour || '').toUpperCase()}:${String(c.discipline || '').toLowerCase()}`
+    );
   }
   cs._palmaresSeeded = true;
   return true;
+}
+
+export function migrateCareerPalmares(state) {
+  if (!state || !Array.isArray(state.athletes)) return 0;
+  let migrated = 0;
+  for (const a of state.athletes) {
+    if (!a || a.isPlayer) continue;
+    if (seedHistoricalPalmares(a)) migrated += 1;
+  }
+  return migrated;
 }
 
 export function syncBestFisForAllAthletes(state) {

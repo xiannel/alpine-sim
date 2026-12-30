@@ -532,12 +532,20 @@ export function createAthleteRegistryEntry(athlete, anchorDate = '2026-10-01') {
     nationality: athlete.nationality || 'AUT',
     baseListPoints: { ...pts },
     publishedPoints: { ...pts },
+    prevPublishedPoints: { ...pts },
     publishedRanks: {
       DH: athlete?.fis?.ranks?.DH ?? 9999,
       SG: athlete?.fis?.ranks?.SG ?? 9999,
       GS: athlete?.fis?.ranks?.GS ?? 9999,
       SL: athlete?.fis?.ranks?.SL ?? 9999,
     },
+    prevPublishedRanks: {
+      DH: athlete?.fis?.ranks?.DH ?? 9999,
+      SG: athlete?.fis?.ranks?.SG ?? 9999,
+      GS: athlete?.fis?.ranks?.GS ?? 9999,
+      SL: athlete?.fis?.ranks?.SL ?? 9999,
+    },
+    seasonStartRanks: null,
     publishedWcsl: { ...wcsl, overall: wcslOverall },
     seasonResults: emptyDisciplineArrays(),
     wcslLedger: seedWcslLedger,
@@ -589,6 +597,10 @@ export function createFisRegistry(athletes = [], {
   };
 
   recomputePublishedRanks(registry);
+  for (const entry of Object.values(registry.entries)) {
+    entry.prevPublishedRanks = { ...entry.publishedRanks };
+    entry.seasonStartRanks = { ...entry.publishedRanks };
+  }
   return registry;
 }
 
@@ -813,6 +825,9 @@ export function publishWeeklyList(registry, publishDateIso, {
   let improvedCount = 0;
 
   for (const entry of Object.values(registry.entries)) {
+    entry.prevPublishedPoints = { ...entry.publishedPoints };
+    entry.prevPublishedRanks = { ...entry.publishedRanks };
+    if (!entry.seasonStartRanks) entry.seasonStartRanks = { ...entry.publishedRanks };
     for (const d of VALID_DISCIPLINES) {
       const eligible = entry.seasonResults[d]
         .filter((r) => parseIsoDate(r.date) <= cutoffMs)
@@ -918,6 +933,8 @@ export function rolloverBaseList(registry, rolloverDateIso, {
   let regressedCount = 0;
 
   for (const entry of Object.values(registry.entries)) {
+    entry.prevPublishedPoints = { ...entry.publishedPoints };
+    entry.prevPublishedRanks = { ...entry.publishedRanks };
     const oldBL = { ...entry.baseListPoints };
     const preRolloverWcsl = { ...entry.publishedWcsl };
     const grantedProtection = isEligibleForInjuryProtection(entry);
@@ -991,6 +1008,10 @@ export function rolloverBaseList(registry, rolloverDateIso, {
   registry.activeListDate = rolloverDateIso;
   registry.activeListCutoffDate = rolloverDateIso;
   recomputePublishedRanks(registry);
+
+  for (const entry of Object.values(registry.entries)) {
+    entry.seasonStartRanks = { ...entry.publishedRanks };
+  }
 
   const meta = {
     listId: registry.currentListId,

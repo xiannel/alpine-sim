@@ -571,6 +571,8 @@ function buildEventStartField(state, event, { includePlayer = false } = {}) {
     olympicDelegations,
     includePlayerId: includePlayer ? state.playerId : null,
     excludeAthleteIds: excludedIds,
+    eventId: event.id,
+    macroRegion: event.macroRegion || null,
   });
 
   const field = extractFieldArray(sel);

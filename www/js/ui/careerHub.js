@@ -623,12 +623,23 @@ export class CareerHub {
         },
       });
     }
+    this.offSeasonWizard.hostEl = this.modalHost;
     this.offSeasonWizard.open(this.state);
   }
 
   render() {
     const state = this.state;
     if (!state || !this.hubEl) return;
+
+    // Preserve active off-season wizard DOM if a background persist re-renders the hub shell
+    const prevModalHost = this.modalHost;
+    const preserveWizardDom = Boolean(
+      this.offSeasonWizard &&
+      prevModalHost &&
+      prevModalHost.childNodes.length > 0 &&
+      (this.offSeasonWizard.isOpen || prevModalHost.querySelector('[data-os-close], [data-os-phase], .os-wizard, .hub6b-modal'))
+    );
+    const preservedWizardNodes = preserveWizardDom ? Array.from(prevModalHost.childNodes) : [];
 
     const player = getPlayerAthlete(state);
     const summary = buildCareerSummary(state);
@@ -721,6 +732,10 @@ export class CareerHub {
     if (this.handbook) this.handbook.hostEl = this.modalHost;
     if (this.resultsModal) this.resultsModal.hostEl = this.modalHost;
     if (this.raceBridge) this.raceBridge.modalHost = this.modalHost;
+    if (this.offSeasonWizard) this.offSeasonWizard.hostEl = this.modalHost;
+    if (preservedWizardNodes.length > 0 && this.modalHost) {
+      for (const node of preservedWizardNodes) this.modalHost.appendChild(node);
+    }
 
     // Render active tab into workspace
     const workspace = this.hubEl.querySelector('[data-hub-workspace="1"]');

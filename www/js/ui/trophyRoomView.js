@@ -139,7 +139,43 @@ export function buildHardwareCatalog(state, player, { includeTargets = true } = 
 
   if (!includeTargets) return earned;
 
-  // Target Showcase items (always inspectable in 3D so players can preview hardware goals)
+  // Target Showcase items — complete 19-trophy checklist (all 4 WC discs, 3 major golds, all 5 COC tours x Overall & Disc)
+  const wcDiscTargets = ['DH', 'SG', 'GS', 'SL'].map((disc) => ({
+    id: `target_globe_${disc}`,
+    kind: 'globe_discipline',
+    discipline: disc,
+    title: `${DISC_NAMES[disc]} Globe`,
+    subtitle: `Top the FIS World Cup ${DISC_NAMES[disc]} Standing`,
+    plaque: `CAREER TARGET · ${DISC_NAMES[disc].toUpperCase()} CRYSTAL GLOBE`,
+    icon: '🔮',
+    earned: false,
+  }));
+
+  const cocTargets = Object.entries(COC_TOUR_NAMES).flatMap(([tour, tourName]) => ([
+    {
+      id: `target_coc_${tour.toLowerCase()}_overall`,
+      kind: 'trophy_coc_overall',
+      tour,
+      discipline: 'overall',
+      title: `${tourName} Overall`,
+      subtitle: `Win the ${tourName} (${tour}) Overall Title`,
+      plaque: `CAREER TARGET · ${tourName.toUpperCase()} OVERALL`,
+      icon: '🏆',
+      earned: false,
+    },
+    {
+      id: `target_coc_${tour.toLowerCase()}_disc`,
+      kind: 'trophy_coc_discipline',
+      tour,
+      discipline: 'discipline',
+      title: `${tourName} Discipline`,
+      subtitle: `Top a ${tourName} (${tour}) Discipline Standing`,
+      plaque: `CAREER TARGET · ${tourName.toUpperCase()} DISCIPLINE`,
+      icon: '🏅',
+      earned: false,
+    },
+  ]));
+
   const targets = [
     {
       id: 'target_big_globe',
@@ -151,14 +187,14 @@ export function buildHardwareCatalog(state, player, { includeTargets = true } = 
       icon: '🌐',
       earned: false,
     },
+    ...wcDiscTargets,
     {
-      id: 'target_small_globe',
-      kind: 'globe_discipline',
-      discipline: 'GS',
-      title: 'Discipline Crystal Globe',
-      subtitle: 'Top a World Cup Discipline Standing',
-      plaque: 'CAREER TARGET · SMALL CRYSTAL GLOBE',
-      icon: '🔮',
+      id: 'target_wc_win',
+      kind: 'trophy_wc_win',
+      title: 'World Cup Victory',
+      subtitle: 'Claim 1st place in a FIS World Cup race',
+      plaque: 'CAREER TARGET · WORLD CUP WINNER',
+      icon: '🥇',
       earned: false,
     },
     {
@@ -191,42 +227,21 @@ export function buildHardwareCatalog(state, player, { includeTargets = true } = 
       icon: '🥇',
       earned: false,
     },
-    {
-      id: 'target_coc_ec_overall',
-      kind: 'trophy_coc_overall',
-      tour: 'EC',
-      discipline: 'overall',
-      title: 'Europa Cup Overall',
-      subtitle: 'Win a Continental Cup Overall Title (EC/NAC/FEC/SAC/ANC)',
-      plaque: 'CAREER TARGET · EUROPA CUP OVERALL',
-      icon: '🏆',
-      earned: false,
-    },
-    {
-      id: 'target_coc_nac_disc',
-      kind: 'trophy_coc_discipline',
-      tour: 'NAC',
-      discipline: 'SL',
-      title: 'Nor-Am Discipline Cup',
-      subtitle: 'Top a Continental Cup Discipline Standing',
-      plaque: 'CAREER TARGET · NOR-AM CUP DISCIPLINE',
-      icon: '🏅',
-      earned: false,
-    },
-    {
-      id: 'target_wc_win',
-      kind: 'trophy_wc_win',
-      title: 'World Cup Victory',
-      subtitle: 'Claim 1st place in a FIS World Cup race',
-      plaque: 'CAREER TARGET · WORLD CUP WINNER',
-      icon: '🏆',
-      earned: false,
-    },
+    ...cocTargets,
   ];
 
-  // Filter out targets already earned of the same kind
-  const earnedKinds = new Set(earned.map((e) => `${e.kind}:${e.medal || ''}`));
-  const remainingTargets = targets.filter((t) => !earnedKinds.has(`${t.kind}:${t.medal || ''}`));
+  // Per-discipline / per-tour completion key so winning EC Overall only checks off EC Overall
+  const goalKey = (item) => {
+    if (item.kind === 'globe_discipline') return `globe_discipline:${String(item.discipline || '').toUpperCase()}`;
+    if (item.kind === 'trophy_coc_overall' || item.kind === 'trophy_coc_discipline') {
+      return `${item.kind}:${String(item.tour || '').toUpperCase()}`;
+    }
+    if (item.kind?.startsWith('medal_')) return `${item.kind}:${String(item.medal || '').toUpperCase()}`;
+    return String(item.kind || '');
+  };
+
+  const earnedKeys = new Set(earned.map(goalKey));
+  const remainingTargets = targets.filter((t) => !earnedKeys.has(goalKey(t)));
   return [...earned, ...remainingTargets];
 }
 
@@ -276,6 +291,7 @@ function buildSparklineSeries(state, player) {
 }
 
 function renderSparklineSvg(series, metricDef) {
+  if (!Array.isArray(series) || series.length === 0) return '';
   const W = 380;
   const H = 112;
   const padL = 42;
@@ -350,6 +366,7 @@ export class TrophyRoomView {
     this.sparkMetric = 'wcsl';
     this.autoSpin = true;
     this.lightTheme = 'ice';
+    this.shelfFilter = 'all';
   }
 
   render(container, state, options = {}) {
@@ -394,20 +411,61 @@ export class TrophyRoomView {
             <div class="tr6c-kpi"><small>Career Prize</small><strong class="fis-mono">${formatMoney(cs.prizeEur || 0)}</strong></div>
         `;
 
+    const renderShelfCards = () => {
+      const visible = isRival || this.shelfFilter === 'all'
+        ? catalog
+        : this.shelfFilter === 'earned'
+          ? catalog.filter((i) => i.earned)
+          : catalog.filter((i) => !i.earned);
+      if (visible.length === 0) {
+        return '<div style="grid-column:1/-1; font-size:11.5px; color:var(--fis-ink-muted); padding:8px 2px;">No hardware in this filter yet — win races, globes, medals, or Continental Cup titles to fill your cabinet!</div>';
+      }
+      return visible.map((item) => `
+        <button type="button" class="tr6c-card ${item.id === this.selectedId ? 'is-selected' : ''} ${item.earned ? 'is-earned' : 'is-locked'}" data-tr-select="${escapeHtml(item.id)}">
+          <span class="tr6c-card-icon">${item.icon}</span>
+          <div class="tr6c-card-meta">
+            <div class="tr6c-card-name">${escapeHtml(item.title)}</div>
+            <div class="tr6c-card-sub">${escapeHtml(item.subtitle)}</div>
+          </div>
+          <span class="tr6c-card-tag">${item.earned ? 'OWNED' : 'GOAL'}</span>
+        </button>
+      `).join('');
+    };
+
+    const formatMetricVal = (mDef) => {
+      const v = series[series.length - 1]?.[mDef.id] ?? 0;
+      if (mDef.id === 'balance') return formatMoney(v);
+      if (mDef.id === 'bestFis') return Number(v).toFixed(2);
+      return String(Math.round(v));
+    };
+
     const sparkBlockHtml = isRival
       ? ''
       : `
-${sparkBlockHtml}
+          <!-- Multi-Season Career Sparkline -->
+          <div class="tr6c-block">
+            <div class="hub6b-section-head">
+              <span data-tr-spark-head="1">Career Trajectory (${escapeHtml(metricDef.label)}: <strong class="fis-mono">${escapeHtml(latestStr)}</strong>)</span>
+              <div class="hub6b-chip-row" style="gap:3px;">
+                ${SPARK_METRICS.map((m) => `
+                  <button type="button" class="hub6b-chip ${this.sparkMetric === m.id ? 'is-active' : ''}" data-tr-metric="${m.id}">${escapeHtml(m.label)}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="tr6c-spark-box" data-tr-spark-box="1">
+              ${renderSparklineSvg(series, metricDef)}
+            </div>
+          </div>
         `;
 
     container.innerHTML = `
       <div class="tr6c-grid">
-        <!-- Left: 3D Hardware Pedestal -->
+        <!-- Top: Full-Width 3D Hardware Pedestal -->
         <section class="hub6b-panel fis-panel-strong tr6c-stage-panel">
           <div class="tr6c-stage-top">
             <div>
-              <div class="tr6c-kicker">${activeItem?.earned ? 'EARNED HARDWARE' : 'CAREER TARGET PREVIEW'}</div>
-              <div class="fis-display tr6c-stage-title">${escapeHtml(activeItem?.title || 'Trophy Room')}</div>
+              <div class="tr6c-kicker" data-tr-kicker="1">${activeItem?.earned ? 'EARNED HARDWARE' : 'CAREER TARGET PREVIEW'}</div>
+              <div class="fis-display tr6c-stage-title" data-tr-title="1">${escapeHtml(activeItem?.title || 'Trophy Room')}</div>
             </div>
             <div class="tr6c-stage-tools">
               <button type="button" class="hub6b-chip ${this.autoSpin ? 'is-active' : ''}" data-tr-spin="1" title="Toggle Auto-Turntable">⟳ Spin</button>
@@ -421,84 +479,135 @@ ${sparkBlockHtml}
             <div class="tr6c-drag-hint">Drag to rotate · <span data-tr-src-badge="1">3D PBR</span></div>
           </div>
 
-          <div class="tr6c-plaque ${activeItem?.earned ? 'is-earned' : 'is-locked'}">
-            <div class="tr6c-plaque-main">${escapeHtml(activeItem?.plaque || '')}</div>
-            <div class="tr6c-plaque-sub">${escapeHtml(activeItem?.subtitle || '')}</div>
+          <div class="tr6c-plaque ${activeItem?.earned ? 'is-earned' : 'is-locked'}" data-tr-plaque="1">
+            <div class="tr6c-plaque-main" data-tr-plaque-main="1">${escapeHtml(activeItem?.plaque || '')}</div>
+            <div class="tr6c-plaque-sub" data-tr-plaque-sub="1">${escapeHtml(activeItem?.subtitle || '')}</div>
           </div>
         </section>
 
-        <!-- Right: Career KPIs + Hardware Cabinet + Multi-Season Sparkline -->
+        <!-- Below: Career KPIs + Hardware Cabinet + Multi-Season Sparkline -->
         <section class="hub6b-panel fis-panel-strong tr6c-right-panel">
           <div class="tr6c-kpi-strip">${kpiHtml}</div>
 
           <!-- Hardware Cabinet -->
           <div class="tr6c-block">
             <div class="hub6b-section-head">
-              <span>Hardware Cabinet (${earnedCount} Earned)</span>
-              <span style="font-size:10px; color:var(--fis-ink-muted);">Tap any piece to inspect in 3D</span>
+              <span>Hardware Cabinet (${earnedCount} Earned${!isRival ? ` · ${catalog.length - earnedCount} Goals` : ''})</span>
+              ${!isRival ? `
+                <div class="hub6b-chip-row" style="gap:3px;">
+                  <button type="button" class="hub6b-chip ${this.shelfFilter === 'all' ? 'is-active' : ''}" data-tr-filter="all">All (${catalog.length})</button>
+                  <button type="button" class="hub6b-chip ${this.shelfFilter === 'earned' ? 'is-active' : ''}" data-tr-filter="earned">Owned (${earnedCount})</button>
+                  <button type="button" class="hub6b-chip ${this.shelfFilter === 'goals' ? 'is-active' : ''}" data-tr-filter="goals">Goals (${catalog.length - earnedCount})</button>
+                </div>
+              ` : '<span style="font-size:10px; color:var(--fis-ink-muted);">Tap any piece to inspect in 3D</span>'}
             </div>
-            <div class="tr6c-shelf">
-              ${catalog.map((item) => `
-                <button type="button" class="tr6c-card ${item.id === activeItem?.id ? 'is-selected' : ''} ${item.earned ? 'is-earned' : 'is-locked'}" data-tr-select="${escapeHtml(item.id)}">
-                  <span class="tr6c-card-icon">${item.icon}</span>
-                  <div class="tr6c-card-meta">
-                    <div class="tr6c-card-name">${escapeHtml(item.title)}</div>
-                    <div class="tr6c-card-sub">${escapeHtml(item.subtitle)}</div>
-                  </div>
-                  <span class="tr6c-card-tag">${item.earned ? 'OWNED' : 'GOAL'}</span>
-                </button>
-              `).join('')}
+            <div class="tr6c-shelf" data-tr-shelf="1">
+              ${renderShelfCards()}
             </div>
           </div>
 
-          <!-- Multi-Season Career Sparkline -->
-          <div class="tr6c-block">
-            <div class="hub6b-section-head">
-              <span>Career Trajectory (${escapeHtml(metricDef.label)}: <strong class="fis-mono">${escapeHtml(latestStr)}</strong>)</span>
-              <div class="hub6b-chip-row" style="gap:3px;">
-                ${SPARK_METRICS.map((m) => `
-                  <button type="button" class="hub6b-chip ${this.sparkMetric === m.id ? 'is-active' : ''}" data-tr-metric="${m.id}">${escapeHtml(m.label)}</button>
-                `).join('')}
-              </div>
-            </div>
-            <div class="tr6c-spark-box">
-              ${renderSparklineSvg(series, metricDef)}
-            </div>
-          </div>
+          ${sparkBlockHtml}
         </section>
       </div>
     `;
 
-    // Boot Three.js viewer on the pedestal host
-    const viewerHost = container.querySelector('[data-tr-viewer-host="1"]');
-    const srcBadge = container.querySelector('[data-tr-src-badge="1"]');
-    if (viewerHost && activeItem) {
-      this.viewer = new TrophyViewer3D(viewerHost);
+    const badgeEl = container.querySelector('[data-tr-src-badge="1"]');
+    const updateBadge = (mode) => {
+      if (!badgeEl) return;
+      badgeEl.textContent = mode === 'glb' ? '3D GLB' : mode === 'webp' ? 'HD ART' : mode === 'procedural' ? '3D PBR' : '2D';
+    };
+
+    // Boot / re-attach persistent Three.js viewer once per view open
+    const host = container.querySelector('[data-tr-viewer-host="1"]');
+    if (host && activeItem && typeof document !== 'undefined') {
+      this.viewer = new TrophyViewer3D(host);
       this.viewer.setAutoSpin(this.autoSpin);
       this.viewer.setLightTheme(this.lightTheme);
-      this.viewer.showItem(activeItem, {
-        onSourceResolved: (mode) => {
-          if (!srcBadge) return;
-          srcBadge.textContent = mode === 'glb' ? 'Local .GLB 3D' : mode === 'webp' ? 'Local .WEBP' : 'Offline 3D PBR';
-        },
-      });
+      this.viewer.showItem(activeItem, { onSourceResolved: updateBadge });
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => this.viewer?._resize?.());
+      }
     }
 
-    // Wire interactions
-    container.querySelectorAll('[data-tr-select]').forEach((btn) => {
+    const getScrollHost = () => {
+      const modalBody = container.closest?.('.hub6b-modal-body');
+      return modalBody || container.querySelector('.tr6c-grid');
+    };
+
+    // In-place trophy swap (zero WebGL teardown/rebuild)
+    const selectItemInPlace = (nextId) => {
+      const nextItem = catalog.find((i) => i.id === nextId);
+      if (!nextItem) return;
+      this.selectedId = nextItem.id;
+
+      const kickerEl = container.querySelector('[data-tr-kicker="1"]');
+      const titleEl = container.querySelector('[data-tr-title="1"]');
+      const plaqueEl = container.querySelector('[data-tr-plaque="1"]');
+      const plaqueMainEl = container.querySelector('[data-tr-plaque-main="1"]');
+      const plaqueSubEl = container.querySelector('[data-tr-plaque-sub="1"]');
+      if (kickerEl) kickerEl.textContent = nextItem.earned ? 'EARNED HARDWARE' : 'CAREER TARGET PREVIEW';
+      if (titleEl) titleEl.textContent = nextItem.title || 'Trophy Room';
+      if (plaqueEl) {
+        plaqueEl.classList.toggle('is-earned', Boolean(nextItem.earned));
+        plaqueEl.classList.toggle('is-locked', !nextItem.earned);
+      }
+      if (plaqueMainEl) plaqueMainEl.textContent = nextItem.plaque || '';
+      if (plaqueSubEl) plaqueSubEl.textContent = nextItem.subtitle || '';
+
+      container.querySelectorAll('[data-tr-select]').forEach((card) => {
+        card.classList.toggle('is-selected', card.getAttribute('data-tr-select') === nextItem.id);
+      });
+
+      this.viewer?.showItem(nextItem, { onSourceResolved: updateBadge });
+      getScrollHost()?.scrollTo?.({ top: 0, behavior: 'smooth' });
+    };
+
+    const bindShelfClicks = () => {
+      container.querySelectorAll('[data-tr-select]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          audioHaptics.playClick();
+          selectItemInPlace(btn.getAttribute('data-tr-select'));
+        });
+      });
+    };
+    bindShelfClicks();
+
+    // In-place filter swap (3D viewer keeps spinning uninterrupted)
+    container.querySelectorAll('[data-tr-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
         audioHaptics.playClick();
-        this.selectedId = btn.getAttribute('data-tr-select');
-        this.render(container, state, options);
+        this.shelfFilter = btn.getAttribute('data-tr-filter') || 'all';
+        container.querySelectorAll('[data-tr-filter]').forEach((b) => {
+          b.classList.toggle('is-active', b.getAttribute('data-tr-filter') === this.shelfFilter);
+        });
+        const shelfEl = container.querySelector('[data-tr-shelf="1"]');
+        if (shelfEl) {
+          shelfEl.innerHTML = renderShelfCards();
+          bindShelfClicks();
+        }
       });
     });
+
+    // In-place sparkline metric swap (3D viewer keeps spinning uninterrupted)
     container.querySelectorAll('[data-tr-metric]').forEach((btn) => {
       btn.addEventListener('click', () => {
         audioHaptics.playClick();
         this.sparkMetric = btn.getAttribute('data-tr-metric');
-        this.render(container, state, options);
+        const nextMetric = SPARK_METRICS.find((m) => m.id === this.sparkMetric) || SPARK_METRICS[0];
+        container.querySelectorAll('[data-tr-metric]').forEach((b) => {
+          b.classList.toggle('is-active', b.getAttribute('data-tr-metric') === nextMetric.id);
+        });
+        const headEl = container.querySelector('[data-tr-spark-head="1"]');
+        const boxEl = container.querySelector('[data-tr-spark-box="1"]');
+        if (headEl) {
+          headEl.innerHTML = `Career Trajectory (${escapeHtml(nextMetric.label)}: <strong class="fis-mono">${escapeHtml(formatMetricVal(nextMetric))}</strong>)`;
+        }
+        if (boxEl) {
+          boxEl.innerHTML = renderSparklineSvg(series, nextMetric);
+        }
       });
     });
+
     container.querySelector('[data-tr-spin="1"]')?.addEventListener('click', (e) => {
       audioHaptics.playClick();
       this.autoSpin = !this.autoSpin;

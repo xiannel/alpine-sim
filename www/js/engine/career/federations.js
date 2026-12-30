@@ -479,7 +479,36 @@ export function selectRaceStartField({
   olympicDelegations = null,
   includePlayerId = null,
   excludeAthleteIds = null,
+
+  eventId = null,
+  macroRegion = null,
 }) {
+  // Deterministic 0..1 hash for per-event regional & full-roster field rotation
+  const eventSeedKey = String(eventId || `${seasonYear}_${category}_${discipline}_${gender}_${tour || ''}_${hostCountry || ''}`);
+  const seededUnit = (athleteId) => {
+    const str = `${eventSeedKey}|${athleteId}`;
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 13;
+    h = Math.imul(h, 1274126177);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+  const MACRO_NATIONS = {
+    ALPS: new Set(['AUT', 'SUI', 'ITA', 'FRA', 'GER', 'SLO', 'LIE', 'AND']),
+    SCANDINAVIA: new Set(['NOR', 'SWE', 'FIN', 'DEN', 'ISL']),
+    NORTH_AMERICA: new Set(['USA', 'CAN', 'MEX']),
+    EASTERN_EUROPE: new Set(['CZE', 'SVK', 'POL', 'CRO', 'BUL', 'ROU', 'HUN', 'SRB', 'BIH', 'UKR', 'LAT', 'LTU', 'EST', 'GRE']),
+    ASIA: new Set(['JPN', 'KOR', 'CHN', 'KAZ', 'UZB', 'IND', 'IRN', 'LBN']),
+    SOUTH_AMERICA: new Set(['CHI', 'ARG', 'BRA']),
+    OCEANIA: new Set(['NZL', 'AUS']),
+    PYRENEES: new Set(['ESP', 'AND', 'FRA', 'POR']),
+    WESTERN_EUROPE: new Set(['GBR', 'NED', 'BEL', 'IRL', 'FRA', 'GER']),
+  };
+  const regionSet = (macroRegion && MACRO_NATIONS[macroRegion]) ? MACRO_NATIONS[macroRegion] : null;
   const d = assertDiscipline(discipline);
   const cat = String(category || 'FIS').toUpperCase();
   const isSpeed = d === 'DH' || d === 'SG';
@@ -710,7 +739,16 @@ export function selectRaceStartField({
       let cap = isHomeRegion ? (fedTier === 'powerhouse' ? 10 : 8) : 4;
       if (isHost) cap += 4;
       const ranked = sortByDisciplineStrength(pool);
-      const picked = ranked.slice(0, cap);
+      let picked;
+      if (ranked.length <= cap) {
+        picked = ranked;
+      } else {
+        const coreKeep = Math.min(2, cap);
+        const core = ranked.slice(0, coreKeep);
+        const depthBand = ranked.slice(coreKeep, Math.min(ranked.length, cap * 3));
+        depthBand.sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
+        picked = [...core, ...depthBand.slice(0, Math.max(0, cap - coreKeep))];
+      }
       // Always honor explicit player entry if eligible
       if (includePlayerId && !picked.some((x) => x.id === includePlayerId)) {
         const p = ranked.find((x) => x.id === includePlayerId);
@@ -721,7 +759,25 @@ export function selectRaceStartField({
     }
 
     const limit = maxFieldSize ?? 65;
-    const field = sortByDisciplineStrength(selected).slice(0, limit);
+    const rankedSel = sortByDisciplineStrength(selected);
+    let field;
+    if (rankedSel.length <= limit) {
+      field = rankedSel;
+    } else {
+      const anchorCount = Math.min(25, limit);
+      const anchors = rankedSel.slice(0, anchorCount);
+      const rest = rankedSel.slice(anchorCount);
+      rest.sort((a, b) => {
+        const aHome = (hostCountry && a.nationality === hostCountry) ? -0.35 : (homeSet.has(a.nationality) ? -0.15 : 0);
+        const bHome = (hostCountry && b.nationality === hostCountry) ? -0.35 : (homeSet.has(b.nationality) ? -0.15 : 0);
+        return (seededUnit(a.id) + aHome) - (seededUnit(b.id) + bHome);
+      });
+      field = sortByDisciplineStrength([...anchors, ...rest.slice(0, limit - anchorCount)]);
+    }
+    if (includePlayerId && !field.some((x) => x.id === includePlayerId)) {
+      const p = selected.find((x) => x.id === includePlayerId);
+      if (p) field[field.length - 1] = p;
+    }
     return {
       category: 'COC',
       tour: activeTour,
@@ -774,22 +830,70 @@ export function selectRaceStartField({
     return true;
   });
 
-  // Prefer host nation + nearby competitors while keeping strong FIS points at top
-  const ranked = [...filtered].sort((a, b) => {
-    const aHost = hostCountry && a.nationality === hostCountry ? 0 : 1;
-    const bHost = hostCountry && b.nationality === hostCountry ? 0 : 1;
-    if (aHost !== bHost) return aHost - bHost;
-    return (getPublishedFisPoints(registry, a.id, d) - getPublishedFisPoints(registry, b.id, d)) || a.id.localeCompare(b.id);
-  });
+  // Realistic regional + rotated field selection across the full eligible roster:
+  // A) Seed anchors (8–10 top eligible skiers) preserve authentic race penalties
+  // B) Host-nation rotation across all skill tiers (~30% of field)
+  // C) Regional neighbor rotation across all skill tiers (~35% of field)
+  // D) Broad full-roster rotation so ranks #150–#2,500 actively race & drop points
+  const byStrength = [...filtered].sort((a, b) =>
+    (getPublishedFisPoints(registry, a.id, d) - getPublishedFisPoints(registry, b.id, d)) || a.id.localeCompare(b.id)
+  );
+  const limit = maxFieldSize ?? (isEnl ? 58 : 68);
+  const pickedIds = new Set();
+  const chosen = [];
+  const addSkier = (a) => {
+    if (!a || pickedIds.has(a.id) || chosen.length >= limit) return false;
+    pickedIds.add(a.id);
+    chosen.push(a);
+    return true;
+  };
 
-  const limit = maxFieldSize ?? (isEnl ? 55 : 65);
-  let field = ranked.slice(0, limit);
-  if (includePlayerId && !field.some((a) => a.id === includePlayerId)) {
-    const player = filtered.find((a) => a.id === includePlayerId);
-    if (player) {
-      field = [...field.slice(0, Math.max(0, limit - 1)), player];
+  if (includePlayerId) {
+    const p = filtered.find((a) => a.id === includePlayerId);
+    if (p) addSkier(p);
+  }
+
+  const anchorTarget = Math.min(isEnl ? 8 : 10, limit - chosen.length);
+  const topSeedPool = byStrength.slice(0, Math.min(byStrength.length, 45)).sort((a, b) => {
+    const aBonus = (hostCountry && a.nationality === hostCountry ? -0.35 : (regionSet?.has(a.nationality) ? -0.15 : 0));
+    const bBonus = (hostCountry && b.nationality === hostCountry ? -0.35 : (regionSet?.has(b.nationality) ? -0.15 : 0));
+    return (seededUnit(a.id) + aBonus) - (seededUnit(b.id) + bBonus);
+  });
+  const preAnchorCount = chosen.length;
+  for (let i = 0; i < topSeedPool.length && (chosen.length - preAnchorCount) < anchorTarget; i++) {
+    addSkier(topSeedPool[i]);
+  }
+
+  const remainingAll = byStrength.filter((a) => !pickedIds.has(a.id));
+  if (hostCountry) {
+    const hostPool = remainingAll
+      .filter((a) => a.nationality === hostCountry)
+      .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
+    const hostQuota = Math.min(Math.round(limit * 0.30), hostPool.length);
+    for (let i = 0; i < hostQuota && chosen.length < limit; i++) {
+      addSkier(hostPool[i]);
     }
   }
+
+  if (regionSet) {
+    const regPool = remainingAll
+      .filter((a) => !pickedIds.has(a.id) && regionSet.has(a.nationality))
+      .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
+    const regQuota = Math.min(Math.round(limit * 0.35), regPool.length);
+    for (let i = 0; i < regQuota && chosen.length < limit; i++) {
+      addSkier(regPool[i]);
+    }
+  }
+
+  const restPool = remainingAll
+    .filter((a) => !pickedIds.has(a.id))
+    .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
+  for (const a of restPool) {
+    if (chosen.length >= limit) break;
+    addSkier(a);
+  }
+
+  let field = sortByDisciplineStrength(chosen);
 
   return {
     category: cat,

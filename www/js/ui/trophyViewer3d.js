@@ -284,6 +284,10 @@ function normalizeModelToPedestal(obj, targetHeight = 1.55) {
   return wrapper;
 }
 
+// Single persistent WebGL stage reused across Player Trophy Room & all Rival Cabinets.
+// Prevents Android/mobile WebView context-loss lockouts on repeated taps.
+let SHARED_STAGE = null;
+
 export class TrophyViewer3D {
   constructor(containerEl) {
     this.containerEl = containerEl;
@@ -316,77 +320,135 @@ export class TrophyViewer3D {
   }
 
   _ensureWebGL() {
-    if (this.renderer || !this.containerEl) return true;
+    if (!this.containerEl) return false;
+    if (this.renderer && SHARED_STAGE?.owner === this && !SHARED_STAGE.contextLost) {
+      if (this._canvasEl && this._canvasEl.parentNode !== this.containerEl) {
+        this.containerEl.innerHTML = '';
+        this.containerEl.appendChild(this._canvasEl);
+      }
+      this._resize();
+      this._startLoop();
+      return true;
+    }
+
     try {
       const w = Math.max(180, this.containerEl.clientWidth || 300);
       const h = Math.max(160, this.containerEl.clientHeight || 220);
 
-      const renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: 'default',
-      });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(w, h, false);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
-      renderer.domElement.className = 'tr6c-webgl-canvas';
+      if (!SHARED_STAGE) {
+        const renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+          powerPreference: 'default',
+        });
+        // Cap DPR at 1.5 to keep older mobile GPUs cool and responsive
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(w, h, false);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        renderer.domElement.className = 'tr6c-webgl-canvas';
 
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 40);
-      camera.position.set(0, 1.12, this.zoomDist);
-      camera.lookAt(0, 0.82, 0);
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 40);
+        camera.position.set(0, 1.12, this.zoomDist);
+        camera.lookAt(0, 0.82, 0);
 
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-      scene.environment = envTex;
+        // Bake environment map once and immediately dispose PMREM FBOs to save GPU RAM
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const roomEnv = new RoomEnvironment();
+        const envTex = pmrem.fromScene(roomEnv, 0.04).texture;
+        roomEnv.dispose?.();
+        pmrem.dispose();
+        scene.environment = envTex;
 
-      const hemi = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.85);
-      scene.add(hemi);
+        const hemi = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.85);
+        scene.add(hemi);
 
-      const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-      keyLight.position.set(2.8, 4.2, 3.0);
-      scene.add(keyLight);
+        const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+        keyLight.position.set(2.8, 4.2, 3.0);
+        scene.add(keyLight);
 
-      const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.4);
-      rimLight.position.set(-3.0, 2.4, -2.6);
-      scene.add(rimLight);
+        const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.4);
+        rimLight.position.set(-3.0, 2.4, -2.6);
+        scene.add(rimLight);
 
-      // Subtle glowing studio pedestal disc
-      const pedestal = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.82, 0.90, 0.06, 48),
-        new THREE.MeshStandardMaterial({
-          color: 0x0f1d33,
-          roughness: 0.25,
-          metalness: 0.72,
-        })
-      );
-      pedestal.position.y = -0.03;
-      scene.add(pedestal);
+        const pedestal = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.82, 0.90, 0.06, 48),
+          new THREE.MeshStandardMaterial({
+            color: 0x0f1d33,
+            roughness: 0.25,
+            metalness: 0.72,
+          })
+        );
+        pedestal.position.y = -0.03;
+        scene.add(pedestal);
 
-      const turntable = new THREE.Group();
-      scene.add(turntable);
+        const turntable = new THREE.Group();
+        scene.add(turntable);
 
-      this.renderer = renderer;
-      this.scene = scene;
-      this.camera = camera;
-      this.pmrem = pmrem;
-      this.envTex = envTex;
-      this.turntable = turntable;
-      this.pedestal = pedestal;
-      this.keyLight = keyLight;
-      this.rimLight = rimLight;
-      this._canvasEl = renderer.domElement;
+        SHARED_STAGE = {
+          renderer,
+          scene,
+          camera,
+          envTex,
+          pedestal,
+          turntable,
+          keyLight,
+          rimLight,
+          owner: null,
+          contextLost: false,
+        };
 
-      this.containerEl.innerHTML = '';
-      this.containerEl.appendChild(renderer.domElement);
-      this._bindPointerControls(renderer.domElement);
+        renderer.domElement.addEventListener('webglcontextlost', (e) => {
+          e.preventDefault();
+          if (SHARED_STAGE) SHARED_STAGE.contextLost = true;
+        });
+        renderer.domElement.addEventListener('webglcontextrestored', () => {
+          if (SHARED_STAGE) {
+            SHARED_STAGE.contextLost = false;
+            SHARED_STAGE.owner?._resize?.();
+            SHARED_STAGE.owner?._startLoop?.();
+          }
+        });
+      }
 
-      if (typeof ResizeObserver !== 'undefined') {
+      if (SHARED_STAGE.contextLost || SHARED_STAGE.renderer.getContext?.()?.isContextLost?.()) {
+        return false;
+      }
+
+      // Cleanly detach any previous viewer instance without killing the WebGL context
+      if (SHARED_STAGE.owner && SHARED_STAGE.owner !== this) {
+        SHARED_STAGE.owner._teardownWebGLOnly();
+      }
+      SHARED_STAGE.owner = this;
+
+      this.renderer = SHARED_STAGE.renderer;
+      this.scene = SHARED_STAGE.scene;
+      this.camera = SHARED_STAGE.camera;
+      this.envTex = SHARED_STAGE.envTex;
+      this.turntable = SHARED_STAGE.turntable;
+      this.pedestal = SHARED_STAGE.pedestal;
+      this.keyLight = SHARED_STAGE.keyLight;
+      this.rimLight = SHARED_STAGE.rimLight;
+      this._canvasEl = SHARED_STAGE.renderer.domElement;
+
+      this.setLightTheme(this.lightTheme);
+
+      if (this._canvasEl.parentNode !== this.containerEl) {
+        this.containerEl.innerHTML = '';
+        this.containerEl.appendChild(this._canvasEl);
+      }
+
+      if (this._boundEvents.length === 0) {
+        this._bindPointerControls(this._canvasEl);
+      }
+
+      if (typeof ResizeObserver !== 'undefined' && !this.resizeObserver) {
         this.resizeObserver = new ResizeObserver(() => this._resize());
         this.resizeObserver.observe(this.containerEl);
       }
 
+      this._resize();
       this._startLoop();
       return true;
     } catch (err) {
@@ -594,29 +656,26 @@ export class TrophyViewer3D {
     this._boundEvents = [];
 
     if (this.activeModel) {
+      this.turntable?.remove(this.activeModel);
       disposeObject3D(this.activeModel);
       this.activeModel = null;
     }
-    if (this.pedestal) {
-      disposeObject3D(this.pedestal);
-      this.pedestal = null;
+
+    // Pause and detach the shared canvas without destroying the WebGL context
+    if (SHARED_STAGE && SHARED_STAGE.owner === this) {
+      if (this._canvasEl && this._canvasEl.parentNode === this.containerEl) {
+        this._canvasEl.remove();
+      }
+      SHARED_STAGE.owner = null;
     }
-    if (this.envTex) {
-      this.envTex.dispose();
-      this.envTex = null;
-    }
-    if (this.pmrem) {
-      this.pmrem.dispose();
-      this.pmrem = null;
-    }
-    if (this.renderer) {
-      this.renderer.dispose();
-      this.renderer.forceContextLoss?.();
-      this.renderer = null;
-    }
+
+    this.renderer = null;
     this.scene = null;
     this.camera = null;
     this.turntable = null;
+    this.pedestal = null;
+    this.keyLight = null;
+    this.rimLight = null;
     this._canvasEl = null;
   }
 

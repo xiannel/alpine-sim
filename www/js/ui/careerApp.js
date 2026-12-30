@@ -1,7 +1,7 @@
 import { SettingsModal } from './settingsModal.js';
 // Step 6A Landscape App Shell, Title Screen, Router & Minimal Step 6B Hub Header Shell
 
-import { getPlayerAthlete, buildCareerSummary, } from '../engine/career/careerState.js';
+import { getPlayerAthlete, buildCareerSummary, migrateCareerPalmares } from '../engine/career/careerState.js';
 import { getEligibleEventsForPlayer } from '../engine/career/careerLoop.js';
 import { getDefaultSaveStore } from '../engine/career/saveStore.js';
 import {
@@ -439,6 +439,7 @@ class CareerApp {
   }
 
   async enterHub(state, slotId) {
+    migrateCareerPalmares(state);
     this.activeCareer = state;
     this.activeSlotId = slotId || state.slotId || 'slot_1';
     this._setLastActiveSlot(this.activeSlotId);

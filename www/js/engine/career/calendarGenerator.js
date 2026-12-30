@@ -299,6 +299,51 @@ export function generateSeasonCalendar(venueList = [], {
   const bookedVenueDates = new Set();
   const book = (venueId, date) => bookedVenueDates.add(`${venueId}:${date}`);
   const isFree = (venueId, date) => !bookedVenueDates.has(`${venueId}:${date}`);
+  const findNextFreeDate = (venueId, startDate, maxShift = 8) => {
+    for (let s = 0; s <= maxShift; s++) {
+      const cand = addDaysIso(startDate, s);
+      if (isFree(venueId, cand)) return cand;
+    }
+    return null;
+  };
+
+  // Weighted Tech-first discipline selector (eliminates speed-first venue.disciplines[0] bias)
+  const pickWeightedDisciplines = (venue, { count = 1, weights, minRank = 1 }) => {
+    const supported = ['SL', 'GS', 'SG', 'DH'].filter((d) =>
+      findCompatibleCourse(venue, { discipline: d, gender: 'M', minRank }) ||
+      findCompatibleCourse(venue, { discipline: d, gender: 'W', minRank })
+    );
+    if (supported.length === 0) return [];
+    const pool = [...supported];
+    const picked = [];
+    const target = Math.min(count, pool.length);
+
+    // For 2-race weekends, keep coherent Tech (GS+SL) or Speed (DH+SG) pairings when both exist
+    if (target === 2) {
+      const hasTechPair = pool.includes('GS') && pool.includes('SL');
+      const hasSpeedPair = pool.includes('DH') && pool.includes('SG');
+      if (hasTechPair && hasSpeedPair) {
+        const techW = (weights.SL || 0) + (weights.GS || 0);
+        const speedW = (weights.DH || 0) + (weights.SG || 0);
+        return (rand() * (techW + speedW)) < techW ? ['GS', 'SL'] : ['DH', 'SG'];
+      }
+    }
+
+    while (picked.length < target && pool.length > 0) {
+      const totalW = pool.reduce((s, d) => s + (weights[d] ?? 1), 0);
+      let r = rand() * totalW;
+      let chosenIdx = pool.length - 1;
+      for (let i = 0; i < pool.length; i++) {
+        r -= (weights[pool[i]] ?? 1);
+        if (r <= 0) {
+          chosenIdx = i;
+          break;
+        }
+      }
+      picked.push(pool.splice(chosenIdx, 1)[0]);
+    }
+    return picked;
+  };
 
   function pushEvent({
     date,
@@ -407,6 +452,9 @@ export function generateSeasonCalendar(venueList = [], {
     { monthDay: '02-27', genders: ['M', 'W'], disciplines: ['GS', 'SL'] },
     { monthDay: '03-12', genders: ['W'], disciplines: ['GS', 'SL'] },
     { monthDay: '03-13', genders: ['M'], disciplines: ['GS', 'SL'] },
+    { monthDay: '11-29', genders: ['W'], disciplines: ['SL'] },
+    { monthDay: '02-01', genders: ['W'], disciplines: ['GS', 'SL'] },
+    { monthDay: '03-01', genders: ['W'], disciplines: ['DH', 'SG'] },
   ];
 
   // Rotate starting offset deterministically by seasonYear so all rotating WC venues cycle in over time
@@ -416,44 +464,82 @@ export function generateSeasonCalendar(venueList = [], {
   for (const slot of rotatingSlots) {
     let dayOffset = 0;
     for (const gender of slot.genders) {
-      for (const discipline of slot.disciplines) {
-        // Pick first unused rotating WC venue that hosts this discipline+gender, else allow reuse
-        let chosenVenue = null;
-        let chosenCourse = null;
+      // Pick ONE host venue for this (slot, gender) weekend that supports all disciplines in the slot
+      let weekendVenue = null;
+      let weekendCourses = null;
 
-        for (const pass of [0, 1]) {
-          for (const v of rotatedPool) {
-            if (pass === 0 && usedInRotation.has(v.id)) continue;
-            const dateCandidate = addDaysIso(seasonDate(seasonYear, slot.monthDay), dayOffset);
-            if (!isFree(v.id, dateCandidate)) continue;
-            const course = findCompatibleCourse(v, { discipline, gender, minRank: 4 });
-            if (course) {
-              chosenVenue = v;
-              chosenCourse = course;
-              break;
-            }
+      for (const pass of [0, 1]) {
+        for (const v of rotatedPool) {
+          if (pass === 0 && usedInRotation.has(v.id)) continue;
+          const courses = [];
+          let allFreeAndValid = true;
+          for (let i = 0; i < slot.disciplines.length; i++) {
+            const d = slot.disciplines[i];
+            const dateCand = addDaysIso(seasonDate(seasonYear, slot.monthDay), dayOffset + i);
+            if (!isFree(v.id, dateCand)) { allFreeAndValid = false; break; }
+            const c = findCompatibleCourse(v, { discipline: d, gender, minRank: 4 });
+            if (!c) { allFreeAndValid = false; break; }
+            courses.push({ discipline: d, course: c, date: dateCand });
           }
-          if (chosenVenue) break;
+          if (allFreeAndValid && courses.length === slot.disciplines.length) {
+            weekendVenue = v;
+            weekendCourses = courses;
+            break;
+          }
         }
+        if (weekendVenue) break;
+      }
 
-        if (chosenVenue && chosenCourse) {
-          usedInRotation.add(chosenVenue.id);
-          wcUsedVenueIds.add(chosenVenue.id);
-          const date = addDaysIso(seasonDate(seasonYear, slot.monthDay), dayOffset);
-          dayOffset += 1;
+      if (weekendVenue && weekendCourses) {
+        usedInRotation.add(weekendVenue.id);
+        wcUsedVenueIds.add(weekendVenue.id);
+        for (const item of weekendCourses) {
           pushEvent({
-            date,
+            date: item.date,
             category: 'WC',
             tier: 'WC',
-            discipline,
+            discipline: item.discipline,
             gender,
-            venue: chosenVenue,
-            course: chosenCourse,
+            venue: weekendVenue,
+            course: item.course,
           });
+        }
+        dayOffset += weekendCourses.length;
+      } else {
+        // Fallback: assign per-discipline if no single hill holds all disciplines in this slot
+        for (const discipline of slot.disciplines) {
+          let chosenVenue = null;
+          let chosenCourse = null;
+          for (const pass of [0, 1]) {
+            for (const v of rotatedPool) {
+              if (pass === 0 && usedInRotation.has(v.id)) continue;
+              const dateCandidate = addDaysIso(seasonDate(seasonYear, slot.monthDay), dayOffset);
+              if (!isFree(v.id, dateCandidate)) continue;
+              const course = findCompatibleCourse(v, { discipline, gender, minRank: 4 });
+              if (course) { chosenVenue = v; chosenCourse = course; break; }
+            }
+            if (chosenVenue) break;
+          }
+          if (chosenVenue && chosenCourse) {
+            usedInRotation.add(chosenVenue.id);
+            wcUsedVenueIds.add(chosenVenue.id);
+            const date = addDaysIso(seasonDate(seasonYear, slot.monthDay), dayOffset);
+            dayOffset += 1;
+            pushEvent({
+              date,
+              category: 'WC',
+              tier: 'WC',
+              discipline,
+              gender,
+              venue: chosenVenue,
+              course: chosenCourse,
+            });
+          }
         }
       }
     }
   }
+
 
   // ── 3. WORLD CUP FINALS (Mid-March — 4 disciplines M/W, Top-25 + 500pt + JWSC) ──
   const finalsCandidates = rotatedPool.filter((v) =>
@@ -598,19 +684,21 @@ export function generateSeasonCalendar(venueList = [], {
     );
     cocVenuesByTour[cfg.tour] = tourVenues.map((v) => v.id);
 
+    const cocWeights = { SL: 34, GS: 34, SG: 18, DH: 14 };
     tourVenues.forEach((venue, idx) => {
       const baseDate = addDaysIso(cfg.startDate, idx * cfg.spacingDays);
-      const discList = (venue.disciplines && venue.disciplines.length > 0)
-        ? venue.disciplines.slice(0, 2)
-        : ['GS', 'SL'];
+      const discList = pickWeightedDisciplines(venue, { count: 2, weights: cocWeights, minRank: 3 });
+      if (discList.length === 0) return;
 
-      let offset = 0;
+      let cursorDate = baseDate;
+      const genderOrder = idx % 2 === 0 ? ['M', 'W'] : ['W', 'M'];
       for (const discipline of discList) {
-        for (const gender of ['M', 'W']) {
+        for (const gender of genderOrder) {
           const course = findCompatibleCourse(venue, { discipline, gender, minRank: 3 });
           if (!course) continue;
-          const date = addDaysIso(baseDate, offset);
-          offset += 1;
+          const date = findNextFreeDate(venue.id, cursorDate, 6);
+          if (!date) continue;
+          cursorDate = addDaysIso(date, 1);
           pushEvent({
             date,
             category: 'COC',
@@ -632,24 +720,26 @@ export function generateSeasonCalendar(venueList = [], {
   const enlVenues = deterministicShuffle(venues.filter((v) => v.tier === 'ENL' || v.circuit === 'ENL'), rand);
   const offWeekHighTier = deterministicShuffle(venues.filter((v) => v.tier === 'WC' || v.tier === 'COC'), rand);
 
-  // Schedule FIS + NJC + NJR + UNI across Nov 15 – Apr 5
+  // Schedule FIS + NJC + NJR + UNI across Nov 15 – Apr 5 (Tech-heavy ~74% SL/GS, full M/W parity)
   const fisPool = [...fisVenues, ...offWeekHighTier.slice(0, 20)];
   const fisSubCats = ['FIS', 'FIS', 'FIS', 'NJR', 'NJC', 'UNI'];
+  const fisWeights = { SL: 38, GS: 38, SG: 15, DH: 9 };
 
   fisPool.forEach((venue, idx) => {
-    const dateBase = addDaysIso(`${seasonYear}-11-18`, (idx * 3) % 130);
+    const dateBase = addDaysIso(`${seasonYear}-11-18`, (idx * 3) % 126);
     const subCat = fisSubCats[idx % fisSubCats.length];
-    const disc = (venue.disciplines && venue.disciplines[0]) || 'GS';
-    const secondDisc = (venue.disciplines && venue.disciplines[1]) || null;
-    const discs = secondDisc ? [disc, secondDisc] : [disc];
+    const discs = pickWeightedDisciplines(venue, { count: 2, weights: fisWeights, minRank: 2 });
+    if (discs.length === 0) return;
 
-    let off = 0;
+    let cursorDate = dateBase;
+    const genderOrder = idx % 2 === 0 ? ['M', 'W'] : ['W', 'M'];
     for (const d of discs) {
-      for (const gender of ['M', 'W']) {
-        const date = addDaysIso(dateBase, off);
-        if (!isFree(venue.id, date)) continue;
+      for (const gender of genderOrder) {
         const course = findCompatibleCourse(venue, { discipline: d, gender, minRank: 2 });
         if (!course) continue;
+        const date = findNextFreeDate(venue.id, cursorDate, 8);
+        if (!date) continue;
+        cursorDate = addDaysIso(date, 1);
         pushEvent({
           date,
           category: subCat,
@@ -660,29 +750,36 @@ export function generateSeasonCalendar(venueList = [], {
           course,
         });
       }
-      off += 1;
     }
   });
 
-  // Schedule ENL (Entry League) across Nov 15 – Apr 10 (including Two-Layer Hosting on off-week FIS/COC hills)
-  const enlPool = [...enlVenues, ...offWeekHighTier.slice(20, 32)];
+  // Schedule ENL (Entry League) across Nov 15 – Apr 10 (~86% Tech SL/GS, rare Speed, full M/W parity)
+  const enlPool = [...enlVenues, ...offWeekHighTier.slice(20, 36)];
+  const enlWeights = { SL: 48, GS: 42, SG: 7, DH: 3 };
   enlPool.forEach((venue, idx) => {
-    const dateBase = addDaysIso(`${seasonYear}-11-20`, (idx * 2) % 132);
-    const disc = (venue.disciplines && venue.disciplines[0]) || 'SL';
-    for (const gender of ['M', 'W']) {
-      const date = addDaysIso(dateBase, gender === 'M' ? 0 : 1);
-      if (!isFree(venue.id, date)) continue;
-      const course = findCompatibleCourse(venue, { discipline: disc, gender, minRank: 1 });
-      if (!course) continue;
-      pushEvent({
-        date,
-        category: 'ENL',
-        tier: 'ENL',
-        discipline: disc,
-        gender,
-        venue,
-        course,
-      });
+    const dateBase = addDaysIso(`${seasonYear}-11-20`, (idx * 2) % 128);
+    const discs = pickWeightedDisciplines(venue, { count: 1, weights: enlWeights, minRank: 1 });
+    if (discs.length === 0) return;
+
+    let cursorDate = dateBase;
+    const genderOrder = idx % 2 === 0 ? ['M', 'W'] : ['W', 'M'];
+    for (const disc of discs) {
+      for (const gender of genderOrder) {
+        const course = findCompatibleCourse(venue, { discipline: disc, gender, minRank: 1 });
+        if (!course) continue;
+        const date = findNextFreeDate(venue.id, cursorDate, 8);
+        if (!date) continue;
+        cursorDate = addDaysIso(date, 1);
+        pushEvent({
+          date,
+          category: 'ENL',
+          tier: 'ENL',
+          discipline: disc,
+          gender,
+          venue,
+          course,
+        });
+      }
     }
   });
 
