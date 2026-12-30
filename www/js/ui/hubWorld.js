@@ -104,6 +104,8 @@ export class HubWorldTab {
     this.standingDisc = 'overall';
     this.fisDisc = 'GS';
     this.fisQuery = '';
+    this.fisPage = 0;
+    this.fisJumpToMe = false;
     this.scoutQuery = '';
     this.scoutTier = 'ALL';
     this.scoutNation = 'ALL';
@@ -119,10 +121,50 @@ export class HubWorldTab {
     if (!this.gender) this.gender = player?.gender || 'M';
   }
 
+  _buildHofAthlete(h) {
+    const snap = h?.profileSnapshot || null;
+    const hasSnap = Boolean(snap && (snap.intrinsic || snap.body || snap.careerDna));
+    return {
+      id: h.id,
+      name: h.name,
+      gender: h.gender,
+      nationality: h.nationality,
+      age: h.age,
+      tier: h.tier || 'wc',
+      club: h.club || 'Retired Legend',
+      isPlayer: false,
+      isHofRetired: true,
+      hasProfileSnapshot: hasSnap,
+      retiredSeason: h.retiredSeason ?? null,
+      retirementReason: h.retirementReason ?? null,
+      finalWcsl: Number(h.finalWcsl || 0),
+      health: {
+        retired: true,
+        retirementSeason: h.retiredSeason ?? null,
+        retirementReason: h.retirementReason ?? null,
+      },
+      nature: snap?.nature ?? 'unknown',
+      natureTier: snap?.natureTier ?? null,
+      agingCurve: snap?.agingCurve ?? 'unknown',
+      body: snap?.body || null,
+      intrinsic: snap?.intrinsic || null,
+      extrinsic: snap?.extrinsic || null,
+      careerDna: snap?.careerDna || null,
+      disciplineRatings: snap?.disciplineRatings || null,
+      scoutingIntel: snap?.scoutingIntel || { level: 1, traits: {}, notes: [] },
+      careerStats: h.careerStats || {},
+    };
+  }
+
   _buildAthleteMap(state) {
     const map = new Map();
     for (const a of (state.athletes || [])) {
       if (a && a.id) map.set(a.id, a);
+    }
+    for (const h of (state.hallOfFame || [])) {
+      if (h && h.id && !map.has(h.id)) {
+        map.set(h.id, this._buildHofAthlete(h));
+      }
     }
     return map;
   }
@@ -271,54 +313,110 @@ export class HubWorldTab {
 
   _buildFisListRowsHtml(state, player) {
     const q = this.fisQuery.trim().toLowerCase();
+    const regEntries = state.fisRegistry?.entries || {};
+    const d = this.fisDisc;
+    const pageSize = 100;
+
     const pool = (state.athletes || [])
       .filter((a) => isActiveAthlete(a) && a.gender === this.gender)
-      .map((a) => ({
-        a,
-        pts: getPublishedFisPoints(state.fisRegistry, a.id, this.fisDisc),
-      }))
-      .sort((x, y) => x.pts - y.pts);
+      .map((a) => {
+        const entry = regEntries[a.id];
+        const pts = getPublishedFisPoints(state.fisRegistry, a.id, d);
+        const basePts = entry?.baseListPoints?.[d];
+        const deltaPts = (typeof basePts === 'number' && Number.isFinite(basePts) && basePts < 999 && pts < 999)
+          ? Number((pts - basePts).toFixed(2))
+          : 0;
+        const prevRank = entry?.prevPublishedRanks?.[d] ?? entry?.seasonStartRanks?.[d] ?? null;
+        return { a, pts, deltaPts, prevRank };
+      })
+      .sort((x, y) => (x.pts - y.pts) || x.a.id.localeCompare(y.a.id));
 
     let playerSummary = 'Not in this gender list';
-    const filtered = [];
+    let playerIdx = -1;
+    const matched = [];
     for (let i = 0; i < pool.length; i++) {
       const rank = i + 1;
-      const { a, pts } = pool[i];
-      if (a.id === player.id) {
-        playerSummary = `World #${rank} (${fmtFis(pts)} pts)`;
+      const item = pool[i];
+      if (item.a.id === player.id) {
+        playerIdx = i;
+        playerSummary = `World #${rank} (${fmtFis(item.pts)} pts)`;
       }
       if (q) {
-        const hay = `${a.name} ${a.nationality} ${a.club || ''}`.toLowerCase();
+        const hay = `${item.a.name} ${item.a.nationality} ${item.a.club || ''}`.toLowerCase();
         if (!hay.includes(q)) continue;
       }
-      if (filtered.length < 100) {
-        filtered.push({ a, pts, rank });
-      }
+      matched.push({ ...item, rank });
     }
 
+    const totalMatched = matched.length;
+    const totalPages = Math.max(1, Math.ceil(totalMatched / pageSize));
+    const playerPage = (!q && playerIdx >= 0) ? Math.floor(playerIdx / pageSize) : -1;
+
+    if (this.fisJumpToMe && playerPage >= 0) {
+      this.fisPage = playerPage;
+      this.fisJumpToMe = false;
+    }
+    this.fisPage = Math.max(0, Math.min(this.fisPage, totalPages - 1));
+
+    const startIdx = this.fisPage * pageSize;
+    const filtered = matched.slice(startIdx, startIdx + pageSize);
+    const startNum = totalMatched > 0 ? startIdx + 1 : 0;
+    const endNum = startIdx + filtered.length;
+    const isOnPlayerPage = playerPage > 0 && this.fisPage === playerPage;
+
     const rowsHtml = filtered.length === 0
-      ? '<tr><td colspan="7" style="text-align:center; padding:16px; color:var(--fis-ink-muted);">No athletes match that filter.</td></tr>'
-      : filtered.map(({ a, pts, rank }) => {
+      ? '<tr><td colspan="8" style="text-align:center; padding:16px; color:var(--fis-ink-muted);">No athletes match that filter.</td></tr>'
+      : filtered.map(({ a, pts, deltaPts, prevRank, rank }) => {
           const isPlayer = a.id === player.id;
           const wcsl = Math.round(getPublishedWcslOverall(state.fisRegistry, a.id));
+          let rankMoveHtml = '';
+          if (prevRank != null && prevRank < 9000 && prevRank !== rank) {
+            const diff = prevRank - rank;
+            if (diff > 0) {
+              rankMoveHtml = ` <span style="font-size:9.5px; color:#059669; font-weight:700;" title="Up ${diff} vs previous list">▲${diff}</span>`;
+            } else {
+              rankMoveHtml = ` <span style="font-size:9.5px; color:#dc2626; font-weight:700;" title="Down ${Math.abs(diff)} vs previous list">▼${Math.abs(diff)}</span>`;
+            }
+          }
+          const deltaHtml = deltaPts < -0.005
+            ? `<span style="color:#059669; font-weight:700;">${deltaPts.toFixed(2)}</span>`
+            : (deltaPts > 0.005
+              ? `<span style="color:#dc2626; font-weight:700;">+${deltaPts.toFixed(2)}</span>`
+              : '<span style="color:var(--fis-ink-muted);">—</span>');
+
           return `
             <tr class="${isPlayer ? 'is-player' : ''}" data-inspect-ath="${escapeHtml(a.id)}" style="cursor:pointer;">
-              <td class="fis-mono" style="font-weight:800;">${rank}</td>
+              <td class="fis-mono" style="font-weight:800; white-space:nowrap;">${rank}${rankMoveHtml}</td>
               <td>${flagImgHtml(a.nationality, 'fis-flag')} <span class="fis-mono" style="font-size:10.5px;">${escapeHtml(a.nationality)}</span></td>
               <td><strong>${escapeHtml(a.name)}</strong> ${isPlayer ? '<span class="fis-badge fis-badge-blue" style="margin-left:4px;">YOU</span>' : ''}</td>
               <td class="fis-mono">${a.age}</td>
               <td><span class="fis-badge" style="background:rgba(10,22,40,0.08); color:var(--fis-navy-900); font-size:9.5px;">${escapeHtml(String(a.tier || '').toUpperCase())}</span></td>
               <td class="fis-mono" style="text-align:right; color:var(--fis-ink-muted);">${wcsl}</td>
+              <td class="fis-mono" style="text-align:right; font-size:11px;">${deltaHtml}</td>
               <td class="fis-mono" style="text-align:right; font-weight:800; color:var(--fis-navy-950);">${fmtFis(pts)}</td>
             </tr>
           `;
         }).join('');
 
-    return { rowsHtml, playerSummary, matchCount: filtered.length, totalCount: pool.length };
+    return {
+      rowsHtml,
+      playerSummary,
+      playerInGender: playerIdx >= 0,
+      matchCount: filtered.length,
+      totalMatched,
+      totalCount: pool.length,
+      page: this.fisPage,
+      totalPages,
+      startNum,
+      endNum,
+      isOnPlayerPage,
+    };
   }
 
+
+
   _renderFisList(state, player) {
-    const { rowsHtml, playerSummary, matchCount, totalCount } = this._buildFisListRowsHtml(state, player);
+    const { rowsHtml, playerSummary, playerInGender, totalMatched, page, totalPages, startNum, endNum, isOnPlayerPage } = this._buildFisListRowsHtml(state, player);
     const lastPubDate = (state.publishedListDates || []).slice(-1)[0] || state.fisRegistry?.activeListDate || 'Pre-Season Base List';
     const listId = state.fisRegistry?.currentListId;
     const lastPub = listId ? `List #${listId} · ${lastPubDate}` : lastPubDate;
@@ -343,6 +441,7 @@ export class HubWorldTab {
           <div style="display:flex; align-items:center; gap:6px;">
             <span class="fis-mono" style="font-size:10.5px; color:var(--fis-ink-muted);">Published: ${escapeHtml(lastPub)}</span>
             <span class="fis-badge fis-badge-blue" data-fis-player-badge="1">${escapeHtml(playerSummary)}</span>
+            ${playerInGender ? `<button type="button" class="hub6b-chip ${isOnPlayerPage ? 'is-active' : ''}" data-fis-jump-me="1" data-fis-on-player="${isOnPlayerPage ? '1' : '0'}">${isOnPlayerPage ? 'Top 100' : 'Jump to Me'}</button>` : ''}
           </div>
         </div>
 
@@ -356,14 +455,20 @@ export class HubWorldTab {
                 <th>Age</th>
                 <th>Tier</th>
                 <th style="text-align:right;">WCSL</th>
+                <th style="text-align:right;" title="Change vs Oct 1 Base List">Season Δ</th>
                 <th style="text-align:right;">${this.fisDisc} FIS Pts</th>
               </tr>
             </thead>
             <tbody data-fis-tbody="1">${rowsHtml}</tbody>
           </table>
         </div>
-        <div style="font-size:10.5px; color:var(--fis-ink-muted);" data-fis-footer="1">
-          Showing ${matchCount} of ${totalCount.toLocaleString()} active ${this.gender === 'W' ? "Women's" : "Men's"} FIS profiles · Lower FIS points = stronger seed
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:8px 12px; border-top:1px solid var(--fis-glass-divider); font-size:11px; color:var(--fis-ink-muted);">
+          <span data-fis-footer="1">Showing ${startNum > 0 ? `#${startNum.toLocaleString()}–#${endNum.toLocaleString()}` : '0'} of ${totalMatched.toLocaleString()} active ${this.gender === 'W' ? "Women's" : "Men's"} FIS profiles · Lower FIS points = stronger seed</span>
+          <div style="display:flex; align-items:center; gap:6px; margin-left:auto;">
+            <button type="button" class="hub6b-chip" data-fis-prev="1" ${page <= 0 ? 'disabled style="opacity:0.4; pointer-events:none;"' : ''}>← Prev</button>
+            <span class="fis-mono" data-fis-page-label="1" style="font-size:10.5px; font-weight:700; min-width:74px; text-align:center;">Page ${page + 1} / ${totalPages}</span>
+            <button type="button" class="hub6b-chip" data-fis-next="1" ${page >= totalPages - 1 ? 'disabled style="opacity:0.4; pointer-events:none;"' : ''}>Next →</button>
+          </div>
         </div>
       </section>
     `;
@@ -559,6 +664,176 @@ export class HubWorldTab {
     `;
   }
 
+  _renderHallOfFame(state, player) {
+    const g = this.gender === 'W' ? 'W' : 'M';
+    const athleteById = this._buildAthleteMap(state);
+
+    const fmtMedalsShort = (medals, catFilter) => {
+      const arr = (Array.isArray(medals) ? medals : []).filter((m) => catFilter.includes(String(m.category || '').toUpperCase()));
+      if (!arr.length) return '—';
+      const gold = arr.filter((m) => String(m.medal).toUpperCase() === 'GOLD').length;
+      const silver = arr.filter((m) => String(m.medal).toUpperCase() === 'SILVER').length;
+      const bronze = arr.filter((m) => String(m.medal).toUpperCase() === 'BRONZE').length;
+      return [gold ? `🥇${gold}` : '', silver ? `🥈${silver}` : '', bronze ? `🥉${bronze}` : ''].filter(Boolean).join(' ');
+    };
+
+    const summarizeEntry = (id, name, nationality, cs, isRetired, canInspect) => {
+      const safeCs = cs || {};
+      const globes = Array.isArray(safeCs.globesWon) ? safeCs.globesWon : [];
+      const medals = Array.isArray(safeCs.medals) ? safeCs.medals : [];
+      const cocTitles = Array.isArray(safeCs.cocTitles) ? safeCs.cocTitles : [];
+      const bigG = globes.filter((gl) => String(gl.discipline || '').toLowerCase() === 'overall').length;
+      const smallG = globes.length - bigG;
+      const wcStarts = Number(safeCs.wcStarts || 0);
+      const wcWins = Number(safeCs.wcWins || 0);
+      const wcPodiums = Number(safeCs.wcPodiums || 0);
+      const seniorMedals = medals.filter((m) => ['OWG', 'WSC'].includes(String(m.category || '').toUpperCase())).length;
+      const score = bigG * 250 + smallG * 110 + seniorMedals * 40 + wcWins * 5 + wcPodiums + cocTitles.length * 10;
+      return { id, name, nationality, cs: safeCs, globes, medals, cocTitles, bigG, smallG, wcStarts, wcWins, wcPodiums, score, isRetired, canInspect };
+    };
+
+    const hofRetired = (Array.isArray(state.hallOfFame) ? state.hallOfFame : [])
+      .filter((e) => e && e.gender === g);
+    const seenIds = new Set();
+    const combined = [];
+
+    for (const h of hofRetired) {
+      seenIds.add(h.id);
+      combined.push({
+        ...summarizeEntry(h.id, h.name, h.nationality, h.careerStats, true, true),
+        retiredSeason: h.retiredSeason,
+        age: h.age,
+      });
+    }
+
+    for (const a of (state.athletes || [])) {
+      if (!a || a.gender !== g || seenIds.has(a.id)) continue;
+      const cs = a.careerStats || {};
+      const hasLegacy = (cs.wcWins || 0) > 0 || (cs.globesWon?.length || 0) > 0 || (cs.medals?.length || 0) > 0;
+      if (!hasLegacy) continue;
+      combined.push({
+        ...summarizeEntry(a.id, a.name, a.nationality, cs, Boolean(a.retired || a.health?.retired), true),
+        age: a.age,
+        isPlayer: a.id === player?.id,
+      });
+    }
+    combined.sort((x, y) => y.score - x.score || y.wcWins - x.wcWins || y.wcPodiums - x.wcPodiums);
+    const topLegends = combined.slice(0, 30);
+
+    const legendRows = topLegends.length === 0
+      ? '<tr><td colspan="7" style="text-align:center; padding:16px; color:var(--fis-ink-muted);">No decorated legends recorded yet.</td></tr>'
+      : topLegends.map((e, idx) => `
+          <tr class="${e.isPlayer ? 'is-player' : ''}" ${e.canInspect ? `data-inspect-ath="${escapeHtml(e.id)}" style="cursor:pointer;"` : ''}>
+            <td class="fis-mono" style="font-weight:800;">${idx + 1}</td>
+            <td>${flagImgHtml(e.nationality || 'FIS', 'fis-flag')} <span class="fis-mono" style="font-size:10.5px;">${escapeHtml(e.nationality || 'FIS')}</span></td>
+            <td>
+              <strong>${escapeHtml(e.name || e.id)}</strong>
+              ${e.isPlayer ? '<span class="fis-badge fis-badge-blue" style="margin-left:4px;">YOU</span>' : ''}
+              ${e.isRetired ? '<span class="fis-badge" style="margin-left:4px; background:rgba(100,116,139,0.16); color:#334155;">HOF</span>' : ''}
+            </td>
+            <td class="fis-mono" style="text-align:right;">${e.wcWins}W / ${e.wcPodiums}P</td>
+            <td class="fis-mono" style="text-align:right;">${e.bigG > 0 || e.smallG > 0 ? `${e.bigG ? `🌐${e.bigG}` : ''}${e.bigG && e.smallG ? ' ' : ''}${e.smallG ? `🔮${e.smallG}` : ''}` : '—'}</td>
+            <td style="text-align:center; font-size:11px;">${fmtMedalsShort(e.medals, ['OWG', 'WSC'])}</td>
+            <td class="fis-mono" style="text-align:right; color:var(--fis-ink-muted);">${e.cocTitles.length > 0 ? `🏆${e.cocTitles.length}` : '—'}</td>
+          </tr>
+        `).join('');
+
+    const retiredHtml = hofRetired.length === 0
+      ? '<div style="font-size:11.5px; color:var(--fis-ink-muted); padding:8px 0;">No retired inductees yet. Qualifying legends enter the Hall of Fame during Off-Season Phase 1.</div>'
+      : `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:6px;">
+          ${hofRetired.slice().sort((a, b) => (b.retiredSeason || 0) - (a.retiredSeason || 0)).map((h) => `
+            <div class="hub6b-wear-card" data-inspect-ath="${escapeHtml(h.id)}" role="button" tabindex="0" style="display:flex; flex-direction:column; gap:2px; cursor:pointer;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                ${flagImgHtml(h.nationality || 'FIS', 'fis-flag')}
+                <strong style="font-size:12px;">${escapeHtml(h.name || h.id)}</strong>
+                <span class="fis-badge" style="margin-left:auto; font-size:9px; background:rgba(202,138,4,0.16); color:#854d0e;">HOF ›</span>
+              </div>
+              <div style="font-size:10.5px; color:var(--fis-ink-muted);">
+                Retired ${h.retiredSeason ? `${h.retiredSeason}/${String(h.retiredSeason + 1).slice(-2)}` : '—'} · Age ${h.age ?? '—'} · ${h.careerStats?.wcWins || 0}W / ${h.careerStats?.wcPodiums || 0}P
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+
+    const archives = Array.isArray(state.seasonArchives) ? state.seasonArchives.slice().reverse() : [];
+    const winnerLabel = (w) => {
+      if (!w) return '—';
+      const ath = w.athleteId ? athleteById.get(w.athleteId) : null;
+      const nm = w.name || w.athleteName || ath?.name || w.athleteId || '—';
+      const pts = Number.isFinite(Number(w.points)) ? ` (${Math.round(Number(w.points)).toLocaleString()})` : '';
+      return `${escapeHtml(nm)}${pts}`;
+    };
+    const archivesHtml = archives.length === 0
+      ? '<div style="font-size:11.5px; color:var(--fis-ink-muted); padding:8px 0;">Season archives will appear here after completing your first season.</div>'
+      : archives.map((arch) => {
+          const champRaw = arch.championship;
+          const champStr = typeof champRaw === 'string' ? champRaw : (champRaw?.name || champRaw?.label || champRaw?.category || '');
+          const globesObj = arch.wcGlobes?.[g] || {};
+          const globeChips = ['overall', 'DH', 'SG', 'GS', 'SL'].map((d) => {
+            if (!globesObj[d]) return '';
+            const lbl = d === 'overall' ? 'Overall' : d;
+            return `<span class="fis-badge" style="background:rgba(14,165,233,0.12); color:#075985;">${lbl}: ${winnerLabel(globesObj[d])}</span>`;
+          }).filter(Boolean).join('');
+          const cocObj = arch.cocTitles?.[g] || {};
+          const cocChips = Object.entries(cocObj).map(([tour, w]) => (
+            `<span class="fis-badge" style="background:rgba(100,116,139,0.12); color:#334155;">${escapeHtml(tour)}: ${winnerLabel(w)}</span>`
+          )).join('');
+          return `
+            <div class="hub6b-wear-card" style="display:flex; flex-direction:column; gap:5px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <strong class="fis-display" style="font-size:12.5px;">${escapeHtml(arch.seasonLabel || `${arch.seasonYear}/${String((arch.seasonYear || 2026) + 1).slice(-2)}`)}</strong>
+                ${champStr ? `<span style="font-size:10.5px; color:var(--fis-ink-muted);">${escapeHtml(champStr)}</span>` : ''}
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">${globeChips || '<span style="font-size:11px; color:var(--fis-ink-muted);">No World Cup globes recorded</span>'}</div>
+              ${cocChips ? `<div style="display:flex; flex-wrap:wrap; gap:4px;">${cocChips}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+    return `
+      <section class="hub6b-panel fis-panel-strong" style="display:flex; flex-direction:column; gap:10px; padding:10px;">
+        <div class="hub6b-world-toolbar" style="padding:0;">
+          ${this._renderGenderToggleHtml()}
+          <span class="fis-display" style="font-size:13px;">HALL OF FAME &amp; ARCHIVES</span>
+          <span class="fis-badge" style="margin-left:auto; background:rgba(10,22,40,0.08); color:var(--fis-navy-900);">${hofRetired.length} Inductees · ${archives.length} Seasons</span>
+        </div>
+
+        <div>
+          <div class="hub6b-section-head">
+            <span>All-Time Legends (${g === 'W' ? 'Women' : 'Men'})</span>
+            <span style="font-size:10px; color:var(--fis-ink-muted);">Tap any legend to open Inspector &amp; 3D Cabinet</span>
+          </div>
+          <div class="hub6b-table-wrap" style="max-height:280px;">
+            <table class="hub6b-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nation</th>
+                  <th>Athlete</th>
+                  <th style="text-align:right;">WC W / P</th>
+                  <th style="text-align:right;">Globes</th>
+                  <th style="text-align:center;">OWG / WSC</th>
+                  <th style="text-align:right;">COC</th>
+                </tr>
+              </thead>
+              <tbody>${legendRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="hub6b-section-head"><span>Retired Hall of Fame Inductees</span></div>
+          ${retiredHtml}
+        </div>
+
+        <div>
+          <div class="hub6b-section-head"><span>Season Archives</span></div>
+          <div style="display:flex; flex-direction:column; gap:6px;">${archivesHtml}</div>
+        </div>
+      </section>
+    `;
+  }
+
   _renderInspectorModal(container, state, athlete) {
     this.dispose();
     const host = container.querySelector('[data-world-inspector-host="1"]');
@@ -575,19 +850,35 @@ export class HubWorldTab {
     }
     const isTrophyMode = hasHardware && this.inspectorViewMode === 'trophies';
 
-    const visMode = state.visibilityMode || 'authentic';
-    const pub = getPublicProfile(athlete, { visibilityMode: visMode });
-    const wcsl = Math.round(getPublishedWcslOverall(state.fisRegistry, athlete.id));
+    const isHofRetired = Boolean(athlete.isHofRetired || athlete.health?.retired || athlete.retired);
+    const visMode = isHofRetired ? 'open_sheet' : (state.visibilityMode || 'authentic');
+    let pub = null;
+    if (!isHofRetired || athlete.hasProfileSnapshot || athlete.intrinsic) {
+      try {
+        pub = getPublicProfile(athlete, { visibilityMode: visMode });
+      } catch {
+        pub = null;
+      }
+    }
+    if (!pub) {
+      pub = {
+        natureLabel: 'Archived Legend',
+        agingCurve: athlete.agingCurve || 'unknown',
+        body: athlete.body || null,
+        intrinsicView: {},
+        careerDnaView: {},
+        scoutingNotes: [],
+      };
+    }
+    const wcsl = isHofRetired
+      ? Math.round(Number(athlete.finalWcsl || 0))
+      : Math.round(getPublishedWcslOverall(state.fisRegistry, athlete.id));
     const cs = athlete.careerStats || {};
     const wcStarts = Number(cs.wcStarts || 0);
-    const wcWins = cs._palmaresSeeded
-      ? Number(cs.wcWins || 0)
-      : Math.max(Number(athlete.fis?.careerWins || 0), Number(cs.wcWins || 0));
-    const wcPodiums = cs._palmaresSeeded
-      ? Number(cs.wcPodiums || 0)
-      : Math.max(Number(athlete.fis?.careerPodiums || 0), Number(cs.wcPodiums || 0));
-    const totalWins = wcWins + Math.max(0, Number(cs.wins || 0) - Number(cs.wcWins || 0));
-    const totalPodiums = wcPodiums + Math.max(0, Number(cs.podiums || 0) - Number(cs.wcPodiums || 0));
+    const wcWins = Number(cs.wcWins || 0);
+    const wcPodiums = Number(cs.wcPodiums || 0);
+    const totalWins = Math.max(Number(cs.wins || 0), wcWins);
+    const totalPodiums = Math.max(Number(cs.podiums || 0), wcPodiums);
     const globes = Array.isArray(cs.globesWon) ? cs.globesWon : [];
     const medals = Array.isArray(cs.medals) ? cs.medals : [];
     const cocTitles = Array.isArray(cs.cocTitles) ? cs.cocTitles : [];
@@ -643,9 +934,16 @@ export class HubWorldTab {
            <div style="display:flex; flex-wrap:wrap; gap:5px;">${palmaresChips.join('')}</div>
          </div>`
       : '';
-    const heightCm = (Number(pub.body?.currentHeightM || 1.75) * 100).toFixed(0);
-    const massKg = Number(pub.body?.massKg || 72).toFixed(0);
+    const hasBody = Boolean(pub.body && (pub.body.currentHeightM || pub.body.massKg));
+    const bodyStr = hasBody
+      ? `${(Number(pub.body.currentHeightM || 1.75) * 100).toFixed(0)}cm · ${Number(pub.body.massKg || 72).toFixed(0)}kg`
+      : '—';
     const fisCells = DISCIPLINES.map((d) => {
+      if (isHofRetired) {
+        const bestPts = Number(cs.bestFisByDisc?.[d]);
+        const valStr = Number.isFinite(bestPts) && bestPts < 999 ? bestPts.toFixed(2) : '—';
+        return `<div class="fis-disc-cell"><small>BEST ${d}</small><strong>${valStr}</strong></div>`;
+      }
       const pts = getPublishedFisPoints(state.fisRegistry, athlete.id, d);
       return `<div class="fis-disc-cell"><small>${d}</small><strong>${fmtFis(pts)}</strong></div>`;
     }).join('');
@@ -687,7 +985,7 @@ export class HubWorldTab {
               <div>
                 <div class="fis-display" style="font-size:17px;">${escapeHtml(athlete.name)} ${athlete.isPlayer ? '(YOU)' : ''}</div>
                 <div style="font-size:11px; color:rgba(255,255,255,0.75);">
-                  ${escapeHtml(athlete.nationality)} · Age ${athlete.age} · ${escapeHtml(String(athlete.tier || '').toUpperCase())} · ${escapeHtml(athlete.club || 'National Program')}
+                  ${escapeHtml(athlete.nationality)} · Age ${athlete.age ?? '—'} · ${isHofRetired ? `RETIRED ${athlete.retiredSeason ? `${athlete.retiredSeason}/${String(athlete.retiredSeason + 1).slice(-2)}` : ''} · HALL OF FAME` : `${escapeHtml(String(athlete.tier || '').toUpperCase())} · ${escapeHtml(athlete.club || 'National Program')}`}
                 </div>
               </div>
             </div>
@@ -701,8 +999,8 @@ export class HubWorldTab {
             ${isTrophyMode ? '<div data-inspect-trophy-host="1" style="min-height:360px;"></div>' : `
             <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; font-size:11px;">
               <div class="hub6b-wear-card"><small style="color:var(--fis-ink-muted); display:block;">NATURE</small><strong>${escapeHtml(pub.natureLabel)}</strong></div>
-              <div class="hub6b-wear-card"><small style="color:var(--fis-ink-muted); display:block;">BODY</small><strong class="fis-mono">${heightCm}cm · ${massKg}kg</strong></div>
-              <div class="hub6b-wear-card"><small style="color:var(--fis-ink-muted); display:block;">WCSL OVERALL</small><strong class="fis-mono">${wcsl.toLocaleString()} pts</strong></div>
+              <div class="hub6b-wear-card"><small style="color:var(--fis-ink-muted); display:block;">BODY</small><strong class="fis-mono">${bodyStr}</strong></div>
+              <div class="hub6b-wear-card"><small style="color:var(--fis-ink-muted); display:block;">${isHofRetired ? 'FINAL WCSL' : 'WCSL OVERALL'}</small><strong class="fis-mono">${wcsl.toLocaleString()} pts</strong></div>
               <div class="hub6b-wear-card"><small style="color:var(--fis-ink-muted); display:block;">CAREER W / POD</small><strong class="fis-mono">${totalWins} / ${totalPodiums}${honorsStr}</strong></div>
             </div>
 
@@ -712,8 +1010,8 @@ export class HubWorldTab {
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
               <div class="hub6b-wear-card" style="display:flex; flex-direction:column; gap:4px;">
-                <div class="fis-display" style="font-size:12px; color:var(--fis-navy-950);">INTRINSIC INTEL (${escapeHtml(visMode.replace('_', ' ').toUpperCase())})</div>
-                ${intrinsicRows}
+                <div class="fis-display" style="font-size:12px; color:var(--fis-navy-950);">${isHofRetired ? 'ARCHIVED HOF ATTRIBUTES' : `INTRINSIC INTEL (${escapeHtml(visMode.replace('_', ' ').toUpperCase())})`}</div>
+                ${intrinsicRows || '<div style="font-size:11px; color:var(--fis-ink-muted); padding:6px 0;">Attribute snapshot archived for newly inducted Hall of Fame legends.</div>'}
               </div>
               <div class="hub6b-wear-card" style="display:flex; flex-direction:column; gap:4px;">
                 <div class="fis-display" style="font-size:12px; color:var(--fis-navy-950);">CAREER DNA &amp; SCOUT NOTES</div>
@@ -783,6 +1081,7 @@ export class HubWorldTab {
       btn.addEventListener('click', () => {
         audioHaptics.playClick();
         this.gender = btn.getAttribute('data-world-gender');
+        this.fisPage = 0;
         this.render(container, state);
       });
     });
@@ -813,20 +1112,65 @@ export class HubWorldTab {
       btn.addEventListener('click', () => {
         audioHaptics.playClick();
         this.fisDisc = btn.getAttribute('data-fis-disc');
+        this.fisPage = 0;
         this.render(container, state);
       });
     });
+    container.querySelector('[data-fis-jump-me="1"]')?.addEventListener('click', (e) => {
+      audioHaptics.playClick();
+      const onPlayer = e.currentTarget?.getAttribute('data-fis-on-player') === '1';
+      this.fisQuery = '';
+      if (onPlayer) {
+        this.fisPage = 0;
+        this.fisJumpToMe = false;
+      } else {
+        this.fisJumpToMe = true;
+      }
+      this.render(container, state);
+      const wrap = container.querySelector('.hub6b-table-wrap');
+      if (!onPlayer) {
+        container.querySelector('[data-fis-tbody="1"] tr.is-player')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      } else if (wrap) {
+        wrap.scrollTop = 0;
+      }
+    });
+    const stepFisPage = (delta) => {
+      audioHaptics.playClick();
+      this.fisJumpToMe = false;
+      this.fisPage = Math.max(0, this.fisPage + delta);
+      this.render(container, state);
+      const wrap = container.querySelector('.hub6b-table-wrap');
+      if (wrap) wrap.scrollTop = 0;
+    };
+    container.querySelector('[data-fis-prev="1"]')?.addEventListener('click', () => stepFisPage(-1));
+    container.querySelector('[data-fis-next="1"]')?.addEventListener('click', () => stepFisPage(1));
     container.querySelector('[data-fis-search="1"]')?.addEventListener('input', (e) => {
       this.fisQuery = e.target.value || '';
-      const { rowsHtml, matchCount, totalCount } = this._buildFisListRowsHtml(state, player);
+      this.fisPage = 0;
+      this.fisJumpToMe = false;
+      const { rowsHtml, totalMatched, page, totalPages, startNum, endNum } = this._buildFisListRowsHtml(state, player);
       const tbody = container.querySelector('[data-fis-tbody="1"]');
       const foot = container.querySelector('[data-fis-footer="1"]');
+      const pageLabel = container.querySelector('[data-fis-page-label="1"]');
+      const prevBtn = container.querySelector('[data-fis-prev="1"]');
+      const nextBtn = container.querySelector('[data-fis-next="1"]');
       if (tbody) {
         tbody.innerHTML = rowsHtml;
         this._wireRowInspectors(tbody, container, state, athleteMap);
       }
       if (foot) {
-        foot.textContent = `Showing ${matchCount} of ${totalCount.toLocaleString()} active ${this.gender === 'W' ? "Women's" : "Men's"} FIS profiles · Lower FIS points = stronger seed`;
+        foot.textContent = `Showing ${startNum > 0 ? `#${startNum.toLocaleString()}–#${endNum.toLocaleString()}` : '0'} of ${totalMatched.toLocaleString()} active ${this.gender === 'W' ? "Women's" : "Men's"} FIS profiles · Lower FIS points = stronger seed`;
+      }
+      if (pageLabel) pageLabel.textContent = `Page ${page + 1} / ${totalPages}`;
+      if (prevBtn) {
+        prevBtn.disabled = page <= 0;
+        prevBtn.style.opacity = page <= 0 ? '0.4' : '';
+        prevBtn.style.pointerEvents = page <= 0 ? 'none' : '';
+      }
+      if (nextBtn) {
+        nextBtn.disabled = page >= totalPages - 1;
+        nextBtn.style.opacity = page >= totalPages - 1 ? '0.4' : '';
+        nextBtn.style.pointerEvents = page >= totalPages - 1 ? 'none' : '';
       }
     });
 

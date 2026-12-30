@@ -551,12 +551,19 @@ export function runOffSeasonPhase1(state, {
         reason: retireReason,
         finalWcsl: wcsl,
       });
+      const seniorMedals = (cs.medals || []).filter((m) =>
+        m && (m.category === 'OWG' || m.category === 'WSC')
+      );
+      const owgMedals = seniorMedals.filter((m) => m.category === 'OWG').length;
+      const wscGolds = seniorMedals.filter((m) => m.category === 'WSC' && m.medal === 'GOLD').length;
       const isHofWorthy = (
-        wcsl >= 250 ||
-        athlete.tier === "wc" ||
-        cs.wcPodiums > 0 ||
-        cs.globesWon.length > 0 ||
-        cs.medals.some((m) => m.category === "OWG" || m.category === "WSC")
+        (cs.globesWon?.length || 0) >= 1 ||
+        owgMedals >= 1 ||
+        wscGolds >= 1 ||
+        seniorMedals.length >= 2 ||
+        (cs.wcWins || 0) >= 5 ||
+        (cs.wcPodiums || 0) >= 15 ||
+        ((cs.wcWins || 0) >= 1 && (cs.wcPodiums || 0) >= 8)
       );
       if (isHofWorthy) {
         state.hallOfFame.push({
@@ -565,9 +572,23 @@ export function runOffSeasonPhase1(state, {
           gender: athlete.gender,
           nationality: athlete.nationality,
           retiredSeason: completedSeasonYear,
+          retirementReason: retireReason,
           age: athlete.age,
           finalWcsl: wcsl,
+          tier: athlete.tier || 'wc',
+          club: athlete.club || null,
           careerStats: structuredClone(cs),
+          profileSnapshot: {
+            nature: athlete.nature ?? null,
+            natureTier: athlete.natureTier ?? null,
+            agingCurve: athlete.agingCurve ?? null,
+            body: athlete.body ? structuredClone(athlete.body) : null,
+            intrinsic: athlete.intrinsic ? structuredClone(athlete.intrinsic) : null,
+            extrinsic: athlete.extrinsic ? structuredClone(athlete.extrinsic) : null,
+            careerDna: athlete.careerDna ? structuredClone(athlete.careerDna) : null,
+            disciplineRatings: athlete.disciplineRatings ? structuredClone(athlete.disciplineRatings) : null,
+            scoutingIntel: athlete.scoutingIntel ? structuredClone(athlete.scoutingIntel) : null,
+          },
         });
       }
     } else {

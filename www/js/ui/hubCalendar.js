@@ -16,12 +16,24 @@ import { escapeHtml } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
 
 const TIER_FILTERS = [
-  { id: 'ALL', label: 'All Tiers' },
-  { id: 'WC', label: 'WC / Finals' },
-  { id: 'MAJORS', label: 'WSC / OWG' },
-  { id: 'COC', label: 'COC' },
-  { id: 'FIS', label: 'FIS / NC / WJC' },
-  { id: 'ENL', label: 'ENL' },
+  { id: 'ALL', label: 'All', dot: null },
+  { id: 'OWG', label: 'OWG', dot: 'hub6b-cat-OWG' },
+  { id: 'WSC', label: 'WSC', dot: 'hub6b-cat-WSC' },
+  { id: 'WC_FINALS', label: 'WCF', dot: 'hub6b-cat-WC_FINALS' },
+  { id: 'WC', label: 'WC', dot: 'hub6b-cat-WC' },
+  { id: 'COC', label: 'COC', dot: 'hub6b-cat-COC' },
+  { id: 'COC_EC', label: 'EC', dot: 'hub6b-cat-COC-EC' },
+  { id: 'COC_NAC', label: 'NAC', dot: 'hub6b-cat-COC-NAC' },
+  { id: 'COC_FEC', label: 'FEC', dot: 'hub6b-cat-COC-FEC' },
+  { id: 'COC_SAC', label: 'SAC', dot: 'hub6b-cat-COC-SAC' },
+  { id: 'COC_ANC', label: 'ANC', dot: 'hub6b-cat-COC-ANC' },
+  { id: 'JWSC', label: 'JWSC', dot: 'hub6b-cat-JWSC' },
+  { id: 'NC', label: 'NC', dot: 'hub6b-cat-NC' },
+  { id: 'FIS', label: 'FIS', dot: 'hub6b-cat-FIS' },
+  { id: 'NJC', label: 'NJC', dot: 'hub6b-cat-NJC' },
+  { id: 'NJR', label: 'NJR', dot: 'hub6b-cat-NJR' },
+  { id: 'UNI', label: 'UNI', dot: 'hub6b-cat-UNI' },
+  { id: 'ENL', label: 'ENL', dot: 'hub6b-cat-ENL' },
 ];
 
 const DISC_FILTERS = ['ALL', 'DH', 'SG', 'GS', 'SL'];
@@ -53,11 +65,37 @@ function shiftMonth(ym, delta) {
   return `${yy}-${mm}`;
 }
 
+const COC_TOUR_SET = new Set(['EC', 'NAC', 'FEC', 'SAC', 'ANC']);
+
+function getEventBadgeInfo(evt) {
+  const cat = String(evt?.category || 'FIS').toUpperCase();
+  if (cat === 'COC') {
+    const tour = String(evt?.tour || '').toUpperCase();
+    if (COC_TOUR_SET.has(tour)) {
+      return {
+        cssClass: `hub6b-cat-COC-${tour}`,
+        gridLabel: tour,
+        modalLabel: `COC · ${tour}`,
+      };
+    }
+    return { cssClass: 'hub6b-cat-COC', gridLabel: 'COC', modalLabel: 'COC' };
+  }
+  if (cat === 'WC_FINALS') {
+    return { cssClass: 'hub6b-cat-WC_FINALS', gridLabel: 'WCF', modalLabel: 'WC FINALS' };
+  }
+  if (cat === 'WJC') {
+    return { cssClass: 'hub6b-cat-JWSC', gridLabel: 'JWSC', modalLabel: 'JWSC' };
+  }
+  return { cssClass: `hub6b-cat-${cat}`, gridLabel: cat, modalLabel: cat };
+}
+
 function matchesTier(evt, filter) {
   if (filter === 'ALL') return true;
-  if (filter === 'WC') return evt.category === 'WC' || evt.category === 'WC_FINALS';
-  if (filter === 'MAJORS') return evt.category === 'WSC' || evt.category === 'OWG';
-  if (filter === 'FIS') return evt.category === 'FIS' || evt.category === 'NC' || evt.category === 'WJC';
+  if (filter.startsWith('COC_')) {
+    const tour = filter.slice(4);
+    return evt.category === 'COC' && String(evt.tour || '').toUpperCase() === tour;
+  }
+  if (filter === 'JWSC') return evt.category === 'JWSC' || evt.category === 'WJC';
   return evt.category === filter;
 }
 
@@ -157,9 +195,14 @@ export class HubCalendarTab {
     const completedSet = new Set(state.completedEventIds || []);
 
     // Map FIS publish dates (Wednesdays)
+    const rawFisSchedule =
+      state.calendar?.fisListSchedule?.inSeasonWeeklyLists ||
+      state.calendar?.fisListDates ||
+      state.calendar?.fisPublishSchedule ||
+      [];
     const fisPubDates = new Set(
-      (state.calendar?.fisListDates || state.calendar?.fisPublishSchedule || [])
-        .map((x) => (typeof x === 'string' ? x : x?.publishDate || x?.date))
+      rawFisSchedule
+        .map((x) => (typeof x === 'string' ? x : x?.publishedDate || x?.publishDate || x?.date))
         .filter(Boolean)
     );
 
@@ -199,8 +242,10 @@ export class HubCalendarTab {
 
       const pillsHtml = shown.map((evt) => {
         const isEntered = enteredSet.has(evt.id);
-        const tag = `${evt.category === 'WC_FINALS' ? 'WCF' : evt.category} ${evt.discipline}`;
-        return `<div class="hub6b-cal-evt-pill hub6b-cat-${escapeHtml(evt.category)} ${isEntered ? 'is-entered' : ''}" title="${escapeHtml(evt.venueName || evt.name)}">${isEntered ? '✓ ' : ''}${escapeHtml(tag)}</div>`;
+        const badge = getEventBadgeInfo(evt);
+        const tag = `${badge.gridLabel} ${evt.discipline}`;
+        const tip = `${badge.modalLabel} ${evt.discipline} · ${evt.venueName || evt.name}`;
+        return `<div class="hub6b-cal-evt-pill ${escapeHtml(badge.cssClass)} ${isEntered ? 'is-entered' : ''}" title="${escapeHtml(tip)}">${isEntered ? '✓ ' : ''}${escapeHtml(tag)}</div>`;
       }).join('');
 
       const cellClasses = [
@@ -302,9 +347,10 @@ export class HubCalendarTab {
           <div class="hub6b-cal-evt-row ${isEntered ? 'is-entered' : ''}">
             <div class="hub6b-cal-evt-main">
               <div class="hub6b-cal-evt-top">
-                <span class="hub6b-cal-evt-pill hub6b-cat-${escapeHtml(evt.category)}" style="padding:2px 6px; font-size:10px;">
-                  ${escapeHtml(evt.category)} · ${escapeHtml(evt.discipline)}${evt.tour ? ` (${escapeHtml(evt.tour)})` : ''}
-                </span>
+                ${(() => {
+                  const badge = getEventBadgeInfo(evt);
+                  return `<span class="hub6b-cal-evt-pill ${escapeHtml(badge.cssClass)}" style="padding:2px 6px; font-size:10px;">${escapeHtml(badge.modalLabel)} · ${escapeHtml(evt.discipline)}</span>`;
+                })()}
                 <strong class="fis-display hub6b-cal-evt-venue">${escapeHtml(evt.venueName || evt.name)}</strong>
                 ${isEntered ? '<span class="fis-badge fis-badge-green">ENTERED</span>' : ''}
               </div>
@@ -374,9 +420,9 @@ export class HubCalendarTab {
         </div>
 
         <div class="hub6b-cal-filterbar">
-          <div class="hub6b-chip-row">
+          <div class="hub6b-chip-row hub6b-cal-tier-row">
             ${TIER_FILTERS.map((t) => `
-              <button type="button" class="hub6b-chip ${this.tierFilter === t.id ? 'is-active' : ''}" data-cal-tier="${t.id}">${escapeHtml(t.label)}</button>
+              <button type="button" class="hub6b-chip hub6b-cal-filter-chip ${this.tierFilter === t.id ? 'is-active' : ''}" data-cal-tier="${t.id}">${t.dot ? `<span class="hub6b-cat-dot ${t.dot}" aria-hidden="true"></span>` : ''}${escapeHtml(t.label)}</button>
             `).join('')}
           </div>
           <span class="hub6b-cal-filter-sep" aria-hidden="true"></span>
