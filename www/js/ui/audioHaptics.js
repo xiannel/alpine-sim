@@ -1,27 +1,96 @@
-// Toggleable Web Audio FIS Broadcast SFX + Capacitor v8 Haptics & Landscape Orientation Bridge
+// Toggleable Web Audio FIS Broadcast SFX, Capacitor v8 Haptics, Landscape Lock & Player QoL Preferences
 
 const STORAGE_KEY = 'alpine_sim_prefs_v1';
+const AUTOSAVE_KEY = 'alpine_sim_autosave_v1';
+export const BROADCAST_SPEED_OPTIONS = Object.freeze([1, 2, 4, 8]);
+
+function normalizeBroadcastSpeed(spd) {
+  const n = Number(spd);
+  return BROADCAST_SPEED_OPTIONS.includes(n) ? n : 1;
+}
 
 class AudioHapticsManager {
   constructor() {
     this.ctx = null;
-    this.prefs = { sfx: true, haptics: true, speedUnit: 'kmh' };
+    this._listeners = new Set();
+    this.prefs = {
+      sfx: true,
+      haptics: true,
+      speedUnit: 'kmh',
+      currency: 'EUR',
+      broadcastSpeed: 1,
+    };
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (saved && typeof saved === 'object') Object.assign(this.prefs, saved);
+      if (saved && typeof saved === 'object') {
+        if (typeof saved.sfx === 'boolean') this.prefs.sfx = saved.sfx;
+        if (typeof saved.haptics === 'boolean') this.prefs.haptics = saved.haptics;
+        if (saved.speedUnit === 'mph' || saved.speedUnit === 'kmh') this.prefs.speedUnit = saved.speedUnit;
+        if (saved.currency === 'CHF' || saved.currency === 'EUR') this.prefs.currency = saved.currency;
+        if (saved.broadcastSpeed != null) this.prefs.broadcastSpeed = normalizeBroadcastSpeed(saved.broadcastSpeed);
+      }
     } catch {}
   }
 
-  savePrefs() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.prefs)); } catch {}
+  subscribe(fn) {
+    if (typeof fn !== 'function') return () => {};
+    this._listeners.add(fn);
+    return () => this._listeners.delete(fn);
   }
 
-  setSfxEnabled(on) { this.prefs.sfx = !!on; this.savePrefs(); }
-  setHapticsEnabled(on) { this.prefs.haptics = !!on; this.savePrefs(); }
-  setSpeedUnit(unit) { this.prefs.speedUnit = unit === 'mph' ? 'mph' : 'kmh'; this.savePrefs(); }
+  _emit(changedKey = null) {
+    for (const fn of this._listeners) {
+      try { fn({ ...this.prefs }, changedKey); } catch {}
+    }
+  }
+
+  savePrefs(changedKey = null) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.prefs)); } catch {}
+    this._emit(changedKey);
+  }
+
+  setSfxEnabled(on) {
+    this.prefs.sfx = !!on;
+    this.savePrefs('sfx');
+  }
+
+  setHapticsEnabled(on) {
+    this.prefs.haptics = !!on;
+    this.savePrefs('haptics');
+  }
+
+  setSpeedUnit(unit) {
+    this.prefs.speedUnit = unit === 'mph' ? 'mph' : 'kmh';
+    this.savePrefs('speedUnit');
+  }
+
+  setCurrency(curr) {
+    this.prefs.currency = String(curr || 'EUR').toUpperCase() === 'CHF' ? 'CHF' : 'EUR';
+    this.savePrefs('currency');
+  }
+
+  setBroadcastSpeed(spd) {
+    this.prefs.broadcastSpeed = normalizeBroadcastSpeed(spd);
+    this.savePrefs('broadcastSpeed');
+  }
+
+  getAutosaveEnabled() {
+    try {
+      const raw = localStorage.getItem(AUTOSAVE_KEY);
+      if (raw === '0' || raw === 'false') return false;
+      return true;
+    } catch {
+      return true;
+    }
+  }
+
+  setAutosaveEnabled(on) {
+    try { localStorage.setItem(AUTOSAVE_KEY, on ? '1' : '0'); } catch {}
+    this._emit('autosave');
+  }
 
   _ensureCtx() {
-    if (!this.prefs.sfx) return null;
+    if (!this.prefs.sfx || typeof window === 'undefined') return null;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return null;
     if (!this.ctx) this.ctx = new AudioCtx();
@@ -94,7 +163,7 @@ class AudioHapticsManager {
   }
 
   async haptic(style = 'light') {
-    if (!this.prefs.haptics) return;
+    if (!this.prefs.haptics || typeof window === 'undefined') return;
     try {
       const cap = window.Capacitor;
       const Haptics = cap?.Plugins?.Haptics;
@@ -104,13 +173,14 @@ class AudioHapticsManager {
         else await Haptics.impact({ style: style === 'medium' ? 'MEDIUM' : 'LIGHT' });
         return;
       }
-      if (navigator.vibrate) {
+      if (typeof navigator !== 'undefined' && navigator.vibrate) {
         navigator.vibrate(style === 'error' ? [35, 30, 50] : style === 'medium' ? 22 : 10);
       }
     } catch {}
   }
 
   async lockLandscape() {
+    if (typeof window === 'undefined') return false;
     try {
       const cap = window.Capacitor;
       const SO = cap?.Plugins?.ScreenOrientation;
@@ -118,7 +188,7 @@ class AudioHapticsManager {
         await SO.lock({ orientation: 'landscape' });
         return true;
       }
-      if (screen.orientation?.lock) {
+      if (typeof screen !== 'undefined' && screen.orientation?.lock) {
         await screen.orientation.lock('landscape');
         return true;
       }

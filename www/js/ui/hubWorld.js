@@ -5,14 +5,8 @@
 import { getPlayerAthlete } from '../engine/career/careerState.js';
 import { getPublicProfile } from '../engine/models/athlete.js';
 import {
-  COC_TOURS,
-  getPublishedFisPoints,
-  getPublishedWcslOverall,
-  getWcStandings,
-  getWcslStandings,
-  getCocStandings,
-} from '../engine/career/fisRegistry.js';
-import { escapeHtml, flagImgHtml } from './fisFormat.js';
+  COC_TOURS, getPublishedFisPoints, getPublishedWcslOverall, getWcStandings, getWcslStandings, getCocStandings, } from '../engine/career/fisRegistry.js';
+import { escapeHtml, flagImgHtml, formatMoney } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
 
 const DISCIPLINES = ['DH', 'SG', 'GS', 'SL'];
@@ -38,8 +32,7 @@ function fmtFis(pts) {
 }
 
 function fmtEur(val) {
-  const n = Math.round(Number(val) || 0);
-  return `${n < 0 ? '-' : ''}€${Math.abs(n).toLocaleString()}`;
+  return formatMoney(val);
 }
 
 function isActiveAthlete(a) {
@@ -145,6 +138,8 @@ export class HubWorldTab {
       bodyHtml = this._renderFisList(state, player);
     } else if (this.subTab === 'scouting') {
       bodyHtml = this._renderScouting(state, player);
+    } else if (this.subTab === 'hof') {
+      bodyHtml = this._renderHallOfFame(state, player);
     } else {
       bodyHtml = this._renderNewsAndResults(state, player);
     }
@@ -154,7 +149,7 @@ export class HubWorldTab {
 
     container.innerHTML = `
       <div class="hub6b-world-shell">
-        <div class="hub6b-world-body ${this.subTab === 'news' ? 'is-scroll' : ''}">
+        <div class="hub6b-world-body ${this.subTab === 'news' || this.subTab === 'hof' ? 'is-scroll' : ''}">
           ${bodyHtml}
         </div>
         <div data-world-inspector-host="1"></div>
@@ -767,6 +762,20 @@ export class HubWorldTab {
       audioHaptics.playClick();
       this.scoutSort = e.target.value;
       refreshScoutTable();
+    });
+
+    // Hall of Fame mode & sort controls
+    container.querySelectorAll('[data-hof-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        audioHaptics.playClick();
+        this.hofMode = btn.getAttribute('data-hof-mode');
+        this.render(container, state);
+      });
+    });
+    container.querySelector('[data-hof-sort="1"]')?.addEventListener('change', (e) => {
+      audioHaptics.playClick();
+      this.hofSort = e.target.value;
+      this.render(container, state);
     });
 
     // News filter

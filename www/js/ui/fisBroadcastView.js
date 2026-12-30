@@ -231,7 +231,7 @@ export class FisBroadcastView {
 
     this.state = null;
     this.meta = {};
-    this.playbackSpeed = 1;
+    this.playbackSpeed = audioHaptics.prefs.broadcastSpeed || 1;
     this.isPaused = false;
     this.camMode = 'follow';
     this.playerTacticId = 'balanced';

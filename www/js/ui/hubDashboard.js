@@ -2,23 +2,16 @@
 
 import { getPlayerAthlete, getEventById } from '../engine/career/careerState.js';
 import {
-  getAvailableDailyActions,
-  getDailyActionPreview,
-  computeTravelPlan,
-  isAthleteInjured,
-  isAthleteIll,
-  canRaceHurt,
-} from '../engine/career/dailyActions.js';
+  getAvailableDailyActions, getDailyActionPreview, computeTravelPlan, isAthleteInjured, isAthleteIll, canRaceHurt, } from '../engine/career/dailyActions.js';
 import { getFundingPolicy, isActionableSquadOffer } from '../engine/career/federations.js';
 import { getPublishedFisPoints, diffDaysIso } from '../engine/career/fisRegistry.js';
-import { escapeHtml } from './fisFormat.js';
+import { escapeHtml, formatMoney } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
 
 const DISCIPLINES = ['SL', 'GS', 'SG', 'DH'];
 
 function fmtEur(val) {
-  const n = Math.round(Number(val) || 0);
-  return `${n < 0 ? '-' : ''}€${Math.abs(n).toLocaleString()}`;
+  return formatMoney(val);
 }
 
 function fmtDateLong(iso) {
@@ -207,7 +200,7 @@ export class HubDashboardTab {
       const netCost = Math.round((act.baseCostEur || 0) * (1 - covPct));
       const deltas = this._getPreviewDeltas(act.id) || [];
       const costChip = act.baseCostEur > 0
-        ? `<span class="hub6b-delta-chip cost">${netCost === 0 ? 'Covered (€0)' : `-${fmtEur(netCost)}`}</span>`
+        ? `<span class="hub6b-delta-chip cost">${netCost === 0 ? `Covered (${formatMoney(0)})` : `-${fmtEur(netCost)}`}</span>`
         : `<span class="hub6b-delta-chip pos">${act.id === 'sponsor_media' ? 'Paid Day' : 'Free'}</span>`;
       return `
         <button

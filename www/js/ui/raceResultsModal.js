@@ -1,8 +1,8 @@
+import { backStack } from './backStack.js';
 // Official FIS Broadcast Results Sheet Modal
-// Mirrors 2026-27 Audi FIS / Longines Broadcast aesthetics for Quick Sim,
-// Calendar completed events, and World Season Race Log inspection.
+// Mirrors 2026-27 Audi FIS / Longines Broadcast aesthetics for Quick Sim, // Calendar completed events, and World Season Race Log inspection.
 
-import { escapeHtml, flagImgHtml } from './fisFormat.js';
+import { escapeHtml, flagImgHtml, formatSignedMoney } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
 
 const TOUR_META = {
@@ -72,9 +72,7 @@ function fmtDateNice(iso) {
 }
 
 function fmtEur(val) {
-  const n = Math.round(Number(val) || 0);
-  if (n === 0) return '€0';
-  return `${n < 0 ? '-' : '+'}€${Math.abs(n).toLocaleString()}`;
+  return formatSignedMoney(val);
 }
 
 function renderGlobeWatermark() {
@@ -142,19 +140,15 @@ export class RaceResultsModal {
     this.isOpen = true;
 
     this._detachKeyHandler();
-    this._keyHandler = (e) => {
-      if (e.key === 'Escape' && this.isOpen) {
-        e.preventDefault();
-        this.close();
-      }
-    };
-    window.addEventListener('keydown', this._keyHandler);
+    backStack.push('alpine-race-results-modal', () => this.close({ fromBack: true }));
     this.render();
   }
 
-  close() {
+  close({ fromBack = false, silentHistory = false } = {}) {
+    if (!this.isOpen) return;
     this._detachKeyHandler();
     this.isOpen = false;
+    if (!fromBack) backStack.pop('alpine-race-results-modal', { silentHistory });
     const cb = this.onClose;
     this.onClose = null;
     if (this.hostEl) {

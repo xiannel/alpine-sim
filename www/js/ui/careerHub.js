@@ -1,19 +1,14 @@
+import { OffSeasonWizardModal } from './offSeasonWizardModal.js';
+import { backStack } from './backStack.js';
 import { isActionableSquadOffer } from '../engine/career/federations.js';
 // Step 6B — Main Career Hub Controller
-// Coordinates Header Shell, 5 Tabs, Daily Loop, Fast-Forward, Race Bridge,
-// Racer's Handbook & 4-Phase Off-Season Wizard with IndexedDB Auto-Persistence.
+// Coordinates Header Shell, 5 Tabs, Daily Loop, Fast-Forward, Race Bridge, // Racer's Handbook & 4-Phase Off-Season Wizard with IndexedDB Auto-Persistence.
 
 import { getPlayerAthlete, buildCareerSummary, getEventById } from '../engine/career/careerState.js';
 import {
-  advanceOneDay,
-  fastForward,
-  autoPlanPlayerSchedule,
-} from '../engine/career/careerLoop.js';
+  advanceOneDay, fastForward, autoPlanPlayerSchedule, } from '../engine/career/careerLoop.js';
 import {
-  DRYLAND_FOCUSES,
-  PHASE3_CAMP_MODES,
-  runCompleteOffSeason,
-} from '../engine/career/offSeason.js';
+  DRYLAND_FOCUSES, PHASE3_CAMP_MODES, runCompleteOffSeason, } from '../engine/career/offSeason.js';
 import { loadVenue, loadVenueIndex } from '../engine/index.js';
 import { HubDashboardTab } from './hubDashboard.js';
 import { HubCalendarTab } from './hubCalendar.js';
@@ -25,7 +20,7 @@ import { RacersHandbookModal } from './racersHandbookModal.js';
 import { RaceResultsModal } from './raceResultsModal.js';
 import { ActionTelemetry } from './actionTelemetry.js';
 import { getNationInfo } from './nationCatalog.js';
-import { escapeHtml, flagImgHtml, formatAthleteNameHtml } from './fisFormat.js';
+import { escapeHtml, flagImgHtml, formatAthleteNameHtml, formatMoney } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
 
 const TIER_LABELS = {
@@ -56,8 +51,7 @@ function writeAutosavePref(enabled) {
 }
 
 function fmtEur(val) {
-  const n = Math.round(Number(val) || 0);
-  return `${n < 0 ? '-' : ''}€${Math.abs(n).toLocaleString()}`;
+  return formatMoney(val);
 }
 
 function fmtShortDate(iso) {
@@ -148,6 +142,9 @@ export class CareerHub {
     if (this.activeTab === 'calendar' && tabName !== 'calendar') {
       this.tabs.calendar?.closeDayModal?.({ silentHistory: true });
     }
+    if (this.activeTab === 'profile' && (tabName !== 'profile' || (subTab && subTab !== 'trophies'))) {
+      this.tabs.profile?.dispose?.();
+    }
     this.activeTab = tabName;
     if (subTab && this.tabs[tabName]) {
       this.tabs[tabName].subTab = subTab;
@@ -175,7 +172,7 @@ export class CareerHub {
     if (this.activeTab === 'calendar') return 'Calendar';
     if (this.activeTab === 'profile') {
       const sub = this.tabs.profile?.subTab || 'overview';
-      const map = { overview: 'Bio & Wear', attributes: 'Skills', sponsors: 'Sponsors' };
+      const map = { overview: 'Bio & Wear', attributes: 'Skills', sponsors: 'Sponsors', trophies: 'Trophy Room' };
       return `Profile · ${map[sub] || 'Overview'}`;
     }
     if (this.activeTab === 'gear') {
@@ -185,25 +182,33 @@ export class CareerHub {
     }
     if (this.activeTab === 'world') {
       const sub = this.tabs.world?.subTab || 'standings';
-      const map = { standings: 'Standings', fislist: 'FIS List', scouting: 'Scouting', news: 'Wire' };
+      const map = { standings: 'Standings', fislist: 'FIS List', scouting: 'Scouting', news: 'Wire', hof: 'Hall of Fame' };
       return `World · ${map[sub] || 'Standings'}`;
     }
     return 'Hub';
   }
 
-  _setDrawerOpen(open) {
-    this.drawerOpen = Boolean(open);
+  _setDrawerOpen(open, { fromBack = false, silentHistory = false } = {}) {
+    const next = Boolean(open);
+    if (this.drawerOpen === next && !next) return;
+    this.drawerOpen = next;
     const host = this.hubEl?.querySelector('[data-hub-drawer-host="1"]');
     const trigger = this.hubEl?.querySelector('[data-hub-menu-open="1"]');
     if (trigger) trigger.setAttribute('aria-expanded', this.drawerOpen ? 'true' : 'false');
     if (this.drawerOpen) {
-      if (typeof window !== 'undefined') {
-        window.addEventListener('keydown', this._onDrawerKeyDown);
-      }
-      this._renderDrawer(host);
+      backStack.push('alpine-hub-drawer', () => this._setDrawerOpen(false, { fromBack: true }));
+      if (host) this._renderDrawer(host);
     } else {
+      if (!fromBack) backStack.pop('alpine-hub-drawer', { silentHistory });
       this._detachDrawerKey();
       if (host) host.innerHTML = '';
+    }
+  }
+
+  syncPrefsAndRender() {
+    this.autosaveEnabled = audioHaptics.getAutosaveEnabled();
+    if (this.state && this.hubEl) {
+      this.render();
     }
   }
 
@@ -269,7 +274,8 @@ export class CareerHub {
               <div class="hub6b-drawer-sublist">
                 ${subItem('profile', 'overview', '👤 Bio, Health &amp; Wear')}
                 ${subItem('profile', 'attributes', '📊 Skills &amp; Genetics', `<span class="hub6b-drawer-meta">${escapeHtml(visMode)}</span>`)}
-                ${subItem('profile', 'sponsors', '🏆 Prestige &amp; Sponsor Wall', `<span class="hub6b-drawer-meta">${activeSponsorCount}</span>`)}
+                ${subItem('profile', 'sponsors', '💎 Prestige &amp; Sponsor Wall', `<span class="hub6b-drawer-meta">${activeSponsorCount}</span>`)}
+                ${subItem('profile', 'trophies', '🏆 Trophy Room &amp; Career', `<span class="hub6b-drawer-meta">${((player?.careerStats?.globesWon?.length || 0) + (player?.careerStats?.medals?.length || 0))}</span>`)}
               </div>
             </div>
 
@@ -292,16 +298,18 @@ export class CareerHub {
                 ${subItem('world', 'fislist', '📋 FIS Points List')}
                 ${subItem('world', 'scouting', '🔎 Scouting', `<span class="hub6b-drawer-meta">${totalActive.toLocaleString()}</span>`)}
                 ${subItem('world', 'news', '📰 Wire &amp; Results', `<span class="hub6b-drawer-meta">${newsCount}</span>`)}
+                ${subItem('world', 'hof', '🏛 Hall of Fame &amp; Archives', `<span class="hub6b-drawer-meta">${(state.hallOfFame || []).length}</span>`)}
               </div>
             </div>
 
             <div class="hub6b-drawer-section-label" style="margin-top:6px;">Utilities &amp; System</div>
             <div class="hub6b-drawer-utils">
-              ${isOffSeason ? '<button type="button" class="fis-btn fis-btn-primary fis-btn-sm" style="grid-column:1/-1;" data-hub-offseason="1">☀ Start Off-Season</button>' : ''}
+              ${isOffSeason ? `<button type="button" class="fis-btn fis-btn-primary fis-btn-sm" style="grid-column:1/-1;" data-hub-offseason="1">☀ ${state?.phase && state.phase !== "IN_SEASON" && state.phase !== "OFF_SEASON_PHASE_1" ? "Resume Off-Season (" + state.phase.replace("OFF_SEASON_PHASE_", "Phase ") + "/4)" : "Start Off-Season"}</button>` : ""}
               <button type="button" class="fis-btn fis-btn-sm" data-hub-autosave="1" title="Toggle automatic saving after actions &amp; races">${this.autosaveEnabled ? '🔄 Auto: ON' : '⏸ Auto: OFF'}</button>
               <button type="button" class="fis-btn fis-btn-sm" data-hub-saves="1">📂 Saves</button>
               <button type="button" class="fis-btn fis-btn-sm" data-hub-log="1">🧾 Activity Log</button>
               <button type="button" class="fis-btn fis-btn-sm" data-hub-handbook="1">📘 Handbook</button>
+              <button type="button" class="fis-btn fis-btn-sm" style="grid-column:1/-1;" data-hub-settings="1">⚙ Settings &amp; Units</button>
               <button type="button" class="fis-btn fis-btn-sm hub6b-drawer-exit" style="grid-column:1/-1;" data-hub-title="1">← Return to Title Screen</button>
             </div>
           </div>
@@ -342,10 +350,16 @@ export class CareerHub {
       this._setDrawerOpen(false);
       this.openHandbook(this._getContextualHandbookTopic());
     });
+    host.querySelector('[data-hub-settings="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this._setDrawerOpen(false);
+      this.callbacks.onOpenSettings?.();
+    });
     host.querySelector('[data-hub-autosave="1"]')?.addEventListener('click', () => {
       audioHaptics.playClick();
       this.autosaveEnabled = !this.autosaveEnabled;
       writeAutosavePref(this.autosaveEnabled);
+      audioHaptics.setAutosaveEnabled(this.autosaveEnabled);
       this.callbacks.onToast?.(
         this.autosaveEnabled
           ? 'Auto-Save ON — progress saves automatically.'
@@ -361,6 +375,7 @@ export class CareerHub {
     host.querySelector('[data-hub-title="1"]')?.addEventListener('click', async () => {
       audioHaptics.playClick();
       this._setDrawerOpen(false);
+      this.tabs.profile?.dispose?.();
       await this.callbacks.onExitToTitle?.({ save: this.autosaveEnabled });
     });
   }
@@ -450,7 +465,7 @@ export class CareerHub {
     const balBefore = Number(player?.finances?.balanceEur || 0);
     const added = autoPlanPlayerSchedule(this.state, { maxEvents: 22 });
     const spent = Math.max(0, Math.round(balBefore - Number(player?.finances?.balanceEur || 0)));
-    const costNote = spent > 0 ? ` · Travel deposits: €${spent.toLocaleString()} (refunded on withdrawal)` : '';
+    const costNote = spent > 0 ? ` · Travel deposits: ${formatMoney(spent)} (refunded on withdrawal)` : '';
     this.callbacks.onToast?.(
       added.length > 0
         ? `Coach auto-planned ${added.length} race${added.length === 1 ? '' : 's'}${costNote}.`
@@ -585,114 +600,28 @@ export class CareerHub {
 
   _openOffSeasonModal() {
     if (!this.modalHost || !this.state) return;
-    const player = getPlayerAthlete(this.state);
-    const nextYear = (this.state.seasonYear || 2026) + 1;
-    const focuses = Array.isArray(DRYLAND_FOCUSES) ? DRYLAND_FOCUSES : Object.values(DRYLAND_FOCUSES || {});
-    const camps = Array.isArray(PHASE3_CAMP_MODES) ? PHASE3_CAMP_MODES : Object.values(PHASE3_CAMP_MODES || {});
-
-    const normOpt = (x) => (typeof x === 'string' ? { id: x, label: x.replace(/_/g, ' ') } : { id: x.id || x.key, label: x.label || x.name || x.id, desc: x.description || x.desc || '' });
-    const focusList = focuses.map(normOpt);
-    const campList = camps.map(normOpt);
-    if (!focusList.some((f) => f.id === this.drylandFocus) && focusList[0]) this.drylandFocus = focusList[0].id;
-    if (!campList.some((c) => c.id === this.campMode) && campList[0]) this.campMode = campList[0].id;
-
-    const starts = this.state.playerSchedule?.completedPlayerEvents?.length || 0;
-
-    this.modalHost.innerHTML = `
-      <div class="hub6b-modal-backdrop">
-        <div class="hub6b-modal-card fis-panel-strong" style="width:min(680px, 94vw);" role="dialog" aria-modal="true">
-          <div class="hub6b-modal-head">
-            <div>
-              <div style="font-size:10px; letter-spacing:0.1em; opacity:0.8;">APRIL 16 – SEPTEMBER 30 · 4-PHASE FIS OFF-SEASON</div>
-              <div class="fis-display" style="font-size:18px; margin-top:2px;">
-                ${this.state.seasonYear}/${String(nextYear).slice(-2)} Season Complete · Prepare for ${nextYear}/${String(nextYear + 1).slice(-2)}
-              </div>
-            </div>
-            <button type="button" class="fis-btn fis-btn-sm" data-os-close="1" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.3);">Later</button>
-          </div>
-
-          <div class="hub6b-modal-body">
-            <div class="hub6b-wear-card" style="font-size:12px;">
-              <strong>${escapeHtml(player?.name || 'Athlete')}</strong> logged <strong>${starts}</strong> race starts this season.
-              Completing the Off-Season executes all 4 official phases:
-              <strong>1)</strong> Season Awards &amp; FIS Base List Rollover,
-              <strong>2)</strong> Federation Squad Selection &amp; Sponsor Reviews,
-              <strong>3)</strong> Summer Dryland &amp; Southern Hemisphere Glacier Camp, and
-              <strong>4)</strong> World Aging, Retirements, Youth Intakes &amp; ${nextYear}/${String(nextYear + 1).slice(-2)} Calendar Generation.
-            </div>
-
-            <div>
-              <div class="fis-display" style="font-size:12.5px; color:var(--fis-navy-950); margin-bottom:5px;">1. SUMMER DRYLAND TRAINING FOCUS</div>
-              <div class="hub6b-action-grid" style="grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));">
-                ${focusList.map((f) => `
-                  <button type="button" class="hub6b-action-card ${this.drylandFocus === f.id ? 'is-selected' : ''}" data-os-focus="${escapeHtml(f.id)}">
-                    <div class="hub6b-action-title" style="text-transform:capitalize;">${escapeHtml(f.label)}</div>
-                    ${f.desc ? `<div class="hub6b-action-desc">${escapeHtml(f.desc)}</div>` : ''}
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-
-            <div>
-              <div class="fis-display" style="font-size:12.5px; color:var(--fis-navy-950); margin-bottom:5px;">2. AUGUST–SEPTEMBER GLACIER / SOUTHERN HEMISPHERE CAMP</div>
-              <div class="hub6b-action-grid" style="grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));">
-                ${campList.map((c) => `
-                  <button type="button" class="hub6b-action-card ${this.campMode === c.id ? 'is-selected' : ''}" data-os-camp="${escapeHtml(c.id)}">
-                    <div class="hub6b-action-title" style="text-transform:capitalize;">${escapeHtml(c.label)}</div>
-                    ${c.desc ? `<div class="hub6b-action-desc">${escapeHtml(c.desc)}</div>` : ''}
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-
-            <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:6px; border-top:1px solid var(--fis-glass-divider);">
-              <button type="button" class="fis-btn fis-btn-primary" data-os-launch="1">🚀 Execute Off-Season &amp; Start ${nextYear}/${String(nextYear + 1).slice(-2)} Season</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-
-    this.modalHost.querySelector('[data-os-close="1"]')?.addEventListener('click', () => {
-      audioHaptics.playClick();
-      this.modalHost.innerHTML = '';
-    });
-    this.modalHost.querySelectorAll('[data-os-focus]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        audioHaptics.playClick();
-        this.drylandFocus = btn.getAttribute('data-os-focus');
-        this._openOffSeasonModal();
+    if (!this.offSeasonWizard) {
+      this.offSeasonWizard = new OffSeasonWizardModal(this.modalHost, {
+        onToast: (msg, isErr) => this.callbacks.onToast?.(msg, isErr),
+        onBusy: (on, t, s) => this.callbacks.onBusy?.(on, t, s),
+        onPersistStep: async ({ telemetryTitle } = {}) => {
+          await this.onStateMutated({
+            persist: true,
+            suppressPopup: true,
+            telemetryTitle: telemetryTitle || 'Off-Season Update',
+          });
+        },
+        onSeasonLaunched: async () => {
+          await this.onStateMutated({
+            persist: true,
+            suppressPopup: true,
+            telemetryTitle: 'New Season Launched',
+          });
+          this.callbacks.onToast?.(`Welcome to the ${this.state.seasonYear}/${String(this.state.seasonYear + 1).slice(-2)} FIS Season!`);
+        },
       });
-    });
-    this.modalHost.querySelectorAll('[data-os-camp]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        audioHaptics.playClick();
-        this.campMode = btn.getAttribute('data-os-camp');
-        this._openOffSeasonModal();
-      });
-    });
-    this.modalHost.querySelector('[data-os-launch="1"]')?.addEventListener('click', async () => {
-      audioHaptics.playClick();
-      this.modalHost.innerHTML = '';
-      this.callbacks.onBusy?.(true, 'Running 4-Phase FIS Off-Season...', `Rolling FIS Base List & generating ${nextYear}/${String(nextYear + 1).slice(-2)} tour`);
-      try {
-        const venueIndex = await loadVenueIndex();
-        await runCompleteOffSeason(this.state, {
-          venueIndex,
-          venueLoader: loadVenue,
-          drylandFocus: this.drylandFocus,
-          campMode: this.campMode,
-        });
-        audioHaptics.playFinish(true);
-        await this.onStateMutated({ persist: true });
-        this.callbacks.onToast?.(`Welcome to the ${this.state.seasonYear}/${String(this.state.seasonYear + 1).slice(-2)} FIS Season!`);
-      } catch (err) {
-        console.error('Off-season error:', err);
-        this.callbacks.onToast?.(`Off-season transition error: ${err.message}`, true);
-      } finally {
-        this.callbacks.onBusy?.(false);
-      }
-    });
+    }
+    this.offSeasonWizard.open(this.state);
   }
 
   render() {

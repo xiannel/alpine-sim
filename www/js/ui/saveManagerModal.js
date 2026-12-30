@@ -1,7 +1,8 @@
+import { backStack } from './backStack.js';
 // Step 6A Multi-Slot Save Manager + Plain JSON Export / Import wired to saveStore.js
 
 import { getDefaultSaveStore } from '../engine/career/saveStore.js';
-import { escapeHtml, flagImgHtml, formatAthleteNameHtml } from './fisFormat.js';
+import { escapeHtml, flagImgHtml, formatAthleteNameHtml, formatMoney } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
 
 const TIER_LABELS = {
@@ -31,8 +32,7 @@ function formatUpdated(iso) {
 }
 
 function formatEur(amount) {
-  const n = Math.round(Number(amount) || 0);
-  return `€${n.toLocaleString()}`;
+  return formatMoney(amount);
 }
 
 export class SaveManagerModal {
@@ -51,13 +51,16 @@ export class SaveManagerModal {
   async open() {
     this.isOpen = true;
     this.pendingDeleteId = null;
+    backStack.push('alpine-save-manager-modal', () => this.close({ fromBack: true }));
     await this.refresh();
     this.rootEl.classList.remove('hidden');
   }
 
-  close() {
+  close({ fromBack = false, silentHistory = false } = {}) {
+    if (!this.isOpen) return;
     this.isOpen = false;
     this.pendingDeleteId = null;
+    if (!fromBack) backStack.pop('alpine-save-manager-modal', { silentHistory });
     this.rootEl.classList.add('hidden');
     this.rootEl.innerHTML = '';
   }

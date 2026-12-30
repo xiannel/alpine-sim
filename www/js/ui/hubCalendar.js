@@ -1,3 +1,5 @@
+import { formatMoney } from './fisFormat.js';
+import { backStack } from './backStack.js';
 // Step 6B — Interactive 7-Column FIS Season Month Calendar
 // Browse Oct–Apr month-by-month, filter by Tier & Discipline, inspect eligibility & travel cost,
 // Enter / Withdraw from races, and run Coach Auto-Plan.
@@ -110,30 +112,10 @@ export class HubCalendarTab {
   }
 
   _ensureListeners() {
-    if (typeof window === 'undefined' || this._listenersAttached) return;
-    this._boundKeyDown = (e) => {
-      if (e.key === 'Escape' && this.dayModalOpen) {
-        this.closeDayModal();
-      }
-    };
-    this._boundPopState = () => {
-      if (this._ignoringOwnBack) {
-        this._ignoringOwnBack = false;
-        return;
-      }
-      if (this.dayModalOpen) {
-        this.closeDayModal({ fromPopState: true });
-      }
-    };
-    window.addEventListener('keydown', this._boundKeyDown);
-    window.addEventListener('popstate', this._boundPopState);
     this._listenersAttached = true;
   }
 
   _removeListeners() {
-    if (typeof window === 'undefined' || !this._listenersAttached) return;
-    window.removeEventListener('keydown', this._boundKeyDown);
-    window.removeEventListener('popstate', this._boundPopState);
     this._listenersAttached = false;
   }
 
@@ -142,12 +124,7 @@ export class HubCalendarTab {
     this.selectedDate = iso;
     this.showAllOnSelectedDay = false;
     this.dayModalOpen = true;
-    if (!this._historyPushed && typeof window !== 'undefined' && typeof window.history?.pushState === 'function') {
-      try {
-        window.history.pushState({ ...(window.history.state || {}), alpineCalDayModal: true }, '');
-        this._historyPushed = true;
-      } catch {}
-    }
+    backStack.push('alpine-cal-day-modal', () => this.closeDayModal({ fromPopState: true }));
     if (this._lastContainer && this._lastState) {
       this.render(this._lastContainer, this._lastState);
     }
@@ -157,27 +134,8 @@ export class HubCalendarTab {
     if (!this.dayModalOpen && !silentHistory) return;
     const wasOpen = this.dayModalOpen;
     this.dayModalOpen = false;
-    if (silentHistory) {
-      this._removeListeners();
-      if (this._historyPushed && typeof window !== "undefined" && typeof window.history?.replaceState === "function") {
-        try {
-          const nextState = { ...(window.history.state || {}) };
-          delete nextState.alpineCalDayModal;
-          window.history.replaceState(nextState, '');
-        } catch {}
-      }
-      this._historyPushed = false;
-      this._ignoringOwnBack = false;
-    } else if (!fromPopState && this._historyPushed && typeof window !== 'undefined' && typeof window.history?.back === 'function') {
-      this._historyPushed = false;
-      this._ignoringOwnBack = true;
-      try {
-        window.history.back();
-      } catch {
-        this._ignoringOwnBack = false;
-      }
-    } else if (fromPopState) {
-      this._historyPushed = false;
+    if (!fromPopState) {
+      backStack.pop('alpine-cal-day-modal', { silentHistory });
     }
     if (wasOpen && !silentHistory && this._lastContainer && this._lastState) {
       this.render(this._lastContainer, this._lastState);
@@ -327,18 +285,18 @@ export class HubCalendarTab {
           } else if (isEntered) {
             btnHtml = evt.date === today
               ? `<button type="button" class="fis-btn fis-btn-primary fis-btn-sm" data-cal-launch="${escapeHtml(evt.id)}">🎿 Race Briefing</button>`
-              : `<button type="button" class="fis-btn fis-btn-sm" data-cal-withdraw="${escapeHtml(evt.id)}" style="color:#be123c; border-color:rgba(225,29,72,0.4);">Withdraw${paidEur > 0 ? ` (+€${paidEur.toLocaleString()})` : ''}</button>`;
+              : `<button type="button" class="fis-btn fis-btn-sm" data-cal-withdraw="${escapeHtml(evt.id)}" style="color:#be123c; border-color:rgba(225,29,72,0.4);">Withdraw${paidEur > 0 ? ` (+${formatMoney(paidEur)})` : ''}</button>`;
           } else if (dateConflict) {
             btnHtml = '<span class="fis-badge" style="background:rgba(245,158,11,0.18); color:#92400e;">DATE CONFLICT</span>';
           } else if (elig.eligible) {
-            btnHtml = `<button type="button" class="fis-btn fis-btn-primary fis-btn-sm" data-cal-enter="${escapeHtml(evt.id)}">+ Enter${netTravel > 0 ? ` (€${netTravel.toLocaleString()})` : ''}</button>`;
+            btnHtml = `<button type="button" class="fis-btn fis-btn-primary fis-btn-sm" data-cal-enter="${escapeHtml(evt.id)}">+ Enter${netTravel > 0 ? ` (${formatMoney(netTravel)})` : ''}</button>`;
           } else {
             btnHtml = '<span class="fis-badge" style="background:rgba(225,29,72,0.12); color:#be123c;">INELIGIBLE</span>';
           }
 
           const travelReadout = isEntered && !isDone && !isPast
-            ? `Paid deposit: €${paidEur.toLocaleString()} (refundable)`
-            : `Travel: ${tp.travelDays > 0 ? `${tp.travelDays}d` : 'Local'}${originTag} · ${netTravel > 0 ? `€${netTravel.toLocaleString()}` : '€0'}`;
+            ? `Paid deposit: ${formatMoney(paidEur)} (refundable)`
+            : `Travel: ${tp.travelDays > 0 ? `${tp.travelDays}d` : 'Local'}${originTag} · ${formatMoney(netTravel)}`;
 
           return `
           <div class="hub6b-cal-evt-row ${isEntered ? 'is-entered' : ''}">
@@ -507,7 +465,7 @@ export class HubCalendarTab {
         const eventId = btn.getAttribute('data-cal-enter');
         const res = enterPlayerInEvent(state, eventId);
         if (res.entered) {
-          this.callbacks.onToast?.(`Entered ${res.event.venueName || res.event.name} (Travel: €${res.playerTravelCostEur || 0}).`);
+          this.callbacks.onToast?.(`Entered ${res.event.venueName || res.event.name} (Travel: ${formatMoney(res.playerTravelCostEur || 0)}).`);
           this.callbacks.onStateMutated?.();
         } else {
           this.callbacks.onToast?.(res.reason || 'Could not enter race.', true);
@@ -521,7 +479,7 @@ export class HubCalendarTab {
         const eventId = btn.getAttribute('data-cal-withdraw');
         const res = withdrawPlayerFromEvent(state, eventId);
         if (res.withdrawn) {
-          this.callbacks.onToast?.(`Withdrew from ${res.event.venueName || res.event.name}${res.refundedEur > 0 ? ` (+€${res.refundedEur.toLocaleString()} travel refunded)` : ""}.`);
+          this.callbacks.onToast?.(`Withdrew from ${res.event.venueName || res.event.name}${res.refundedEur > 0 ? ` (+${formatMoney(res.refundedEur)} travel refunded)` : ""}.`);
           this.callbacks.onStateMutated?.();
         } else {
           this.callbacks.onToast?.(res.reason || 'Could not withdraw.', true);
@@ -534,7 +492,7 @@ export class HubCalendarTab {
       const balBefore = Number(player?.finances?.balanceEur || 0);
       const added = autoPlanPlayerSchedule(state, { maxEvents: 22 });
       const spent = Math.max(0, Math.round(balBefore - Number(player?.finances?.balanceEur || 0)));
-      const costNote = spent > 0 ? ` · Travel deposits: €${spent.toLocaleString()} (refunded on withdrawal)` : '';
+      const costNote = spent > 0 ? ` · Travel deposits: ${formatMoney(spent)} (refunded on withdrawal)` : '';
       this.callbacks.onToast?.(
         added.length > 0
           ? `Coach auto-planned ${added.length} race${added.length === 1 ? '' : 's'}${costNote}.`

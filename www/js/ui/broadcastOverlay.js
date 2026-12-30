@@ -1,3 +1,5 @@
+import { getSpeedUnitLabel, convertKmhToDisplay, formatSpeedDeltaKmh } from './fisFormat.js';
+import { audioHaptics } from './audioHaptics.js';
 /**
  * alpine-sim — 2026–27 Audi FIS / Longines Broadcast Overlay Renderer
  * Pure Vanilla ES Module • Zero External Dependencies • 60–120 fps rAF Safe
@@ -114,18 +116,18 @@ export function isDeltaAhead(deltaSec) {
 
 /** Live Speed Trap: 1 decimal (`97.9`, `+6.6`, `-9.3`) */
 export function formatLiveSpeed(kmh) {
-  return (Number(kmh) || 0).toFixed(1);
+  const v = convertKmhToDisplay(Number(kmh) || 0);
+  return (Number.isFinite(v) ? v : 0).toFixed(1);
 }
 
 export function formatSpeedDelta(deltaKmh) {
-  const n = Math.round((Number(deltaKmh) || 0) * 10) / 10;
-  if (Math.abs(n) < 0.05) return '0.0';
-  return `${n > 0 ? '+' : '-'}${Math.abs(n).toFixed(1)}`;
+  return formatSpeedDeltaKmh(Number(deltaKmh) || 0, { decimals: 1 });
 }
 
 /** Top Speed Top-3 Table: 2 decimals (`98.16`) */
 export function formatTopSpeed(kmh) {
-  return (Number(kmh) || 0).toFixed(2);
+  const v = convertKmhToDisplay(Number(kmh) || 0);
+  return (Number.isFinite(v) ? v : 0).toFixed(2);
 }
 
 /**
@@ -287,7 +289,7 @@ export class BroadcastOverlay {
 
     this.race = null;
     this.state = 'IDLE';
-    this.simSpeed = 1;
+    this.simSpeed = audioHaptics.prefs.broadcastSpeed || 1;
     this.paused = false;
     this.camMode = 'follow';
     this.audioMuted = false;
@@ -1166,7 +1168,7 @@ export class BroadcastOverlay {
             </span>
           ` : ''}
           <div class="fis-tacho-readout">
-            <span class="fis-tacho-unit">km/h</span>
+            <span class="fis-tacho-unit">${esc(getSpeedUnitLabel())}</span>
             <span class="fis-tacho-val fis-num">${esc(formatLiveSpeed(trap.speedKmh))}</span>
           </div>
         </div>
@@ -1189,7 +1191,7 @@ export class BroadcastOverlay {
         </div>
         <div class="fis-standings-head">
           <span>TOP SPEED</span>
-          <span class="fis-standings-sub">KM/H</span>
+          <span class="fis-standings-sub">${esc(getSpeedUnitLabel(null, { upper: true }))}</span>
         </div>
         <div class="fis-compact-rows">
           ${top3.map((row, idx) => {

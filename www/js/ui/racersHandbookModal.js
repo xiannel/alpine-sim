@@ -1,3 +1,4 @@
+import { backStack } from './backStack.js';
 // Step 6B — 1-Tap Racer's Handbook Reference Modal
 // Explains Alpine Natures, Ski Flex & Gear Tiers, 2026+ Fluoro-Free Wax Windows,
 // FIS Points / WCSL Quotas, and Fatigue / 4-Zone Anatomical Wear / Painkiller Protocol.
@@ -41,11 +42,14 @@ export class RacersHandbookModal {
       this.activeTab = initialTab;
     }
     this.isOpen = true;
+    backStack.push('alpine-handbook-modal', () => this.close({ fromBack: true }));
     this.render();
   }
 
-  close() {
+  close({ fromBack = false, silentHistory = false } = {}) {
+    if (!this.isOpen) return;
     this.isOpen = false;
+    if (!fromBack) backStack.pop('alpine-handbook-modal', { silentHistory });
     if (this.rootEl) {
       this.rootEl.innerHTML = '';
       this.rootEl.classList.add('hidden');

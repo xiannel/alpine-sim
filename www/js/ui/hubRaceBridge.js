@@ -1,26 +1,13 @@
 // Step 6B — Team Captains' Briefing Modal, Painkiller Gamble + Concussion Lock,
 // Mandatory DH Training Gate, Wax/Tactics & Embedded Live FIS Broadcast Round-Trip
 
-import {
-  loadVenue,
-  FLUORO_FREE_WAX_CATALOG,
-  suggestRaceSetup,
-  runDhTrainingSession,
-  prepareRun1,
-  finalizeRaceWeekend,
-  stepRun1Next,
-  prepareRun2,
-  stepRun2Next,
-} from '../engine/index.js';
+import { loadVenue, FLUORO_FREE_WAX_CATALOG, suggestRaceSetup, runDhTrainingSession, prepareRun1, finalizeRaceWeekend, stepRun1Next, prepareRun2, stepRun2Next, } from '../engine/index.js';
 import { getPlayerAthlete } from '../engine/career/careerState.js';
 import {
-  preparePlayerRaceWeekend,
-  commitCompletedPlayerRace,
-  withdrawPlayerFromEvent,
-} from '../engine/career/careerLoop.js';
+  preparePlayerRaceWeekend, commitCompletedPlayerRace, withdrawPlayerFromEvent, } from '../engine/career/careerLoop.js';
 import { isAthleteInjured, isAthleteIll, canRaceHurt, applyPainkillerRaceDecision } from '../engine/career/dailyActions.js';
 import { FisBroadcastView } from './fisBroadcastView.js';
-import { escapeHtml } from './fisFormat.js';
+import { escapeHtml, formatMoney } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
 
 const TACTIC_CHOICES = [
@@ -73,7 +60,7 @@ function getWaxOptions() {
       const maxT = w.maxSnowTempC ?? w.maxTempC;
       const rangeStr = (minT != null && maxT != null) ? `Snow ${minT}°C to ${maxT}°C` : 'All-temp snow';
       const optStr = w.optimalTempC != null ? ` (opt ${w.optimalTempC}°C)` : '';
-      const costStr = w.costPerRaceEur != null ? ` · €${w.costPerRaceEur}` : '';
+      const costStr = w.costPerRaceEur != null ? ` · ${formatMoney(w.costPerRaceEur)}` : '';
       const surfStr = Array.isArray(w.preferredSurfaces) && w.preferredSurfaces.length
         ? ` · ${w.preferredSurfaces.slice(0, 2).map((s) => s.replace(/_/g, ' ')).join(', ')}`
         : '';
@@ -664,7 +651,7 @@ export class HubRaceBridge {
     if (!p) return;
     const resStr = p.status === 'FINISHED' && p.rank != null ? `Finished P${p.rank}` : p.status;
     const earned = Math.round((p.prizeEur || 0) + (p.sponsorBonusEur || 0));
-    const earnStr = earned > 0 ? ` · +€${earned.toLocaleString()}` : '';
+    const earnStr = earned > 0 ? ` · +${formatMoney(earned)}` : '';
     this.callbacks.onToast?.(`${p.name}: ${resStr}${earnStr}`);
   }
 }

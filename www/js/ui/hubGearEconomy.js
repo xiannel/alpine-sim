@@ -3,40 +3,18 @@
 
 import { getPlayerAthlete } from '../engine/career/careerState.js';
 import {
-  GEAR_TIER_SPECS,
-  SKI_TECH_SPECS,
-  createStarterQuiver,
-  tuneSki,
-} from '../engine/models/equipment.js';
+  GEAR_TIER_SPECS, SKI_TECH_SPECS, createStarterQuiver, tuneSki, } from '../engine/models/equipment.js';
 import {
-  ALL_SPONSOR_SLOTS,
-  GEAR_TIER_RANK,
-  SQUAD_SUPPLIED_GEAR_TIER,
-  SKI_TECH_MONTHLY_COST_EUR,
-  BANKRUPTCY_FLOOR_EUR,
-  resolveEffectiveGearTier,
-  buildRaceEquipmentForAthlete,
-  getEquipmentProgramCatalog,
-  setEquipmentProgramTier,
-  setAthleteSkiTech,
-  computeOutOfPocketGearMonthlyEur,
-  computeMonthlyCashflowProjection,
-  generateSponsorOffers,
-  signSponsorContract,
-  getActiveSponsorsList,
-  computePrestigeBreakdown,
-  inferCommercialTier,
-} from '../engine/career/economy.js';
+  ALL_SPONSOR_SLOTS, GEAR_TIER_RANK, SQUAD_SUPPLIED_GEAR_TIER, SKI_TECH_MONTHLY_COST_EUR, BANKRUPTCY_FLOOR_EUR, resolveEffectiveGearTier, buildRaceEquipmentForAthlete, getEquipmentProgramCatalog, setEquipmentProgramTier, setAthleteSkiTech, computeOutOfPocketGearMonthlyEur, computeMonthlyCashflowProjection, generateSponsorOffers, signSponsorContract, getActiveSponsorsList, computePrestigeBreakdown, inferCommercialTier, } from '../engine/career/economy.js';
 import { getMaxOtherSponsorSlots } from '../engine/career/brands.js';
 import { getFundingPolicy, applyPlayerSquadDecision, isActionableSquadOffer } from '../engine/career/federations.js';
-import { escapeHtml } from './fisFormat.js';
+import { escapeHtml, formatMoney } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
 
 const DISCIPLINES = ['DH', 'SG', 'GS', 'SL'];
 
 function fmtEur(val) {
-  const n = Math.round(Number(val) || 0);
-  return `${n < 0 ? '-' : ''}€${Math.abs(n).toLocaleString()}`;
+  return formatMoney(val);
 }
 
 function wordmarkClass(style) {

@@ -1,16 +1,11 @@
+import { SettingsModal } from './settingsModal.js';
 // Step 6A Landscape App Shell, Title Screen, Router & Minimal Step 6B Hub Header Shell
 
-import {
-  getPlayerAthlete,
-  buildCareerSummary,
-} from '../engine/career/careerState.js';
+import { getPlayerAthlete, buildCareerSummary, } from '../engine/career/careerState.js';
 import { getEligibleEventsForPlayer } from '../engine/career/careerLoop.js';
 import { getDefaultSaveStore } from '../engine/career/saveStore.js';
 import {
-  escapeHtml,
-  flagImgHtml,
-  formatAthleteNameHtml,
-} from './fisFormat.js';
+  escapeHtml, flagImgHtml, formatAthleteNameHtml, formatMoney } from './fisFormat.js';
 import { getNationInfo } from './nationCatalog.js';
 import { SaveManagerModal } from './saveManagerModal.js';
 import { CharacterCreator } from './characterCreator.js';
@@ -27,9 +22,8 @@ const TIER_LABELS = {
 };
 
 function formatEur(val) {
-  const n = Math.round(Number(val) || 0);
-  const sign = n < 0 ? '-' : '';
-  return `${sign}€${Math.abs(n).toLocaleString()}`; }  function formatShortDate(iso) { if (!iso) return '—'; const d = new Date(`${iso}T12:00:00Z`);
+  return formatMoney(val);
+}  function formatShortDate(iso) { if (!iso) return '—'; const d = new Date(`${iso}T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return iso;
   return d.toLocaleDateString('en-US', {
     month: 'short',
@@ -132,6 +126,7 @@ class CareerApp {
     this.hubEl = document.getElementById('viewHub');
     this.broadcastEl = document.getElementById('viewBroadcast');
     this.modalEl = document.getElementById('saveModalRoot');
+    this.settingsModalEl = document.getElementById('settingsModalRoot');
     this.busyEl = document.getElementById('busyOverlay');
     this.busyTitleEl = document.getElementById('busyTitle');
     this.busySubEl = document.getElementById('busySub');
@@ -149,11 +144,19 @@ class CareerApp {
       onBusy: (on, title, sub) => this.setBusy(on, title, sub),
     });
 
+    this.settingsModal = new SettingsModal(this.settingsModalEl, {
+      onChanged: () => {
+        this.careerHub?.syncPrefsAndRender?.();
+        if (this.currentView === 'title') this.renderTitle();
+      },
+    });
+
     this.careerHub = new CareerHub(this.hubEl, {
       broadcastEl: this.broadcastEl,
       callbacks: {
         onToast: (msg, isError) => this.showToast(msg, isError),
         onBusy: (on, title, sub) => this.setBusy(on, title, sub),
+        onOpenSettings: () => this.settingsModal?.open({ showAutosave: true }),
         onAutosave: async (state, slotId) => {
           try {
             await this.store.saveCareer(state, { slotId });
@@ -341,6 +344,9 @@ class CareerApp {
             <button type="button" id="btnToggleHaptics" class="fis-btn fis-btn-ghost fis-btn-sm">
               ${hapOn ? '📳 Haptics On' : '📴 Haptics Off'}
             </button>
+            <button type="button" id="btnTitleSettings" class="fis-btn fis-btn-ghost fis-btn-sm">
+              ⚙ Settings
+            </button>
             <a href="./weekend.html" class="fis-btn fis-btn-ghost fis-btn-sm" style="margin-left:auto; opacity:0.82;">
               Sandbox
             </a>
@@ -403,6 +409,11 @@ class CareerApp {
       audioHaptics.setHapticsEnabled(!audioHaptics.prefs.haptics);
       audioHaptics.playClick();
       this.renderTitle();
+    });
+
+    this.titleEl.querySelector('#btnTitleSettings')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this.settingsModal?.open({ showAutosave: false });
     });
   }
 

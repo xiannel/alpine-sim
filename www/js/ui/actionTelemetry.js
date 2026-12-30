@@ -1,3 +1,4 @@
+import { backStack } from './backStack.js';
 // Step 6B — Action Receipt Pop-Up & Console Click/State-Delta Telemetry
 // Snapshots core career numbers before/after mutations, logs every click + diff
 // to the console, and shows a dismissible "Result Summary" pop-up card.
@@ -5,7 +6,7 @@
 import { getPlayerAthlete } from '../engine/career/careerState.js';
 import { getActiveSponsorsList } from '../engine/career/economy.js';
 import { getPublishedFisPoints } from '../engine/career/fisRegistry.js';
-import { escapeHtml } from './fisFormat.js';
+import { escapeHtml, formatMoney, formatSignedMoney } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
 
 const PREF_POPUP_KEY = 'alpine_sim_receipt_popup_v1';
@@ -36,14 +37,11 @@ function r2(v) {
 }
 
 function fmtEur(v) {
-  const n = Math.round(Number(v) || 0);
-  return `${n < 0 ? '-' : ''}€${Math.abs(n).toLocaleString()}`;
+  return formatMoney(v);
 }
 
 function fmtSignedEur(v) {
-  const n = Math.round(Number(v) || 0);
-  if (n === 0) return '€0';
-  return `${n > 0 ? '+' : '-'}€${Math.abs(n).toLocaleString()}`;
+  return formatSignedMoney(v);
 }
 
 function fmtDateShort(iso) {
@@ -393,9 +391,12 @@ export class ActionTelemetry {
     return receipt;
   }
 
-  closeModal() {
+  closeModal({ fromBack = false, silentHistory = false } = {}) {
     if (this.hostEl) {
       this.hostEl.innerHTML = '';
+    }
+    if (!fromBack) {
+      backStack.pop('alpine-telemetry-modal', { silentHistory });
     }
     if (this._keyHandler && typeof globalThis.window?.removeEventListener === 'function') {
       globalThis.window.removeEventListener('keydown', this._keyHandler);
@@ -404,12 +405,7 @@ export class ActionTelemetry {
   }
 
   _bindEscClose() {
-    if (typeof globalThis.window?.addEventListener !== 'function') return;
-    if (this._keyHandler) globalThis.window?.removeEventListener?.('keydown', this._keyHandler);
-    this._keyHandler = (e) => {
-      if (e.key === 'Escape') this.closeModal();
-    };
-    globalThis.window.addEventListener('keydown', this._keyHandler);
+    backStack.push('alpine-telemetry-modal', () => this.closeModal({ fromBack: true }));
   }
 
   showReceiptPopup(receipt) {

@@ -3,21 +3,15 @@
 
 import { getPlayerAthlete } from '../engine/career/careerState.js';
 import {
-  getPublicProfile,
-  getNatureModifiers,
-  computeDisciplineRatings,
-  EXTRINSIC_GROUPS,
-} from '../engine/models/athlete.js';
+  getPublicProfile, getNatureModifiers, computeDisciplineRatings, EXTRINSIC_GROUPS, } from '../engine/models/athlete.js';
 import {
-  computePrestigeBreakdown,
-  getActiveSponsorsList,
-  inferCommercialTier,
-} from '../engine/career/economy.js';
+  computePrestigeBreakdown, getActiveSponsorsList, inferCommercialTier, } from '../engine/career/economy.js';
 import { getMaxOtherSponsorSlots } from '../engine/career/brands.js';
 import { isAthleteInjured, isAthleteIll } from '../engine/career/dailyActions.js';
 import { getPublishedWcslOverall } from '../engine/career/fisRegistry.js';
-import { escapeHtml, flagImgHtml } from './fisFormat.js';
+import { escapeHtml, flagImgHtml, formatMoney } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
+import { TrophyRoomView } from './trophyRoomView.js';
 
 const WEAR_LABELS = {
   knees: 'Knees (ACL / Meniscus)',
@@ -115,7 +109,12 @@ function wordmarkClass(style) {
 export class HubProfileTab {
   constructor(callbacks = {}) {
     this.callbacks = callbacks;
-    this.subTab = 'overview'; // 'overview' | 'attributes' | 'sponsors'
+    this.subTab = 'overview'; // 'overview' | 'attributes' | 'sponsors' | 'trophies'
+    this.trophyRoom = null;
+  }
+
+  dispose() {
+    this.trophyRoom?.dispose();
   }
 
   render(container, state) {
@@ -141,8 +140,14 @@ export class HubProfileTab {
       contentHtml = this._renderOverview(state, player, profile, discRatings, natureMods, breakdown, wcsl);
     } else if (this.subTab === 'attributes') {
       contentHtml = this._renderAttributes(player, profile, visMode);
+    } else if (this.subTab === 'trophies') {
+      contentHtml = '<div data-prof-trophy-host="1" style="height:100%;"></div>';
     } else {
       contentHtml = this._renderSponsorWall(state, player, breakdown, marketTier, maxOtherSlots, activeSponsors);
+    }
+
+    if (this.subTab !== 'trophies') {
+      this.trophyRoom?.dispose();
     }
 
     container.innerHTML = `
@@ -150,6 +155,12 @@ export class HubProfileTab {
         ${contentHtml}
       </div>
     `;
+
+    if (this.subTab === 'trophies') {
+      const host = container.querySelector('[data-prof-trophy-host="1"]');
+      if (!this.trophyRoom) this.trophyRoom = new TrophyRoomView();
+      this.trophyRoom.render(host, state);
+    }
 
     container.querySelectorAll('[data-prof-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -460,7 +471,7 @@ export class HubProfileTab {
                 ${isProspect ? '<span class="hub6b-prospect-badge">PROSPECT</span>' : `<span class="fis-mono" style="font-size:9.5px; color:var(--fis-ink-muted);">${escapeHtml(String(sp.tier || '').toUpperCase())}</span>`}
               </div>
               <div class="hub6b-brand-wordmark ${wmCls}" style="color:${escapeHtml(color)};">${escapeHtml(sp.brandName)}</div>
-              <div class="fis-mono" style="font-size:11px; font-weight:700; color:#047857;">€${Math.round(sp.annualEur || 0).toLocaleString()}/yr</div>
+              <div class="fis-mono" style="font-size:11px; font-weight:700; color:#047857;">${formatMoney(sp.annualEur || 0)}/yr</div>
               <div style="font-size:10px; color:var(--fis-ink-muted);">
                 Media: ${sp.completedMediaDays || 0}/${sp.minMediaDaysPerSeason || 2}d · Sat ${sat}%
               </div>

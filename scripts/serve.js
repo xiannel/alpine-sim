@@ -12,11 +12,19 @@ const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
+  '.glb': 'model/gltf-binary',
+  '.gltf': 'model/gltf+json',
+  '.bin': 'application/octet-stream',
+  '.wasm': 'application/wasm',
 };
 
 const server = http.createServer(async (req, res) => {
@@ -41,7 +49,7 @@ const server = http.createServer(async (req, res) => {
     res.end(data);
   } catch (err) {
     const code = err.code === 'ENOENT' ? 404 : 500;
-    console.warn("[serve]", code, req.url, err.message);
+    console.warn('[serve]', code, req.url, err.message);
     res.writeHead(code, { 'Content-Type': 'text/plain' });
     res.end(code === 404 ? 'Not Found' : 'Server Error');
   }
