@@ -381,22 +381,40 @@ function evaluateAiRetirement(athlete, registry, rand) {
  */
 export function buildSeasonArchive(state, completedSeasonYear) {
   const registry = state.fisRegistry;
-  const player = state.athletes.find((a) => a.id === state.playerId) || null;
+  const athleteById = new Map((state.athletes || []).map((a) => [a.id, a]));
+  const player = athleteById.get(state.playerId) || null;
   const wcGlobes = { M: {}, W: {} };
   const cocTitles = { M: {}, W: {} };
+  const cocDisciplineTitles = { M: {}, W: {} };
+
+  const packWinner = (row) => {
+    if (!row || !row.athleteId || !(Number(row.points) > 0)) return null;
+    const ath = athleteById.get(row.athleteId);
+    return {
+      athleteId: row.athleteId,
+      name: row.name || ath?.name || row.athleteId,
+      nationality: row.nationality || ath?.nationality || 'FIS',
+      points: Math.round(Number(row.points) || 0),
+    };
+  };
 
   for (const g of ['M', 'W']) {
     for (const disc of ['overall', ...VALID_DISCIPLINES]) {
-      const rawWc = getWcStandings(registry, g, disc); const table = Array.isArray(rawWc) ? rawWc : (rawWc?.standings || rawWc?.rows || []);
-      wcGlobes[g][disc] = table[0]
-        ? { athleteId: table[0].athleteId, name: table[0].name, nationality: table[0].nationality, points: table[0].points }
-        : null;
+      const rawWc = getWcStandings(registry, g, disc);
+      const table = Array.isArray(rawWc) ? rawWc : (rawWc?.standings || rawWc?.rows || []);
+      wcGlobes[g][disc] = packWinner(table[0]);
     }
     for (const tour of COC_TOURS) {
-      const rawCoc = getCocStandings(registry, tour, g, 'overall'); const table = Array.isArray(rawCoc) ? rawCoc : (rawCoc?.standings || rawCoc?.rows || []);
-      cocTitles[g][tour] = table[0]
-        ? { athleteId: table[0].athleteId, name: table[0].name, nationality: table[0].nationality, points: table[0].points }
-        : null;
+      const rawCoc = getCocStandings(registry, tour, g, 'overall');
+      const table = Array.isArray(rawCoc) ? rawCoc : (rawCoc?.standings || rawCoc?.rows || []);
+      cocTitles[g][tour] = packWinner(table[0]);
+
+      cocDisciplineTitles[g][tour] = {};
+      for (const disc of VALID_DISCIPLINES) {
+        const rawDisc = getCocStandings(registry, tour, g, disc);
+        const dTable = Array.isArray(rawDisc) ? rawDisc : (rawDisc?.standings || rawDisc?.rows || []);
+        cocDisciplineTitles[g][tour][disc] = packWinner(dTable[0]);
+      }
     }
   }
 
@@ -413,6 +431,7 @@ export function buildSeasonArchive(state, completedSeasonYear) {
     championship: state.calendar?.championship || null,
     wcGlobes,
     cocTitles,
+    cocDisciplineTitles,
     playerSnapshot: player ? {
       age: player.age,
       tier: player.tier,
@@ -453,6 +472,39 @@ export function runOffSeasonPhase1(state, {
       cs.globesWon.push({ seasonYear: completedSeasonYear, discipline: disc });
       if (ath.id === state.playerId && state.careerStats) {
         state.careerStats.globesWon.push({ seasonYear: completedSeasonYear, discipline: disc });
+      }
+    }
+  }
+
+  // Credit tour-specific COC Overall & Discipline titles to ALL winning athletes (AI + Player)
+  const athleteMap = new Map(state.athletes.map((a) => [a.id, a]));
+  const creditCocTitle = (winner, tour, discipline) => {
+    if (!winner?.athleteId || !(Number(winner.points) > 0)) return;
+    const ath = athleteMap.get(winner.athleteId);
+    if (!ath) return;
+    const cs = ensureAthleteCareerStats(ath, state.fisRegistry);
+    const entry = {
+      seasonYear: completedSeasonYear,
+      tour,
+      discipline,
+      points: Math.round(Number(winner.points) || 0),
+    };
+    cs.cocTitles.push(entry);
+    if (ath.id === state.playerId && state.careerStats) {
+      if (!Array.isArray(state.careerStats.cocTitles)) state.careerStats.cocTitles = [];
+      state.careerStats.cocTitles.push({ ...entry });
+    }
+  };
+
+  for (const g of ["M", "W"]) {
+    const gOverall = archive.cocTitles?.[g] || {};
+    for (const [tour, winner] of Object.entries(gOverall)) {
+      creditCocTitle(winner, tour, "overall");
+    }
+    const gDiscByTour = archive.cocDisciplineTitles?.[g] || {};
+    for (const [tour, discMap] of Object.entries(gDiscByTour)) {
+      for (const [disc, winner] of Object.entries(discMap || {})) {
+        creditCocTitle(winner, tour, disc);
       }
     }
   }
@@ -504,7 +556,7 @@ export function runOffSeasonPhase1(state, {
         athlete.tier === "wc" ||
         cs.wcPodiums > 0 ||
         cs.globesWon.length > 0 ||
-        cs.medals.length > 0
+        cs.medals.some((m) => m.category === "OWG" || m.category === "WSC")
       );
       if (isHofWorthy) {
         state.hallOfFame.push({

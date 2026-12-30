@@ -144,6 +144,7 @@ export class CareerHub {
     }
     if (this.activeTab === 'profile' && (tabName !== 'profile' || (subTab && subTab !== 'trophies'))) {
       this.tabs.profile?.dispose?.();
+      this.tabs.world?.dispose?.();
     }
     this.activeTab = tabName;
     if (subTab && this.tabs[tabName]) {
@@ -376,6 +377,7 @@ export class CareerHub {
       audioHaptics.playClick();
       this._setDrawerOpen(false);
       this.tabs.profile?.dispose?.();
+      this.tabs.world?.dispose?.();
       await this.callbacks.onExitToTitle?.({ save: this.autosaveEnabled });
     });
   }

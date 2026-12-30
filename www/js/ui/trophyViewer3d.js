@@ -28,6 +28,7 @@ function getCandidateBasenames(item) {
   const kind = item?.kind || 'globe_overall';
   const disc = String(item?.discipline || '').toLowerCase();
   const medal = String(item?.medal || '').toLowerCase();
+  const tour = String(item?.tour || '').toLowerCase();
 
   if (kind === 'globe_overall') {
     names.push('globe_overall');
@@ -40,12 +41,44 @@ function getCandidateBasenames(item) {
   } else if (kind === 'medal_wsc') {
     if (medal) names.push(`medal_wsc_${medal}`);
     names.push('medal_wsc');
+  } else if (kind === 'medal_jwsc') {
+    if (medal) names.push(`medal_jwsc_${medal}`);
+    names.push('medal_jwsc');
   } else if (kind === 'trophy_wc_win') {
     names.push('trophy_wc_win');
+  } else if (kind === 'trophy_coc_overall') {
+    if (tour) names.push(`trophy_coc_${tour}_overall`, `trophy_coc_${tour}`);
+    names.push('trophy_coc_overall', 'trophy_coc');
+  } else if (kind === 'trophy_coc_discipline') {
+    if (tour && disc && disc !== 'overall') names.push(`trophy_coc_${tour}_${disc}`);
+    if (tour) names.push(`trophy_coc_${tour}_discipline`, `trophy_coc_${tour}`);
+    names.push('trophy_coc_discipline', 'trophy_coc');
   } else if (kind === 'trophy_coc') {
+    if (tour) names.push(`trophy_coc_${tour}`);
     names.push('trophy_coc');
   }
   return names;
+}
+
+function applyLockedTint(root) {
+  if (!root) return;
+  root.traverse((obj) => {
+    if (!obj.isMesh || !obj.material) return;
+    const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+    for (const m of mats) {
+      if (m.isMeshPhysicalMaterial) {
+        m.transmission = 0;
+        m.clearcoat = 0.22;
+        m.transparent = true;
+        m.opacity = 0.72;
+      }
+      if (m.color) m.color.setHex(0x475569);
+      if (m.emissive) m.emissive.setHex(0x000000);
+      m.roughness = Math.max(m.roughness ?? 0.45, 0.48);
+      m.metalness = Math.min(m.metalness ?? 0.5, 0.52);
+      m.needsUpdate = true;
+    }
+  });
 }
 
 function disposeObject3D(root) {
@@ -145,7 +178,7 @@ function buildProceduralHardware(item) {
       core.position.y = sphere.position.y;
       group.add(core);
     }
-  } else if (kind === 'medal_owg' || kind === 'medal_wsc') {
+  } else if (kind === 'medal_owg' || kind === 'medal_wsc' || kind === 'medal_jwsc') {
     const palette = {
       GOLD: { hex: 0xf5c542, emissive: 0x3b2a04 },
       SILVER: { hex: 0xdbe2ea, emissive: 0x1e293b },
@@ -160,13 +193,14 @@ function buildProceduralHardware(item) {
       metalness: earned ? 0.94 : 0.55,
     });
 
-    // Display stand
+    const isJwsc = kind === 'medal_jwsc';
+    const discR = isJwsc ? 0.46 : 0.52;
+
     const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.44, 0.14, 32), baseMat);
     stand.position.y = 0.07;
     group.add(stand);
 
-    // Ribbon arch behind medal
-    const ribbonColor = kind === 'medal_owg' ? 0x0072ce : 0xdc2626;
+    const ribbonColor = kind === 'medal_owg' ? 0x0072ce : (isJwsc ? 0x0d9488 : 0xdc2626);
     const ribbonMat = new THREE.MeshStandardMaterial({
       color: earned ? ribbonColor : 0x334155,
       roughness: 0.65,
@@ -176,46 +210,53 @@ function buildProceduralHardware(item) {
     ribbon.position.set(0, 1.24, -0.02);
     group.add(ribbon);
 
-    // Main medal disc
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.09, 48), metalMat);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(discR, discR, 0.09, 48), metalMat);
     disc.rotation.x = Math.PI / 2;
     disc.position.y = 0.74;
     group.add(disc);
 
-    // Raised outer rim
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.50, 0.045, 16, 48), metalMat);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(discR - 0.02, 0.042, 16, 48), metalMat);
     rim.position.y = 0.74;
     group.add(rim);
 
-    // Inner alpine star emblem
-    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), metalMat);
+    const star = new THREE.Mesh(new THREE.OctahedronGeometry(isJwsc ? 0.15 : 0.18, 0), metalMat);
     star.scale.set(1, 1, 0.35);
     star.position.set(0, 0.74, 0.045);
     group.add(star);
   } else {
-    // World Cup Win / Continental Cup sculpted alpine chalice
-    const cupColor = kind === 'trophy_wc_win' ? 0xfacc15 : 0x38bdf8;
+    // World Cup Win / Tour-specific Continental Cup chalice
+    const tour = String(item?.tour || 'EC').toUpperCase();
+    const isCocDisc = kind === 'trophy_coc_discipline';
+    const tourColors = {
+      EC: 0x38bdf8,
+      NAC: 0xf43f5e,
+      FEC: 0x10b981,
+      SAC: 0xf59e0b,
+      ANC: 0x6366f1,
+    };
+    const cupColor = kind === 'trophy_wc_win' ? 0xfacc15 : (tourColors[tour] || 0x38bdf8);
     const cupMat = new THREE.MeshStandardMaterial({
       color: earned ? cupColor : 0x475569,
       roughness: earned ? 0.16 : 0.45,
       metalness: earned ? 0.92 : 0.5,
     });
 
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.48, 0.22, 32), baseMat);
+    const scaleCup = isCocDisc ? 0.86 : 1.0;
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.38 * scaleCup, 0.48 * scaleCup, 0.22, 32), baseMat);
     base.position.y = 0.11;
     group.add(base);
 
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.17, 0.48, 24), cupMat);
-    stem.position.y = 0.44;
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.10 * scaleCup, 0.17 * scaleCup, 0.48 * scaleCup, 24), cupMat);
+    stem.position.y = 0.22 + 0.24 * scaleCup;
     group.add(stem);
 
-    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.20, 0.62, 36, 1, false), cupMat);
-    bowl.position.y = 0.96;
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.46 * scaleCup, 0.20 * scaleCup, 0.62 * scaleCup, 36, 1, false), cupMat);
+    bowl.position.y = 0.22 + 0.74 * scaleCup;
     group.add(bowl);
 
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.032, 12, 36), cupMat);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.46 * scaleCup, 0.032, 12, 36), cupMat);
     rim.rotation.x = Math.PI / 2;
-    rim.position.y = 1.27;
+    rim.position.y = 0.22 + 1.05 * scaleCup;
     group.add(rim);
   }
 
@@ -473,6 +514,7 @@ export class TrophyViewer3D {
             disposeObject3D(gltf.scene);
             return;
           }
+          if (!item?.earned) applyLockedTint(gltf.scene);
           this._swapModel(normalizeModelToPedestal(gltf.scene, 1.55));
           this.sourceMode = 'glb';
           onSourceResolved?.('glb', glbUrl);

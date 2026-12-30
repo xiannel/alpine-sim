@@ -8,6 +8,7 @@ import {
   COC_TOURS, getPublishedFisPoints, getPublishedWcslOverall, getWcStandings, getWcslStandings, getCocStandings, } from '../engine/career/fisRegistry.js';
 import { escapeHtml, flagImgHtml, formatMoney } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
+import { TrophyRoomView, buildHardwareCatalog } from './trophyRoomView.js';
 
 const DISCIPLINES = ['DH', 'SG', 'GS', 'SL'];
 const STANDING_DISCS = ['overall', 'DH', 'SG', 'GS', 'SL'];
@@ -109,6 +110,8 @@ export class HubWorldTab {
     this.scoutSort = 'fis'; // 'fis' | 'wcsl' | 'age' | 'name'
     this.newsFilter = 'ALL';
     this.inspectedAthleteId = null;
+    this.inspectorViewMode = 'profile';
+    this.rivalTrophyView = null;
   }
 
   _syncDefaults(state) {
@@ -124,7 +127,15 @@ export class HubWorldTab {
     return map;
   }
 
+  dispose() {
+    if (this.rivalTrophyView) {
+      this.rivalTrophyView.dispose();
+      this.rivalTrophyView = null;
+    }
+  }
+
   render(container, state) {
+    this.dispose();
     const player = getPlayerAthlete(state);
     if (!player) return;
     this._syncDefaults(state);
@@ -549,12 +560,20 @@ export class HubWorldTab {
   }
 
   _renderInspectorModal(container, state, athlete) {
+    this.dispose();
     const host = container.querySelector('[data-world-inspector-host="1"]');
     if (!host) return;
     if (!athlete) {
+      this.inspectorViewMode = 'profile';
       host.innerHTML = '';
       return;
     }
+    const earnedHardware = buildHardwareCatalog(state, athlete, { includeTargets: false });
+    const hasHardware = earnedHardware.length > 0;
+    if (!hasHardware && this.inspectorViewMode === 'trophies') {
+      this.inspectorViewMode = 'profile';
+    }
+    const isTrophyMode = hasHardware && this.inspectorViewMode === 'trophies';
 
     const visMode = state.visibilityMode || 'authentic';
     const pub = getPublicProfile(athlete, { visibilityMode: visMode });
@@ -661,7 +680,7 @@ export class HubWorldTab {
 
     host.innerHTML = `
       <div class="hub6b-modal-backdrop" data-inspect-close-bg="1">
-        <div class="hub6b-modal-card fis-panel-strong" style="width:min(700px, 94vw);" role="dialog" aria-modal="true">
+        <div class="hub6b-modal-card fis-panel-strong" style="width:min(${isTrophyMode ? '920px' : '700px'}, 96vw);" role="dialog" aria-modal="true">
           <div class="hub6b-modal-head">
             <div style="display:flex; align-items:center; gap:8px;">
               ${flagImgHtml(athlete.nationality, 'fis-flag')}
@@ -672,10 +691,14 @@ export class HubWorldTab {
                 </div>
               </div>
             </div>
-            <button type="button" class="fis-btn fis-btn-sm" data-inspect-close="1" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.3);">✕ Close</button>
+            <div style="display:flex; align-items:center; gap:6px;">
+              ${hasHardware ? `<button type="button" class="fis-btn fis-btn-sm" data-inspect-trophies="1" style="background:${isTrophyMode ? 'rgba(255,255,255,0.22)' : 'rgba(234,179,8,0.28)'}; color:#fff; border-color:rgba(255,255,255,0.35);">${isTrophyMode ? '← Profile' : `🏆 3D Cabinet (${earnedHardware.length})`}</button>` : ''}
+              <button type="button" class="fis-btn fis-btn-sm" data-inspect-close="1" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.3);">✕ Close</button>
+            </div>
           </div>
 
           <div class="hub6b-modal-body">
+            ${isTrophyMode ? '<div data-inspect-trophy-host="1" style="min-height:360px;"></div>' : `
             <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; font-size:11px;">
               <div class="hub6b-wear-card"><small style="color:var(--fis-ink-muted); display:block;">NATURE</small><strong>${escapeHtml(pub.natureLabel)}</strong></div>
               <div class="hub6b-wear-card"><small style="color:var(--fis-ink-muted); display:block;">BODY</small><strong class="fis-mono">${heightCm}cm · ${massKg}kg</strong></div>
@@ -701,14 +724,30 @@ export class HubWorldTab {
                     : notes.map((n) => `<div>• ${escapeHtml(typeof n === 'string' ? n : (n.detail || n.note || JSON.stringify(n)))}</div>`).join('')}
                 </div>
               </div>
-            </div>
+            </div>`}
           </div>
         </div>
       </div>
     `;
 
+    if (isTrophyMode) {
+      const trophyHost = host.querySelector('[data-inspect-trophy-host="1"]');
+      if (trophyHost) {
+        this.rivalTrophyView = new TrophyRoomView();
+        this.rivalTrophyView.render(trophyHost, state, { athlete, isRival: !athlete.isPlayer });
+      }
+    }
+
+    host.querySelector('[data-inspect-trophies="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this.inspectorViewMode = isTrophyMode ? 'profile' : 'trophies';
+      this._renderInspectorModal(container, state, athlete);
+    });
+
     const closeModal = () => {
       audioHaptics.playClick();
+      this.dispose();
+      this.inspectorViewMode = 'profile';
       this.inspectedAthleteId = null;
       host.innerHTML = '';
     };
@@ -724,6 +763,7 @@ export class HubWorldTab {
         audioHaptics.playClick();
         const id = row.getAttribute('data-inspect-ath');
         this.inspectedAthleteId = id;
+        this.inspectorViewMode = 'profile';
         this._renderInspectorModal(container, state, athleteMap.get(id));
       });
     });

@@ -34,8 +34,8 @@ function seasonLbl(year) {
   return `${String(y).slice(-2)}/${String(y + 1).slice(-2)}`;
 }
 
-function buildHardwareCatalog(state, player) {
-  const cs = player?.careerStats || state?.careerStats || {};
+export function buildHardwareCatalog(state, player, { includeTargets = true } = {}) {
+  const cs = player?.careerStats || (player?.isPlayer ? state?.careerStats : null) || {};
   const earned = [];
 
   // 1. Earned Crystal Globes
@@ -136,6 +136,8 @@ function buildHardwareCatalog(state, player) {
       earned: true,
     });
   }
+
+  if (!includeTargets) return earned;
 
   // Target Showcase items (always inspectable in 3D so players can preview hardware goals)
   const targets = [
@@ -350,20 +352,21 @@ export class TrophyRoomView {
     this.lightTheme = 'ice';
   }
 
-  render(container, state) {
-    const player = getPlayerAthlete(state);
+  render(container, state, options = {}) {
+    const player = options?.athlete || getPlayerAthlete(state);
     if (!container || !player) return;
+    const isRival = options?.isRival != null ? Boolean(options.isRival) : !player.isPlayer;
 
     this.dispose();
 
-    const catalog = buildHardwareCatalog(state, player);
+    const catalog = buildHardwareCatalog(state, player, { includeTargets: !isRival });
     if (!catalog.some((i) => i.id === this.selectedId)) {
       this.selectedId = catalog[0]?.id || null;
     }
     const activeItem = catalog.find((i) => i.id === this.selectedId) || catalog[0];
-    const cs = player.careerStats || state.careerStats || {};
+    const cs = player.careerStats || (!isRival ? state.careerStats : null) || {};
     const earnedCount = catalog.filter((i) => i.earned).length;
-    const series = buildSparklineSeries(state, player);
+    const series = isRival ? [] : buildSparklineSeries(state, player);
     const metricDef = SPARK_METRICS.find((m) => m.id === this.sparkMetric) || SPARK_METRICS[0];
     const latestVal = series[series.length - 1]?.[metricDef.id] ?? 0;
     const latestStr = metricDef.id === 'balance'
@@ -371,6 +374,31 @@ export class TrophyRoomView {
       : metricDef.id === 'bestFis'
         ? Number(latestVal).toFixed(2)
         : String(Math.round(latestVal));
+
+    const kpiHtml = isRival
+      ? `
+            <div class="tr6c-kpi"><small>WC Starts</small><strong class="fis-mono">${cs.wcStarts || 0}</strong></div>
+            <div class="tr6c-kpi"><small>WC Wins</small><strong class="fis-mono">${cs.wcWins || 0}</strong></div>
+            <div class="tr6c-kpi"><small>WC Pods</small><strong class="fis-mono">${cs.wcPodiums || 0}</strong></div>
+            <div class="tr6c-kpi"><small>Globes</small><strong class="fis-mono">${(cs.globesWon || []).length}</strong></div>
+            <div class="tr6c-kpi"><small>Medals</small><strong class="fis-mono">${(cs.medals || []).length}</strong></div>
+            <div class="tr6c-kpi"><small>COC Titles</small><strong class="fis-mono">${(cs.cocTitles || []).length}</strong></div>
+        `
+      : `
+            <div class="tr6c-kpi"><small>Seasons</small><strong class="fis-mono">${(state.seasonArchives?.length || 0) + 1}</strong></div>
+            <div class="tr6c-kpi"><small>Starts</small><strong class="fis-mono">${cs.racesStarted || 0}</strong></div>
+            <div class="tr6c-kpi"><small>WC Wins</small><strong class="fis-mono">${cs.wcWins || 0}</strong></div>
+            <div class="tr6c-kpi"><small>WC Pods</small><strong class="fis-mono">${cs.wcPodiums || 0}</strong></div>
+            <div class="tr6c-kpi"><small>Globes</small><strong class="fis-mono">${(cs.globesWon || []).length}</strong></div>
+            <div class="tr6c-kpi"><small>Medals</small><strong class="fis-mono">${(cs.medals || []).length}</strong></div>
+            <div class="tr6c-kpi"><small>Career Prize</small><strong class="fis-mono">${formatMoney(cs.prizeEur || 0)}</strong></div>
+        `;
+
+    const sparkBlockHtml = isRival
+      ? ''
+      : `
+${sparkBlockHtml}
+        `;
 
     container.innerHTML = `
       <div class="tr6c-grid">
@@ -401,15 +429,7 @@ export class TrophyRoomView {
 
         <!-- Right: Career KPIs + Hardware Cabinet + Multi-Season Sparkline -->
         <section class="hub6b-panel fis-panel-strong tr6c-right-panel">
-          <div class="tr6c-kpi-strip">
-            <div class="tr6c-kpi"><small>Seasons</small><strong class="fis-mono">${(state.seasonArchives?.length || 0) + 1}</strong></div>
-            <div class="tr6c-kpi"><small>Starts</small><strong class="fis-mono">${cs.racesStarted || 0}</strong></div>
-            <div class="tr6c-kpi"><small>WC Wins</small><strong class="fis-mono">${cs.wcWins || 0}</strong></div>
-            <div class="tr6c-kpi"><small>WC Pods</small><strong class="fis-mono">${cs.wcPodiums || 0}</strong></div>
-            <div class="tr6c-kpi"><small>Globes</small><strong class="fis-mono">${(cs.globesWon || []).length}</strong></div>
-            <div class="tr6c-kpi"><small>Medals</small><strong class="fis-mono">${(cs.medals || []).length}</strong></div>
-            <div class="tr6c-kpi"><small>Career Prize</small><strong class="fis-mono">${formatMoney(cs.prizeEur || 0)}</strong></div>
-          </div>
+          <div class="tr6c-kpi-strip">${kpiHtml}</div>
 
           <!-- Hardware Cabinet -->
           <div class="tr6c-block">
@@ -469,14 +489,14 @@ export class TrophyRoomView {
       btn.addEventListener('click', () => {
         audioHaptics.playClick();
         this.selectedId = btn.getAttribute('data-tr-select');
-        this.render(container, state);
+        this.render(container, state, options);
       });
     });
     container.querySelectorAll('[data-tr-metric]').forEach((btn) => {
       btn.addEventListener('click', () => {
         audioHaptics.playClick();
         this.sparkMetric = btn.getAttribute('data-tr-metric');
-        this.render(container, state);
+        this.render(container, state, options);
       });
     });
     container.querySelector('[data-tr-spin="1"]')?.addEventListener('click', (e) => {
