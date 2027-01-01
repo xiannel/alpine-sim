@@ -303,19 +303,13 @@ function progressAthleteAnnualBiology(athlete, registry, rand) {
     athlete.health.illness = { active: null, daysRemaining: 0, severity: 0 };
   }
 
-  // 4. Synchronize AI competitive tier & Option B gear tier from live FIS/WCSL
+  // 4. Preserve earned AI gear tier (high-water mark — never downgrade hardware)
   if (!athlete.isPlayer && registry) {
-    const wcsl = getPublishedWcslOverall(registry, athlete.id);
-    const bestFis = Math.min(...VALID_DISCIPLINES.map((d) => getPublishedFisPoints(registry, athlete.id, d)));
-    if (wcsl >= 25 || bestFis <= 15.0) athlete.tier = 'wc';
-    else if (bestFis <= 30.0) athlete.tier = 'ec';
-    else if (bestFis <= 75.0) athlete.tier = 'fis';
-    else athlete.tier = 'entry';
-
     if (!athlete.equipmentSlots) {
       athlete.equipmentSlots = { quiverIds: [], activeByDiscipline: { DH: null, SG: null, GS: null, SL: null }, skiTechTier: 'self_tuned' };
     }
-    athlete.equipmentSlots.gearTier = GEAR_TIER_BY_COMPETITIVE_TIER[athlete.tier] || 'used_club';
+    const tierGear = GEAR_TIER_BY_COMPETITIVE_TIER[athlete.tier] || 'used_club';
+    athlete.equipmentSlots.gearTier = promoteGearTierHighWater(athlete.equipmentSlots.gearTier, tierGear);
   }
 
   // Recompute summary ratings if supported
@@ -331,6 +325,65 @@ function progressAthleteAnnualBiology(athlete, registry, rand) {
  * Evaluates whether an AI athlete retires at season's end based on age, wear,
  * active major injury, and stagnation at lower tiers.
  */
+const AI_GEAR_TIER_ORDER = Object.freeze({
+  used_club: 1,
+  retail_race: 2,
+  fis_race_stock: 3,
+  wc_service_course: 4,
+});
+
+function promoteGearTierHighWater(currentTier, targetTier) {
+  const cur = AI_GEAR_TIER_ORDER[currentTier] ? currentTier : 'used_club';
+  const tgt = AI_GEAR_TIER_ORDER[targetTier] ? targetTier : 'used_club';
+  return AI_GEAR_TIER_ORDER[tgt] > AI_GEAR_TIER_ORDER[cur] ? tgt : cur;
+}
+
+/**
+ * Rebalances active AI competitive tier labels by per-gender rank bands
+ * (top ~180 wc / next ~500 ec / next ~900 fis / rest entry) so the pyramid
+ * stays stable under Base List point drift, while strictly preserving earned gear.
+ */
+function rebalanceCompetitiveTierBands(athletes, registry) {
+  if (!registry || !Array.isArray(athletes)) return;
+
+  for (const gender of ['M', 'W']) {
+    const pool = athletes.filter((a) => a && !a.isPlayer && !a.health?.retired && a.gender === gender);
+    if (pool.length === 0) continue;
+
+    const scored = pool.map((a) => {
+      const wcsl = getPublishedWcslOverall(registry, a.id);
+      const bestFis = Math.min(...VALID_DISCIPLINES.map((d) => getPublishedFisPoints(registry, a.id, d)));
+      return { athlete: a, wcsl, bestFis };
+    });
+
+    scored.sort((a, b) => {
+      if (b.wcsl !== a.wcsl) return b.wcsl - a.wcsl;
+      if (a.bestFis !== b.bestFis) return a.bestFis - b.bestFis;
+      return a.athlete.id.localeCompare(b.athlete.id);
+    });
+
+    // Exact Day-1 bands on full 5,000-skier world; proportional fallback on tiny test rosters
+    const isFullWorld = scored.length >= 1800;
+    const wcCut = isFullWorld ? 180 : Math.max(1, Math.round(scored.length * 0.072));
+    const ecCut = isFullWorld ? wcCut + 500 : wcCut + Math.max(1, Math.round(scored.length * 0.20));
+    const fisCut = isFullWorld ? ecCut + 900 : ecCut + Math.max(1, Math.round(scored.length * 0.36));
+
+    for (let i = 0; i < scored.length; i++) {
+      const { athlete, wcsl } = scored[i];
+      if (i < wcCut || wcsl >= 25) athlete.tier = 'wc';
+      else if (i < ecCut) athlete.tier = 'ec';
+      else if (i < fisCut) athlete.tier = 'fis';
+      else athlete.tier = 'entry';
+
+      if (!athlete.equipmentSlots) {
+        athlete.equipmentSlots = { quiverIds: [], activeByDiscipline: { DH: null, SG: null, GS: null, SL: null }, skiTechTier: 'self_tuned' };
+      }
+      const tierGear = GEAR_TIER_BY_COMPETITIVE_TIER[athlete.tier] || 'used_club';
+      athlete.equipmentSlots.gearTier = promoteGearTierHighWater(athlete.equipmentSlots.gearTier, tierGear);
+    }
+  }
+}
+
 function evaluateAiRetirement(athlete, registry, rand) {
   if (athlete.isPlayer || athlete.health?.retired) return null;
   const age = athlete.age ?? 22;
@@ -524,7 +577,9 @@ export function runOffSeasonPhase1(state, {
     seed: `${state.seed}:sp:${nextSeasonYear}`,
   });
 
-  // 4. Annual biology progression + AI retirement evaluation
+  // 4. Rebalance per-gender rank bands & preserve earned gear, then run biology + retirements
+  rebalanceCompetitiveTierBands(state.athletes, state.fisRegistry);
+
   const baselineTarget = targetActiveRosterSize || state.targetRosterSize || state.athletes.length;
   const retiredThisOffSeason = [];
   const activeSurvivors = [];

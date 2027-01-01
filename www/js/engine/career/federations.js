@@ -465,6 +465,17 @@ export function selectOlympicDelegations(athletes, registry, gender) {
  * Builds the official start field for ANY career race category strictly from
  * the active published FIS list and real national/IOC/championship quotas.
  */
+/**
+ * Structural promotional ladder ratios for AI start-field composition.
+ * Lower tiers earn meaningful 1-tier-up starts; upper tiers get conservative 1-tier-down drop-ins.
+ */
+export const PROMOTIONAL_LADDER_SHARES = Object.freeze({
+  WC: Object.freeze({ core: 'wc', up: 'ec', upPct: 0.18 }),
+  COC: Object.freeze({ core: 'ec', up: 'fis', upPct: 0.25, down: 'wc', downPct: 0.10, downPctSummer: 0.20 }),
+  FIS: Object.freeze({ core: 'fis', up: 'entry', upPct: 0.25, down: 'ec', downPct: 0.10 }),
+  ENL: Object.freeze({ core: 'entry', down: 'fis', downPct: 0.08 }),
+});
+
 export function selectRaceStartField({
   athletes = [],
   registry,
@@ -582,14 +593,70 @@ export function selectRaceStartField({
 
     const limit = maxFieldSize ?? 70;
     const sorted = sortByDisciplineStrength(selected);
-    const field = sorted.slice(0, limit);
+    const allPersonalSpotIds = new Set();
+    for (const q of Object.values(quotas)) {
+      for (const id of (q.personalSpotIds || [])) allPersonalSpotIds.add(id);
+    }
+
+    let field;
+    if (sorted.length <= limit) {
+      field = sorted;
+    } else {
+      const pickedIds = new Set();
+      const chosen = [];
+      const addWc = (a) => {
+        if (!a || pickedIds.has(a.id) || chosen.length >= limit) return false;
+        pickedIds.add(a.id);
+        chosen.push(a);
+        return true;
+      };
+
+      if (includePlayerId) {
+        const p = sorted.find((a) => a.id === includePlayerId);
+        if (p) addWc(p);
+      }
+
+      // Reserve up to ~18% of WC starts for quota-eligible EC/lower-tier qualifiers & COC personal-spot holders
+      const upTarget = Math.min(Math.round(limit * PROMOTIONAL_LADDER_SHARES.WC.upPct), limit - chosen.length);
+      const upCandidates = sorted.filter((a) => !pickedIds.has(a.id) && (a.tier || 'entry') !== 'wc');
+      upCandidates.sort((a, b) => {
+        const aPers = allPersonalSpotIds.has(a.id) ? 0 : 1;
+        const bPers = allPersonalSpotIds.has(b.id) ? 0 : 1;
+        if (aPers !== bPers) return aPers - bPers;
+        const aEc = a.tier === 'ec' ? 0 : 1;
+        const bEc = b.tier === 'ec' ? 0 : 1;
+        if (aEc !== bEc) return aEc - bEc;
+        const aFis = getPublishedFisPoints(registry, a.id, d);
+        const bFis = getPublishedFisPoints(registry, b.id, d);
+        return (aFis + seededUnit(a.id) * 18) - (bFis + seededUnit(b.id) * 18);
+      });
+      let upAdded = 0;
+      for (const a of upCandidates) {
+        if (upAdded >= upTarget) break;
+        if (addWc(a)) upAdded += 1;
+      }
+
+      // Fill remaining ~82% strictly by top discipline strength
+      for (const a of sorted) {
+        if (chosen.length >= limit) break;
+        addWc(a);
+      }
+      field = sortByDisciplineStrength(chosen);
+    }
+
+    const tierMix = { wc: 0, ec: 0, fis: 0, entry: 0 };
+    for (const a of field) {
+      const t = a.tier || 'entry';
+      if (tierMix[t] !== undefined) tierMix[t] += 1;
+    }
+
     return {
       category: 'WC',
       discipline: d,
       gender,
       field,
       playerQualified: includePlayerId ? field.some((a) => a.id === includePlayerId) : false,
-      quotaReport: quotas,
+      quotaReport: { ...quotas, tierMix },
     };
   }
 
@@ -706,13 +773,12 @@ export function selectRaceStartField({
     };
   }
 
-  // 6. CONTINENTAL CUP (EC / NAC / FEC / SAC / ANC) — Nation caps + host bonus
+  // 6. CONTINENTAL CUP (EC / NAC / FEC / SAC / ANC) — Nation caps + structural ladder (65% EC / 25% FIS / 10% WC)
   if (cat === 'COC' || COC_TOURS.includes(cat)) {
     const activeTour = COC_TOURS.includes(cat) ? cat : (tour || 'EC');
     const homeSet = COC_HOME_NATIONS[activeTour] || COC_HOME_NATIONS.EC;
-
-    // COC fields draw primarily from EC/B/C/FIS skiers plus fringe WC racers (keep established WC regulars on WC during NH winter; SH summer stays open)
     const isSouthern = activeTour === 'SAC' || activeTour === 'ANC';
+
     const eligible = activePool.filter((a) => {
       const fis = getPublishedFisPoints(registry, a.id, d);
       if (a.id === includePlayerId) return true;
@@ -724,60 +790,86 @@ export function selectRaceStartField({
       return fis <= (isSpeed ? 140 : 180);
     });
 
-    const byNation = new Map();
-    for (const a of eligible) {
-      if (!byNation.has(a.nationality)) byNation.set(a.nationality, []);
-      byNation.get(a.nationality).push(a);
-    }
-
-    const selected = [];
-    const nationCounts = {};
-    for (const [nation, pool] of byNation.entries()) {
-      const isHost = hostCountry && nation === hostCountry;
+    const getCocCap = (nation) => {
+      const isHost = Boolean(hostCountry && nation === hostCountry);
       const isHomeRegion = homeSet.has(nation);
       const fedTier = getFederationTier(nation);
       let cap = isHomeRegion ? (fedTier === 'powerhouse' ? 10 : 8) : 4;
       if (isHost) cap += 4;
-      const ranked = sortByDisciplineStrength(pool);
-      let picked;
-      if (ranked.length <= cap) {
-        picked = ranked;
-      } else {
-        const coreKeep = Math.min(2, cap);
-        const core = ranked.slice(0, coreKeep);
-        const depthBand = ranked.slice(coreKeep, Math.min(ranked.length, cap * 3));
-        depthBand.sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
-        picked = [...core, ...depthBand.slice(0, Math.max(0, cap - coreKeep))];
-      }
-      // Always honor explicit player entry if eligible
-      if (includePlayerId && !picked.some((x) => x.id === includePlayerId)) {
-        const p = ranked.find((x) => x.id === includePlayerId);
-        if (p) picked[picked.length - 1] = p;
-      }
-      nationCounts[nation] = picked.length;
-      selected.push(...picked);
-    }
+      return cap;
+    };
 
     const limit = maxFieldSize ?? 65;
-    const rankedSel = sortByDisciplineStrength(selected);
-    let field;
-    if (rankedSel.length <= limit) {
-      field = rankedSel;
-    } else {
-      const anchorCount = Math.min(25, limit);
-      const anchors = rankedSel.slice(0, anchorCount);
-      const rest = rankedSel.slice(anchorCount);
-      rest.sort((a, b) => {
-        const aHome = (hostCountry && a.nationality === hostCountry) ? -0.35 : (homeSet.has(a.nationality) ? -0.15 : 0);
-        const bHome = (hostCountry && b.nationality === hostCountry) ? -0.35 : (homeSet.has(b.nationality) ? -0.15 : 0);
+    const pickedIds = new Set();
+    const nationCounts = {};
+    const chosen = [];
+
+    const addCoc = (a, bypassCap = false) => {
+      if (!a || pickedIds.has(a.id) || chosen.length >= limit) return false;
+      const curNat = nationCounts[a.nationality] || 0;
+      if (!bypassCap && curNat >= getCocCap(a.nationality)) return false;
+      pickedIds.add(a.id);
+      nationCounts[a.nationality] = curNat + 1;
+      chosen.push(a);
+      return true;
+    };
+
+    if (includePlayerId) {
+      const p = eligible.find((x) => x.id === includePlayerId);
+      if (p) addCoc(p, true);
+    }
+
+    const cocOrder = (pool, anchorCount, meritWindow) => {
+      const ranked = sortByDisciplineStrength(pool);
+      const anchors = ranked.slice(0, Math.min(anchorCount, ranked.length));
+      const band = ranked.slice(anchors.length, Math.min(ranked.length, Math.max(meritWindow, anchors.length)));
+      band.sort((a, b) => {
+        const aHome = (hostCountry && a.nationality === hostCountry) ? -0.35 : (homeSet.has(a.nationality) ? -0.18 : 0);
+        const bHome = (hostCountry && b.nationality === hostCountry) ? -0.35 : (homeSet.has(b.nationality) ? -0.18 : 0);
         return (seededUnit(a.id) + aHome) - (seededUnit(b.id) + bHome);
       });
-      field = sortByDisciplineStrength([...anchors, ...rest.slice(0, limit - anchorCount)]);
+      const tail = ranked.slice(anchors.length + band.length);
+      return [...anchors, ...band, ...tail];
+    };
+
+    const fillCocBucket = (orderedPool, targetCount) => {
+      let added = 0;
+      for (const a of orderedPool) {
+        if (added >= targetCount || chosen.length >= limit) break;
+        if (addCoc(a)) added += 1;
+      }
+      return added;
+    };
+
+    const cfg = PROMOTIONAL_LADDER_SHARES.COC;
+    const downPct = isSouthern ? cfg.downPctSummer : cfg.downPct;
+    const downTarget = Math.round(limit * downPct);
+    const upTarget = Math.round(limit * cfg.upPct);
+    const coreTarget = Math.max(0, limit - chosen.length - downTarget - upTarget);
+
+    const wcPool = cocOrder(eligible.filter((a) => a.tier === 'wc'), isSouthern ? 6 : 2, Math.max(downTarget * 5, 45));
+    const ecPool = cocOrder(eligible.filter((a) => a.tier === 'ec'), 18, Math.max(coreTarget * 3, 140));
+    const fisPool = cocOrder(eligible.filter((a) => a.tier === 'fis'), 5, Math.max(upTarget * 5, 90));
+    const entryPool = cocOrder(eligible.filter((a) => (a.tier || 'entry') === 'entry'), 2, 60);
+
+    // 1) Core EC (~65%), 2) Promoted FIS (~25%), 3) Conservative WC drop-ins (~10% NH / ~20% SH)
+    fillCocBucket(ecPool, coreTarget);
+    fillCocBucket(fisPool, upTarget);
+    fillCocBucket(wcPool, downTarget);
+
+    // 4) Backfill any shortfall cleanly (EC -> FIS -> WC -> ENTRY) while honoring nation caps
+    if (chosen.length < limit) fillCocBucket(ecPool, limit - chosen.length);
+    if (chosen.length < limit) fillCocBucket(fisPool, limit - chosen.length);
+    if (chosen.length < limit) fillCocBucket(wcPool, limit - chosen.length);
+    if (chosen.length < limit) fillCocBucket(entryPool, limit - chosen.length);
+
+    const field = sortByDisciplineStrength(chosen);
+    const tierMix = { wc: 0, ec: 0, fis: 0, entry: 0 };
+    for (const a of field) {
+      const t = a.tier || 'entry';
+      if (tierMix[t] !== undefined) tierMix[t] += 1;
     }
-    if (includePlayerId && !field.some((x) => x.id === includePlayerId)) {
-      const p = selected.find((x) => x.id === includePlayerId);
-      if (p) field[field.length - 1] = p;
-    }
+
     return {
       category: 'COC',
       tour: activeTour,
@@ -785,7 +877,7 @@ export function selectRaceStartField({
       gender,
       field,
       playerQualified: includePlayerId ? field.some((a) => a.id === includePlayerId) : false,
-      quotaReport: { tour: activeTour, hostCountry, nationCounts },
+      quotaReport: { tour: activeTour, hostCountry, nationCounts, tierMix },
     };
   }
 
@@ -809,7 +901,7 @@ export function selectRaceStartField({
     };
   }
 
-  // 8. NJC / NJR (U21 junior circuit), UNI, CIT, FIS, ENL
+  // 8. NJC / NJR (U21 junior circuit), UNI, CIT, FIS, ENL — Regional rotation + structural ladder
   const isJunior = cat === 'NJC' || cat === 'NJR';
   const isEnl = cat === 'ENL';
   const filtered = activePool.filter((a) => {
@@ -819,8 +911,8 @@ export function selectRaceStartField({
     const wcslOverall = getPublishedWcslOverall(registry, a.id);
     const wcslDisc = getPublishedWcslPoints(registry, a.id, d);
     if (isEnl) {
-      // ENL is strictly developing racers (>= 45 FIS pts, no WC-tier or active WCSL skiers)
-      if (a.tier === 'wc' || wcslOverall > 0 || wcslDisc > 0) return false;
+      // ENL is strictly developing racers (>= 45 FIS pts, no WC/EC-tier or active WCSL skiers)
+      if (a.tier === 'wc' || a.tier === 'ec' || wcslOverall > 0 || wcslDisc > 0) return false;
       return fis >= 45;
     }
     // FIS / UNI / CIT / NJC / NJR: exclude WC-tier & active WC regulars (and sub-20pt specialists
@@ -830,12 +922,7 @@ export function selectRaceStartField({
     return true;
   });
 
-  // Realistic regional + rotated field selection across the full eligible roster:
-  // A) Seed anchors (8–10 top eligible skiers) preserve authentic race penalties
-  // B) Host-nation rotation across all skill tiers (~30% of field)
-  // C) Regional neighbor rotation across all skill tiers (~35% of field)
-  // D) Broad full-roster rotation so ranks #150–#2,500 actively race & drop points
-  const byStrength = [...filtered].sort((a, b) =>
+  const sortFisAsc = (list) => [...list].sort((a, b) =>
     (getPublishedFisPoints(registry, a.id, d) - getPublishedFisPoints(registry, b.id, d)) || a.id.localeCompare(b.id)
   );
   const limit = maxFieldSize ?? (isEnl ? 58 : 68);
@@ -853,47 +940,118 @@ export function selectRaceStartField({
     if (p) addSkier(p);
   }
 
-  const anchorTarget = Math.min(isEnl ? 8 : 10, limit - chosen.length);
-  const topSeedPool = byStrength.slice(0, Math.min(byStrength.length, 45)).sort((a, b) => {
-    const aBonus = (hostCountry && a.nationality === hostCountry ? -0.35 : (regionSet?.has(a.nationality) ? -0.15 : 0));
-    const bBonus = (hostCountry && b.nationality === hostCountry ? -0.35 : (regionSet?.has(b.nationality) ? -0.15 : 0));
-    return (seededUnit(a.id) + aBonus) - (seededUnit(b.id) + bBonus);
-  });
-  const preAnchorCount = chosen.length;
-  for (let i = 0; i < topSeedPool.length && (chosen.length - preAnchorCount) < anchorTarget; i++) {
-    addSkier(topSeedPool[i]);
-  }
+  // Regional + rotated slice selector within a single tier bucket
+  const pickBucket = (tierPool, targetCount, { anchorCount = 0, meritCap = null } = {}) => {
+    if (targetCount <= 0 || tierPool.length === 0 || chosen.length >= limit) return 0;
+    const ranked = sortFisAsc(tierPool.filter((a) => !pickedIds.has(a.id)));
+    if (ranked.length === 0) return 0;
 
-  const remainingAll = byStrength.filter((a) => !pickedIds.has(a.id));
-  if (hostCountry) {
-    const hostPool = remainingAll
-      .filter((a) => a.nationality === hostCountry)
-      .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
-    const hostQuota = Math.min(Math.round(limit * 0.30), hostPool.length);
-    for (let i = 0; i < hostQuota && chosen.length < limit; i++) {
-      addSkier(hostPool[i]);
+    let added = 0;
+    const take = (a) => {
+      if (added >= targetCount || chosen.length >= limit) return false;
+      if (addSkier(a)) {
+        added += 1;
+        return true;
+      }
+      return false;
+    };
+
+    // A) Top seed anchors to preserve realistic field penalties
+    if (anchorCount > 0) {
+      const topWindow = ranked.slice(0, Math.min(ranked.length, Math.max(anchorCount * 4, 24))).sort((a, b) => {
+        const aBonus = (hostCountry && a.nationality === hostCountry ? -0.35 : (regionSet?.has(a.nationality) ? -0.15 : 0));
+        const bBonus = (hostCountry && b.nationality === hostCountry ? -0.35 : (regionSet?.has(b.nationality) ? -0.15 : 0));
+        return (seededUnit(a.id) + aBonus) - (seededUnit(b.id) + bBonus);
+      });
+      let aTaken = 0;
+      for (const a of topWindow) {
+        if (aTaken >= anchorCount || added >= targetCount) break;
+        if (take(a)) aTaken += 1;
+      }
     }
-  }
 
-  if (regionSet) {
-    const regPool = remainingAll
-      .filter((a) => !pickedIds.has(a.id) && regionSet.has(a.nationality))
-      .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
-    const regQuota = Math.min(Math.round(limit * 0.35), regPool.length);
-    for (let i = 0; i < regQuota && chosen.length < limit; i++) {
-      addSkier(regPool[i]);
+    const activeBand = meritCap ? ranked.slice(0, Math.min(ranked.length, meritCap)) : ranked;
+    const avail = activeBand.filter((a) => !pickedIds.has(a.id));
+
+    // B) Host-nation share (~30% of bucket)
+    if (hostCountry && added < targetCount) {
+      const hostPool = avail
+        .filter((a) => a.nationality === hostCountry)
+        .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
+      const hostQuota = Math.min(Math.round(targetCount * 0.30), hostPool.length);
+      for (let i = 0; i < hostQuota && added < targetCount; i++) take(hostPool[i]);
     }
-  }
 
-  const restPool = remainingAll
-    .filter((a) => !pickedIds.has(a.id))
-    .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
-  for (const a of restPool) {
-    if (chosen.length >= limit) break;
-    addSkier(a);
+    // C) Regional-neighbor share (~35% of bucket)
+    if (regionSet && added < targetCount) {
+      const regPool = avail
+        .filter((a) => !pickedIds.has(a.id) && regionSet.has(a.nationality))
+        .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
+      const regQuota = Math.min(Math.round(targetCount * 0.35), regPool.length);
+      for (let i = 0; i < regQuota && added < targetCount; i++) take(regPool[i]);
+    }
+
+    // D) Broad rotated fill across remaining bucket
+    const restPool = avail
+      .filter((a) => !pickedIds.has(a.id))
+      .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
+    for (const a of restPool) {
+      if (added >= targetCount) break;
+      take(a);
+    }
+
+    // E) If meritCap left the bucket slightly short, top up from full tierPool
+    if (added < targetCount && meritCap && ranked.length > meritCap) {
+      const extra = ranked.slice(meritCap)
+        .filter((a) => !pickedIds.has(a.id))
+        .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
+      for (const a of extra) {
+        if (added >= targetCount) break;
+        take(a);
+      }
+    }
+    return added;
+  };
+
+  if (isEnl) {
+    const downTarget = Math.round(limit * PROMOTIONAL_LADDER_SHARES.ENL.downPct);
+    const coreTarget = Math.max(0, limit - chosen.length - downTarget);
+    const entryPool = filtered.filter((a) => (a.tier || 'entry') === 'entry');
+    const fisDownPool = filtered.filter((a) => a.tier === 'fis');
+
+    pickBucket(entryPool, coreTarget, { anchorCount: 6 });
+    pickBucket(fisDownPool, downTarget, { anchorCount: 2 });
+    if (chosen.length < limit) pickBucket(entryPool, limit - chosen.length);
+    if (chosen.length < limit) pickBucket(fisDownPool, limit - chosen.length);
+  } else {
+    const cfg = PROMOTIONAL_LADDER_SHARES.FIS;
+    const downTarget = Math.round(limit * cfg.downPct);
+    const upTarget = Math.round(limit * cfg.upPct);
+    const coreTarget = Math.max(0, limit - chosen.length - downTarget - upTarget);
+
+    const ecDownPool = filtered.filter((a) => a.tier === 'ec');
+    const fisCorePool = filtered.filter((a) => a.tier === 'fis');
+    const entryUpPool = filtered.filter((a) => (a.tier || 'entry') === 'entry');
+
+    // 1) Conservative EC drop-ins (~10% — anchors authentic FIS penalties)
+    pickBucket(ecDownPool, downTarget, { anchorCount: 3 });
+    // 2) Core FIS (~65%)
+    pickBucket(fisCorePool, coreTarget, { anchorCount: 6 });
+    // 3) Promoted Entry prospects (~25% — top merit band with regional rotation)
+    pickBucket(entryUpPool, upTarget, { anchorCount: 2, meritCap: Math.max(upTarget * 12, 240) });
+
+    // 4) Backfill any shortfall (especially U21 NJC/NJR) cleanly: FIS -> ENTRY -> EC
+    if (chosen.length < limit) pickBucket(fisCorePool, limit - chosen.length);
+    if (chosen.length < limit) pickBucket(entryUpPool, limit - chosen.length);
+    if (chosen.length < limit) pickBucket(ecDownPool, limit - chosen.length);
   }
 
   let field = sortByDisciplineStrength(chosen);
+  const tierMix = { wc: 0, ec: 0, fis: 0, entry: 0 };
+  for (const a of field) {
+    const t = a.tier || 'entry';
+    if (tierMix[t] !== undefined) tierMix[t] += 1;
+  }
 
   return {
     category: cat,
@@ -901,7 +1059,7 @@ export function selectRaceStartField({
     gender,
     field,
     playerQualified: includePlayerId ? field.some((a) => a.id === includePlayerId) : false,
-    quotaReport: { hostCountry, count: field.length },
+    quotaReport: { hostCountry, count: field.length, tierMix },
   };
 }
 
