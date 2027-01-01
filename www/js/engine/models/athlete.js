@@ -1251,11 +1251,19 @@ export function generateAiAthlete({
 // --- Dedicated Junior Intake Generator (Step 4B / Step 5-Ready) ---
 
 const ROOKIE_NATION_WEIGHTS = Object.freeze([
-  ['AUT', 14], ['SUI', 13], ['ITA', 12], ['FRA', 11], ['USA', 10],
-  ['NOR', 8],  ['GER', 7],  ['CAN', 6],  ['SWE', 5],  ['SLO', 4],
-  ['JPN', 3],  ['FIN', 2],  ['CZE', 2],  ['CRO', 2],  ['POL', 2],
-  ['GBR', 1.5], ['SVK', 1.5], ['ESP', 1], ['AND', 1], ['NZL', 1],
-  ['AUS', 1],  ['BUL', 1],
+  // Powerhouse (~48%)
+  ['AUT', 9.5], ['SUI', 9.0], ['ITA', 9.0], ['FRA', 8.0], ['USA', 7.5], ['NOR', 5.5],
+  // Established (~36%)
+  ['GER', 6.0], ['CAN', 5.0], ['SWE', 4.5], ['SLO', 3.5], ['JPN', 3.5], ['FIN', 2.8],
+  ['CZE', 2.5], ['POL', 2.2], ['CRO', 1.8], ['GBR', 1.8], ['SVK', 1.6], ['NZL', 1.3],
+  // Small & Emerging (~16% across global FIS circuit)
+  ['ESP', 1.2], ['AUS', 1.1], ['AND', 0.9], ['BUL', 0.9], ['CHI', 0.8], ['ARG', 0.8],
+  ['KOR', 0.8], ['CHN', 0.8], ['LIE', 0.6], ['BEL', 0.6], ['NED', 0.6], ['LAT', 0.6],
+  ['EST', 0.5], ['LTU', 0.5], ['UKR', 0.6], ['ROU', 0.6], ['HUN', 0.5], ['SRB', 0.5],
+  ['BIH', 0.5], ['GRE', 0.5], ['ISL', 0.5], ['DEN', 0.5], ['IRL', 0.4], ['KAZ', 0.5],
+  ['TUR', 0.5], ['IRN', 0.4], ['LBN', 0.4], ['GEO', 0.4], ['BRA', 0.4], ['MEX', 0.4],
+  ['ALB', 0.3], ['MNE', 0.3], ['MKD', 0.3], ['CYP', 0.3], ['POR', 0.3], ['IND', 0.3],
+  ['MAR', 0.3], ['RSA', 0.3], ['UZB', 0.3], ['ARM', 0.3], ['LUX', 0.3], ['ISR', 0.3],
 ]);
 
 const ROOKIE_NATION_TOTAL_W = ROOKIE_NATION_WEIGHTS.reduce((acc, [, w]) => acc + w, 0);
@@ -1298,21 +1306,62 @@ const ROOKIE_NAME_POOLS = Object.freeze({
     L: ['Sato', 'Suzuki', 'Takahashi', 'Tanaka', 'Watanabe', 'Ito', 'Yamamoto', 'Nakamura', 'Kobayashi', 'Kato', 'Yoshida', 'Sasaki'],
   }),
   iberian: Object.freeze({
-    M: ['Marc', 'Alex', 'Pol', 'Hugo', 'Daniel', 'Mateo', 'Lucas', 'Adrian', 'Iker', 'Joan'],
-    W: ['Lucia', 'Sofia', 'Martina', 'Paula', 'Julia', 'Carla', 'Alba', 'Laia', 'Noa', 'Emma'],
-    L: ['Garcia', 'Martinez', 'Lopez', 'Sanchez', 'Torres', 'Vidal', 'Serra', 'Soler', 'Roca', 'Navarro'],
+    M: ['Marc', 'Alex', 'Pol', 'Hugo', 'Daniel', 'Mateo', 'Lucas', 'Adrian', 'Iker', 'Joan', 'Tiago', 'Diogo'],
+    W: ['Lucia', 'Sofia', 'Martina', 'Paula', 'Julia', 'Carla', 'Alba', 'Laia', 'Noa', 'Emma', 'Ines', 'Beatriz'],
+    L: ['Garcia', 'Martinez', 'Lopez', 'Sanchez', 'Torres', 'Vidal', 'Serra', 'Soler', 'Roca', 'Navarro', 'Silva', 'Costa'],
+  }),
+  latin: Object.freeze({
+    M: ['Santiago', 'Mateo', 'Nicolas', 'Tomas', 'Joaquin', 'Matias', 'Benjamin', 'Lucas', 'Diego', 'Gabriel', 'Rafael', 'Bruno'],
+    W: ['Valentina', 'Camila', 'Martina', 'Sofia', 'Florencia', 'Isidora', 'Catalina', 'Antonia', 'Juliana', 'Mariana', 'Luciana', 'Elena'],
+    L: ['Gonzalez', 'Rodriguez', 'Fernandez', 'Morales', 'Rojas', 'Castro', 'Herrera', 'Vargas', 'Mendoza', 'Pereira', 'Oliveira', 'Alvarez'],
+  }),
+  east_asian: Object.freeze({
+    M: ['Minjun', 'Seojun', 'Jiwon', 'Hyunwoo', 'Dohyun', 'Wei', 'Hao', 'Chen', 'Jun', 'Yifan', 'Zihan', 'Taeyang'],
+    W: ['Seoyeon', 'Jimin', 'Haeun', 'Sujin', 'Yuna', 'Mei', 'Lin', 'Yuxin', 'Ziyi', 'Xinyi', 'Soojin', 'Eunji'],
+    L: ['Kim', 'Lee', 'Park', 'Choi', 'Jung', 'Kang', 'Wang', 'Li', 'Zhang', 'Liu', 'Chen', 'Yang'],
+  }),
+  balkan: Object.freeze({
+    M: ['Nikola', 'Stefan', 'Aleksandar', 'Dimitris', 'Giorgos', 'Kostas', 'Andrei', 'Mihai', 'Emre', 'Kerem', 'Ardit', 'Luka'],
+    W: ['Elena', 'Maria', 'Eleni', 'Sofia', 'Ioana', 'Andreea', 'Milica', 'Jovana', 'Zeynep', 'Elif', 'Sara', 'Ana'],
+    L: ['Petrovic', 'Jovanovic', 'Papadopoulos', 'Georgiou', 'Popescu', 'Ionescu', 'Yilmaz', 'Kaya', 'Krasniqi', 'Markovic', 'Stojanovic', 'Nikolic'],
+  }),
+  baltic_east: Object.freeze({
+    M: ['Janis', 'Roberts', 'Mikus', 'Lukas', 'Matas', 'Kaspar', 'Rasmus', 'Oleksandr', 'Maksym', 'Bence', 'Levente', 'Timur'],
+    W: ['Anna', 'Elina', 'Laura', 'Gabija', 'Emilija', 'Katriin', 'Sofiia', 'Anastasiia', 'Hanna', 'Lili', 'Nino', 'Aruzhan'],
+    L: ['Berzins', 'Ozols', 'Kalnins', 'Kazlauskas', 'Tamm', 'Saar', 'Kovalenko', 'Bondarenko', 'Nagy', 'Szabo', 'Beridze', 'Nurlanov'],
+  }),
+  benelux: Object.freeze({
+    M: ['Daan', 'Sem', 'Milan', 'Bram', 'Stijn', 'Wout', 'Thibault', 'Maxime', 'Mikkel', 'Frederik', 'Aron', 'Viktor'],
+    W: ['Emma', 'Sophie', 'Lotte', 'Fleur', 'Mila', 'Noor', 'Julie', 'Charlotte', 'Freja', 'Alma', 'Katrin', 'Sara'],
+    L: ['De Vries', 'Van Dijk', 'Bakker', 'Janssen', 'Peeters', 'Maes', 'Claes', 'Willems', 'Nielsen', 'Jensen', 'Jonsson', 'Sigurdsson'],
+  }),
+  mena_south: Object.freeze({
+    M: ['Karim', 'Rami', 'Tarek', 'Ali', 'Reza', 'Amir', 'Sami', 'Youssef', 'Aarav', 'Rohan', 'Noam', 'Daniel'],
+    W: ['Nour', 'Maya', 'Leila', 'Sara', 'Yasmine', 'Darya', 'Mina', 'Salma', 'Ananya', 'Priya', 'Maya', 'Tamar'],
+    L: ['Haddad', 'Khoury', 'Mansour', 'Hosseini', 'Moradi', 'Rahimi', 'Benali', 'El Idrissi', 'Sharma', 'Patel', 'Cohen', 'Levy'],
   }),
 });
 
 const NATION_TO_POOL = Object.freeze({
-  AUT: 'dach', SUI: 'dach', GER: 'dach',
-  NOR: 'nordic', SWE: 'nordic', FIN: 'nordic',
-  ITA: 'italian',
-  FRA: 'french',
-  USA: 'anglo', CAN: 'anglo', GBR: 'anglo', NZL: 'anglo', AUS: 'anglo',
+  AUT: 'dach', SUI: 'dach', GER: 'dach', LIE: 'dach',
+  NOR: 'nordic', SWE: 'nordic', FIN: 'nordic', ISL: 'benelux', DEN: 'benelux',
+  ITA: 'italian', SMR: 'italian',
+  FRA: 'french', MON: 'french',
+  USA: 'anglo', CAN: 'anglo', GBR: 'anglo', NZL: 'anglo', AUS: 'anglo', IRL: 'anglo', RSA: 'anglo',
   SLO: 'slavic', CRO: 'slavic', CZE: 'slavic', SVK: 'slavic', POL: 'slavic', BUL: 'slavic',
   JPN: 'japanese',
-  ESP: 'iberian', AND: 'iberian',
+  ESP: 'iberian', AND: 'iberian', POR: 'iberian',
+  ARG: 'latin', CHI: 'latin', BRA: 'latin', MEX: 'latin', COL: 'latin', PER: 'latin', BOL: 'latin', ECU: 'latin', VEN: 'latin', URU: 'latin',
+  KOR: 'east_asian', CHN: 'east_asian', TPE: 'east_asian', HKG: 'east_asian', THA: 'east_asian', PHI: 'east_asian', MAS: 'east_asian',
+  GRE: 'balkan', SRB: 'balkan', BIH: 'balkan', MNE: 'balkan', MKD: 'balkan', ALB: 'balkan', KOS: 'balkan', ROU: 'balkan', CYP: 'balkan', TUR: 'balkan',
+  LAT: 'baltic_east', LTU: 'baltic_east', EST: 'baltic_east', UKR: 'baltic_east', HUN: 'baltic_east', GEO: 'baltic_east', ARM: 'baltic_east', KAZ: 'baltic_east', UZB: 'baltic_east', KGZ: 'baltic_east', AZE: 'baltic_east', MDA: 'baltic_east',
+  NED: 'benelux', BEL: 'benelux', LUX: 'benelux',
+  IRN: 'mena_south', LBN: 'mena_south', MAR: 'mena_south', ALG: 'mena_south', IND: 'mena_south', PAK: 'mena_south', ISR: 'mena_south',
+  IRI: 'mena_south', KSA: 'mena_south', UAE: 'mena_south', FRT: 'mena_south',
+  SGP: 'east_asian', MGL: 'east_asian',
+  BLR: 'baltic_east', RUS: 'baltic_east',
+  BEN: 'french', HAI: 'french', MAD: 'french',
+  ISV: 'anglo', JAM: 'anglo', TTO: 'anglo',
 });
 
 const ROOKIE_BIAS_WEIGHTS = Object.freeze([
@@ -1399,6 +1448,7 @@ export function generateRookie({
   seed = 'rookie-seed-1',
   gender = null,
   nationality = null,
+  nationWeights = null,
   age = null,
   birthYear = null,
   seasonYear = 2027,
@@ -1428,15 +1478,10 @@ export function generateRookie({
   // 2. Nationality, Name & Discipline Bias
   let resolvedNation = nationality;
   if (!resolvedNation) {
-    let r = rng.next() * ROOKIE_NATION_TOTAL_W;
-    resolvedNation = 'AUT';
-    for (let i = 0; i < ROOKIE_NATION_WEIGHTS.length; i += 1) {
-      r -= ROOKIE_NATION_WEIGHTS[i][1];
-      if (r <= 0) {
-        resolvedNation = ROOKIE_NATION_WEIGHTS[i][0];
-        break;
-      }
-    }
+    const activeWeights = Array.isArray(nationWeights) && nationWeights.length > 0
+      ? nationWeights
+      : ROOKIE_NATION_WEIGHTS;
+    resolvedNation = pickWeighted(activeWeights, rng) || 'AUT';
   }
   const poolKey = NATION_TO_POOL[resolvedNation] || 'dach';
   const namePool = ROOKIE_NAME_POOLS[poolKey];
@@ -1743,6 +1788,7 @@ export function generateRookieClass({
   seasonYear = 2027,
   gender = null,
   nationality = null,
+  nationWeights = null,
 } = {}) {
   const out = [];
   for (let i = 0; i < count; i += 1) {
@@ -1752,6 +1798,7 @@ export function generateRookieClass({
         seed: `${seed}:idx_${i}`,
         gender: g,
         nationality,
+        nationWeights,
         seasonYear,
       })
     );

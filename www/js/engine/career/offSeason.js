@@ -212,33 +212,47 @@ function progressAthleteAnnualBiology(athlete, registry, rand) {
     }
   }
 
-  // 2. 3-Clock Aging Curve (quickness, strength, racecraft)
+  // 2. 3-Clock Aging Curve (quickness, strength/gliding, racecraft/snow mastery)
   const agingCurve = intrinsic.agingCurve || 'normal';
   const prevPhase = getAgingCurvePhase(prevAge, agingCurve);
   const nextPhase = getAgingCurvePhase(nextAge, agingCurve);
   const ceilings = computeExtrinsicCeilings(intrinsic, gender);
   const workEthic = intrinsic.careerDna?.workEthic ?? 62;
   const trainability = intrinsic.trainability ?? 62;
-  const devRate = (0.55 + (workEthic / 100) * 0.45) * (0.60 + (trainability / 100) * 0.40);
+  const avgCoreGen = (
+    (intrinsic.reflexProprioception ?? 62) +
+    (intrinsic.aerobicCeiling ?? 62) +
+    (intrinsic.speedNerve ?? 62) +
+    (intrinsic.structuralResilience ?? 62)
+  ) / 4;
+  // Talent index separates club skiers from elite prospects without capping genuine phenoms in lower tiers
+  const talentScore = trainability * 0.50 + avgCoreGen * 0.35 + workEthic * 0.15;
+  const talent01 = clamp((talentScore - 58) / 32, 0, 1);
+  const we01 = clamp((workEthic - 35) / 64, 0, 1);
+  // Realization: ordinary/FIS/EC plateau stays tight (~74-83%); 88+ WC talent unlocks 97-100% ceiling
+  const realization = clamp(0.72 + Math.pow(talent01, 2.0) * 0.28, 0.72, 1.0);
+  // Growth speed: gentle for ordinary/FIS pack, fast for 87+ prospects so U24 elites reach 90-94 by 24-27
+  const devRate = (0.12 + Math.pow(talent01, 2.15) * 1.95) * (0.76 + we01 * 0.38);
+  const effAge = nextAge - (nextPhase.shiftYears || 0);
 
   const statClockMap = {
     // Quickness clock
     quickFeetRhythm: 'quickness',
     recoverySave: 'quickness',
     carvingEdgeFeel: 'quickness',
-    // Strength clock
+    // Strength & Gliding clock
     legStrength: 'strength',
     coreStability: 'strength',
     stamina: 'strength',
     jumpTerrainTech: 'strength',
-    // Racecraft clock
+    glidingAero: 'strength',
+    // Racecraft & Snow Mastery clock
     courseLineIQ: 'racecraft',
     raceComposure: 'racecraft',
     consistency: 'racecraft',
     iceGrip: 'racecraft',
     rutRoughHandling: 'racecraft',
     softSlushFeel: 'racecraft',
-    glidingAero: 'racecraft',
   };
 
   for (const [key, clockName] of Object.entries(statClockMap)) {
@@ -247,32 +261,63 @@ function progressAthleteAnnualBiology(athlete, registry, rand) {
     const prevFactor = prevPhase[clockName] ?? 1.0;
     const nextFactor = nextPhase[clockName] ?? 1.0;
     const ageAdjCeiling = clamp(rawCeiling * nextFactor, 15, 99);
+    const devTarget = athlete.isPlayer
+      ? ageAdjCeiling
+      : clamp(rawCeiling * realization * nextFactor, 15, ageAdjCeiling);
+    const earlyPrimeEnd = clockName === 'quickness' ? 25.0 : clockName === 'strength' ? 27.5 : 29.0;
+    const latePrimeEnd = clockName === 'racecraft' ? 31.5 : earlyPrimeEnd;
 
-    if (nextFactor >= prevFactor) {
-      // Developing or prime window
-      const headroom = Math.max(0, ageAdjCeiling - extrinsic[key]);
-      const growthStep = athlete.isPlayer
-        ? headroom * 0.05 // Player grows mostly via daily actions & dryland block
-        : headroom * (0.14 + rand() * 0.10) * devRate;
-      extrinsic[key] = round2(clamp(extrinsic[key] + growthStep, 10, ageAdjCeiling));
+    if (nextFactor > prevFactor) {
+      // Rising development window (capped per-year closure keeps growth smooth even for phenoms)
+      const headroom = Math.max(0, devTarget - extrinsic[key]);
+      const stepFrac = athlete.isPlayer
+        ? 0.05 // Player grows mostly via daily actions & dryland block
+        : clamp((0.23 + rand() * 0.10) * devRate, 0, 0.62);
+      extrinsic[key] = round2(clamp(extrinsic[key] + headroom * stepFrac, 10, ageAdjCeiling));
+    } else if (nextFactor === prevFactor) {
+      // Plateau window: early-prime refinement tapers cleanly to zero in the 30s
+      const headroom = Math.max(0, devTarget - extrinsic[key]);
+      let baseRate = 0;
+      if (effAge <= earlyPrimeEnd) {
+        baseRate = athlete.isPlayer ? 0.025 : clamp((0.18 + rand() * 0.07) * devRate, 0, 0.48);
+      } else if (effAge <= latePrimeEnd) {
+        baseRate = athlete.isPlayer ? 0.01 : clamp((0.022 + rand() * 0.014) * devRate, 0, 0.08);
+      }
+      if (baseRate > 0 && headroom > 0) {
+        extrinsic[key] = round2(clamp(extrinsic[key] + headroom * baseRate, 10, ageAdjCeiling));
+      }
     } else {
-      // Post-peak decline guided by biological clock
+      // Post-peak decline guided by biological clock (high workEthic gently cushions decline)
       const ratio = nextFactor / Math.max(0.5, prevFactor);
-      const decayNoise = 0.985 + rand() * 0.025;
-      extrinsic[key] = round2(clamp(extrinsic[key] * ratio * decayNoise, 12, ageAdjCeiling));
+      const ethicShield = 1 + (we01 - 0.5) * 0.005;
+      const decayNoise = 0.986 + rand() * 0.024;
+      extrinsic[key] = round2(clamp(extrinsic[key] * ratio * ethicShield * decayNoise, 12, ageAdjCeiling));
     }
   }
 
-  // Discipline craft maturation for AI athletes
+  // Discipline craft maturation for AI athletes (realization-bound & discipline-identity aware)
   if (!athlete.isPlayer && extrinsic.disciplineCraft) {
     const craftFactor = nextPhase.racecraft ?? 1.0;
+    const prevCraftFactor = prevPhase.racecraft ?? 1.0;
+    const craftVals = ['sl', 'gs', 'sg', 'dh']
+      .map((k) => extrinsic.disciplineCraft[k])
+      .filter((v) => typeof v === 'number');
+    const maxCraft = craftVals.length ? Math.max(...craftVals) : 60;
     for (const key of ['sl', 'gs', 'sg', 'dh']) {
-      if (typeof extrinsic.disciplineCraft[key] !== 'number') continue;
-      if (nextAge <= 26) {
-        const gain = (92 - extrinsic.disciplineCraft[key]) * 0.08 * devRate * (0.7 + rand() * 0.6);
-        extrinsic.disciplineCraft[key] = round2(clamp(extrinsic.disciplineCraft[key] + Math.max(0, gain), 15, 97));
+      const cur = extrinsic.disciplineCraft[key];
+      if (typeof cur !== 'number') continue;
+      const rawDiscCeil = clamp((ceilings?.disciplineCraft?.[key] ?? 88) * craftFactor, 15, 99);
+      const discTarget = clamp(rawDiscCeil * realization, 15, rawDiscCeil);
+      if (effAge <= 28.5 && craftFactor >= prevCraftFactor) {
+        // Practiced disciplines develop toward realized ceiling; unraced off-disciplines creep gently
+        const isPracticed = cur >= 38 || (maxCraft - cur) <= 18;
+        const discWeight = isPracticed ? 1.0 : 0.10;
+        const phaseMult = effAge <= 26.0 ? 0.24 : 0.10;
+        const headroom = Math.max(0, discTarget - cur);
+        const craftFrac = clamp(phaseMult * devRate * discWeight * (0.75 + rand() * 0.5), 0, 0.58);
+        extrinsic.disciplineCraft[key] = round2(clamp(cur + headroom * craftFrac, 15, rawDiscCeil));
       } else if (craftFactor < 0.94) {
-        extrinsic.disciplineCraft[key] = round2(clamp(extrinsic.disciplineCraft[key] * 0.992, 15, 97));
+        extrinsic.disciplineCraft[key] = round2(clamp(cur * 0.992, 15, 97));
       }
     }
   }
@@ -387,7 +432,7 @@ function rebalanceCompetitiveTierBands(athletes, registry) {
 function evaluateAiRetirement(athlete, registry, rand) {
   if (athlete.isPlayer || athlete.health?.retired) return null;
   const age = athlete.age ?? 22;
-  if (age < 21) return null;
+  if (age < 18) return null;
 
   const wcsl = registry ? getPublishedWcslOverall(registry, athlete.id) : 0;
   const bestFis = registry
@@ -399,17 +444,37 @@ function evaluateAiRetirement(athlete, registry, rand) {
     athlete.health?.wear?.head ?? 95
   );
   const severeInjury = Boolean(athlete.health?.injury?.active && (athlete.health.injury.recoveryDays || 0) >= 120);
+  const tier = athlete.tier || 'entry';
+  const trainability = athlete.intrinsic?.trainability ?? 62;
+  const ambition = athlete.intrinsic?.careerDna?.ambition ?? 65;
+  const ambitionMult = clamp(1.30 - (ambition / 100) * 0.65, 0.65, 1.25);
 
   if (age >= 41) return 'AGE_CAP';
   if (minWear <= 32 && age >= 27) return 'CHRONIC_WEAR';
 
   let retireProb = 0;
 
-  // Youth/entry attrition if never broke through FIS ranks by mid-20s
-  if (age >= 23 && age <= 28 && bestFis > 95) {
-    retireProb += 0.16 + (age - 23) * 0.04;
-  } else if (age >= 26 && age <= 30 && bestFis > 45 && wcsl === 0) {
-    retireProb += 0.09 + (age - 26) * 0.03;
+  // Realistic U19-U22 club/ENL college & career-transition attrition (protects EC/WC & blue-chip prospects)
+  const isProtectedProspect = tier === 'wc' || tier === 'ec' || wcsl > 0 || bestFis <= 62 || trainability >= 82;
+  if (age >= 18 && age <= 22 && !isProtectedProspect) {
+    if (age === 18 && tier === 'entry' && bestFis > 125 && trainability < 72) {
+      retireProb += 0.08 * ambitionMult;
+    } else if (age === 19 && tier === 'entry' && bestFis > 100 && trainability < 76) {
+      retireProb += (bestFis > 135 ? 0.22 : 0.15) * ambitionMult;
+    } else if (age === 20 && (tier === 'entry' || bestFis > 95) && trainability < 79) {
+      retireProb += (bestFis > 125 ? 0.28 : 0.19) * ambitionMult;
+    } else if (age === 21 && (tier === 'entry' || bestFis > 85)) {
+      retireProb += (bestFis > 115 ? 0.32 : 0.22) * ambitionMult;
+    } else if (age === 22 && (tier === 'entry' || bestFis > 78)) {
+      retireProb += (bestFis > 105 ? 0.34 : 0.24) * ambitionMult;
+    }
+  }
+
+  // Mid-20s stagnation attrition if never broke through FIS/EC ranks
+  if (age >= 23 && age <= 28 && bestFis > 85 && wcsl === 0) {
+    retireProb += (0.18 + (age - 23) * 0.04) * ambitionMult;
+  } else if (age >= 26 && age <= 30 && bestFis > 42 && wcsl === 0) {
+    retireProb += (0.10 + (age - 26) * 0.03) * ambitionMult;
   }
 
   // Standard veteran curve
@@ -690,12 +755,31 @@ export function runOffSeasonPhase1(state, {
       }
     }
 
+    // Preserve Day-1 global 87-nation distribution (with a small floor so emerging nations never go extinct)
+    if (!Array.isArray(state.baselineNationWeights) || state.baselineNationWeights.length === 0) {
+      const natCounts = new Map();
+      for (const a of state.athletes) {
+        if (!a || a.isPlayer || !a.nationality) continue;
+        if (String(a.id || '').startsWith('rookie_')) continue;
+        natCounts.set(a.nationality, (natCounts.get(a.nationality) || 0) + 1);
+      }
+      if (natCounts.size >= 15) {
+        state.baselineNationWeights = [...natCounts.entries()]
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+          .map(([code, cnt]) => [code, Math.max(1.25, cnt)]);
+      }
+    }
+    const rookieNationWeights = Array.isArray(state.baselineNationWeights) && state.baselineNationWeights.length > 0
+      ? state.baselineNationWeights
+      : null;
+
     if (menNeeded > 0) {
       const mClass = generateRookieClass({
         seed: `${state.seed}:rookies:M:${nextSeasonYear}`,
         count: menNeeded,
         seasonYear: nextSeasonYear,
         gender: "M",
+        nationWeights: rookieNationWeights,
       });
       rookiesAdded.push(...(Array.isArray(mClass) ? mClass : (mClass?.rookies || mClass?.athletes || [])));
     }
@@ -705,6 +789,7 @@ export function runOffSeasonPhase1(state, {
         count: womenNeeded,
         seasonYear: nextSeasonYear,
         gender: "W",
+        nationWeights: rookieNationWeights,
       });
       rookiesAdded.push(...(Array.isArray(wClass) ? wClass : (wClass?.rookies || wClass?.athletes || [])));
     }

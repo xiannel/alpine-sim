@@ -513,7 +513,7 @@ export function selectRaceStartField({
     SCANDINAVIA: new Set(['NOR', 'SWE', 'FIN', 'DEN', 'ISL']),
     NORTH_AMERICA: new Set(['USA', 'CAN', 'MEX']),
     EASTERN_EUROPE: new Set(['CZE', 'SVK', 'POL', 'CRO', 'BUL', 'ROU', 'HUN', 'SRB', 'BIH', 'UKR', 'LAT', 'LTU', 'EST', 'GRE']),
-    ASIA: new Set(['JPN', 'KOR', 'CHN', 'KAZ', 'UZB', 'IND', 'IRN', 'LBN']),
+    ASIA: new Set(['JPN', 'KOR', 'CHN', 'KAZ', 'UZB', 'IND', 'IRN', 'LBN', 'IRI', 'SGP', 'MGL', 'KSA', 'UAE']),
     SOUTH_AMERICA: new Set(['CHI', 'ARG', 'BRA']),
     OCEANIA: new Set(['NZL', 'AUS']),
     PYRENEES: new Set(['ESP', 'AND', 'FRA', 'POR']),
