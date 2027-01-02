@@ -520,6 +520,31 @@ export function selectRaceStartField({
     WESTERN_EUROPE: new Set(['GBR', 'NED', 'BEL', 'IRL', 'FRA', 'GER']),
   };
   const regionSet = (macroRegion && MACRO_NATIONS[macroRegion]) ? MACRO_NATIONS[macroRegion] : null;
+  const paceCache = new Map();
+  const paceDiscKey = String(discipline || 'GS').toLowerCase();
+  const getDiscPace = (a) => {
+    if (!a) return 50;
+    const cached = paceCache.get(a.id);
+    if (cached !== undefined) return cached;
+    const ext = a.extrinsic;
+    const craft = ext?.disciplineCraft?.[paceDiscKey];
+    let sum = 0;
+    let cnt = 0;
+    if (ext) {
+      for (const [k, v] of Object.entries(ext)) {
+        if (k !== 'massKg' && typeof v === 'number' && Number.isFinite(v)) {
+          sum += v;
+          cnt += 1;
+        }
+      }
+    }
+    const avgExt = cnt > 0 ? (sum / cnt) : 55;
+    const pace = (typeof craft === 'number' && Number.isFinite(craft))
+      ? (avgExt * 0.65 + craft * 0.35)
+      : avgExt;
+    paceCache.set(a.id, pace);
+    return pace;
+  };
   const d = assertDiscipline(discipline);
   const cat = String(category || 'FIS').toUpperCase();
   const isSpeed = d === 'DH' || d === 'SG';
@@ -628,7 +653,9 @@ export function selectRaceStartField({
         if (aEc !== bEc) return aEc - bEc;
         const aFis = getPublishedFisPoints(registry, a.id, d);
         const bFis = getPublishedFisPoints(registry, b.id, d);
-        return (aFis + seededUnit(a.id) * 18) - (bFis + seededUnit(b.id) * 18);
+        const aPaceBonus = Math.max(0, getDiscPace(a) - 80) * 1.4;
+        const bPaceBonus = Math.max(0, getDiscPace(b) - 80) * 1.4;
+        return (aFis - aPaceBonus + seededUnit(a.id) * 18) - (bFis - bPaceBonus + seededUnit(b.id) * 18);
       });
       let upAdded = 0;
       for (const a of upCandidates) {
@@ -819,17 +846,43 @@ export function selectRaceStartField({
       if (p) addCoc(p, true);
     }
 
-    const cocOrder = (pool, anchorCount, meritWindow) => {
-      const ranked = sortByDisciplineStrength(pool);
+    const cocOrder = (pool, anchorCount, meritWindow, { preferPaceMin = null, maxDownPace = null } = {}) => {
+      let working = pool;
+      let overflow = [];
+      if (maxDownPace != null) {
+        working = [];
+        for (const a of pool) {
+          if (getDiscPace(a) <= maxDownPace) working.push(a);
+          else overflow.push(a);
+        }
+        if (working.length === 0) {
+          working = pool;
+          overflow = [];
+        }
+      }
+      const ranked = sortByDisciplineStrength(working);
       const anchors = ranked.slice(0, Math.min(anchorCount, ranked.length));
-      const band = ranked.slice(anchors.length, Math.min(ranked.length, Math.max(meritWindow, anchors.length)));
+      const bandEnd = Math.min(ranked.length, Math.max(meritWindow, anchors.length));
+      const band = ranked.slice(anchors.length, bandEnd);
+      const rawTail = ranked.slice(bandEnd);
+      const tail = [];
+      if (preferPaceMin != null) {
+        for (const a of rawTail) {
+          if (getDiscPace(a) >= preferPaceMin) band.push(a);
+          else tail.push(a);
+        }
+      } else {
+        tail.push(...rawTail);
+      }
       band.sort((a, b) => {
         const aHome = (hostCountry && a.nationality === hostCountry) ? -0.35 : (homeSet.has(a.nationality) ? -0.18 : 0);
         const bHome = (hostCountry && b.nationality === hostCountry) ? -0.35 : (homeSet.has(b.nationality) ? -0.18 : 0);
-        return (seededUnit(a.id) + aHome) - (seededUnit(b.id) + bHome);
+        const aPace = preferPaceMin != null ? -Math.min(0.48, Math.max(0, getDiscPace(a) - preferPaceMin) * 0.045) : 0;
+        const bPace = preferPaceMin != null ? -Math.min(0.48, Math.max(0, getDiscPace(b) - preferPaceMin) * 0.045) : 0;
+        return (seededUnit(a.id) + aHome + aPace) - (seededUnit(b.id) + bHome + bPace);
       });
-      const tail = ranked.slice(anchors.length + band.length);
-      return [...anchors, ...band, ...tail];
+      const orderedOverflow = overflow.length > 0 ? sortByDisciplineStrength(overflow) : [];
+      return [...anchors, ...band, ...tail, ...orderedOverflow];
     };
 
     const fillCocBucket = (orderedPool, targetCount) => {
@@ -847,10 +900,10 @@ export function selectRaceStartField({
     const upTarget = Math.round(limit * cfg.upPct);
     const coreTarget = Math.max(0, limit - chosen.length - downTarget - upTarget);
 
-    const wcPool = cocOrder(eligible.filter((a) => a.tier === 'wc'), isSouthern ? 6 : 2, Math.max(downTarget * 5, 45));
-    const ecPool = cocOrder(eligible.filter((a) => a.tier === 'ec'), 18, Math.max(coreTarget * 3, 140));
-    const fisPool = cocOrder(eligible.filter((a) => a.tier === 'fis'), 5, Math.max(upTarget * 5, 90));
-    const entryPool = cocOrder(eligible.filter((a) => (a.tier || 'entry') === 'entry'), 2, 60);
+    const wcPool = cocOrder(eligible.filter((a) => a.tier === 'wc'), isSouthern ? 4 : 1, Math.max(downTarget * 5, 45), { maxDownPace: 86 });
+    const ecPool = cocOrder(eligible.filter((a) => a.tier === 'ec'), 16, Math.max(coreTarget * 3, 140), { preferPaceMin: 79 });
+    const fisPool = cocOrder(eligible.filter((a) => a.tier === 'fis'), 5, Math.max(upTarget * 5, 90), { preferPaceMin: 76 });
+    const entryPool = cocOrder(eligible.filter((a) => (a.tier || 'entry') === 'entry'), 2, 60, { preferPaceMin: 74 });
 
     // 1) Core EC (~65%), 2) Promoted FIS (~25%), 3) Conservative WC drop-ins (~10% NH / ~20% SH)
     fillCocBucket(ecPool, coreTarget);
@@ -941,10 +994,25 @@ export function selectRaceStartField({
   }
 
   // Regional + rotated slice selector within a single tier bucket
-  const pickBucket = (tierPool, targetCount, { anchorCount = 0, meritCap = null } = {}) => {
+  const pickBucket = (tierPool, targetCount, { anchorCount = 0, meritCap = null, preferPaceMin = null, maxPace = null } = {}) => {
     if (targetCount <= 0 || tierPool.length === 0 || chosen.length >= limit) return 0;
-    const ranked = sortFisAsc(tierPool.filter((a) => !pickedIds.has(a.id)));
-    if (ranked.length === 0) return 0;
+    const candidates = tierPool.filter((a) => !pickedIds.has(a.id) && (maxPace == null || getDiscPace(a) <= maxPace));
+    if (candidates.length === 0) return 0;
+
+    const ranked = preferPaceMin != null
+      ? [...candidates].sort((a, b) => {
+          const aScore = getPublishedFisPoints(registry, a.id, d) - Math.max(0, getDiscPace(a) - preferPaceMin) * 4.5;
+          const bScore = getPublishedFisPoints(registry, b.id, d) - Math.max(0, getDiscPace(b) - preferPaceMin) * 4.5;
+          return (aScore - bScore) || a.id.localeCompare(b.id);
+        })
+      : sortFisAsc(candidates);
+
+    const rotKey = (a) => {
+      const paceNudge = preferPaceMin != null
+        ? -Math.min(0.45, Math.max(0, getDiscPace(a) - preferPaceMin) * 0.04)
+        : 0;
+      return seededUnit(a.id) + paceNudge;
+    };
 
     let added = 0;
     const take = (a) => {
@@ -961,7 +1029,7 @@ export function selectRaceStartField({
       const topWindow = ranked.slice(0, Math.min(ranked.length, Math.max(anchorCount * 4, 24))).sort((a, b) => {
         const aBonus = (hostCountry && a.nationality === hostCountry ? -0.35 : (regionSet?.has(a.nationality) ? -0.15 : 0));
         const bBonus = (hostCountry && b.nationality === hostCountry ? -0.35 : (regionSet?.has(b.nationality) ? -0.15 : 0));
-        return (seededUnit(a.id) + aBonus) - (seededUnit(b.id) + bBonus);
+        return (rotKey(a) + aBonus) - (rotKey(b) + bBonus);
       });
       let aTaken = 0;
       for (const a of topWindow) {
@@ -977,7 +1045,7 @@ export function selectRaceStartField({
     if (hostCountry && added < targetCount) {
       const hostPool = avail
         .filter((a) => a.nationality === hostCountry)
-        .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
+        .sort((a, b) => rotKey(a) - rotKey(b));
       const hostQuota = Math.min(Math.round(targetCount * 0.30), hostPool.length);
       for (let i = 0; i < hostQuota && added < targetCount; i++) take(hostPool[i]);
     }
@@ -986,7 +1054,7 @@ export function selectRaceStartField({
     if (regionSet && added < targetCount) {
       const regPool = avail
         .filter((a) => !pickedIds.has(a.id) && regionSet.has(a.nationality))
-        .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
+        .sort((a, b) => rotKey(a) - rotKey(b));
       const regQuota = Math.min(Math.round(targetCount * 0.35), regPool.length);
       for (let i = 0; i < regQuota && added < targetCount; i++) take(regPool[i]);
     }
@@ -994,7 +1062,7 @@ export function selectRaceStartField({
     // D) Broad rotated fill across remaining bucket
     const restPool = avail
       .filter((a) => !pickedIds.has(a.id))
-      .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
+      .sort((a, b) => rotKey(a) - rotKey(b));
     for (const a of restPool) {
       if (added >= targetCount) break;
       take(a);
@@ -1004,7 +1072,7 @@ export function selectRaceStartField({
     if (added < targetCount && meritCap && ranked.length > meritCap) {
       const extra = ranked.slice(meritCap)
         .filter((a) => !pickedIds.has(a.id))
-        .sort((a, b) => seededUnit(a.id) - seededUnit(b.id));
+        .sort((a, b) => rotKey(a) - rotKey(b));
       for (const a of extra) {
         if (added >= targetCount) break;
         take(a);
@@ -1019,8 +1087,9 @@ export function selectRaceStartField({
     const entryPool = filtered.filter((a) => (a.tier || 'entry') === 'entry');
     const fisDownPool = filtered.filter((a) => a.tier === 'fis');
 
-    pickBucket(entryPool, coreTarget, { anchorCount: 6 });
-    pickBucket(fisDownPool, downTarget, { anchorCount: 2 });
+    // Keep ENL for true developing skiers (surging 74+ OVR prospects race upward in FIS instead)
+    pickBucket(entryPool, coreTarget, { anchorCount: 4, maxPace: 73 });
+    pickBucket(fisDownPool, downTarget, { anchorCount: 0, maxPace: 72 });
     if (chosen.length < limit) pickBucket(entryPool, limit - chosen.length);
     if (chosen.length < limit) pickBucket(fisDownPool, limit - chosen.length);
   } else {
@@ -1033,12 +1102,12 @@ export function selectRaceStartField({
     const fisCorePool = filtered.filter((a) => a.tier === 'fis');
     const entryUpPool = filtered.filter((a) => (a.tier || 'entry') === 'entry');
 
-    // 1) Conservative EC drop-ins (~10% — anchors authentic FIS penalties)
-    pickBucket(ecDownPool, downTarget, { anchorCount: 3 });
-    // 2) Core FIS (~65%)
-    pickBucket(fisCorePool, coreTarget, { anchorCount: 6 });
-    // 3) Promoted Entry prospects (~25% — top merit band with regional rotation)
-    pickBucket(entryUpPool, upTarget, { anchorCount: 2, meritCap: Math.max(upTarget * 12, 240) });
+    // 1) Fringe EC drop-ins (~10% — cap pace <= 78 so COC/WC phenoms don't smurf FIS/NJR)
+    pickBucket(ecDownPool, downTarget, { anchorCount: 1, maxPace: 78 });
+    // 2) Core FIS (~65% — let 82+ OVR studs chase COC instead of farming FIS)
+    pickBucket(fisCorePool, coreTarget, { anchorCount: 5, maxPace: 81 });
+    // 3) Promoted Entry prospects (~25% — prioritize surging 70+ OVR rookies to race upward)
+    pickBucket(entryUpPool, upTarget, { anchorCount: 2, meritCap: Math.max(upTarget * 12, 240), preferPaceMin: 70 });
 
     // 4) Backfill any shortfall (especially U21 NJC/NJR) cleanly: FIS -> ENTRY -> EC
     if (chosen.length < limit) pickBucket(fisCorePool, limit - chosen.length);
