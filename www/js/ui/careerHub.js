@@ -18,6 +18,14 @@ import { HubWorldTab } from './hubWorld.js';
 import { HubRaceBridge } from './hubRaceBridge.js';
 import { RacersHandbookModal } from './racersHandbookModal.js';
 import { RaceResultsModal } from './raceResultsModal.js';
+import {
+  buildSeasonLoreJson,
+  buildSeasonExportFilename,
+  copyJsonToClipboard,
+  exportJsonFile,
+  estimateJsonBytes,
+  formatCompactBytes,
+} from './loreExporter.js';
 import { ActionTelemetry } from './actionTelemetry.js';
 import { getNationInfo } from './nationCatalog.js';
 import { escapeHtml, flagImgHtml, formatAthleteNameHtml, formatMoney } from './fisFormat.js';
@@ -309,8 +317,9 @@ export class CareerHub {
               <button type="button" class="fis-btn fis-btn-sm" data-hub-autosave="1" title="Toggle automatic saving after actions &amp; races">${this.autosaveEnabled ? '🔄 Auto: ON' : '⏸ Auto: OFF'}</button>
               <button type="button" class="fis-btn fis-btn-sm" data-hub-saves="1">📂 Saves</button>
               <button type="button" class="fis-btn fis-btn-sm" data-hub-log="1">🧾 Activity Log</button>
+              <button type="button" class="fis-btn fis-btn-sm" data-hub-season-lore="1" title="Copy or save compact Season Lore JSON">📜 Season Lore JSON</button>
               <button type="button" class="fis-btn fis-btn-sm" data-hub-handbook="1">📘 Handbook</button>
-              <button type="button" class="fis-btn fis-btn-sm" style="grid-column:1/-1;" data-hub-settings="1">⚙ Settings &amp; Units</button>
+              <button type="button" class="fis-btn fis-btn-sm" data-hub-settings="1">⚙ Settings &amp; Units</button>
               <button type="button" class="fis-btn fis-btn-sm hub6b-drawer-exit" style="grid-column:1/-1;" data-hub-title="1">← Return to Title Screen</button>
             </div>
           </div>
@@ -345,6 +354,11 @@ export class CareerHub {
       audioHaptics.playClick();
       this._setDrawerOpen(false);
       this.telemetry.openHistoryModal((m, e) => this.callbacks.onToast?.(m, e));
+    });
+    host.querySelector('[data-hub-season-lore="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      this._setDrawerOpen(false);
+      this._openSeasonLoreModal();
     });
     host.querySelector('[data-hub-handbook="1"]')?.addEventListener('click', () => {
       audioHaptics.playClick();
@@ -424,10 +438,133 @@ export class CareerHub {
       ?? (this.state.playerSchedule?.completedPlayerEvents || []).find((e) => e.eventId === eventId)
       ?? null;
     this.resultsModal.open(snap, {
+      state: this.state,
       playerOutcome,
       closeLabel: opts?.closeLabel || 'CLOSE',
       onClose: opts?.onClose || null,
+      onToast: (m, e) => this.callbacks.onToast?.(m, e),
     });
+  }
+
+  _openSeasonLoreModal() {
+    if (!this.state) return;
+    const mount = this.modalHost || document.body;
+    if (!mount) return;
+
+    const existing = mount.querySelector('[data-season-lore-modal="1"]');
+    if (existing) existing.remove();
+
+    const payload = buildSeasonLoreJson(this.state);
+    if (!payload) {
+      this.callbacks.onToast?.('Unable to build season lore export.', true);
+      return;
+    }
+    const jsonStr = JSON.stringify(payload, null, 2);
+    const sizeLabel = formatCompactBytes(estimateJsonBytes(jsonStr));
+    const filename = buildSeasonExportFilename(this.state);
+    const seasonLabel = payload.career?.seasonLabel || String(this.state.seasonYear || '');
+    const playerName = payload.player?.bio?.name || this.state.careerName || 'Career';
+    const raceCount = payload.playerRaces?.length || 0;
+    const podiumCount = payload.majorTourPodiums?.length || 0;
+    const newsCount = payload.newsFeed?.length || 0;
+    const hofCount = payload.hallOfFame?.length || 0;
+
+    const overlay = document.createElement('div');
+    overlay.setAttribute('data-season-lore-modal', '1');
+    overlay.className = 'fis-modal-backdrop';
+    overlay.style.zIndex = '9800';
+    overlay.innerHTML = `
+      <div class="fis-modal fis-panel-strong fis-panel-dual" role="dialog" aria-modal="true" aria-label="Season Lore JSON Export" style="max-width:440px; width:92vw;">
+        <div class="fis-modal-head fis-navy-bar">
+          <div>
+            <div class="fis-display" style="font-size:17px; font-weight:800;">📜 Season Lore JSON</div>
+            <div style="font-size:11px; color:rgba(255,255,255,0.74);">
+              ${escapeHtml(playerName)} · ${escapeHtml(seasonLabel)} · <span class="fis-mono">${escapeHtml(sizeLabel)}</span>
+            </div>
+          </div>
+          <button type="button" class="fis-btn fis-btn-sm" data-lore-close="1">Close</button>
+        </div>
+        <div style="padding:14px; display:flex; flex-direction:column; gap:12px;">
+          <div style="font-size:12px; color:var(--fis-ink-muted, #475569); line-height:1.45;">
+            Compact, storytelling-ready recap for Gemini (excludes the 5,000-skier roster):
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; font-size:11.5px;">
+            <div class="fis-panel-soft" style="padding:7px 9px; border-radius:4px;">
+              <div style="color:var(--fis-ink-muted); font-size:10px; text-transform:uppercase;">Payload Size</div>
+              <div class="fis-mono" style="font-weight:800; font-size:14px;">${escapeHtml(sizeLabel)}</div>
+            </div>
+            <div class="fis-panel-soft" style="padding:7px 9px; border-radius:4px;">
+              <div style="color:var(--fis-ink-muted); font-size:10px; text-transform:uppercase;">Your Races</div>
+              <div class="fis-mono" style="font-weight:800; font-size:14px;">${raceCount}</div>
+            </div>
+            <div class="fis-panel-soft" style="padding:7px 9px; border-radius:4px;">
+              <div style="color:var(--fis-ink-muted); font-size:10px; text-transform:uppercase;">Major Podiums</div>
+              <div class="fis-mono" style="font-weight:800; font-size:14px;">${podiumCount}</div>
+            </div>
+            <div class="fis-panel-soft" style="padding:7px 9px; border-radius:4px;">
+              <div style="color:var(--fis-ink-muted); font-size:10px; text-transform:uppercase;">Wire / HoF</div>
+              <div class="fis-mono" style="font-weight:800; font-size:14px;">${newsCount} / ${hofCount}</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" class="fis-btn fis-btn-primary" data-lore-copy="1">📋 Copy Season JSON</button>
+            <button type="button" class="fis-btn fis-btn-navy" data-lore-save="1">💾 Save .json</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const closeModal = ({ fromBack = false } = {}) => {
+      if (!overlay.isConnected) return;
+      overlay.remove();
+      if (!fromBack) backStack.pop('alpine-season-lore-modal');
+    };
+
+    backStack.push('alpine-season-lore-modal', () => closeModal({ fromBack: true }));
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        audioHaptics.playClick();
+        closeModal();
+      }
+    });
+    overlay.querySelector('[data-lore-close="1"]')?.addEventListener('click', () => {
+      audioHaptics.playClick();
+      closeModal();
+    });
+
+    const copyBtn = overlay.querySelector('[data-lore-copy="1"]');
+    copyBtn?.addEventListener('click', async () => {
+      audioHaptics.playClick();
+      const res = await copyJsonToClipboard(jsonStr, {
+        hostEl: mount,
+        title: 'Copy Season Lore JSON',
+      });
+      if (res.ok) {
+        copyBtn.textContent = '✓ Copied!';
+        this.callbacks.onToast?.(`Copied season lore JSON (${sizeLabel})`);
+        setTimeout(() => { if (copyBtn.isConnected) copyBtn.textContent = '📋 Copy Season JSON'; }, 1800);
+      } else if (res.method === 'manual_modal') {
+        this.callbacks.onToast?.('Select All & Copy from the dialog.');
+      } else {
+        this.callbacks.onToast?.('Clipboard unavailable on this device.', true);
+      }
+    });
+
+    const saveBtn = overlay.querySelector('[data-lore-save="1"]');
+    saveBtn?.addEventListener('click', async () => {
+      audioHaptics.playClick();
+      const res = await exportJsonFile(filename, jsonStr);
+      if (res.ok) {
+        saveBtn.textContent = res.method === 'share' ? '✓ Shared!' : '✓ Saved!';
+        this.callbacks.onToast?.(`${res.method === 'share' ? 'Shared' : 'Saved'} ${filename} (${sizeLabel})`);
+        setTimeout(() => { if (saveBtn.isConnected) saveBtn.textContent = '💾 Save .json'; }, 1800);
+      } else if (!res.cancelled) {
+        this.callbacks.onToast?.('File export is unavailable on this browser.', true);
+      }
+    });
+
+    mount.appendChild(overlay);
   }
 
   async openRaceBriefing(event, existingWeekend = null) {

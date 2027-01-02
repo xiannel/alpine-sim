@@ -1,4 +1,4 @@
-name: Build Debug APK
+name: Build Android APK
 
 on:
   push:
@@ -39,15 +39,36 @@ jobs:
       - name: Configure Android landscape & immersive fullscreen
         run: node scripts/configure-android-immersive.mjs
 
-      - name: Build Debug APK
+      - name: Build Android APK (persistent release key if configured)
+        id: build_apk
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: |
           chmod +x android/gradlew
-          cd android
-          ./gradlew assembleDebug
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "Persistent keystore detected -> building save-safe signed Release APK"
+            KEYSTORE_FILE="$RUNNER_TEMP/alpine-sim-signing.keystore"
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$KEYSTORE_FILE"
+            export ANDROID_KEYSTORE_PATH="$KEYSTORE_FILE"
+            export ANDROID_KEY_PASSWORD="${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
+            node scripts/configure-android-signing.mjs android "$((100 + GITHUB_RUN_NUMBER))"
+            (cd android && ./gradlew assembleRelease)
+            echo "apk_path=android/app/build/outputs/apk/release/app-release.apk" >> "$GITHUB_OUTPUT"
+            echo "artifact_name=alpine-sim-signed-apk" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 secret not set -> building ephemeral Debug APK"
+            (cd android && ./gradlew assembleDebug)
+            echo "apk_path=android/app/build/outputs/apk/debug/app-debug.apk" >> "$GITHUB_OUTPUT"
+            echo "artifact_name=alpine-sim-debug-apk" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Upload Debug APK artifact
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: alpine-sim-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: ${{ steps.build_apk.outputs.artifact_name }}
+          path: ${{ steps.build_apk.outputs.apk_path }}
           if-no-files-found: error

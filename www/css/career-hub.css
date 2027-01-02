@@ -1418,7 +1418,9 @@
 .hub6b-res-head-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .hub6b-res-seg {
@@ -1463,6 +1465,39 @@
 
 .hub6b-res-close-btn:hover {
   filter: brightness(1.08);
+}
+
+.hub6b-res-export-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hub6b-res-export-btn {
+  border: 1px solid rgba(10, 22, 40, 0.22);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--fis-navy-900, #0f2442);
+  font-family: var(--fis-font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 5px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.hub6b-res-export-btn:hover {
+  background: var(--fis-navy-950, #071426);
+  color: #fff;
+  border-color: var(--fis-navy-950, #071426);
+}
+
+.hub6b-res-export-btn.is-done {
+  background: #047857;
+  color: #fff;
+  border-color: #047857;
 }
 
 .hub6b-res-toolbar {

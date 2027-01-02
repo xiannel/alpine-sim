@@ -4,6 +4,14 @@ import { backStack } from './backStack.js';
 
 import { escapeHtml, flagImgHtml, formatSignedMoney } from './fisFormat.js';
 import { audioHaptics } from './audioHaptics.js';
+import {
+  buildRaceLoreJson,
+  buildRaceExportFilename,
+  copyJsonToClipboard,
+  exportJsonFile,
+  estimateJsonBytes,
+  formatCompactBytes,
+} from './loreExporter.js';
 
 const TOUR_META = {
   WC: { brand: 'AUDI FIS', tour: 'SKI WORLD CUP', accent: '#d4a017', cupLabel: 'WC' },
@@ -118,6 +126,7 @@ export class RaceResultsModal {
   constructor(hostEl) {
     this.hostEl = hostEl;
     this.isOpen = false;
+    this.state = null;
     this.snapshot = null;
     this.playerOutcome = null;
     this.viewMode = 'FINAL'; // 'FINAL' | 'RUN1' | 'RUN2'
@@ -125,11 +134,13 @@ export class RaceResultsModal {
     this.searchQuery = '';
     this.closeLabel = 'CLOSE';
     this.onClose = null;
+    this.onToast = null;
     this._keyHandler = null;
   }
 
-  open(snapshot, { playerOutcome = null, closeLabel = 'CLOSE', onClose = null } = {}) {
+  open(snapshot, { state = null, playerOutcome = null, closeLabel = 'CLOSE', onClose = null, onToast = null } = {}) {
     if (!this.hostEl || !snapshot) return;
+    this.state = state || null;
     this.snapshot = snapshot;
     this.playerOutcome = playerOutcome;
     this.viewMode = 'FINAL';
@@ -137,6 +148,7 @@ export class RaceResultsModal {
     this.searchQuery = '';
     this.closeLabel = closeLabel || 'CLOSE';
     this.onClose = typeof onClose === 'function' ? onClose : null;
+    this.onToast = typeof onToast === 'function' ? onToast : null;
     this.isOpen = true;
 
     this._detachKeyHandler();
@@ -540,6 +552,10 @@ export class RaceResultsModal {
                     <button type="button" class="${this.viewMode === 'RUN2' ? 'is-active' : ''}" data-res-view="RUN2">RUN 2</button>
                   </div>
                 ` : ''}
+                <div class="hub6b-res-export-group">
+                  <button type="button" class="hub6b-res-export-btn" data-res-copy-json="1" title="Copy Race Lore JSON to clipboard">Copy JSON</button>
+                  <button type="button" class="hub6b-res-export-btn" data-res-save-json="1" title="Save or share Race Lore .json file">Save .json</button>
+                </div>
                 <button type="button" class="hub6b-res-close-btn" data-res-close="1">${escapeHtml(this.closeLabel)}</button>
               </div>
             </div>
@@ -586,6 +602,61 @@ export class RaceResultsModal {
         audioHaptics.playClick();
         this.close();
       });
+    });
+
+    const flashBtn = (btn, doneLabel, origLabel) => {
+      if (!btn) return;
+      btn.textContent = doneLabel;
+      btn.classList.add('is-done');
+      clearTimeout(btn._flashTimer);
+      btn._flashTimer = setTimeout(() => {
+        btn.textContent = origLabel;
+        btn.classList.remove('is-done');
+      }, 1800);
+    };
+
+    const copyBtn = overlay.querySelector('[data-res-copy-json="1"]');
+    copyBtn?.addEventListener('click', async () => {
+      audioHaptics.playClick();
+      try {
+        const payload = buildRaceLoreJson(this.state, this.snapshot, { playerOutcome: this.playerOutcome });
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const sizeLabel = formatCompactBytes(estimateJsonBytes(jsonStr));
+        const res = await copyJsonToClipboard(jsonStr, {
+          hostEl: this.hostEl,
+          title: 'Copy Race Lore JSON',
+        });
+        if (res.ok) {
+          flashBtn(copyBtn, 'Copied!', 'Copy JSON');
+          this.onToast?.(`Copied race lore JSON (${sizeLabel})`);
+        } else if (res.method === 'manual_modal') {
+          this.onToast?.('Select All & Copy from the dialog.');
+        } else {
+          this.onToast?.('Clipboard unavailable on this device.', true);
+        }
+      } catch (err) {
+        this.onToast?.(`Race JSON export failed: ${err.message}`, true);
+      }
+    });
+
+    const saveBtn = overlay.querySelector('[data-res-save-json="1"]');
+    saveBtn?.addEventListener('click', async () => {
+      audioHaptics.playClick();
+      try {
+        const payload = buildRaceLoreJson(this.state, this.snapshot, { playerOutcome: this.playerOutcome });
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const filename = buildRaceExportFilename(this.snapshot);
+        const sizeLabel = formatCompactBytes(estimateJsonBytes(jsonStr));
+        const res = await exportJsonFile(filename, jsonStr);
+        if (res.ok) {
+          flashBtn(saveBtn, res.method === 'share' ? 'Shared!' : 'Saved!', 'Save .json');
+          this.onToast?.(`${res.method === 'share' ? 'Shared' : 'Saved'} ${filename} (${sizeLabel})`);
+        } else if (!res.cancelled) {
+          this.onToast?.('File export is unavailable on this browser.', true);
+        }
+      } catch (err) {
+        this.onToast?.(`Race JSON save failed: ${err.message}`, true);
+      }
     });
 
     overlay.querySelectorAll('[data-res-view]').forEach((btn) => {
